@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qabul.uz — Turin Polytechnic (Italian Track)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Top Prototype Quick Bar -->
+<div class="proto-bar">
+  <div class="proto-bar-inner">
+    <span style="font-weight:700; color:#14B8A6;">Qabul.uz • 10 Pages UI/UX Prototype:</span>
+    <div class="proto-links">
+      <a href="index.html" class="">1. Tanlov</a>
+<a href="directions.html" class="">2a. Yo'nalishlar</a>
+<a href="universities.html" class="">2b. Universitetlar</a>
+<a href="direction-detail.html" class="">3a. Yo'nalish</a>
+<a href="university-detail.html" class="">3b. Universitet</a>
+<a href="track-detail.html" class="active">4. Dastur (Track)</a>
+<a href="subject-materials.html" class="">5. Materiallar</a>
+<a href="exam-format.html" class="">6. Imtihon + Test</a>
+<a href="result.html" class="">7. Natija</a>
+<a href="prep-course.html" class="">8. Tayyorlov kursi</a>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Navbar (h 72px) -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </span>
+      <span>Qabul<span class="dot">.uz</span></span>
+    </a>
+
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link " data-i18n="nav_home">Bosh sahifa</a>
+      <a href="directions.html" class="nav-link " data-i18n="nav_dirs">Yo'nalishlar</a>
+      <a href="universities.html" class="nav-link active" data-i18n="nav_unis">Universitetlar</a>
+      <a href="exam-format.html" class="nav-link " data-i18n="nav_exams">Imtihonlar</a>
+      <a href="prep-course.html" class="nav-link " data-i18n="nav_course">Tayyorlov kursi</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="prep-course.html" class="btn btn-sm btn-primary" data-i18n="nav_login">Kirish</a>
+    </div>
+  </div>
+</header>
+
+  <!-- Sticky Subbar that appears on scroll ("After scroll: title of univer/direction again") -->
+  <div class="sticky-subbar">
+    <div class="container" style="height:100%; display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-weight:800; font-size:17px;">Turin Polytechnic</span>
+        <span style="opacity:0.5;">•</span>
+        <span style="color:#5EEAD4; font-weight:600; font-size:14px;">Muhandislik · Italian track (1+3 yil)</span>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="exam-format.html" class="btn btn-sm btn-secondary" style="height:34px; font-size:13px;">Imtihon formati</a>
+        <a href="prep-course.html" class="btn btn-sm btn-cta" style="height:34px; font-size:13px;">Tayyorlov kursi</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Hero with City Skyline Silhouette & Gradient -->
+  <section class="hero-navy" style="background:linear-gradient(90deg, #0F2A5C 0%, #153878 58%, #1E3A8A 100%);">
+    <div class="container animate-fade-up" style="position:relative; z-index:1;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+            <div style="width:58px; height:58px; border-radius:50%; border:2px solid rgba(255,255,255,0.4); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:10px; text-align:center;">1859<br>TORINO</div>
+            <div style="font-weight:700; font-size:16px; color:rgba(255,255,255,0.9);">Politecnico<br>di Torino</div>
+          </div>
+
+          <h1 style="font-size:clamp(2.4rem, 4.5vw, 3.75rem); margin-bottom:8px;">Turin Polytechnic</h1>
+          <div style="font-size:22px; color:rgba(255,255,255,0.85); font-weight:500; margin-bottom:22px;">Muhandislik · Italian track</div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:24px; font-size:14px; color:rgba(255,255,255,0.85);">
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Turin, Italiya
+            </span>
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              Davlat universiteti
+            </span>
+            <a href="https://www.polito.it" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; text-decoration:underline;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              www.polito.it
+            </a>
+          </div>
+        </div>
+
+        <!-- Italy Flag Glass Pill -->
+        <div style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); backdrop-filter:blur(8px); padding:10px 16px; border-radius:14px; display:flex; align-items:center; gap:12px;">
+          <span style="display:inline-flex; width:28px; height:20px; border-radius:4px; overflow:hidden;">
+            <span style="flex:1; background:#009246;"></span>
+            <span style="flex:1; background:#FFFFFF;"></span>
+            <span style="flex:1; background:#CE2B37;"></span>
+          </span>
+          <div>
+            <div style="font-weight:700; font-size:14px;">Italiya</div>
+            <div style="font-size:11px; opacity:0.8;">ta'lim sifati, global imkoniyatlar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Dastur haqida (8/4 Columns) -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-12">
+        <!-- Left 8 cols: Description + 1+3 Timeline -->
+        <div class="col-8">
+          <h2 data-i18n="p4_about" style="margin-bottom:14px;">Dastur haqida</h2>
+          <p id="trackDescText" style="font-size:16.5px; color:#334155; margin-bottom:28px; line-height:1.7;">
+            Turin Polytechnic (Politecnico di Torino) — Italiyadagi yetakchi texnik universitetlardan biri bo'lib, muhandislik, arxitektura va texnologiyalar sohasida yuqori sifatli ta'lim beradi. Ushbu dastur <strong>Italian track</strong> yo'nalishida olib boriladi va xalqaro talabalar uchun maxsus tayyorlov yili (foundation) hamda bakalavr bosqichini o'z ichiga oladi.
+          </p>
+
+          <!-- Timeline Card (Foundation 1 yil -> Bakalavr 3 yil) -->
+          <div style="background:#F1F5FD; border:1px solid #DBEAFE; border-radius:var(--radius-md); padding:28px; display:grid; grid-template-columns:1fr 1fr; gap:24px; position:relative;">
+            <div style="display:flex; align-items:flex-start; gap:16px;">
+              <div style="width:42px; height:42px; border-radius:50%; background:#DBEAFE; color:#1D4ED8; font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+              <div>
+                <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:var(--primary);">1 yil</div>
+                <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px;">Foundation</div>
+                <div style="font-size:14px; color:#475569;">Italian tili va asosiy fanlar bo'yicha tayyorlov</div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:flex-start; gap:16px;">
+              <div style="width:42px; height:42px; border-radius:50%; background:#DBEAFE; color:#1D4ED8; font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+              <div>
+                <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:var(--primary);">3 yil</div>
+                <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px;">Bakalavr</div>
+                <div style="font-size:14px; color:#475569;">Tanlangan yo'nalish bo'yicha asosiy ta'lim</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 cols: Statistics & Achievements -->
+        <div class="col-4" style="display:flex; flex-direction:column; gap:20px;">
+          <div class="card" style="background:#F8FAFC;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+              <div style="width:42px; height:42px; border-radius:12px; background:#DBEAFE; color:#1D4ED8; display:flex; align-items:center; justify-content:center;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <h3 style="font-size:18px;" data-i18n="p4_stat">Qabul statistikasi</h3>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; text-align:center; border-top:1px solid var(--border); padding-top:16px;">
+              <div style="border-right:1px solid var(--border);">
+                <div class="stat-num" style="font-size:32px; font-weight:800;" data-count="1200">1200</div>
+                <div style="font-size:14px; color:var(--muted);" data-i18n="p4_apps">ariza</div>
+              </div>
+              <div>
+                <div class="stat-num" style="font-size:32px; font-weight:800;" data-count="300">300</div>
+                <div style="font-size:14px; color:var(--muted);" data-i18n="p4_seats">joy</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="background:var(--cta-bg); border-color:#FDE68A;">
+            <div style="display:flex; align-items:flex-start; gap:14px;">
+              <div style="width:44px; height:44px; border-radius:50%; background:#FEF3C7; color:#D97706; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              </div>
+              <div>
+                <h3 style="font-size:17px; margin-bottom:6px;" data-i18n="p4_uni_ach">Universitet yutuqlari</h3>
+                <p id="trackAchText" style="font-size:14px; color:#57534E;">
+                  Yevropaning yetakchi texnik universitetlari qatorida, innovatsiyalar va tadqiqotlar bo'yicha yuqori reytingda.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kerakli fanlar (TrackSubject List) -->
+      <div style="margin-top:56px;">
+        <h2 data-i18n="p4_subjects" style="margin-bottom:6px;">Kerakli fanlar</h2>
+        <p data-i18n="p4_subjects_sub" style="color:var(--muted); margin-bottom:24px;">Dasturga muvaffaqiyatli kirish uchun quyidagi fanlar bo'yicha tayyorgarlik tavsiya etiladi.</p>
+
+        <div id="trackSubjectsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+
+      <!-- 50/50 CTA Cards: Tayyorlov kursi & Imtihon formati -->
+      <div class="grid-2" style="margin-top:48px;">
+        <div class="card" style="background:linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%); border:none; display:flex; align-items:flex-start; gap:20px;">
+          <div style="width:56px; height:56px; border-radius:16px; background:rgba(15,42,92,0.12); color:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size:24px; margin-bottom:8px;" data-i18n="p4_cta_course_t">Tayyorlov kursi</h3>
+            <p style="font-size:15px; color:#1E293B; margin-bottom:20px;" data-i18n="p4_cta_course_d">
+              Turin Polytechnic dasturiga kirish uchun kerakli fanlar bo'yicha onlayn tayyorlov kurslarida qatnashing.
+            </p>
+            <a href="prep-course.html" class="btn btn-primary">
+              <span data-i18n="p4_cta_course_b">Kurslarni ko'rish</span>
+              <span class="arrow-icon">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card" style="border:2px solid var(--primary); display:flex; align-items:flex-start; gap:20px;">
+          <div style="width:56px; height:56px; border-radius:16px; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size:24px; margin-bottom:8px;" data-i18n="p4_cta_exam_t">Imtihon formati</h3>
+            <p style="font-size:15px; color:var(--muted); margin-bottom:20px;" data-i18n="p4_cta_exam_d">
+              Kirish imtihonlari, fanlar bo'yicha talablar va batafsil format bilan tanishing.
+            </p>
+            <a href="exam-format.html" class="btn btn-secondary">
+              <span data-i18n="p4_cta_exam_b">Batafsil ma'lumot</span>
+              <span class="arrow-icon">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:10px; font-weight:800; color:var(--primary);">
+      <span>Qabul.uz</span>
+      <span style="font-weight:400; color:var(--muted);">— <span data-i18n="p1_footer">Qabul.uz — sizning imkoniyatlaringiz sari.</span></span>
+    </div>
+    <div style="display:flex; gap:20px;">
+      <a href="directions.html" data-i18n="nav_dirs">Yo'nalishlar</a>
+      <a href="universities.html" data-i18n="nav_unis">Universitetlar</a>
+      <a href="exam-format.html" data-i18n="nav_exams">Imtihonlar</a>
+      <a href="prep-course.html" data-i18n="nav_course">Tayyorlov kursi</a>
+    </div>
+  </div>
+</footer>
+  <script src="js/app.js"></script>
+  <script>
+    function renderTrackSubjects() {
+      const lang = getLang();
+      const container = document.getElementById('trackSubjectsList');
+
+      container.innerHTML = SQL_DB.trackSubjects.map(ts => {
+        const subj = SQL_DB.subjects.find(s => s.id === ts.subject_id);
+        return `
+          <a href="subject-materials.html?subjectId=${subj.id}" class="subject-row">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:46px; height:46px; border-radius:12px; background:${subj.bg}; color:${subj.color}; display:flex; align-items:center; justify-content:center; font-weight:800;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+              </div>
+              <span style="font-size:18px; font-weight:700; color:var(--primary);">${escapeHTML(subj.name[lang] || subj.name.uz)}</span>
+            </div>
+
+            <div style="font-size:15px; font-weight:500; color:#334155;">
+              ${escapeHTML(ts.target_level)}
+            </div>
+
+            <div>
+              <span class="badge badge-teal">${escapeHTML(t('p4_goal'))} ${escapeHTML(ts.goal_chip)}</span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:6px; font-size:14px; color:var(--muted); font-weight:600;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>${escapeHTML(ts.avg_completion_time[lang] || ts.avg_completion_time.uz)}</span>
+            </div>
+
+            <div style="text-align:right; color:#1D4ED8; font-weight:700; font-size:15px;">
+              <span>${escapeHTML(t('p4_materials'))} &gt;</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    window.onLanguageChanged = renderTrackSubjects;
+    document.addEventListener('DOMContentLoaded', renderTrackSubjects);
+  </script>
+</body>
+</html>

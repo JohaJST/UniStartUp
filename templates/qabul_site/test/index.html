@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/common.css">
+<title>Формат экзамена и пробный тест — Qabul.uz</title><meta name="description" content="Правила подсчёта баллов и пробный тест.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="hero"><div class="container">
+  <p class="crumbs"><a href="../university/index.html">Трек</a> / Формат экзамена</p>
+  <h1 class="reveal" id="title"></h1><p class="reveal lead" id="desc"></p>
+  <div class="rules reveal" id="rules"></div>
+</div></header>
+<main class="container">
+  <section class="card table reveal"><h2>Структура экзамена</h2><div id="struct"></div></section>
+  <section class="quiz" id="quiz" aria-label="Пробный тест">
+    <div class="q-head reveal"><h2>Пробный тест</h2><div class="timer" id="timer" aria-live="off">⏱ 05:00</div></div>
+    <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+    <p class="muted" id="answered"></p>
+    <form id="form" novalidate></form>
+  </section>
+</main>
+<script src="../assets/common.js"></script><script src="script.js"></script></body></html>

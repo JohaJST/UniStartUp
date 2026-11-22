@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/common.css">
+<title>Материалы предмета — Qabul.uz</title><meta name="description" content="Видео, PDF и инструкции по предмету на трёх языках.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="hero"><div class="container">
+  <p class="crumbs"><a href="../university/index.html">Трек</a> / <span id="crumb"></span></p>
+  <div class="top"><div><span class="ic reveal" id="ic" aria-hidden="true"></span><h1 class="reveal" id="title"></h1>
+    <p class="reveal" id="sub"></p></div>
+    <div class="ring reveal" aria-label="Ваш прогресс"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="ringFg" cx="60" cy="60" r="52"/></svg><b id="pct">0%</b><span>пройдено</span></div>
+  </div>
+  <div class="lang reveal" role="tablist" aria-label="Язык материалов" id="lang">
+    <button role="tab" data-l="uz">🇺🇿 O'zbek</button><button role="tab" data-l="ru">🇷🇺 Русский</button><button role="tab" data-l="en">🇬🇧 English</button><i class="pill" aria-hidden="true"></i>
+  </div>
+</div></header>
+<main class="container layout">
+  <section class="list" id="list" aria-label="Уроки"></section>
+  <aside class="side">
+    <div class="card box reveal"><h3>⏱ Среднее время</h3><p class="big" id="time"></p><p class="muted">avg_completion_time по всем ученикам</p></div>
+    <div class="card box reveal"><h3>📘 Инструкция</h3><ol id="guide"></ol></div>
+    <a class="btn btn-cta full reveal" href="../test/index.html">Проверить себя тестом →</a>
+  </aside>
+</main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="m-box">
+  <button class="close" id="close" aria-label="Закрыть">✕</button><h3 id="mTitle"></h3><div class="frame" id="frame"></div></div></div>
+<script src="../assets/common.js"></script><script src="script.js"></script></body></html>

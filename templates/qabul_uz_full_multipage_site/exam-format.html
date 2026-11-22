@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qabul.uz — Kirish imtihoni: TIL + Sample Try</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Top Prototype Quick Bar -->
+<div class="proto-bar">
+  <div class="proto-bar-inner">
+    <span style="font-weight:700; color:#14B8A6;">Qabul.uz • 10 Pages UI/UX Prototype:</span>
+    <div class="proto-links">
+      <a href="index.html" class="">1. Tanlov</a>
+<a href="directions.html" class="">2a. Yo'nalishlar</a>
+<a href="universities.html" class="">2b. Universitetlar</a>
+<a href="direction-detail.html" class="">3a. Yo'nalish</a>
+<a href="university-detail.html" class="">3b. Universitet</a>
+<a href="track-detail.html" class="">4. Dastur (Track)</a>
+<a href="subject-materials.html" class="">5. Materiallar</a>
+<a href="exam-format.html" class="active">6. Imtihon + Test</a>
+<a href="result.html" class="">7. Natija</a>
+<a href="prep-course.html" class="">8. Tayyorlov kursi</a>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Navbar (h 72px) -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </span>
+      <span>Qabul<span class="dot">.uz</span></span>
+    </a>
+
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link " data-i18n="nav_home">Bosh sahifa</a>
+      <a href="directions.html" class="nav-link " data-i18n="nav_dirs">Yo'nalishlar</a>
+      <a href="universities.html" class="nav-link " data-i18n="nav_unis">Universitetlar</a>
+      <a href="exam-format.html" class="nav-link active" data-i18n="nav_exams">Imtihonlar</a>
+      <a href="prep-course.html" class="nav-link " data-i18n="nav_course">Tayyorlov kursi</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="prep-course.html" class="btn btn-sm btn-primary" data-i18n="nav_login">Kirish</a>
+    </div>
+  </div>
+</header>
+
+  <main class="section">
+    <div class="container animate-fade-up">
+      <div class="exam-layout">
+        <!-- Left Sidebar (230px as in mockup 06_exam_format) -->
+        <aside class="exam-sidebar">
+          <a href="track-detail.html" class="side-nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profil</span>
+          </a>
+          <a href="exam-format.html" class="side-nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <span>Mening imtihonlarim</span>
+          </a>
+          <a href="exam-format.html" class="side-nav-link active">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Imtihon formati</span>
+          </a>
+          <a href="prep-course.html" class="side-nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>Tayyorlov kurslari</span>
+          </a>
+          <a href="result.html" class="side-nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Natijalar</span>
+          </a>
+
+          <div style="margin-top:24px; padding:18px; border-radius:14px; background:var(--primary-light); color:var(--primary);">
+            <div style="width:36px; height:36px; border-radius:10px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div style="font-weight:800; font-size:14px; line-height:1.35;">Maqsadingiz katta. Biz ham siz bilan!</div>
+          </div>
+        </aside>
+
+        <!-- Main Exam Content -->
+        <div>
+          <div class="breadcrumb">
+            <a href="index.html" data-i18n="nav_home">Bosh sahifa</a>
+            <span class="sep">&gt;</span>
+            <span>Imtihon formati</span>
+            <span class="sep">&gt;</span>
+            <span class="current">TIL</span>
+          </div>
+
+          <h1 style="font-size:clamp(2rem, 3.8vw, 2.75rem); margin-bottom:8px;">
+            <span data-i18n="p6_title_prefix">Kirish imtihoni:</span> TIL
+          </h1>
+          <p id="examDescText" style="font-size:16px; color:var(--muted); margin-bottom:20px;">
+            TIL yo'nalishi bo'yicha kirish imtihoni formati, fanlar kesimida savollar soni va baholash tizimi bilan tanishib chiqing.
+          </p>
+
+          <!-- Amber Penalty Warning Alert -->
+          <div style="background:#FFF8E1; border:1px solid #FCD34D; border-radius:12px; padding:14px 18px; display:flex; align-items:center; gap:12px; color:#92400E; font-weight:600; font-size:15px; margin-bottom:24px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+            <span id="examWarnText">Javoblarni tasodifiy belgilamang — noto'g'ri javob uchun jarima.</span>
+          </div>
+
+          <!-- 3 Scoring Rules Cards (+1.0 / -0.25 / 0) -->
+          <div class="grid-3" style="margin-bottom:32px;">
+            <div class="card" style="background:#ECFDF5; border-color:#A7F3D0; padding:22px;">
+              <div style="width:38px; height:38px; border-radius:50%; background:#10B981; color:#fff; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="stat-num" style="font-size:32px; font-weight:800; color:#059669;">+1.0</div>
+              <div style="font-weight:700; font-size:16px; color:var(--primary); margin-bottom:4px;" data-i18n="p6_correct">To'g'ri javob</div>
+              <p style="font-size:13.5px; color:#047857;" data-i18n="p6_correct_d">Har bir to'g'ri javob uchun 1.0 ball beriladi.</p>
+            </div>
+
+            <div class="card" style="background:#FEF2F2; border-color:#FECACA; padding:22px;">
+              <div style="width:38px; height:38px; border-radius:50%; background:#EF4444; color:#fff; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+              </div>
+              <div class="stat-num" style="font-size:32px; font-weight:800; color:#DC2626;">−0.25</div>
+              <div style="font-weight:700; font-size:16px; color:var(--primary); margin-bottom:4px;" data-i18n="p6_wrong">Noto'g'ri javob</div>
+              <p style="font-size:13.5px; color:#B91C1C;" data-i18n="p6_wrong_d">Har bir noto'g'ri javob uchun 0.25 ball ayiriladi.</p>
+            </div>
+
+            <div class="card" style="background:#F8FAFC; border-color:#E2E8F0; padding:22px;">
+              <div style="width:38px; height:38px; border-radius:50%; background:#64748B; color:#fff; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </div>
+              <div class="stat-num" style="font-size:32px; font-weight:800; color:#334155;">0</div>
+              <div style="font-weight:700; font-size:16px; color:var(--primary); margin-bottom:4px;" data-i18n="p6_skip">O'tkazib yuborilgan</div>
+              <p style="font-size:13.5px; color:var(--muted);" data-i18n="p6_skip_d">Javob belgilanmagan savol uchun ball berilmaydi.</p>
+            </div>
+          </div>
+
+          <!-- Subject Breakdown Table (ExamSubjectRule) -->
+          <div class="card" style="padding:24px; margin-bottom:24px;">
+            <h3 style="font-size:19px; margin-bottom:16px;" data-i18n="p6_table_title">Fanlar bo'yicha savollar soni</h3>
+            <table class="dir-table" style="font-size:15px;">
+              <thead>
+                <tr>
+                  <th style="height:44px; padding:0 14px; width:50px;">#</th>
+                  <th style="height:44px; padding:0 14px;" data-i18n="p6_col_subj">Fan</th>
+                  <th style="height:44px; padding:0 14px;" data-i18n="p6_col_cnt">Savollar soni</th>
+                  <th style="height:44px; padding:0 14px;" data-i18n="p6_col_share">Ulushi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="height:56px; padding:8px 14px;">1</td>
+                  <td style="height:56px; padding:8px 14px; font-weight:700;">Matematika</td>
+                  <td style="height:56px; padding:8px 14px;">18 savol</td>
+                  <td style="height:56px; padding:8px 14px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                      <div class="progress-track"><div class="progress-fill navy" style="width:60%;"></div></div>
+                      <span style="font-weight:700; min-width:40px;">60%</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="height:56px; padding:8px 14px;">2</td>
+                  <td style="height:56px; padding:8px 14px; font-weight:700;">Fizika</td>
+                  <td style="height:56px; padding:8px 14px;">12 savol</td>
+                  <td style="height:56px; padding:8px 14px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                      <div class="progress-track"><div class="progress-fill navy" style="width:40%; opacity:0.7;"></div></div>
+                      <span style="font-weight:700; min-width:40px;">40%</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr style="background:#F8FAFC; font-weight:800;">
+                  <td style="height:56px; padding:8px 14px;"></td>
+                  <td style="height:56px; padding:8px 14px;">Jami</td>
+                  <td style="height:56px; padding:8px 14px;">30 savol</td>
+                  <td style="height:56px; padding:8px 14px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                      <div class="progress-track"><div class="progress-fill navy" style="width:100%;"></div></div>
+                      <span style="font-weight:800; min-width:40px;">100%</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Full-width Amber CTA Banner -->
+          <a href="prep-course.html" class="btn btn-cta" style="width:100%; height:52px; margin-bottom:36px; font-size:16px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span data-i18n="p6_cta_banner">Tayyorlov kursiga yozilish</span>
+            <span class="arrow-icon">→</span>
+          </a>
+
+          <!-- Interactive Sample Try Block (4 Questions with LocalStorage Persistence) -->
+          <div class="card" id="sampleTryBox" style="padding:32px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <div>
+                <h2 style="font-size:24px;">Sample Try</h2>
+                <p id="sampleDesc" style="font-size:14px; color:var(--muted);">Imtihon formatini amaliy ravishda sinab ko'ring.</p>
+              </div>
+              <div id="questionCounter" style="font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; color:var(--primary);">2 / 4</div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="progress-track" style="height:10px; margin-bottom:24px;">
+              <div id="sampleProgressBar" class="progress-fill navy" style="width:50%;"></div>
+            </div>
+
+            <!-- Question Navigation Pills (1, 2, 3, 4) -->
+            <div id="questionPills" style="display:flex; gap:8px; margin-bottom:20px;"></div>
+
+            <!-- Question Text & Optional SVG Diagram -->
+            <div id="questionContentArea" style="margin-bottom:24px;"></div>
+
+            <!-- Answer Options (A, B, C, D) -->
+            <div id="answerOptionsArea" style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;"></div>
+
+            <!-- Prev / Next Navigation -->
+            <div style="display:flex; justify-content:space-between; gap:12px; margin-bottom:20px;">
+              <button type="button" id="prevQBtn" class="btn btn-sm btn-secondary">← <span data-i18n="p6_prev">Oldingi</span></button>
+              <button type="button" id="nextQBtn" class="btn btn-sm btn-secondary"><span data-i18n="p6_next">Keyingi</span> →</button>
+            </div>
+
+            <!-- Check Result Button -->
+            <button type="button" id="submitTestBtn" class="btn btn-primary btn-lg" style="width:100%;">
+              <span data-i18n="p6_check_btn">Natijani tekshirish</span>
+              <span class="arrow-icon">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal for Unanswered Questions Confirmation -->
+  <div class="modal-backdrop" id="skipModal">
+    <div class="modal-box">
+      <h3 style="font-size:22px; margin-bottom:10px;">O'tkazib yuborilgan savollar bor</h3>
+      <p id="skipModalText" style="color:var(--muted); margin-bottom:24px;">Sizda javob belgilanmagan savollar bor (0 ball). Baribir natijani tekshirishni xohlaysizmi?</p>
+      <div style="display:flex; justify-content:flex-end; gap:12px;">
+        <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('skipModal').classList.remove('open')">Qaytish</button>
+        <a href="result.html" class="btn btn-sm btn-primary">Ha, natijani ko'rish →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:10px; font-weight:800; color:var(--primary);">
+      <span>Qabul.uz</span>
+      <span style="font-weight:400; color:var(--muted);">— <span data-i18n="p1_footer">Qabul.uz — sizning imkoniyatlaringiz sari.</span></span>
+    </div>
+    <div style="display:flex; gap:20px;">
+      <a href="directions.html" data-i18n="nav_dirs">Yo'nalishlar</a>
+      <a href="universities.html" data-i18n="nav_unis">Universitetlar</a>
+      <a href="exam-format.html" data-i18n="nav_exams">Imtihonlar</a>
+      <a href="prep-course.html" data-i18n="nav_course">Tayyorlov kursi</a>
+    </div>
+  </div>
+</footer>
+  <script src="js/app.js"></script>
+  <script>
+    // Default answers pre-populated to match mockup 06/07 (3 right, 1 wrong = 2.75/4) if empty
+    let savedAnswers = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEST_ANSWERS) || 'null');
+    if (!savedAnswers) {
+      savedAnswers = { "101": "a", "102": "b", "103": "b", "104": "c" };
+      localStorage.setItem(STORAGE_KEYS.TEST_ANSWERS, JSON.stringify(savedAnswers));
+    }
+    let currentQIdx = parseInt(localStorage.getItem(STORAGE_KEYS.TEST_CURR_IDX) || '1', 10);
+    if (isNaN(currentQIdx) || currentQIdx < 0 || currentQIdx >= SQL_DB.sampleTest.questions.length) {
+      currentQIdx = 1; // Question 2 (sin x = 0.6) shown by default as in 06_exam_format.jpg
+    }
+
+    function selectOption(qId, ansId) {
+      if (savedAnswers[qId] === ansId) {
+        delete savedAnswers[qId]; // allow deselecting to skip (0 points)
+      } else {
+        savedAnswers[qId] = ansId;
+      }
+      localStorage.setItem(STORAGE_KEYS.TEST_ANSWERS, JSON.stringify(savedAnswers));
+      renderSampleQuestion();
+    }
+
+    function goToQuestion(idx) {
+      currentQIdx = idx;
+      localStorage.setItem(STORAGE_KEYS.TEST_CURR_IDX, String(idx));
+      renderSampleQuestion();
+    }
+
+    function renderSampleQuestion() {
+      const lang = getLang();
+      const questions = SQL_DB.sampleTest.questions;
+      const q = questions[currentQIdx];
+      const total = questions.length;
+
+      document.getElementById('examDescText').textContent = SQL_DB.entranceExam.desc[lang] || SQL_DB.entranceExam.desc.uz;
+      document.getElementById('examWarnText').textContent = SQL_DB.entranceExam.warning[lang] || SQL_DB.entranceExam.warning.uz;
+      document.getElementById('questionCounter').textContent = `${currentQIdx + 1} / ${total}`;
+      document.getElementById('sampleProgressBar').style.width = `${((currentQIdx + 1) / total) * 100}%`;
+
+      // Pills
+      document.getElementById('questionPills').innerHTML = questions.map((item, idx) => {
+        const answered = Boolean(savedAnswers[item.id]);
+        const isCurrent = idx === currentQIdx;
+        return `
+          <button type="button" onclick="goToQuestion(${idx})" style="height:36px; padding:0 14px; border-radius:8px; font-weight:700; font-size:14px; border:1.5px solid ${isCurrent ? 'var(--primary)' : (answered ? 'var(--accent)' : 'var(--border)')}; background:${isCurrent ? 'var(--primary)' : (answered ? 'var(--accent-light)' : '#fff')}; color:${isCurrent ? '#fff' : 'var(--primary)'};">
+            #${idx + 1} ${answered ? '✓' : ''}
+          </button>
+        `;
+      }).join('');
+
+      // SVG Unit Circle Diagram for Question 2 (sin x = 0.6)
+      const diagramHtml = q.has_diagram ? `
+        <div style="margin-top:16px; background:#FAFBFD; border:1px solid var(--border); border-radius:12px; padding:16px; display:inline-block;">
+          <svg width="240" height="160" viewBox="0 0 240 160" fill="none">
+            <line x1="20" y1="130" x2="210" y2="130" stroke="#0F2A5C" stroke-width="2"/>
+            <line x1="50" y1="150" x2="50" y2="15" stroke="#0F2A5C" stroke-width="2"/>
+            <polygon points="210,126 218,130 210,134" fill="#0F2A5C"/>
+            <polygon points="46,15 50,7 54,15" fill="#0F2A5C"/>
+            <path d="M 160 130 A 110 110 0 0 0 50 20" stroke="#94A3B8" stroke-width="1.5" fill="none"/>
+            <line x1="50" y1="130" x2="138" y2="64" stroke="#0F2A5C" stroke-width="2.2"/>
+            <line x1="138" y1="64" x2="138" y2="130" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="138" cy="64" r="4" fill="#0F2A5C"/>
+            <path d="M 78 130 A 28 28 0 0 0 72 113" stroke="#14B8A6" stroke-width="2"/>
+            <text x="84" y="122" fill="#0F2A5C" font-size="13" font-weight="700">x</text>
+            <text x="36" y="22" fill="#0F2A5C" font-size="13" font-weight="700">y</text>
+            <text x="205" y="146" fill="#0F2A5C" font-size="13" font-weight="700">x</text>
+            <text x="36" y="144" fill="#0F2A5C" font-size="13" font-weight="700">0</text>
+          </svg>
+        </div>
+      ` : '';
+
+      document.getElementById('questionContentArea').innerHTML = `
+        <div style="margin-bottom:8px;">
+          <span class="badge badge-teal">${escapeHTML(q.subject_tag[lang] || q.subject_tag.uz)}</span>
+        </div>
+        <div style="font-size:20px; font-weight:700; color:var(--primary);">
+          ${currentQIdx + 1}. ${escapeHTML(q.text[lang] || q.text.uz)}
+        </div>
+        ${diagramHtml}
+      `;
+
+      // Options
+      const selectedAns = savedAnswers[q.id];
+      document.getElementById('answerOptionsArea').innerHTML = q.answers.map(ans => `
+        <button type="button" class="option-card ${selectedAns === ans.id ? 'selected' : ''}" onclick="selectOption(${q.id}, '${ans.id}')">
+          <span class="option-letter">${escapeHTML(ans.letter)}</span>
+          <span>${escapeHTML(ans.text)}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('prevQBtn').disabled = (currentQIdx === 0);
+      document.getElementById('nextQBtn').disabled = (currentQIdx === total - 1);
+      document.getElementById('submitTestBtn').disabled = (Object.keys(savedAnswers).length === 0);
+    }
+
+    document.getElementById('prevQBtn').addEventListener('click', () => {
+      if (currentQIdx > 0) goToQuestion(currentQIdx - 1);
+    });
+    document.getElementById('nextQBtn').addEventListener('click', () => {
+      if (currentQIdx < SQL_DB.sampleTest.questions.length - 1) goToQuestion(currentQIdx + 1);
+    });
+
+    document.getElementById('submitTestBtn').addEventListener('click', () => {
+      const total = SQL_DB.sampleTest.questions.length;
+      const answeredCount = Object.keys(savedAnswers).length;
+      if (answeredCount < total) {
+        const skipped = total - answeredCount;
+        document.getElementById('skipModalText').textContent = `${skipped} ta savol javobsiz qoldi (0 ball). Davom etasizmi?`;
+        document.getElementById('skipModal').classList.add('open');
+      } else {
+        window.location.href = 'result.html';
+      }
+    });
+
+    window.onLanguageChanged = renderSampleQuestion;
+    document.addEventListener('DOMContentLoaded', renderSampleQuestion);
+  </script>
+</body>
+</html>

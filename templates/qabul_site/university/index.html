@@ -1,0 +1,32 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/common.css">
+<title>Университет и трек — Qabul.uz</title><meta name="description" content="Информация об университете, треке поступления и предметах.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="hero"><div class="container head">
+  <div>
+    <p class="crumbs"><a href="../universities/index.html">Университеты</a> / <span id="crumb"></span></p>
+    <div class="uni-id reveal"><div class="logo" id="logo" aria-hidden="true"></div>
+      <div><h1 id="name"></h1><p id="city"></p></div></div>
+    <p class="desc reveal" id="desc"></p>
+  </div>
+  <div class="hero-stats reveal" id="heroStats"></div>
+</div></header>
+<main class="container">
+  <section class="tabs reveal" role="tablist" aria-label="Треки" id="tracks"></section>
+  <section class="track card reveal" id="track" aria-live="polite">
+    <div class="track-head"><div><span class="badge" id="tType"></span><h2 id="tName"></h2></div>
+      <div class="timeline" id="timeline"></div></div>
+    <div class="t-stats" id="tStats"></div>
+    <h3 class="sub">Достижения</h3><ul class="ach" id="ach"></ul>
+  </section>
+  <section class="reveal"><h2 class="sec">Предметы для поступления</h2><div class="subjects" id="subjects"></div></section>
+  <section class="cta-row reveal">
+    <a class="btn btn-ghost" href="../test/index.html" id="examBtn">📝 Формат экзамена и пробный тест</a>
+    <a class="btn btn-cta" href="../course/index.html">🚀 Подготовительный курс</a>
+  </section>
+</main>
+<script src="../assets/common.js"></script><script src="script.js"></script></body></html>

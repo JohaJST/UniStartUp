@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qabul.uz — Yo'nalishlar</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Top Prototype Quick Bar -->
+<div class="proto-bar">
+  <div class="proto-bar-inner">
+    <span style="font-weight:700; color:#14B8A6;">Qabul.uz • 10 Pages UI/UX Prototype:</span>
+    <div class="proto-links">
+      <a href="index.html" class="">1. Tanlov</a>
+<a href="directions.html" class="active">2a. Yo'nalishlar</a>
+<a href="universities.html" class="">2b. Universitetlar</a>
+<a href="direction-detail.html" class="">3a. Yo'nalish</a>
+<a href="university-detail.html" class="">3b. Universitet</a>
+<a href="track-detail.html" class="">4. Dastur (Track)</a>
+<a href="subject-materials.html" class="">5. Materiallar</a>
+<a href="exam-format.html" class="">6. Imtihon + Test</a>
+<a href="result.html" class="">7. Natija</a>
+<a href="prep-course.html" class="">8. Tayyorlov kursi</a>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Navbar (h 72px) -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </span>
+      <span>Qabul<span class="dot">.uz</span></span>
+    </a>
+
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link " data-i18n="nav_home">Bosh sahifa</a>
+      <a href="directions.html" class="nav-link active" data-i18n="nav_dirs">Yo'nalishlar</a>
+      <a href="universities.html" class="nav-link " data-i18n="nav_unis">Universitetlar</a>
+      <a href="exam-format.html" class="nav-link " data-i18n="nav_exams">Imtihonlar</a>
+      <a href="prep-course.html" class="nav-link " data-i18n="nav_course">Tayyorlov kursi</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="prep-course.html" class="btn btn-sm btn-primary" data-i18n="nav_login">Kirish</a>
+    </div>
+  </div>
+</header>
+
+  <main class="section">
+    <div class="container animate-fade-up">
+      <div class="breadcrumb">
+        <a href="index.html" data-i18n="nav_home">Bosh sahifa</a>
+        <span class="sep">/</span>
+        <span class="current" data-i18n="p2a_title">Yo'nalishlar</span>
+      </div>
+
+      <h1 data-i18n="p2a_title" style="margin-bottom:8px;">Yo'nalishlar</h1>
+      <p data-i18n="p2a_sub" style="font-size:18px; color:var(--muted); margin-bottom:32px;">O'z kelajagingiz sari ilk qadamni biz bilan boshlang</p>
+
+      <!-- Toolbar: Search + Category Chips -->
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
+        <div class="search-box">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="dirSearch" class="search-input" data-i18n-placeholder="p2a_search" placeholder="Yo'nalish nomi bo'yicha qidirish...">
+        </div>
+
+        <div class="chip-group" id="dirChips">
+          <button type="button" class="chip active" data-cat="all">Barchasi</button>
+          <button type="button" class="chip" data-cat="texnik">Texnik</button>
+          <button type="button" class="chip" data-cat="aniq">Aniq fanlar (IT)</button>
+          <button type="button" class="chip" data-cat="sanat">San'at va Arxitektura</button>
+          <button type="button" class="chip" data-cat="gumanitar">Iqtisodiyot</button>
+        </div>
+      </div>
+
+      <!-- Table Card -->
+      <div class="table-card">
+        <table class="dir-table">
+          <thead>
+            <tr>
+              <th data-i18n="p2a_col_dir">Yo'nalish</th>
+              <th data-i18n="p2a_col_uni">Universitetlar</th>
+              <th data-i18n="p2a_col_emp">Ishga kirish</th>
+              <th style="width:60px;"></th>
+            </tr>
+          </thead>
+          <tbody id="dirTableBody"></tbody>
+        </table>
+      </div>
+
+      <p id="dirTotalText" style="margin-top:16px; font-size:14px; color:var(--muted); font-weight:600;"></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:10px; font-weight:800; color:var(--primary);">
+      <span>Qabul.uz</span>
+      <span style="font-weight:400; color:var(--muted);">— <span data-i18n="p1_footer">Qabul.uz — sizning imkoniyatlaringiz sari.</span></span>
+    </div>
+    <div style="display:flex; gap:20px;">
+      <a href="directions.html" data-i18n="nav_dirs">Yo'nalishlar</a>
+      <a href="universities.html" data-i18n="nav_unis">Universitetlar</a>
+      <a href="exam-format.html" data-i18n="nav_exams">Imtihonlar</a>
+      <a href="prep-course.html" data-i18n="nav_course">Tayyorlov kursi</a>
+    </div>
+  </div>
+</footer>
+  <script src="js/app.js"></script>
+  <script>
+    let currentCat = 'all';
+    let searchQuery = '';
+
+    function getIconSvg(type) {
+      if (type === 'cog') return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+      if (type === 'pen') return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>';
+      if (type === 'code') return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+      return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
+    }
+
+    function renderDirections() {
+      const lang = getLang();
+      const tbody = document.getElementById('dirTableBody');
+      const filtered = SQL_DB.directions.filter(d => {
+        const matchCat = currentCat === 'all' || d.category === currentCat;
+        const nameStr = (d.name[lang] || d.name.uz).toLowerCase();
+        const matchQ = nameStr.includes(searchQuery.toLowerCase());
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:48px; color:var(--muted);">${escapeHTML(t('p2a_empty'))}</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(d => `
+          <tr class="dir-row" onclick="window.location.href='direction-detail.html?id=${d.id}'">
+            <td>
+              <div style="display:flex; align-items:center; gap:18px;">
+                <div class="dir-icon-box" style="background:${d.icon_bg}; color:${d.icon_color};">
+                  ${getIconSvg(d.icon_type)}
+                </div>
+                <div>
+                  <div style="font-size:18px; font-weight:700; color:var(--primary);">${escapeHTML(d.name[lang] || d.name.uz)}</div>
+                  <div style="font-size:14px; color:var(--muted);">${escapeHTML(d.short[lang] || d.short.uz)}</div>
+                </div>
+              </div>
+            </td>
+            <td style="font-size:16px; font-weight:600; color:var(--text);">
+              ${d.uni_count} universitet
+            </td>
+            <td>
+              <div style="display:flex; align-items:center; gap:16px; max-width:340px;">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${d.employment_rate}%;"></div>
+                </div>
+                <span style="font-size:18px; font-weight:700; color:var(--primary); min-width:44px;">${d.employment_rate}%</span>
+              </div>
+            </td>
+            <td style="text-align:right;">
+              <span class="row-chevron" style="display:inline-flex; color:var(--muted); transition:transform 150ms ease;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </td>
+          </tr>
+        `).join('');
+      }
+      document.getElementById('dirTotalText').textContent = `${t('p2a_total')} ${filtered.length} ta yo'nalish`;
+    }
+
+    document.getElementById('dirSearch').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderDirections();
+    });
+
+    document.querySelectorAll('#dirChips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#dirChips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.getAttribute('data-cat');
+        renderDirections();
+      });
+    });
+
+    window.onLanguageChanged = renderDirections;
+    document.addEventListener('DOMContentLoaded', renderDirections);
+  </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qabul.uz — Turin Polytechnic (Universitet)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Top Prototype Quick Bar -->
+<div class="proto-bar">
+  <div class="proto-bar-inner">
+    <span style="font-weight:700; color:#14B8A6;">Qabul.uz • 10 Pages UI/UX Prototype:</span>
+    <div class="proto-links">
+      <a href="index.html" class="">1. Tanlov</a>
+<a href="directions.html" class="">2a. Yo'nalishlar</a>
+<a href="universities.html" class="">2b. Universitetlar</a>
+<a href="direction-detail.html" class="">3a. Yo'nalish</a>
+<a href="university-detail.html" class="active">3b. Universitet</a>
+<a href="track-detail.html" class="">4. Dastur (Track)</a>
+<a href="subject-materials.html" class="">5. Materiallar</a>
+<a href="exam-format.html" class="">6. Imtihon + Test</a>
+<a href="result.html" class="">7. Natija</a>
+<a href="prep-course.html" class="">8. Tayyorlov kursi</a>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Navbar (h 72px) -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </span>
+      <span>Qabul<span class="dot">.uz</span></span>
+    </a>
+
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link " data-i18n="nav_home">Bosh sahifa</a>
+      <a href="directions.html" class="nav-link " data-i18n="nav_dirs">Yo'nalishlar</a>
+      <a href="universities.html" class="nav-link active" data-i18n="nav_unis">Universitetlar</a>
+      <a href="exam-format.html" class="nav-link " data-i18n="nav_exams">Imtihonlar</a>
+      <a href="prep-course.html" class="nav-link " data-i18n="nav_course">Tayyorlov kursi</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="prep-course.html" class="btn btn-sm btn-primary" data-i18n="nav_login">Kirish</a>
+    </div>
+  </div>
+</header>
+
+  <section class="hero-navy">
+    <div class="container animate-fade-up">
+      <div class="breadcrumb" style="color:rgba(255,255,255,0.7);">
+        <a href="index.html" data-i18n="nav_home">Bosh sahifa</a>
+        <span class="sep">&gt;</span>
+        <a href="universities.html" data-i18n="nav_unis">Universitetlar</a>
+        <span class="sep">&gt;</span>
+        <span id="uniCrumb" style="color:#fff; font-weight:600;">Turin Polytechnic</span>
+      </div>
+
+      <div class="grid-12" style="align-items:center;">
+        <div class="col-7">
+          <div style="display:flex; align-items:center; gap:18px; margin-bottom:16px;">
+            <div id="uniHeroBadge" style="width:72px; height:72px; border-radius:50%; background:#fff; color:var(--primary); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:11px; text-align:center; padding:8px;">POLITECNICO DI TORINO</div>
+            <div>
+              <h1 id="uniHeroTitle" style="font-size:clamp(2.2rem, 4.2vw, 3.6rem);">Turin Polytechnic</h1>
+              <div id="uniHeroSub" style="color:rgba(255,255,255,0.8); font-size:16px;">Turin, Italiya • www.polito.uz</div>
+            </div>
+          </div>
+          <p id="uniHeroDesc" style="font-size:17px; color:rgba(255,255,255,0.88); max-width:600px; margin-bottom:20px;"></p>
+        </div>
+
+        <div class="col-5">
+          <div class="glass-stat-grid">
+            <div class="glass-stat">
+              <div class="stat-num" data-count="1200">1200</div>
+              <div style="font-size:13px; opacity:0.85;" data-i18n="p4_apps">ariza</div>
+            </div>
+            <div class="glass-stat">
+              <div class="stat-num" data-count="300">300</div>
+              <div style="font-size:13px; opacity:0.85;" data-i18n="p4_seats">joy</div>
+            </div>
+            <div class="glass-stat">
+              <div class="stat-num" data-count="4">4</div>
+              <div style="font-size:13px; opacity:0.85;" data-i18n="p3_tracks">dastur</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 data-i18n="p3b_tracks_title" style="margin-bottom:24px;">Universitet yo'nalishlari va dasturlari</h2>
+      <div id="uniTracksContainer" style="display:flex; flex-direction:column; gap:18px;"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:10px; font-weight:800; color:var(--primary);">
+      <span>Qabul.uz</span>
+      <span style="font-weight:400; color:var(--muted);">— <span data-i18n="p1_footer">Qabul.uz — sizning imkoniyatlaringiz sari.</span></span>
+    </div>
+    <div style="display:flex; gap:20px;">
+      <a href="directions.html" data-i18n="nav_dirs">Yo'nalishlar</a>
+      <a href="universities.html" data-i18n="nav_unis">Universitetlar</a>
+      <a href="exam-format.html" data-i18n="nav_exams">Imtihonlar</a>
+      <a href="prep-course.html" data-i18n="nav_course">Tayyorlov kursi</a>
+    </div>
+  </div>
+</footer>
+  <script src="js/app.js"></script>
+  <script>
+    function renderUniDetail() {
+      const lang = getLang();
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id') || '1', 10);
+      const uni = SQL_DB.universities.find(u => u.id === id) || SQL_DB.universities[0];
+
+      document.getElementById('uniCrumb').textContent = uni.name;
+      document.getElementById('uniHeroTitle').textContent = uni.name;
+      document.getElementById('uniHeroBadge').textContent = uni.badge_text;
+      document.getElementById('uniHeroSub').textContent = `${uni.city[lang] || uni.city.uz} • ${uni.website_url}`;
+      document.getElementById('uniHeroDesc').textContent = uni.description[lang] || uni.description.uz;
+
+      const tracks = SQL_DB.universityTracks;
+      document.getElementById('uniTracksContainer').innerHTML = tracks.map(tr => `
+        <div class="horiz-card" onclick="window.location.href='track-detail.html?id=${tr.id}'" style="cursor:pointer;">
+          <div style="border-right:1px solid var(--border); padding-right:16px;">
+            <span class="badge badge-teal" style="margin-bottom:8px;">Muhandislik</span>
+            <div style="font-weight:800; font-size:17px; color:var(--primary);">${escapeHTML(tr.short_track)}</div>
+          </div>
+          <div>
+            <h3 style="font-size:20px; margin-bottom:6px;">${escapeHTML(tr.track_name)}</h3>
+            <p style="font-size:14px; color:var(--muted);">${escapeHTML(tr.description[lang] || tr.description.uz)}</p>
+          </div>
+          <div>
+            <div style="font-size:14px; font-weight:700; color:var(--primary); margin-bottom:4px;">Qabul: ${tr.statistics.applicants} ariza / ${tr.statistics.seats} joy</div>
+            <div style="font-size:13px; color:var(--muted);">Imtihon: TIL (Matematika, Fizika, Logika)</div>
+          </div>
+          <div>
+            <a href="track-detail.html?id=${tr.id}" class="btn btn-accent" style="width:44px; height:44px; padding:0; border-radius:12px;">→</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.onLanguageChanged = renderUniDetail;
+    document.addEventListener('DOMContentLoaded', renderUniDetail);
+  </script>
+</body>
+</html>

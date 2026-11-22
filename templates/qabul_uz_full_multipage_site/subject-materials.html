@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qabul.uz — Matematika (Materiallar)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Top Prototype Quick Bar -->
+<div class="proto-bar">
+  <div class="proto-bar-inner">
+    <span style="font-weight:700; color:#14B8A6;">Qabul.uz • 10 Pages UI/UX Prototype:</span>
+    <div class="proto-links">
+      <a href="index.html" class="">1. Tanlov</a>
+<a href="directions.html" class="">2a. Yo'nalishlar</a>
+<a href="universities.html" class="">2b. Universitetlar</a>
+<a href="direction-detail.html" class="">3a. Yo'nalish</a>
+<a href="university-detail.html" class="">3b. Universitet</a>
+<a href="track-detail.html" class="">4. Dastur (Track)</a>
+<a href="subject-materials.html" class="active">5. Materiallar</a>
+<a href="exam-format.html" class="">6. Imtihon + Test</a>
+<a href="result.html" class="">7. Natija</a>
+<a href="prep-course.html" class="">8. Tayyorlov kursi</a>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Navbar (h 72px) -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </span>
+      <span>Qabul<span class="dot">.uz</span></span>
+    </a>
+
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link " data-i18n="nav_home">Bosh sahifa</a>
+      <a href="directions.html" class="nav-link " data-i18n="nav_dirs">Yo'nalishlar</a>
+      <a href="universities.html" class="nav-link active" data-i18n="nav_unis">Universitetlar</a>
+      <a href="exam-format.html" class="nav-link " data-i18n="nav_exams">Imtihonlar</a>
+      <a href="prep-course.html" class="nav-link " data-i18n="nav_course">Tayyorlov kursi</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="prep-course.html" class="btn btn-sm btn-primary" data-i18n="nav_login">Kirish</a>
+    </div>
+  </div>
+</header>
+
+  <main class="section">
+    <div class="container animate-fade-up">
+      <div class="breadcrumb">
+        <a href="index.html">⌂</a>
+        <span class="sep">&gt;</span>
+        <a href="university-detail.html">Turin</a>
+        <span class="sep">/</span>
+        <a href="track-detail.html">Italian track</a>
+        <span class="sep">/</span>
+        <span id="matSubjCrumb" class="current">Matematika</span>
+      </div>
+
+      <!-- Top Header + Segmented Language Tabs (O'zbekcha / Русский / English) -->
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:20px; margin-bottom:32px;">
+        <div>
+          <h1 id="matSubjTitle" style="font-size:clamp(2.4rem, 4.5vw, 3.75rem); margin-bottom:14px;">Matematika</h1>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <span id="matTargetChip" class="badge badge-teal" style="height:34px; padding:0 16px; font-size:14px;">Natural → Trigonometriya</span>
+            <span class="badge" style="height:34px; padding:0 16px; font-size:14px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="p5_avg">O'rtacha:</span>
+              <span id="matAvgChip">3 oy</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="seg-tabs" id="matLangTabs" role="tablist">
+          <button type="button" class="seg-tab active" data-matlang="uz">O'zbekcha</button>
+          <button type="button" class="seg-tab" data-matlang="ru">Русский</button>
+          <button type="button" class="seg-tab" data-matlang="en">English</button>
+        </div>
+      </div>
+
+      <!-- 7 / 5 Columns Grid: Left Resources, Right Stepper -->
+      <div class="grid-12">
+        <!-- Left 7 Cols: Video & PDF Cards -->
+        <div class="col-7" style="display:flex; flex-direction:column; gap:24px;">
+          <!-- Card 1: YouTube Video Playlist -->
+          <div class="card card-hover" style="display:flex; align-items:center; gap:28px; flex-wrap:wrap;">
+            <div style="width:136px; height:136px; border-radius:24px; background:#EF2B2B; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 12px 24px rgba(239,43,43,0.25);">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+            </div>
+            <div style="flex:1; min-width:220px;">
+              <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:var(--muted); margin-bottom:4px;" data-i18n="p5_video_over">VIDEO MATERIALLAR</div>
+              <h2 style="font-size:26px; margin-bottom:4px;" data-i18n="p5_video_title">Video darslar playlist</h2>
+              <div id="matVideoMeta" style="font-size:15px; font-weight:600; color:var(--muted); margin-bottom:10px;">42 video</div>
+              <p id="matVideoDesc" style="font-size:14.5px; color:#475569; margin-bottom:18px;">
+                Trigonometriya mavzulari bo'yicha barcha video darslar bir tizimda jamlangan.
+              </p>
+              <a id="matVideoLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:#FEE2E2; color:#DC2626; font-weight:700; border-radius:10px; padding:0 18px;">
+                <span data-i18n="p5_open">Ochish</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: PDF Textbook -->
+          <div class="card card-hover" style="display:flex; align-items:center; gap:28px; flex-wrap:wrap;">
+            <div style="width:136px; height:136px; border-radius:24px; background:#2563EB; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 12px 24px rgba(37,99,235,0.25);">
+              <div style="text-align:center;">
+                <svg style="margin:0 auto 4px;" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span style="font-weight:800; font-size:14px;">PDF</span>
+              </div>
+            </div>
+            <div style="flex:1; min-width:220px;">
+              <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:var(--muted); margin-bottom:4px;" data-i18n="p5_pdf_over">DARSLIK</div>
+              <h2 style="font-size:26px; margin-bottom:4px;" data-i18n="p5_pdf_title">Kitob PDF</h2>
+              <div id="matPdfMeta" style="font-size:15px; font-weight:600; color:var(--muted); margin-bottom:10px;">12 MB</div>
+              <p id="matPdfDesc" style="font-size:14.5px; color:#475569; margin-bottom:18px;">
+                Trigonometriya bo'yicha tavsiya etilgan kitob (PDF formatda).
+              </p>
+              <a id="matPdfLink" href="https://polito.uz" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:#DBEAFE; color:#1D4ED8; font-weight:700; border-radius:10px; padding:0 18px;">
+                <span data-i18n="p5_download">Yuklab olish</span>
+                <span>↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Yo'riqnoma Interactive Stepper -->
+        <div class="col-5">
+          <div class="card" style="height:100%;">
+            <h2 style="font-size:26px; margin-bottom:6px;" data-i18n="p5_guide_title">Yo'riqnoma</h2>
+            <p style="font-size:14.5px; color:var(--muted); margin-bottom:28px;" data-i18n="p5_guide_sub">
+              Mavzuni samarali o'zlashtirish uchun quyidagi bosqichlar ketma-ketligida harakat qiling.
+            </p>
+
+            <div id="stepperContainer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:10px; font-weight:800; color:var(--primary);">
+      <span>Qabul.uz</span>
+      <span style="font-weight:400; color:var(--muted);">— <span data-i18n="p1_footer">Qabul.uz — sizning imkoniyatlaringiz sari.</span></span>
+    </div>
+    <div style="display:flex; gap:20px;">
+      <a href="directions.html" data-i18n="nav_dirs">Yo'nalishlar</a>
+      <a href="universities.html" data-i18n="nav_unis">Universitetlar</a>
+      <a href="exam-format.html" data-i18n="nav_exams">Imtihonlar</a>
+      <a href="prep-course.html" data-i18n="nav_course">Tayyorlov kursi</a>
+    </div>
+  </div>
+</footer>
+  <script src="js/app.js"></script>
+  <script>
+    let matLang = localStorage.getItem(STORAGE_KEYS.MAT_LANG) || 'uz';
+    let completedSteps = JSON.parse(localStorage.getItem(STORAGE_KEYS.STEPS) || '[0,1,2,3,4]');
+
+    function toggleStep(idx) {
+      if (completedSteps.includes(idx)) {
+        completedSteps = completedSteps.filter(i => i !== idx);
+      } else {
+        completedSteps.push(idx);
+      }
+      localStorage.setItem(STORAGE_KEYS.STEPS, JSON.stringify(completedSteps));
+      renderMaterialsPage();
+    }
+
+    function renderMaterialsPage() {
+      const params = new URLSearchParams(window.location.search);
+      const subjectId = parseInt(params.get('subjectId') || '1', 10);
+      const subj = SQL_DB.subjects.find(s => s.id === subjectId) || SQL_DB.subjects[0];
+      const ts = SQL_DB.trackSubjects.find(t => t.subject_id === subj.id) || SQL_DB.trackSubjects[0];
+      const uiLang = getLang();
+
+      document.getElementById('matSubjCrumb').textContent = subj.name[uiLang] || subj.name.uz;
+      document.getElementById('matSubjTitle').textContent = subj.name[uiLang] || subj.name.uz;
+      document.getElementById('matTargetChip').textContent = ts.target_level;
+      document.getElementById('matAvgChip').textContent = ts.avg_completion_time[uiLang] || ts.avg_completion_time.uz;
+
+      // Highlight active material tab
+      document.querySelectorAll('#matLangTabs .seg-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-matlang') === matLang);
+      });
+
+      const matData = (SQL_DB.topicMaterials[1] && SQL_DB.topicMaterials[1][matLang]) || SQL_DB.topicMaterials[1].uz;
+      document.getElementById('matVideoMeta').textContent = matData.video_meta;
+      document.getElementById('matVideoDesc').textContent = matData.video_desc;
+      document.getElementById('matVideoLink').href = matData.youtube_url;
+      document.getElementById('matPdfMeta').textContent = matData.pdf_meta;
+      document.getElementById('matPdfDesc').textContent = matData.pdf_desc;
+      document.getElementById('matPdfLink').href = matData.book_pdf;
+
+      // Render Stepper
+      document.getElementById('stepperContainer').innerHTML = matData.instructions.map((step, idx) => {
+        const isDone = completedSteps.includes(idx);
+        return `
+          <div class="stepper-item ${isDone ? 'done' : ''}" onclick="toggleStep(${idx})" style="cursor:pointer;">
+            <div class="step-circle">${idx + 1}</div>
+            <div style="padding-right:12px;">
+              <div class="step-title" style="font-size:17px; font-weight:700; color:var(--primary); margin-bottom:2px;">${escapeHTML(step.title)}</div>
+              <div style="font-size:14px; color:var(--muted);">${escapeHTML(step.desc)}</div>
+            </div>
+            <button type="button" class="step-check" aria-label="Toggle step completion">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('#matLangTabs .seg-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        matLang = btn.getAttribute('data-matlang');
+        localStorage.setItem(STORAGE_KEYS.MAT_LANG, matLang);
+        renderMaterialsPage();
+      });
+    });
+
+    window.onLanguageChanged = renderMaterialsPage;
+    document.addEventListener('DOMContentLoaded', renderMaterialsPage);
+  </script>
+</body>
+</html>
