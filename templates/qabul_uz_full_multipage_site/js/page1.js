@@ -82,10 +82,10 @@
   function navigateSafely(targetUrl) {
 
     // const curtain = document.getElementById('page-transition');
-    const textEl = document.getElementById('transition-text');
-    if (textEl && I18N[currentLang]) {
-      textEl.textContent = I18N[currentLang].loading;
-    }
+    // const textEl = document.getElementById('transition-text');
+    // if (textEl && I18N[currentLang]) {
+    //   textEl.textContent = I18N[currentLang].loading;
+    // }
     // if (curtain) {
     //   curtain.classList.add('active');
     // }

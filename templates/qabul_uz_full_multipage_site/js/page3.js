@@ -429,7 +429,7 @@
         });
       }
 
-      const openHandler = () => openTrackDrawer(track);
+      const openHandler = () => window.location.href = document.getElementById('TrackUrlId').textContent;
       card.addEventListener('click', openHandler);
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -442,6 +442,53 @@
     });
   }
 
+  // function openTrackDrawer(track) {
+  //   const backdrop = document.getElementById('track-drawer-backdrop');
+  //   document.getElementById('drawer-title').textContent = `${track.uni_name} — ${track.track_name}`;
+  //   document.getElementById('drawer-foundation').textContent = track.has_foundation
+  //     ? `${track.foundation_years} год`
+  //     : '0 лет';
+  //   document.getElementById('drawer-bachelor').textContent = `${track.bachelor_years} года`;
+  //   document.getElementById('drawer-desc').textContent = track.description;
+  //   document.getElementById('drawer-stat').textContent = track.statistics;
+  //   document.getElementById('drawer-ach').textContent = track.achievements;
+
+  //   const subjectsBox = document.getElementById('drawer-subjects');
+  //   subjectsBox.replaceChildren();
+
+  //   track.subjects.forEach((sub) => {
+  //     const row = document.createElement('div');
+  //     row.className = 'subject-roadmap-item';
+
+  //     const nameSpan = document.createElement('span');
+  //     nameSpan.className = 'sub-name';
+  //     nameSpan.textContent = sub.name;
+
+  //     const roadSpan = document.createElement('span');
+  //     roadSpan.className = 'sub-roadmap';
+  //     roadSpan.textContent = sub.target_level;
+
+  //     const timeSpan = document.createElement('span');
+  //     timeSpan.className = 'sub-time';
+  //     timeSpan.textContent = `⏱ ${sub.avg_time}`;
+
+  //     row.appendChild(nameSpan);
+  //     row.appendChild(roadSpan);
+  //     row.appendChild(timeSpan);
+  //     subjectsBox.appendChild(row);
+  //   });
+
+  //   document.getElementById('drawer-exam-box').textContent = `🎯 ${track.exam_summary}`;
+
+  //   backdrop.classList.add('open');
+  //   backdrop.setAttribute('aria-hidden', 'false');
+  // }
+
+  // function closeTrackDrawer() {
+  //   const backdrop = document.getElementById('track-drawer-backdrop');
+  //   backdrop.classList.remove('open');
+  //   backdrop.setAttribute('aria-hidden', 'true');
+  // }
 
   document.addEventListener('DOMContentLoaded', () => {
     parseUrlParams();
@@ -478,5 +525,12 @@
       });
     }
 
+    // document.getElementById('drawer-close').addEventListener('click', closeTrackDrawer);
+    // document.getElementById('track-drawer-backdrop').addEventListener('click', (e) => {
+      // if (e.target.id === 'track-drawer-backdrop') closeTrackDrawer();
+    // });
+    // window.addEventListener('keydown', (e) => {
+    //   if (e.key === 'Escape') closeTrackDrawer();
+    // });
   });
 })();
