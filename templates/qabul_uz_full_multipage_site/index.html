@@ -1,116 +1,136 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="ru" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline';">
-  <title>Qabul.uz — Sizga qaysi biri kerak?</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>UniPrep — Sizga qaysi biri kerak?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/page1.css" />
 </head>
 <body>
-  <!-- Top Prototype Quick Bar -->
-<div class="proto-bar">
-  <div class="proto-bar-inner">
-    <span style="font-weight:700; color:#14B8A6;">Qabul.uz • 10 Pages UI/UX Prototype:</span>
-    <div class="proto-links">
-      <a href="index.html" class="active">1. Tanlov</a>
-<a href="directions.html" class="">2a. Yo'nalishlar</a>
-<a href="universities.html" class="">2b. Universitetlar</a>
-<a href="direction-detail.html" class="">3a. Yo'nalish</a>
-<a href="university-detail.html" class="">3b. Universitet</a>
-<a href="track-detail.html" class="">4. Dastur (Track)</a>
-<a href="subject-materials.html" class="">5. Materiallar</a>
-<a href="exam-format.html" class="">6. Imtihon + Test</a>
-<a href="result.html" class="">7. Natija</a>
-<a href="prep-course.html" class="">8. Tayyorlov kursi</a>
-    </div>
-  </div>
-</div>
+  <!-- Smooth Page Transition Overlay -->
+  <!--<div id="page-transition" class="page-transition" aria-hidden="true">
+    <div class="transition-spinner"></div>
+    <p id="transition-text" class="transition-text">Загрузка...</p>
+  </div>-->
 
-<!-- Sticky Navbar (h 72px) -->
-<header class="navbar">
-  <div class="container navbar-inner">
-    <a href="index.html" class="brand">
-      <span class="brand-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-      </span>
-      <span>Qabul<span class="dot">.uz</span></span>
-    </a>
+  <!-- Subtle Ambient Canvas & Glows -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-orb orb-indigo" aria-hidden="true"></div>
+  <div class="ambient-orb orb-cyan" aria-hidden="true"></div>
 
-    <nav class="nav-menu">
-      <a href="index.html" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a>
-      <a href="directions.html" class="nav-link " data-i18n="nav_dirs">Yo'nalishlar</a>
-      <a href="universities.html" class="nav-link " data-i18n="nav_unis">Universitetlar</a>
-      <a href="exam-format.html" class="nav-link " data-i18n="nav_exams">Imtihonlar</a>
-      <a href="prep-course.html" class="nav-link " data-i18n="nav_course">Tayyorlov kursi</a>
-    </nav>
+  <!-- Minimal Clean Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="page1.html" class="brand-logo" aria-label="UniPrep Главная">
+        <span class="logo-mark">U</span>
+        <span class="logo-text">Uni<span class="logo-accent">Prep</span></span>
+      </a>
 
-    <div class="nav-actions">
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
-        <button type="button" class="lang-btn" data-lang="ru">RU</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-      </div>
-      <a href="prep-course.html" class="btn btn-sm btn-primary" data-i18n="nav_login">Kirish</a>
-    </div>
-  </div>
-</header>
-
-  <main class="choice-bg">
-    <div class="blur-blob blob-1"></div>
-    <div class="blur-blob blob-2"></div>
-    <div class="dot-grid"></div>
-
-    <div class="container animate-fade-up" style="text-align:center; position:relative; z-index:1;">
-      <h1 data-i18n="p1_title" style="font-size:clamp(2.5rem, 5vw, 4rem); margin-bottom:14px;">Sizga qaysi biri kerak?</h1>
-      <p data-i18n="p1_sub" style="font-size:20px; color:var(--muted); max-width:620px; margin:0 auto;">Oliy ta'lim sari ilk qadam — to'g'ri tanlovdan boshlanadi.</p>
-
-      <div class="choice-grid">
-        <!-- Card 1: Yo'nalish -->
-        <a href="directions.html" class="choice-card teal-card">
-          <div class="double-circle teal">
-            <div class="inner-circle teal">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            </div>
-          </div>
-          <h2 class="choice-title" data-i18n="p1_dir_title">Yo'nalish</h2>
-          <p class="choice-sub" data-i18n="p1_dir_sub">Muhandislik, IT, Iqtisodiyot...</p>
-          <div class="circle-arrow teal">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </div>
-        </a>
-
-        <!-- Card 2: Universitet -->
-        <a href="universities.html" class="choice-card navy-card">
-          <div class="double-circle navy">
-            <div class="inner-circle navy">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
-            </div>
-          </div>
-          <h2 class="choice-title" data-i18n="p1_uni_title">Universitet</h2>
-          <p class="choice-sub" data-i18n="p1_uni_sub">Turin, INHA, TATU, Westminster</p>
-          <div class="circle-arrow navy">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </div>
-        </a>
+      <div class="lang-switcher" role="group" aria-label="Выбор языка">
+        <button type="button" class="lang-btn" data-lang="uz" aria-pressed="false">UZ</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
+  </header>
+
+  <!-- Main Centered Stage (Exact structure from mockup) -->
+  <main class="main-stage">
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-pill">
+        <span class="pill-sparkle" aria-hidden="true">✨</span>
+        <span data-i18n="hero_pill">Платформа поступления в топ-вузы</span>
+      </div>
+
+      <h1 id="hero-title" class="hero-title" data-i18n="hero_title">Sizga qaysi biri kerak?</h1>
+
+      <p class="hero-description" data-i18n="hero_desc">
+        Начните поиск с интересующей профессии и статистики трудоустройства или сразу выберите конкретный университет
+      </p>
+    </section>
+
+    <!-- Two Clean Interactive Choice Cards -->
+    <section class="choice-grid" aria-label="Выбор точки старта">
+      <!-- CARD 1: Yo'nalish -->
+      <article
+        class="choice-card card-direction"
+        id="card-direction"
+        tabindex="0"
+        role="button"
+        aria-label="Выбрать направление Yo'nalish"
+        data-target="directions.html?mode=direction&id=muhandislik"
+      >
+        <div class="card-spotlight" aria-hidden="true"></div>
+
+        <div class="card-content">
+          <div class="icon-box indigo-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <polygon points="15.8 8.2 13.9 13.9 8.2 15.8 10.1 10.1 15.8 8.2"/>
+            </svg>
+          </div>
+
+          <h2 class="card-heading" data-i18n="dir_title">Yo'nalish</h2>
+
+          <p class="card-text" data-i18n="dir_desc">
+            Изучите направления (Muhandislik, AD, IT), сравните процент трудоустройства выпускников и узнайте, в каких вузах они есть.
+          </p>
+        </div>
+
+        <div class="card-footer">
+          <span class="card-meta mono" data-i18n="dir_meta">12 направлений • Статистика Ishga kirish</span>
+          <span class="card-action indigo-action">
+            <span data-i18n="cta_select">Выбрать</span>
+            <span class="action-arrow" aria-hidden="true">→</span>
+          </span>
+        </div>
+      </article>
+
+      <!-- CARD 2: Universitet -->
+      <article
+        class="choice-card card-university"
+        id="card-university"
+        tabindex="0"
+        role="button"
+        aria-label="Выбрать университет Universitet"
+        data-target="universities.html?mode=university&id=turin"
+      >
+        <div class="card-spotlight" aria-hidden="true"></div>
+
+        <div class="card-content">
+          <div class="icon-box cyan-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/>
+            </svg>
+          </div>
+
+          <h2 class="card-heading" data-i18n="uni_title">Universitet</h2>
+
+          <p class="card-text" data-i18n="uni_desc">
+            Перейдите напрямую к вузам (Turin, INHA, TATU, Westminster), изучите факультеты, формат экзамена TIL и Prep-курсы.
+          </p>
+        </div>
+
+        <div class="card-footer">
+          <span class="card-meta mono" data-i18n="uni_meta">10 университетов • 2 эксклюзивных Prep</span>
+          <span class="card-action cyan-action">
+            <span data-i18n="cta_select">Выбрать</span>
+            <span class="action-arrow" aria-hidden="true">→</span>
+          </span>
+        </div>
+      </article>
+    </section>
   </main>
 
-  <footer class="footer">
-  <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
-    <div style="display:flex; align-items:center; gap:10px; font-weight:800; color:var(--primary);">
-      <span>Qabul.uz</span>
-      <span style="font-weight:400; color:var(--muted);">— <span data-i18n="p1_footer">Qabul.uz — sizning imkoniyatlaringiz sari.</span></span>
-    </div>
-    <div style="display:flex; gap:20px;">
-      <a href="directions.html" data-i18n="nav_dirs">Yo'nalishlar</a>
-      <a href="universities.html" data-i18n="nav_unis">Universitetlar</a>
-      <a href="exam-format.html" data-i18n="nav_exams">Imtihonlar</a>
-      <a href="prep-course.html" data-i18n="nav_course">Tayyorlov kursi</a>
-    </div>
-  </div>
-</footer>
-  <script src="js/app.js"></script>
+  <script src="js/page1.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>UniPrep — Muhandislik & Qaysi univerlarda bor (Page 3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/page3.css" />
+</head>
+<body>
+  <!-- Subtle Ambient Glows -->
+  <div class="ambient-glow glow-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-right" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-navbar">
+    <div class="navbar-inner">
+      <div class="nav-left">
+        <a href="index.html" class="back-btn" aria-label="Вернуться на Page 1">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Index</span>
+        </a>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <!--<a href="directions.html" class="back-btn">-->
+                <span class="crumb-muted" id="crumb-mode">Yo'nalishlar</span>
+            <!--</a>-->
+            <span class="crumb-sep">/</span>
+          <span class="crumb-active" id="crumb-current">Muhandislik</span>
+        </nav>
+      </div>
+
+      <!--<div class="nav-right">
+        <div class="entity-switcher" role="tablist" aria-label="Переключение просмотра">
+          <button type="button" class="entity-tab active" data-mode="direction" data-id="muhandislik" role="tab" aria-selected="true">
+            Muhandislik
+          </button>
+          <button type="button" class="entity-tab" data-mode="direction" data-id="ad" role="tab" aria-selected="false">
+            AD (45%)
+          </button>
+          <button type="button" class="entity-tab" data-mode="university" data-id="turin" role="tab" aria-selected="false">
+            Turin View
+          </button>
+        </div>
+        <span class="view-mode-tag mono" id="view-mode-tag">Direction View</span>
+      </div>-->
+    </div>
+  </header>
+
+  <!-- Main 12-Column Split Layout -->
+  <main class="page3-container">
+    <!-- LEFT PANEL (Exact match to image_9a9d63.png) -->
+    <aside class="left-info-panel" aria-labelledby="entity-title">
+      <div class="panel-card">
+        <div class="panel-meta-top">
+          <span id="emp-badge" class="emp-pill mono">58% Ishga kirish</span>
+          <span id="entity-id-label" class="entity-id-label mono">ID: direction #1</span>
+        </div>
+
+        <h1 id="entity-title" class="entity-title">Muhandislik</h1>
+        <p id="entity-subtitle" class="entity-subtitle">
+          Инженерное направление охватывает автоматизацию производства, автомобилестроение, робототехнику и компьютерное проектирование.
+        </p>
+
+        <section class="achievement-box" aria-labelledby="ach-heading">
+          <div class="ach-header">
+            <span class="trophy-icon" aria-hidden="true">🏆</span>
+            <h2 id="ach-heading" class="ach-title">O'quvchilar achievement (general_achievements)</h2>
+          </div>
+          <ul id="ach-list" class="ach-bullet-list"></ul>
+        </section>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: Preserved list-header-card + Bento Cards Grid -->
+    <section class="right-list-panel" aria-labelledby="list-heading">
+      <!-- Preserved .list-header-card styled cleanly to match the visual reference -->
+      <div class="list-header-card">
+        <div class="list-title-row">
+          <div class="list-heading-group">
+            <span class="list-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                <path d="M9 22v-4h6v4"/>
+                <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
+              </svg>
+            </span>
+            <h2 id="list-heading" class="list-heading">Qaysi univerlarda bor (Доступно в 3 ВУЗах)</h2>
+          </div>
+          <div class="list-meta-right">
+            <span class="list-hint" id="list-hint">Выберите вуз для просмотра трека</span>
+            <span class="count-badge mono" id="results-counter">3 ta natija</span>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Поиск по университету или треку (Turin, INHA, TATU)..."
+              maxlength="60"
+              autocomplete="off"
+              aria-label="Поиск по списку"
+            />
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Фильтры">
+            <button type="button" class="filter-pill active" data-filter="all">Barchasi</button>
+            <button type="button" class="filter-pill" data-filter="prep">🔥 Prep kurs bor</button>
+            <button type="button" class="filter-pill" data-filter="foundation">⏳ 1+3 Foundation</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards Grid (TURIN, INHA, TATU matching image_9a9d63.png) -->
+      <div id="cards-container" class="bento-cards-grid" role="region" aria-live="polite"></div>
+    </section>
+  </main>
+
+
+
+  <script src="js/page3.js" defer></script>
+</body>
+</html>

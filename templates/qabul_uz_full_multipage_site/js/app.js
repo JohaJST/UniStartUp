@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Qabul.uz — Relational SQL Data Store, i18n Engine, Security & Page Logic
-   Strictly maps: Direction, University, UniversityTrack, Subject, TrackSubject,
-   TopicMaterial, EntranceExam, ExamSubjectRule, SampleTest, SampleQuestion, SampleAnswer
+   Qabul.uz — Unified Relational SQL Data Store, Full i18n (UZ/RU/EN), Security
+   Supports ALL 10 pages (index, directions, universities, details, track,
+   subject-materials, exam-format, result, prep-course) without omissions.
    ========================================================================== */
 
 'use strict';
@@ -17,16 +17,24 @@ function escapeHTML(str) {
     .replace(/'/g, '&#039;');
 }
 
-// 2. Multilingual UI Dictionary (UZ / RU / EN)
+// 2. Complete Multilingual UI Dictionary (UZ / RU / EN) — Pages 1 to 8
 const I18N = {
   uz: {
+    // Global Navigation
     nav_home: "Bosh sahifa",
     nav_dirs: "Yo'nalishlar",
     nav_unis: "Universitetlar",
     nav_exams: "Imtihonlar",
     nav_course: "Tayyorlov kursi",
+    nav_courses_short: "Kurslar",
+    nav_about: "Biz haqimizda",
+    nav_alumni: "Bitiruvchilar",
+    nav_blog: "Blog",
+    nav_contact: "Aloqa",
     nav_login: "Kirish",
     nav_register: "Ro'yxatdan o'tish",
+
+    // Page 1: Start Choice
     p1_title: "Sizga qaysi biri kerak?",
     p1_sub: "Oliy ta'lim sari ilk qadam — to'g'ri tanlovdan boshlanadi.",
     p1_dir_title: "Yo'nalish",
@@ -34,6 +42,8 @@ const I18N = {
     p1_uni_title: "Universitet",
     p1_uni_sub: "Turin, INHA, TATU, Westminster",
     p1_footer: "Qabul.uz — sizning imkoniyatlaringiz sari.",
+
+    // Page 2a: Directions List
     p2a_title: "Yo'nalishlar",
     p2a_sub: "O'z kelajagingiz sari ilk qadamni biz bilan boshlang",
     p2a_search: "Yo'nalish nomi bo'yicha qidirish...",
@@ -42,11 +52,15 @@ const I18N = {
     p2a_col_emp: "Ishga kirish",
     p2a_total: "Jami",
     p2a_empty: "Hech narsa topilmadi",
+
+    // Page 2b: Universities List
     p2b_title: "Universitetlar",
     p2b_sub: "Dunyodagi yetakchi universitetlar haqida ma'lumot oling va o'zingiz uchun eng yaxshi imkoniyatni tanlang.",
     p2b_search: "Universitet nomi yoki mamlakatni kiriting...",
     p2b_filter: "Filtrlar",
     btn_more: "Batafsil",
+
+    // Page 3a & 3b: Direction / University Detail
     p3_emp: "ishga kirish",
     p3_unis: "universitet",
     p3_tracks: "dastur",
@@ -55,6 +69,8 @@ const I18N = {
     p3_where_title: "Qaysi universitetlarda bor",
     p3_where_sub: "Tanlangan yo'nalish quyidagi nufuzli universitetlarda mavjud. O'zingizga mos dasturni tanlab, kelajagingiz sari qadam tashlang.",
     p3b_tracks_title: "Universitet yo'nalishlari va dasturlari",
+
+    // Page 4: Track Detail
     p4_about: "Dastur haqida",
     p4_stat: "Qabul statistikasi",
     p4_apps: "ariza",
@@ -70,6 +86,8 @@ const I18N = {
     p4_cta_exam_t: "Imtihon formati",
     p4_cta_exam_d: "Kirish imtihonlari, fanlar bo'yicha talablar, jarima ballari va namunaviy test bilan tanishing.",
     p4_cta_exam_b: "Batafsil ma'lumot",
+
+    // Page 5: Subject Materials
     p5_avg: "O'rtacha:",
     p5_video_over: "VIDEO MATERIALLAR",
     p5_video_title: "Video darslar playlist",
@@ -79,6 +97,8 @@ const I18N = {
     p5_download: "Yuklab olish",
     p5_guide_title: "Yo'riqnoma",
     p5_guide_sub: "Mavzuni samarali o'zlashtirish uchun quyidagi bosqichlar ketma-ketligida harakat qiling.",
+
+    // Page 6: Exam Format & Sample Try
     p6_title_prefix: "Kirish imtihoni:",
     p6_correct: "To'g'ri javob",
     p6_correct_d: "Har bir to'g'ri javob uchun 1.0 ball beriladi.",
@@ -94,6 +114,8 @@ const I18N = {
     p6_check_btn: "Natijani tekshirish",
     p6_prev: "Oldingi",
     p6_next: "Keyingi",
+
+    // Page 7: Result Page
     p7_badge: "Test yakunlandi",
     p7_good: "Yaxshi natija!",
     p7_excellent: "A'lo natija!",
@@ -103,18 +125,73 @@ const I18N = {
     p7_your_ans: "Sizning javobingiz",
     p7_right_ans: "To'g'ri javob",
     p7_retry: "Qayta urinish",
+
+    // Page 8: Prep Course (Exact 08_prep_course.jpg copy)
     p8_overline: "TAYYORLOV KURSI",
     p8_hero_title: "Turin'ga 3 oyda tayyorlaning",
-    p8_hero_sub: "Turin Politexnika Universiteti va boshqa nufuzli oliygohlar uchun muvaffaqiyatli qabul sari ishonchli yo'l.",
+    p8_h1_pre: "Turin'ga",
+    p8_h1_hl: "3 oyda",
+    p8_h1_post: "tayyorlaning",
+    p8_hero_sub: "Turin Politexnika Universiteti va boshqa Italiya oliygohlari uchun muvaffaqiyatli qabul sari ishonchli yo'l.",
     p8_enroll: "Hoziroq yozilish",
+    p8_stat1_lbl: "o'quvchilar qabul qilindi",
+    p8_stat2_lbl: "bitiruvchi",
+    p8_stat3_lbl: "reyting (5 dan)",
     p8_why_over: "NEGA BIZ?",
     p8_why_title: "Sizning muvaffaqiyatingiz — bizning maqsadimiz",
+    p8_why1_t: "Tajribali ustozlar",
+    p8_why1_d: "Italiyada tahsil olgan va ko'p yillik tajribaga ega mutaxassislar.",
+    p8_why2_t: "Haqiqiy imtihon formati",
+    p8_why2_d: "Turin imtihonlariga mos dastur va real savollar asosida tayyorgarlik.",
+    p8_why3_t: "Haftalik mock testlar",
+    p8_why3_d: "Bilimingizni muntazam tekshirib, natijangizni kuzatib boramiz.",
+    p8_why4_t: "Shaxsiy kurator",
+    p8_why4_d: "Har bir o'quvchiga individual yondashuv va doimiy qo'llab-quvvatlash.",
     p8_prog_over: "DASTUR",
     p8_prog_title: "12 haftalik tayyorlov dasturi",
+    p8_prog_sub: "Maqsadli va tizimli yondashuv — natijaga olib boradi.",
+    p8_w1: "1–3 hafta",
+    p8_w1_t: "Matematika",
+    p8_w1_d: "Asosiy mavzular va masalalar yechimi",
+    p8_w2: "4–6 hafta",
+    p8_w2_t: "Fizika",
+    p8_w2_d: "Nazariya + amaliy mashqlar",
+    p8_w3: "7–9 hafta",
+    p8_w3_t: "Ingliz tili",
+    p8_w3_d: "Akademik ingliz tili va imtihon strategiyalari",
+    p8_w4: "10–12 hafta",
+    p8_w4_t: "Mock testlar",
+    p8_w4_d: "To'liq imtihon simulyatsiyasi va tahlil",
     p8_rev_over: "BITIRUVCHILAR FIKRI",
     p8_rev_title: "Ular allaqachon orzulariga yaqinlashdi",
+    p8_rev1_q: "«Qabul.uz yordamida imtihonga ishonch bilan kirdim va qabul qilindim. Ustozlar va kuratorim har doim yonimda bo'ldi!»",
+    p8_rev2_q: "«Darslar juda tizimli va tushunarli. Mock testlar haqiqiy imtihondagi muhitni his qilishga yordam berdi.»",
+    p8_rev3_q: "«Qabul.uz — bu shunchaki kurs emas, bu maqsadingiz sari ishonchli hamroh. Barchaga tavsiya qilaman!»",
     p8_price_over: "NARX",
-    p8_price_title: "Investitsiya qilinadigan eng yaxshi kelajak"
+    p8_price_title: "Investitsiya qilinadigan eng yaxshi kelajak",
+    p8_price_sub: "Sifatli ta'lim — katta imkoniyatlar eshigi.",
+    p8_popular: "ENG OMMABOP",
+    p8_per_month: "so'm / oy",
+    p8_chk1: "12 haftalik to'liq dastur",
+    p8_chk2: "Barcha o'quv materiallari",
+    p8_chk3: "Haftalik mock testlar",
+    p8_chk4: "Shaxsiy kurator qo'llab-quvvatlovi",
+    p8_btn_signup: "Yozilish",
+    p8_cont_over: "BOG'LANISH",
+    p8_cont_title: "Savollaringiz bormi? Biz bilan bog'laning!",
+    p8_hours: "Har kuni 09:00 – 21:00",
+    p8_tg_sub: "Telegram'da yozing",
+    p8_addr1: "Toshkent, Yunusobod tumani",
+    p8_addr2: "Amir Temur ko'chasi, 100",
+    p8_footer_tag: "Ta'lim orqali katta imkoniyatlar.",
+    p8_rights: "Barcha huquqlar himoyalangan.",
+    modal_title: "Tayyorlov kursiga yozilish",
+    modal_desc: "Ma'lumotlaringizni qoldiring — kuratorimiz 15 daqiqa ichida siz bilan bog'lanadi.",
+    modal_name: "Ismingiz",
+    modal_phone: "Telefon raqamingiz",
+    modal_cancel: "Bekor qilish",
+    modal_submit: "Yuborish",
+    toast_sent: "Arizangiz muvaffaqiyatli qabul qilindi! Tez orada bog'lanamiz."
   },
   ru: {
     nav_home: "Главная",
@@ -122,8 +199,14 @@ const I18N = {
     nav_unis: "Университеты",
     nav_exams: "Экзамены",
     nav_course: "Подготовительный курс",
+    nav_courses_short: "Курсы",
+    nav_about: "О нас",
+    nav_alumni: "Выпускники",
+    nav_blog: "Блог",
+    nav_contact: "Контакты",
     nav_login: "Войти",
     nav_register: "Регистрация",
+
     p1_title: "Что вам нужно для старта?",
     p1_sub: "Первый шаг к высшему образованию начинается с правильного выбора.",
     p1_dir_title: "Направление",
@@ -131,6 +214,7 @@ const I18N = {
     p1_uni_title: "Университет",
     p1_uni_sub: "Turin, INHA, TATU, Westminster",
     p1_footer: "Qabul.uz — навстречу вашим возможностям.",
+
     p2a_title: "Направления",
     p2a_sub: "Начните первый шаг к своему будущему вместе с нами",
     p2a_search: "Поиск по названию направления...",
@@ -139,11 +223,13 @@ const I18N = {
     p2a_col_emp: "Трудоустройство",
     p2a_total: "Всего направлений:",
     p2a_empty: "Ничего не найдено",
+
     p2b_title: "Университеты",
     p2b_sub: "Узнайте о ведущих университетах и выберите лучшую программу для поступления.",
     p2b_search: "Введите название вуза или страну...",
     p2b_filter: "Фильтры",
     btn_more: "Подробнее",
+
     p3_emp: "трудоустройство",
     p3_unis: "университетов",
     p3_tracks: "программ",
@@ -152,6 +238,7 @@ const I18N = {
     p3_where_title: "В каких университетах есть",
     p3_where_sub: "Данное направление представлено в следующих престижных вузах.",
     p3b_tracks_title: "Факультеты и программы университета",
+
     p4_about: "О программе",
     p4_stat: "Статистика приёма",
     p4_apps: "заявок",
@@ -167,6 +254,7 @@ const I18N = {
     p4_cta_exam_t: "Формат экзамена",
     p4_cta_exam_d: "Ознакомьтесь с правилами начисления баллов, штрафами и решите пробный тест.",
     p4_cta_exam_b: "Подробнее об экзамене",
+
     p5_avg: "В среднем:",
     p5_video_over: "ВИДЕОМАТЕРИАЛЫ",
     p5_video_title: "Плейлист видеоуроков",
@@ -176,6 +264,7 @@ const I18N = {
     p5_download: "Скачать PDF",
     p5_guide_title: "Пошаговая инструкция",
     p5_guide_sub: "Двигайтесь по шагам для максимально эффективного освоения тем.",
+
     p6_title_prefix: "Вступительный экзамен:",
     p6_correct: "Правильный ответ",
     p6_correct_d: "За каждый верный ответ начисляется 1.0 балл.",
@@ -191,6 +280,7 @@ const I18N = {
     p6_check_btn: "Проверить результат",
     p6_prev: "Назад",
     p6_next: "Далее",
+
     p7_badge: "Тест завершён",
     p7_good: "Хороший результат!",
     p7_excellent: "Отличный результат!",
@@ -200,18 +290,72 @@ const I18N = {
     p7_your_ans: "Ваш ответ",
     p7_right_ans: "Правильный ответ",
     p7_retry: "Пройти заново",
+
     p8_overline: "ПОДГОТОВИТЕЛЬНЫЙ КУРС",
     p8_hero_title: "Подготовьтесь в Turin за 3 месяца",
-    p8_hero_sub: "Надёжный путь к поступлению в Туринский политехнический университет и ведущие вузы.",
+    p8_h1_pre: "Подготовьтесь в Turin за",
+    p8_h1_hl: "3 месяца",
+    p8_h1_post: "",
+    p8_hero_sub: "Надёжный путь к поступлению в Туринский политехнический университет и ведущие вузы Италии.",
     p8_enroll: "Записаться сейчас",
+    p8_stat1_lbl: "учеников поступили",
+    p8_stat2_lbl: "выпускников",
+    p8_stat3_lbl: "рейтинг (из 5)",
     p8_why_over: "ПОЧЕМУ МЫ?",
     p8_why_title: "Ваш успех — наша главная цель",
+    p8_why1_t: "Опытные преподаватели",
+    p8_why1_d: "Специалисты, обучавшиеся в Италии, с многолетним опытом подготовки к TIL.",
+    p8_why2_t: "Реальный формат экзамена",
+    p8_why2_d: "Программа, адаптированная под экзамены Turin, и разбор реальных задач.",
+    p8_why3_t: "Еженедельные mock-тесты",
+    p8_why3_d: "Регулярная проверка знаний и отслеживание прогресса по баллам.",
+    p8_why4_t: "Личный куратор",
+    p8_why4_d: "Индивидуальный подход к каждому ученику и постоянная поддержка.",
     p8_prog_over: "ПРОГРАММА",
     p8_prog_title: "12-недельная программа подготовки",
+    p8_prog_sub: "Целенаправленный и системный подход ведёт к результату.",
+    p8_w1: "1–3 недели",
+    p8_w1_t: "Математика",
+    p8_w1_d: "Ключевые темы и решение задач",
+    p8_w2: "4–6 недели",
+    p8_w2_t: "Физика",
+    p8_w2_d: "Теория + практические задания",
+    p8_w3: "7–9 недели",
+    p8_w3_t: "Английский язык",
+    p8_w3_d: "Академический английский и стратегии теста",
+    p8_w4: "10–12 недели",
+    p8_w4_t: "Mock-тесты",
+    p8_w4_d: "Полная симуляция экзамена и разбор",
     p8_rev_over: "ОТЗЫВЫ ВЫПУСКНИКОВ",
-    p8_rev_title: "Они уже поступили в университет мечты",
+    p8_rev_title: "Они уже приблизились к своей мечте",
+    p8_rev1_q: "«Благодаря Qabul.uz я уверенно зашла на экзамен и поступила. Преподаватели и куратор всегда были рядом!»",
+    p8_rev2_q: "«Занятия очень системные и понятные. Mock-тесты помогли почувствовать атмосферу настоящего экзамена.»",
+    p8_rev3_q: "«Qabul.uz — это не просто курс, а надёжный спутник на пути к вашей цели. Рекомендую всем!»",
     p8_price_over: "СТОИМОСТЬ",
-    p8_price_title: "Лучшая инвестиция в ваше будущее"
+    p8_price_title: "Лучшая инвестиция в ваше будущее",
+    p8_price_sub: "Качественное образование — дверь к большим возможностям.",
+    p8_popular: "САМЫЙ ПОПУЛЯРНЫЙ",
+    p8_per_month: "сум / мес",
+    p8_chk1: "Полная 12-недельная программа",
+    p8_chk2: "Все учебные материалы",
+    p8_chk3: "Еженедельные mock-тесты",
+    p8_chk4: "Поддержка личного куратора",
+    p8_btn_signup: "Записаться",
+    p8_cont_over: "КОНТАКТЫ",
+    p8_cont_title: "Есть вопросы? Свяжитесь с нами!",
+    p8_hours: "Ежедневно 09:00 – 21:00",
+    p8_tg_sub: "Напишите в Telegram",
+    p8_addr1: "Ташкент, Юнусабадский район",
+    p8_addr2: "улица Амира Темура, 100",
+    p8_footer_tag: "Большие возможности через образование.",
+    p8_rights: "Все права защищены.",
+    modal_title: "Запись на подготовительный курс",
+    modal_desc: "Оставьте контакты — наш куратор свяжется с вами в течение 15 минут.",
+    modal_name: "Ваше имя",
+    modal_phone: "Номер телефона",
+    modal_cancel: "Отмена",
+    modal_submit: "Отправить",
+    toast_sent: "Заявка успешно отправлена! Скоро с вами свяжемся."
   },
   en: {
     nav_home: "Home",
@@ -219,8 +363,14 @@ const I18N = {
     nav_unis: "Universities",
     nav_exams: "Exams",
     nav_course: "Prep Course",
+    nav_courses_short: "Courses",
+    nav_about: "About Us",
+    nav_alumni: "Alumni",
+    nav_blog: "Blog",
+    nav_contact: "Contact",
     nav_login: "Sign In",
     nav_register: "Get Started",
+
     p1_title: "Which path do you need?",
     p1_sub: "The first step toward higher education starts with the right choice.",
     p1_dir_title: "Direction",
@@ -228,6 +378,7 @@ const I18N = {
     p1_uni_title: "University",
     p1_uni_sub: "Turin, INHA, TATU, Westminster",
     p1_footer: "Qabul.uz — towards your academic opportunities.",
+
     p2a_title: "Study Directions",
     p2a_sub: "Take the first step toward your future career with us",
     p2a_search: "Search by direction name...",
@@ -236,11 +387,13 @@ const I18N = {
     p2a_col_emp: "Employment Rate",
     p2a_total: "Total directions:",
     p2a_empty: "No matching directions found",
+
     p2b_title: "Universities",
     p2b_sub: "Explore top international and local universities and choose the best track for you.",
     p2b_search: "Enter university name or country...",
     p2b_filter: "Filters",
     btn_more: "Details",
+
     p3_emp: "employment",
     p3_unis: "universities",
     p3_tracks: "programs",
@@ -249,6 +402,7 @@ const I18N = {
     p3_where_title: "Available at Universities",
     p3_where_sub: "This direction is offered at the following prestigious universities.",
     p3b_tracks_title: "University Programs & Tracks",
+
     p4_about: "About the Track",
     p4_stat: "Admission Statistics",
     p4_apps: "applicants",
@@ -264,6 +418,7 @@ const I18N = {
     p4_cta_exam_t: "Entrance Exam Format",
     p4_cta_exam_d: "Review scoring rules, penalty points, subject weights, and take a Sample Try.",
     p4_cta_exam_b: "Exam Details",
+
     p5_avg: "Average:",
     p5_video_over: "VIDEO MATERIALS",
     p5_video_title: "Video Lectures Playlist",
@@ -273,6 +428,7 @@ const I18N = {
     p5_download: "Download PDF",
     p5_guide_title: "Study Roadmap",
     p5_guide_sub: "Follow these sequential steps to master the subject effectively.",
+
     p6_title_prefix: "Entrance Exam:",
     p6_correct: "Correct Answer",
     p6_correct_d: "1.0 point is awarded for every correct answer.",
@@ -288,6 +444,7 @@ const I18N = {
     p6_check_btn: "Check Result",
     p6_prev: "Previous",
     p6_next: "Next",
+
     p7_badge: "Test Completed",
     p7_good: "Good Result!",
     p7_excellent: "Excellent Score!",
@@ -297,22 +454,76 @@ const I18N = {
     p7_your_ans: "Your Answer",
     p7_right_ans: "Correct Answer",
     p7_retry: "Try Again",
+
     p8_overline: "PREPARATORY COURSE",
     p8_hero_title: "Prepare for Turin in 3 Months",
-    p8_hero_sub: "A proven pathway to admission at Politecnico di Torino and top universities.",
+    p8_h1_pre: "Prepare for Turin in",
+    p8_h1_hl: "3 months",
+    p8_h1_post: "",
+    p8_hero_sub: "A proven pathway to admission at Politecnico di Torino and leading Italian technical universities.",
     p8_enroll: "Enroll Now",
+    p8_stat1_lbl: "students admitted",
+    p8_stat2_lbl: "graduates",
+    p8_stat3_lbl: "rating (out of 5)",
     p8_why_over: "WHY US?",
-    p8_why_title: "Your admission success is our mission",
+    p8_why_title: "Your success is our mission",
+    p8_why1_t: "Experienced Mentors",
+    p8_why1_d: "Specialists educated in Italy with years of TIL exam coaching experience.",
+    p8_why2_t: "Authentic Exam Format",
+    p8_why2_d: "Curriculum aligned with Turin entrance exams and real practice sets.",
+    p8_why3_t: "Weekly Mock Tests",
+    p8_why3_d: "Track your readiness every week under real penalty-scoring rules.",
+    p8_why4_t: "Personal Curator",
+    p8_why4_d: "Individual study roadmap and ongoing mentoring for every applicant.",
     p8_prog_over: "CURRICULUM",
-    p8_prog_title: "12-Week Intensive Roadmap",
+    p8_prog_title: "12-Week Preparatory Roadmap",
+    p8_prog_sub: "A focused, structured approach that delivers results.",
+    p8_w1: "Weeks 1–3",
+    p8_w1_t: "Mathematics",
+    p8_w1_d: "Core algebra, trigonometry & problem solving",
+    p8_w2: "Weeks 4–6",
+    p8_w2_t: "Physics",
+    p8_w2_d: "Theory fundamentals + timed practice drills",
+    p8_w3: "Weeks 7–9",
+    p8_w3_t: "English",
+    p8_w3_d: "Academic reading & test-taking strategies",
+    p8_w4: "Weeks 10–12",
+    p8_w4_t: "Mock Exams",
+    p8_w4_d: "Full TIL exam simulations & error analysis",
     p8_rev_over: "ALUMNI REVIEWS",
-    p8_rev_title: "They already achieved their admission goals",
+    p8_rev_title: "They already reached their dream university",
+    p8_rev1_q: "“With Qabul.uz I entered the exam confident and got admitted. My mentors and curator supported me every step!”",
+    p8_rev2_q: "“Very structured and clear lessons. Weekly mock tests prepared me for the exact real exam atmosphere.”",
+    p8_rev3_q: "“Qabul.uz is not just a course — it is a reliable partner toward your academic goal. Highly recommended!”",
     p8_price_over: "PRICING",
-    p8_price_title: "The best investment in your future"
+    p8_price_title: "The best investment in your future",
+    p8_price_sub: "Quality education opens doors to global opportunities.",
+    p8_popular: "MOST POPULAR",
+    p8_per_month: "UZS / mo",
+    p8_chk1: "Complete 12-week program",
+    p8_chk2: "All PDF & video materials",
+    p8_chk3: "Weekly mock exams",
+    p8_chk4: "Dedicated personal curator",
+    p8_btn_signup: "Enroll Now",
+    p8_cont_over: "CONTACT US",
+    p8_cont_title: "Have questions? Get in touch with us!",
+    p8_hours: "Daily 09:00 – 21:00",
+    p8_tg_sub: "Message on Telegram",
+    p8_addr1: "Tashkent, Yunusabad district",
+    p8_addr2: "100 Amir Temur Avenue",
+    p8_footer_tag: "Bigger opportunities through education.",
+    p8_rights: "All rights reserved.",
+    modal_title: "Enroll in the Prep Course",
+    modal_desc: "Leave your details and our curator will reach out within 15 minutes.",
+    modal_name: "Your Name",
+    modal_phone: "Phone Number",
+    modal_cancel: "Cancel",
+    modal_submit: "Submit",
+    toast_sent: "Application received! Our team will contact you shortly."
   }
 };
 
-// 3. SQL Relational Models Mock Database
+// 3. SQL Relational Models Mock Database (Preserved for ALL Pages 1–7)
 const SQL_DB = {
   directions: [
     {
@@ -580,7 +791,7 @@ const SQL_DB = {
     { id: 1, name: { uz: "Matematika", ru: "Математика", en: "Mathematics" }, icon: "calc", bg: "#E0F2FE", color: "#0284C7" },
     { id: 2, name: { uz: "Fizika", ru: "Физика", en: "Physics" }, icon: "atom", bg: "#F3E8FF", color: "#9333EA" },
     { id: 3, name: { uz: "Ingliz tili / Reading", ru: "Английский язык / Reading", en: "English / Reading" }, icon: "lang", bg: "#DCFCE7", color: "#16A34A" },
-    { id: 4, name: { uz: "Logika", ru: "Логика и Мath Logic", en: "Logic & Reasoning" }, icon: "brain", bg: "#FFE4E6", color: "#E11D48" }
+    { id: 4, name: { uz: "Logika", ru: "Логика и Math Logic", en: "Logic & Reasoning" }, icon: "brain", bg: "#FFE4E6", color: "#E11D48" }
   ],
 
   trackSubjects: [
@@ -591,7 +802,7 @@ const SQL_DB = {
   ],
 
   topicMaterials: {
-    1: { // Matematika
+    1: {
       uz: {
         youtube_url: "https://www.youtube.com/results?search_query=trigonometriya+video+darslar+uzbek",
         video_meta: "42 video",
@@ -762,13 +973,14 @@ const SQL_DB = {
   }
 };
 
-// 4. LocalStorage Persistence Helpers
+// 4. Unified LocalStorage Keys (All Pages + Prep Lead Form)
 const STORAGE_KEYS = {
   LANG: 'qabul_lang',
   MAT_LANG: 'qabul_mat_lang',
   STEPS: 'qabul_completed_steps_v1',
   TEST_ANSWERS: 'qabul_sample_answers_v1',
-  TEST_CURR_IDX: 'qabul_sample_idx_v1'
+  TEST_CURR_IDX: 'qabul_sample_idx_v1',
+  LEAD_SAVED: 'qabul_last_lead'
 };
 
 function getLang() {
@@ -787,7 +999,7 @@ function setLang(lang) {
 
 function t(key) {
   const lang = getLang();
-  return (I18N[lang] && I18N[lang][key]) ? I18N[lang][key] : (I18N.uz[key] || key);
+  return (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : (I18N.uz[key] !== undefined ? I18N.uz[key] : key);
 }
 
 function applyTranslations() {
@@ -809,83 +1021,7 @@ function applyTranslations() {
   });
 }
 
-// 5. Common Animations (Count-up & Progress Bars & Sticky Navbar)
-function initAnimations() {
-  // Sticky navbar shadow
-  const navbar = document.querySelector('.navbar');
-  const stickySub = document.querySelector('.sticky-subbar');
-  window.addEventListener('scroll', () => {
-    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 12);
-    if (stickySub) stickySub.classList.toggle('visible', window.scrollY > 340);
-  }, { passive: true });
-
-  // Animate progress bars in viewport
-  setTimeout(() => {
-    document.querySelectorAll('.progress-fill[data-width]').forEach(bar => {
-      bar.style.width = bar.getAttribute('data-width') + '%';
-    });
-  }, 120);
-
-  // Count-up numbers
-  document.querySelectorAll('[data-count]').forEach(el => {
-    const target = parseFloat(el.getAttribute('data-count'));
-    const suffix = el.getAttribute('data-suffix') || '';
-    const isFloat = String(target).includes('.');
-    const duration = 900;
-    const start = performance.now();
-
-    function tick(now) {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = target * eased;
-      el.textContent = (isFloat ? val.toFixed(2) : Math.round(val)) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  });
-}
-
-// Initialize language buttons on DOMContentLoaded
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
-  });
-  
-  // Close modal on backdrop click or Escape
-  const modal = document.getElementById('enrollModal');
-  if (modal) {
-    modal.addEventListener('click', e => {
-      if (e.target === modal) closeEnrollModal();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeEnrollModal();
-    });
-  }
-
-  // Handle enrollment form safely
-  const enrollForm = document.getElementById('enrollForm');
-  if (enrollForm) {
-    enrollForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const nameVal = escapeHTML(document.getElementById('leadName').value.trim());
-      const phoneVal = escapeHTML(document.getElementById('leadPhone').value.trim());
-      if (!nameVal || !phoneVal) return;
-
-      localStorage.setItem(STORAGE_KEYS.LEAD_SAVED, JSON.stringify({
-        name: nameVal,
-        phone: phoneVal,
-        ts: new Date().toISOString()
-      }));
-      enrollForm.reset();
-      closeEnrollModal();
-      showToast(t('toast_sent'));
-    });
-  }
-
-  applyTranslations();
-  initAnimations();
-});
-
+// 5. Modal & Toast Helpers (Prep Course & Global Use)
 function showToast(message) {
   const toast = document.getElementById('toastBox');
   if (!toast) return;
@@ -903,3 +1039,82 @@ function closeEnrollModal() {
   const modal = document.getElementById('enrollModal');
   if (modal) modal.classList.remove('open');
 }
+
+// 6. Common Animations (Sticky Navbar/Subbar, Progress Bars, Smart Count-up)
+function initAnimations() {
+  const navbar = document.querySelector('.navbar, .navbar-dark');
+  const stickySub = document.querySelector('.sticky-subbar');
+
+  window.addEventListener('scroll', () => {
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 14);
+    if (stickySub) stickySub.classList.toggle('visible', window.scrollY > 340);
+  }, { passive: true });
+
+  // Animate progress bars (Pages 2a, 6)
+  setTimeout(() => {
+    document.querySelectorAll('.progress-fill[data-width]').forEach(bar => {
+      bar.style.width = bar.getAttribute('data-width') + '%';
+    });
+  }, 120);
+
+  // Count-up numbers preserving original decimal places (e.g. 4.9 -> 1 dec, 2.75 -> 2 dec)
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const raw = el.getAttribute('data-count');
+    const target = parseFloat(raw);
+    if (isNaN(target)) return;
+    const suffix = el.getAttribute('data-suffix') || '';
+    const decimals = raw.includes('.') ? raw.split('.')[1].length : 0;
+    const duration = 950;
+    const start = performance.now();
+
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = (decimals > 0 ? val.toFixed(decimals) : Math.round(val)) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+// 7. Bootstrap on DOMContentLoaded
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
+  });
+
+  const modal = document.getElementById('enrollModal');
+  if (modal) {
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeEnrollModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeEnrollModal();
+    });
+  }
+
+  const enrollForm = document.getElementById('enrollForm');
+  if (enrollForm) {
+    enrollForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const nameInput = document.getElementById('leadName');
+      const phoneInput = document.getElementById('leadPhone');
+      const nameVal = escapeHTML(nameInput ? nameInput.value.trim() : '');
+      const phoneVal = escapeHTML(phoneInput ? phoneInput.value.trim() : '');
+      if (!nameVal || !phoneVal) return;
+
+      localStorage.setItem(STORAGE_KEYS.LEAD_SAVED, JSON.stringify({
+        name: nameVal,
+        phone: phoneVal,
+        ts: new Date().toISOString()
+      }));
+      enrollForm.reset();
+      closeEnrollModal();
+      showToast(t('toast_sent'));
+    });
+  }
+
+  applyTranslations();
+  initAnimations();
+});
