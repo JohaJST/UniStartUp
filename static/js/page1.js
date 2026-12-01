@@ -56,7 +56,7 @@
     })
   });
 
-  let currentLang = 'ru';
+    let currentLang = (window.QB && QB.getLang('uz')) || 'uz';
 
 
   function applyLanguage(lang) {
@@ -190,8 +190,8 @@
   function initKeyboardShortcuts() {
     window.addEventListener('keydown', (e) => {
       if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
-      if (e.key === '1') navigateSafely('page3.html?mode=direction&id=muhandislik');
-      if (e.key === '2') navigateSafely('page3.html?mode=university&id=turin');
+      if (e.key === '1') navigateSafely('directions.html?mode=direction&id=muhandislik');
+      if (e.key === '2') navigateSafely('universities.html?mode=university&id=turin');
     });
   }
 

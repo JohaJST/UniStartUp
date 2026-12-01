@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Qabul.uz — Turin'ga 3 oyda tayyorlaning (Tayyorlov kursi){% endblock %}
+{% block title %}{{ APP_NAME }} — Turin'ga 3 oyda tayyorlaning (Tayyorlov kursi){% endblock %}
 {% block body_class %}has-mobile-cta{% endblock %}
 {% block header_theme %}qb-header--navy{% endblock %}
 {% block footer_cta %}{% endblock %}
@@ -81,7 +81,7 @@
         <div class="prep-student-photo-wrap">
           <img
                           src="{% static 'images/smiling-male-student-with-books-and-backpack-isolated-on-a-transparent-background-symbolizing-education-and-learning-free-png.webp' %}"
-            alt="Politecnico di Torino talabasi — Qabul.uz tayyorlov kursi"
+            alt="Politecnico di Torino talabasi — {{ APP_NAME }} tayyorlov kursi"
             class="prep-student-img"
             width="400"
             height="410"
@@ -225,7 +225,7 @@
             </div>
           </div>
           <p class="review-quote" data-i18n="p8_rev1_q">
-            «Qabul.uz yordamida imtihonga ishonch bilan kirdim va qabul qilindim. Ustozlar va kuratorim har doim yonimda bo'ldi!»
+            «{{ APP_NAME }} yordamida imtihonga ishonch bilan kirdim va qabul qilindim. Ustozlar va kuratorim har doim yonimda bo'ldi!»
           </p>
         </article>
 
@@ -259,7 +259,7 @@
             </div>
           </div>
           <p class="review-quote" data-i18n="p8_rev3_q">
-            «Qabul.uz — bu shunchaki kurs emas, bu maqsadingiz sari ishonchli hamroh. Barchaga tavsiya qilaman!»
+            «{{ APP_NAME }} — bu shunchaki kurs emas, bu maqsadingiz sari ishonchli hamroh. Barchaga tavsiya qilaman!»
           </p>
         </article>
       </div>
@@ -333,22 +333,22 @@
         </div>
 
         <div class="contact-items-grid">
-          <a href="tel:+998901234567" class="contact-item">
+          <a href="tel:+998508864668" class="contact-item">
             <span class="contact-ico navy">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
             </span>
             <div>
-              <div class="contact-primary">+998 90 123 45 67</div>
+              <div class="contact-primary">+998 50 886 46 68</div>
               <div class="contact-secondary" data-i18n="p8_hours">Har kuni 09:00 – 21:00</div>
             </div>
           </a>
 
-          <a href="https://t.me/qabul_uz" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <a href="https://t.me/joha_jst" target="_blank" rel="noopener noreferrer" class="contact-item">
             <span class="contact-ico tg">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </span>
             <div>
-              <div class="contact-primary">@qabul_uz</div>
+              <div class="contact-primary">@Joha_JST</div>
               <div class="contact-secondary" data-i18n="p8_tg_sub">Telegram'da yozing</div>
             </div>
           </a>
@@ -358,33 +358,13 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
             </span>
             <div>
-              <div class="contact-primary" data-i18n="p8_addr1">Toshkent, Yunusobod tumani</div>
-              <div class="contact-secondary" data-i18n="p8_addr2">Amir Temur ko'chasi, 100</div>
+              <div class="contact-primary" data-i18n="p8_addr1">Toshkent, Olmazor tumani</div>
+              <div class="contact-secondary" data-i18n="p8_addr2">Kichik Xalqa Yoli, 17</div>
             </div>
           </div>
         </div>
 
-        <a href="https://maps.google.com/?q=Amir+Temur+100,+Tashkent,+Uzbekistan" target="_blank" rel="noopener noreferrer" class="tashkent-map-card" aria-label="Open Tashkent office location in Google Maps">
-          <svg viewBox="0 0 360 160" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-            <rect width="360" height="160" fill="#ECEAE2"/>
-            <path d="M10 15 L95 10 L110 62 L24 72 Z" fill="#D4E8D1"/>
-            <path d="M245 12 L348 18 L340 85 L260 70 Z" fill="#D4E8D1"/>
-            <path d="M160 110 L230 105 L242 152 L152 154 Z" fill="#DCEBD9"/>
-            <path d="M0 105 Q105 92 175 120 T360 95" fill="none" stroke="#BDD9F2" stroke-width="10"/>
-            <path d="M0 44 L360 66" stroke="#FFFFFF" stroke-width="5"/>
-            <path d="M135 0 L175 160" stroke="#FFFFFF" stroke-width="6"/>
-            <path d="M238 0 L204 160" stroke="#F8E2B0" stroke-width="5"/>
-            <path d="M55 0 L92 160" stroke="#FFFFFF" stroke-width="3.5"/>
-            <path d="M0 132 L360 122" stroke="#FFFFFF" stroke-width="4"/>
-            <circle cx="96" cy="90" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
-            <g transform="translate(198, 42)">
-              <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z" fill="#EF4444"/>
-              <circle cx="12" cy="11" r="4.5" fill="#FFFFFF"/>
-            </g>
-            <rect x="166" y="80" width="88" height="24" rx="12" fill="rgba(255,255,255,0.92)"/>
-            <text x="210" y="96" text-anchor="middle" fill="#0F2A5C" font-family="Manrope, sans-serif" font-weight="800" font-size="13">Toshkent</text>
-          </svg>
-        </a>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.0759271043285!2d69.21849027582569!3d41.35070337130411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8c6bc8ca661d%3A0xd74b44fc8fe0f672!2sTurin%20Polytechnic%20University!5e0!3m2!1sen!2s!4v1796147498309!5m2!1sen!2s" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
     </div>
   </section>
@@ -417,7 +397,7 @@
       </div>
 
       <div class="prep-footer-copy">
-        © 2026 Qabul.uz<br>
+        © 2026 {{ APP_NAME }}<br>
         <span data-i18n="p8_rights">Barcha huquqlar himoyalangan.</span>
       </div>
     </div>

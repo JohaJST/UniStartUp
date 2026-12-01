@@ -240,6 +240,9 @@
     })
   });
 
+  // directions.html передаёт числовые id (?id=1), а DB ключится строками
+  const ID_ALIASES = Object.freeze({ '1': 'muhandislik', '2': 'ad' });
+
   let currentMode = 'direction';
   let currentId = 'muhandislik';
   let currentFilter = 'all';
@@ -252,8 +255,9 @@
 
   function parseUrlParams() {
     const params = new URLSearchParams(window.location.search);
-    const modeParam = sanitizeString(params.get('mode') || '');
-    const idParam = sanitizeString(params.get('id') || '');
+    const modeParam = sanitizeString(params.get('mode') || 'direction');
+    const rawIdParam = sanitizeString(params.get('id') || '');
+    const idParam = ID_ALIASES[rawIdParam] || rawIdParam;
 
     if (modeParam === 'university' && Object.prototype.hasOwnProperty.call(DB.universities, idParam)) {
       currentMode = 'university';

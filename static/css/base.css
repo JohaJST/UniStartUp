@@ -195,6 +195,70 @@
 .qb-cta--lg { height: 52px; padding: 0 28px; font-size: 16px; }
 .qb-cta--block { width: 100%; height: 48px; font-size: 15px; }
 
+/* Theme switch */
+.qb-theme {
+  position: relative;
+  flex-shrink: 0;
+  width: 62px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--qb-border);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #DCEBFF 0%, #F4F8FF 100%);
+  cursor: pointer;
+  transition: background 0.4s var(--qb-ease), border-color 0.3s ease;
+}
+
+.qb-theme:focus-visible {
+  outline: 2px solid var(--qb-teal);
+  outline-offset: 2px;
+}
+
+.qb-theme__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.45);
+  transition: transform 0.5s var(--qb-ease), background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.qb-theme:hover .qb-theme__thumb { box-shadow: 0 4px 14px rgba(245, 158, 11, 0.6); }
+
+.qb-theme__ico {
+  grid-area: 1 / 1;
+  width: 15px;
+  height: 15px;
+  transition: opacity 0.3s ease, transform 0.5s var(--qb-ease);
+}
+
+.qb-theme__ico--moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+
+html[data-theme="dark"] .qb-theme {
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(circle at 20% 32%, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 38% 70%, rgba(255, 255, 255, 0.6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 52% 26%, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.6px),
+    linear-gradient(135deg, #16254A 0%, #0B1120 100%);
+}
+
+html[data-theme="dark"] .qb-theme__thumb {
+  transform: translateX(28px);
+  background: linear-gradient(180deg, #F1F5F9 0%, #CBD5E1 100%);
+  color: #0F2A5C;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .qb-theme__ico--sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+html[data-theme="dark"] .qb-theme__ico--moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
 /* Burger */
 .qb-burger {
   display: none;
@@ -275,76 +339,65 @@
   border-top: 1px solid var(--qb-border);
 }
 
-/* ---------- Header themes ---------- */
-.qb-header--dark,
-.qb-header--navy {
+/* ---------- Header: dark theme (html[data-theme="dark"]) ---------- */
+html[data-theme="dark"] .qb-header {
+  background: rgba(11, 17, 32, 0.82);
   border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
-.qb-header--dark { background: rgba(11, 17, 32, 0.82); }
-.qb-header--dark.is-scrolled { background: rgba(11, 17, 32, 0.95); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); }
-.qb-header--navy { background: rgba(15, 42, 92, 0.9); }
-.qb-header--navy.is-scrolled { background: rgba(11, 32, 72, 0.96); box-shadow: 0 8px 28px rgba(8, 24, 54, 0.4); }
+html[data-theme="dark"] .qb-header.is-scrolled {
+  background: rgba(11, 17, 32, 0.95);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
 
-.qb-header--dark .qb-brand,
-.qb-header--navy .qb-brand { color: #fff; }
+html[data-theme="dark"] .qb-header .qb-brand { color: #fff; }
 
-.qb-header--dark .qb-nav,
-.qb-header--navy .qb-nav {
+html[data-theme="dark"] .qb-header .qb-nav {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(255, 255, 255, 0.1);
 }
 
-.qb-header--dark .qb-link,
-.qb-header--navy .qb-link { color: rgba(255, 255, 255, 0.72); }
+html[data-theme="dark"] .qb-header .qb-link { color: rgba(255, 255, 255, 0.72); }
 
-.qb-header--dark .qb-link:hover,
-.qb-header--navy .qb-link:hover {
+html[data-theme="dark"] .qb-header .qb-link:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.1);
 }
 
-.qb-header--dark .qb-link.is-active,
-.qb-header--navy .qb-link.is-active,
-.qb-header--dark .qb-mobile .qb-link.is-active:hover,
-.qb-header--navy .qb-mobile .qb-link.is-active:hover {
+html[data-theme="dark"] .qb-header .qb-link.is-active,
+html[data-theme="dark"] .qb-header .qb-mobile .qb-link.is-active:hover {
   color: var(--qb-navy);
   background: var(--qb-amber);
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
 }
 
-.qb-header--dark .qb-lang,
-.qb-header--navy .qb-lang {
+html[data-theme="dark"] .qb-header .qb-lang {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.16);
 }
 
-.qb-header--dark .qb-lang .lang-btn,
-.qb-header--navy .qb-lang .lang-btn { color: rgba(255, 255, 255, 0.75); }
+html[data-theme="dark"] .qb-header .qb-lang .lang-btn { color: rgba(255, 255, 255, 0.75); }
 
-.qb-header--dark .qb-lang .lang-btn.active,
-.qb-header--navy .qb-lang .lang-btn.active {
+html[data-theme="dark"] .qb-header .qb-lang .lang-btn.active {
   background: var(--qb-amber);
   color: var(--qb-navy);
 }
 
-.qb-header--dark .qb-burger,
-.qb-header--navy .qb-burger {
+html[data-theme="dark"] .qb-header .qb-burger {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.16);
 }
 
-.qb-header--dark .qb-burger span,
-.qb-header--navy .qb-burger span { background: #fff; }
+html[data-theme="dark"] .qb-header .qb-burger span { background: #fff; }
 
-.qb-header--dark .qb-mobile { background: rgba(11, 17, 32, 0.98); border-bottom-color: rgba(255, 255, 255, 0.1); }
-.qb-header--navy .qb-mobile { background: rgba(11, 32, 72, 0.98); border-bottom-color: rgba(255, 255, 255, 0.1); }
+html[data-theme="dark"] .qb-header .qb-mobile {
+  background: rgba(11, 17, 32, 0.98);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
 
-.qb-header--dark .qb-mobile .qb-link:hover,
-.qb-header--navy .qb-mobile .qb-link:hover { background: rgba(255, 255, 255, 0.1); }
+html[data-theme="dark"] .qb-header .qb-mobile .qb-link:hover { background: rgba(255, 255, 255, 0.1); }
 
-.qb-header--dark .qb-mobile__bottom,
-.qb-header--navy .qb-mobile__bottom { border-top-color: rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .qb-header .qb-mobile__bottom { border-top-color: rgba(255, 255, 255, 0.12); }
 
 /* ---------- Footer CTA band ---------- */
 .qb-cta-band {
@@ -380,9 +433,10 @@
 }
 
 /* ---------- Footer ---------- */
+.qb-bottom { margin-top: auto; }
+
 .qb-footer {
   position: relative;
-  margin-top: auto;
   overflow: hidden;
   background: linear-gradient(180deg, #0F2A5C 0%, #081836 100%);
   color: rgba(255, 255, 255, 0.78);

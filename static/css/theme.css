@@ -1,0 +1,289 @@
+/* ==========================================================================
+   Qabul.uz — Theme layer (light / dark)
+   Подключается ПОСЛЕ styles.css / page1.css / page3.css / base.css.
+   Меняются только цвета. Размеры, формы, сетки, шрифты и анимации не трогаем.
+   Тема хранится в <html data-theme="light|dark"> и в cookie qb_theme.
+   ========================================================================== */
+
+/* ---------- 0. Круговой reveal при смене темы (View Transitions API) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
+
+/* ==========================================================================
+   1. DARK — токены для страниц на styles.css
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #BCD0FF;
+  --primary-hover: #D3E0FF;
+  --primary-light: #16254A;
+  --primary-chip: #1A2B52;
+  --accent: #14B8A6;
+  --accent-hover: #2DD4BF;
+  --accent-light: #0F2D2B;
+  --cta-bg: #2A2110;
+  --danger-light: #3A1A1D;
+  --success-light: #0F2D22;
+  --bg: #0B1120;
+  --surface: #121B2E;
+  --border: #26334B;
+  --text: #E6EBF5;
+  --muted: #94A3B8;
+  --badge-bg: #1A2335;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-nav: 0 4px 20px rgba(0, 0, 0, 0.45);
+
+  /* дополнительные токены темы */
+  --fill: #2F5FC4;
+  --fill-hover: #3A6FE0;
+  --surface-2: #0F1729;
+  --surface-3: #18233B;
+  --text-2: #B4C0D4;
+}
+
+/* ==========================================================================
+   2. LIGHT — токены для тёмных UniPrep-страниц (page1.css / page3.css)
+   ========================================================================== */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* page1.css */
+  --bg-canvas: #F4F6FB;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-card-hover: #FFFFFF;
+  --border-subtle: rgba(15, 42, 92, 0.12);
+  --text-primary: #0B1220;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --indigo-light: #4F46E5;
+  --indigo-soft: rgba(99, 102, 241, 0.12);
+  --cyan-light: #0284C7;
+  --cyan-soft: rgba(14, 165, 233, 0.12);
+
+  /* page3.css */
+  --bg-inner: rgba(241, 245, 249, 0.95);
+  --border-color: rgba(15, 42, 92, 0.12);
+  --text-main: #0B1220;
+  --text-sub: #475569;
+  --text-dim: #64748B;
+  --purple-light: #7C3AED;
+  --emerald-light: #059669;
+  --amber-light: #B45309;
+}
+
+/* LIGHT — жёстко заданные цвета в page1.css / page3.css */
+html[data-theme="light"] .ambient-orb { opacity: 0.16; }
+html[data-theme="light"] .ambient-canvas { opacity: 0.3; }
+html[data-theme="light"] .ambient-glow { opacity: 0.12; }
+
+html[data-theme="light"] .hero-pill {
+  color: #4338CA;
+  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(99, 102, 241, 0.28);
+}
+
+html[data-theme="light"] .choice-card .card-spotlight {
+  background: radial-gradient(
+    380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(99, 102, 241, 0.09),
+    transparent 50%
+  );
+}
+
+html[data-theme="light"] .uni-bento-card .card-spotlight {
+  background: radial-gradient(
+    280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(99, 102, 241, 0.08),
+    transparent 55%
+  );
+}
+
+html[data-theme="light"] .top-navbar {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(15, 42, 92, 0.1);
+}
+
+html[data-theme="light"] .back-btn { background: #FFFFFF; }
+
+html[data-theme="light"] .entity-subtitle,
+html[data-theme="light"] .ach-bullet-item { color: #334155; }
+
+html[data-theme="light"] .filter-pill.active { color: #312E81; }
+
+html[data-theme="light"] .panel-card { box-shadow: 0 18px 40px -18px rgba(15, 42, 92, 0.22); }
+
+/* ==========================================================================
+   3. DARK — страницы на styles.css (классы)
+   ========================================================================== */
+
+/* 3.1 Поверхности (низкая специфичность, чтобы :hover / .active / .selected работали как раньше) */
+html[data-theme="dark"] :where(
+  .chip, .table-card, .horiz-card, .subject-row, .seg-tabs, .exam-sidebar,
+  .option-card, .why-card, .review-card, .pricing-card, .modal-box
+) { background: var(--surface); }
+
+html[data-theme="dark"] :where(.search-input, .form-input) { background: var(--surface-2); }
+html[data-theme="dark"] ::placeholder { color: #64748B; opacity: 1; }
+
+html[data-theme="dark"] :where(.review-card, .why-card) { border-color: var(--border); }
+html[data-theme="dark"] .review-avatar { border-color: var(--border); }
+html[data-theme="dark"] .tashkent-map-card { border-color: var(--border); }
+
+/* 3.2 Состояния с жёстко заданными цветами */
+html[data-theme="dark"] .why-card:hover { border-color: #6B5316; }
+html[data-theme="dark"] .horiz-card:hover,
+html[data-theme="dark"] .option-card:hover { border-color: #3A4A66; }
+html[data-theme="dark"] .subject-row:hover { background: var(--surface-3); }
+html[data-theme="dark"] .option-card:hover { background: var(--surface-3); }
+html[data-theme="dark"] .dir-row:hover td { background: var(--surface-3); }
+html[data-theme="dark"] .dir-table th { background: var(--surface-2); }
+html[data-theme="dark"] .chip.active { color: #9CC0FF; border-color: #2B4A8A; }
+
+/* 3.3 Кнопки и заливки (в тёмной теме --primary светлый, поэтому заливки на --fill) */
+html[data-theme="dark"] .btn-primary { background: var(--fill); color: #fff; }
+html[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  background: var(--fill-hover);
+  box-shadow: 0 8px 20px rgba(47, 95, 196, 0.35);
+}
+html[data-theme="dark"] .btn-secondary { background: transparent; }
+html[data-theme="dark"] .seg-tab.active { background: var(--fill); color: #fff; }
+html[data-theme="dark"] .option-card.selected .option-letter { background: var(--fill); color: #fff; }
+html[data-theme="dark"] .progress-fill.navy { background: #5B86E8; }
+html[data-theme="dark"] .timeline-step:hover .timeline-node { background: var(--fill); }
+
+/* Текст на жёлтых заливках остаётся тёмно-синим */
+html[data-theme="dark"] :where(.btn-cta, .popular-pill) { --primary: #0F2A5C; }
+html[data-theme="dark"] #uniHeroBadge { --primary: #0F2A5C; }
+
+/* 3.4 Бейджи и иконки */
+html[data-theme="dark"] .badge-teal { color: #5EEAD4; }
+html[data-theme="dark"] .badge-amber { background: #2B2210; color: #FCD34D; }
+html[data-theme="dark"] .why-icon-circle { background: #2B2210; color: #FBBF24; }
+
+/* 3.5 Тексты */
+html[data-theme="dark"] .why-card p,
+html[data-theme="dark"] .timeline-body p,
+html[data-theme="dark"] .timeline-icon,
+html[data-theme="dark"] .sec-overline,
+html[data-theme="dark"] .sec-sub { color: var(--text-2); }
+
+html[data-theme="dark"] .review-quote,
+html[data-theme="dark"] .price-checklist li { color: var(--text); }
+
+/* 3.6 Секции и фон */
+html[data-theme="dark"] .pricing-band { background: #15120C; }
+html[data-theme="dark"] .contact-band { background: #0E1527; }
+html[data-theme="dark"] .timeline-horizontal::before { background: #26334B; }
+html[data-theme="dark"] .timeline-node { box-shadow: 0 0 0 6px var(--bg), 0 4px 12px rgba(29, 99, 216, 0.25); }
+html[data-theme="dark"] .mobile-sticky-cta { background: rgba(11, 17, 32, 0.94); }
+
+/* 3.7 Степпер (subject-materials) */
+html[data-theme="dark"] .stepper-item:not(:last-child)::after { background: #134E4A; }
+html[data-theme="dark"] .step-check { border-color: #3A4A66; background: var(--surface-2); }
+
+/* 3.8 Мини-карта Ташкента чуть приглушается, чтобы не слепила */
+html[data-theme="dark"] .tashkent-map-card svg { filter: brightness(0.78) saturate(0.85) contrast(1.05); }
+
+/* ==========================================================================
+   4. DARK — inline-цвета в шаблонах и JS-разметке
+   ========================================================================== */
+
+/* 4.1 Жёлтые градиентные карточки остаются жёлтыми, текст внутри тёмно-синий */
+html[data-theme="dark"] [style*="linear-gradient("][style*="#FCD34D" i] {
+  --primary: #0F2A5C;
+  --primary-hover: #0B2048;
+  --fill: #0F2A5C;
+  --fill-hover: #0B2048;
+}
+
+html[data-theme="dark"] [style*="linear-gradient("][style*="#FCD34D" i] [style*="color:#1E293B" i] {
+  color: #1E293B !important;
+}
+
+/* 4.2 Фоны */
+html[data-theme="dark"] [style*="background:#fff;" i]:not(#uniHeroBadge),
+html[data-theme="dark"] [style*="background:#ffffff;" i] { background: var(--surface) !important; }
+
+html[data-theme="dark"] [style*="background:#FAFBFD" i],
+html[data-theme="dark"] [style*="background:#F8FAFC" i] { background: var(--surface-2) !important; }
+
+html[data-theme="dark"] [style*="background:#F1F5F9" i] { background: #1A2335 !important; }
+html[data-theme="dark"] [style*="background:#F1F5FD" i] { background: #12203F !important; }
+html[data-theme="dark"] [style*="background:#ECFDF5" i] { background: #0E2A22 !important; }
+html[data-theme="dark"] [style*="background:#FEF2F2" i] { background: #2E1518 !important; }
+html[data-theme="dark"] [style*="background:#FEE2E2" i] { background: #3A1A1D !important; }
+html[data-theme="dark"] [style*="background:#FFF8E1" i] { background: #2B2410 !important; }
+html[data-theme="dark"] [style*="background:#FEF3C7" i] { background: #2B2210 !important; }
+html[data-theme="dark"] [style*="background:#DBEAFE" i] { background: #14264A !important; }
+html[data-theme="dark"] [style*="background:#F3E8FF" i] { background: #251A40 !important; }
+html[data-theme="dark"] [style*="background:var(--primary);"] { background: var(--fill) !important; }
+
+/* 4.3 Рамки */
+html[data-theme="dark"] [style*="border:1px solid #DBEAFE" i] { border-color: #24407A !important; }
+html[data-theme="dark"] [style*="border-color:#A7F3D0" i] { border-color: #14532D !important; }
+html[data-theme="dark"] [style*="border-color:#FECACA" i] { border-color: #5B2226 !important; }
+html[data-theme="dark"] [style*="border-color:#E2E8F0" i],
+html[data-theme="dark"] [style*="border:3px solid #E2E8F0" i] { border-color: var(--border) !important; }
+html[data-theme="dark"] [style*="border-color:#FDE68A" i],
+html[data-theme="dark"] [style*="border:1px solid #FCD34D" i] { border-color: #5A4513 !important; }
+html[data-theme="dark"] [style*="border-color:#99F6E4" i] { border-color: #14504B !important; }
+
+/* 4.4 Цвет текста */
+html[data-theme="dark"] [style*="color:#065F46" i],
+html[data-theme="dark"] [style*="color:#047857" i],
+html[data-theme="dark"] [style*="color:#059669" i] { color: #4ADE9B !important; }
+
+html[data-theme="dark"] [style*="color:#991B1B" i],
+html[data-theme="dark"] [style*="color:#B91C1C" i],
+html[data-theme="dark"] [style*="color:#DC2626" i] { color: #FCA5A5 !important; }
+
+html[data-theme="dark"] [style*="color:#334155" i],
+html[data-theme="dark"] [style*="color:#475569" i],
+html[data-theme="dark"] [style*="color:#1E293B" i],
+html[data-theme="dark"] [style*="color:#57534E" i] { color: var(--text-2) !important; }
+
+html[data-theme="dark"] [style*="color:#1D4ED8" i] { color: #9CC0FF !important; }
+html[data-theme="dark"] [style*="color:#7E22CE" i] { color: #C4B5FD !important; }
+html[data-theme="dark"] [style*="color:#0F766E" i] { color: #5EEAD4 !important; }
+html[data-theme="dark"] [style*="color:#92400E" i] { color: #FCD34D !important; }
+
+/* Повторно: жёлтые карточки (должно идти ПОСЛЕ общих правил выше) */
+html[data-theme="dark"] [style*="linear-gradient("][style*="#FCD34D" i] [style*="color:#1E293B" i] {
+  color: #1E293B !important;
+}
+
+/* ==========================================================================
+   5. DARK — SVG (кольцо результата и диаграмма в тесте)
+   ========================================================================== */
+html[data-theme="dark"] circle[stroke="#E5E8EF"] { stroke: #26334B; }
+html[data-theme="dark"] stop[stop-color="#0F2A5C"] { stop-color: #6EA0FF; }
+
+html[data-theme="dark"] #questionContentArea svg line[stroke="#0F2A5C"] { stroke: #BCD0FF; }
+html[data-theme="dark"] #questionContentArea svg polygon[fill="#0F2A5C"],
+html[data-theme="dark"] #questionContentArea svg circle[fill="#0F2A5C"],
+html[data-theme="dark"] #questionContentArea svg text[fill="#0F2A5C"] { fill: #BCD0FF; }
+
+/* ==========================================================================
+   6. DARK — общий футер (CTA-полоса и сам футер)
+   ========================================================================== */
+html[data-theme="dark"] .qb-cta-band {
+  background: linear-gradient(135deg, #1B1710 0%, #261E0D 100%);
+  border-top-color: #4A3A12;
+}
+
+html[data-theme="dark"] .qb-cta-band__title { color: #F8FAFC; }
+html[data-theme="dark"] .qb-cta-band__text { color: #B4C0D4; }
+
+html[data-theme="dark"] .qb-footer {
+  background: linear-gradient(180deg, #0C1A38 0%, #050B1A 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}

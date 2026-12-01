@@ -184,8 +184,8 @@ const I18N = {
     p8_cont_title: "Savollaringiz bormi? Biz bilan bog'laning!",
     p8_hours: "Har kuni 09:00 – 21:00",
     p8_tg_sub: "Telegram'da yozing",
-    p8_addr1: "Toshkent, Yunusobod tumani",
-    p8_addr2: "Amir Temur ko'chasi, 100",
+    p8_addr1: "Toshkent, Uzbekiston",
+    p8_addr2: "Kichik Xalqa Yoli, 17",
     p8_footer_tag: "Ta'lim orqali katta imkoniyatlar.",
     p8_rights: "Barcha huquqlar himoyalangan.",
     modal_title: "Tayyorlov kursiga yozilish",
@@ -351,8 +351,8 @@ const I18N = {
     p8_cont_title: "Есть вопросы? Свяжитесь с нами!",
     p8_hours: "Ежедневно 09:00 – 21:00",
     p8_tg_sub: "Напишите в Telegram",
-    p8_addr1: "Ташкент, Юнусабадский район",
-    p8_addr2: "улица Амира Темура, 100",
+    p8_addr1: "Ташкент, Узбекистан",
+    p8_addr2: "Малая Кольцевая Дорога, 17",
     p8_footer_tag: "Большие возможности через образование.",
     p8_rights: "Все права защищены.",
     modal_title: "Запись на подготовительный курс",
@@ -518,8 +518,8 @@ const I18N = {
     p8_cont_title: "Have questions? Get in touch with us!",
     p8_hours: "Daily 09:00 – 21:00",
     p8_tg_sub: "Message on Telegram",
-    p8_addr1: "Tashkent, Yunusabad district",
-    p8_addr2: "100 Amir Temur Avenue",
+    p8_addr1: "Tashkent, Uzbekistan",
+    p8_addr2: "Little Ring Road 17",
     p8_footer_tag: "Bigger opportunities through education.",
     p8_rights: "All rights reserved.",
     modal_title: "Enroll in the Prep Course",
@@ -993,14 +993,15 @@ const STORAGE_KEYS = {
 };
 
 function getLang() {
-  const saved = localStorage.getItem(STORAGE_KEYS.LANG);
+  const saved = (window.QB && QB.getCookie('qb_lang')) || '';
   return (saved && I18N[saved]) ? saved : 'uz';
 }
 
 function setLang(lang) {
   if (!I18N[lang]) return;
-  localStorage.setItem(STORAGE_KEYS.LANG, lang);
+  if (window.QB) QB.setCookie('qb_lang', lang);
   applyTranslations();
+  
   if (typeof window.onLanguageChanged === 'function') {
     window.onLanguageChanged(lang);
   }

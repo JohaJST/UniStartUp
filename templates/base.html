@@ -1,32 +1,78 @@
 {% load static %}<!DOCTYPE html>
-<html lang="uz">
+<html lang="{% if request.COOKIES.qb_lang == 'ru' or request.COOKIES.qb_lang == 'en' %}{{ request.COOKIES.qb_lang }}{% else %}uz{% endif %}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0F2A5C">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF">
   <title>{% block title %}Brand Name{% endblock %}</title>
+
+  {# Cookies + тема ДО отрисовки (без мигания). window.QB используют app.js, page1.js и base.js #}
+  <script>
+    window.QB = (function () {
+      var LANGS = ['uz', 'ru', 'en'];
+
+      function getCookie(name) {
+        var parts = document.cookie ? document.cookie.split('; ') : [];
+        for (var i = 0; i < parts.length; i++) {
+          var idx = parts[i].indexOf('=');
+          if (idx > -1 && parts[i].slice(0, idx) === name) {
+            try { return decodeURIComponent(parts[i].slice(idx + 1)); }
+            catch (err) { return parts[i].slice(idx + 1); }
+          }
+        }
+        return '';
+      }
+
+      function setCookie(name, value) {
+        var secure = location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = name + '=' + encodeURIComponent(value) +
+          '; path=/; max-age=' + (365 * 24 * 60 * 60) + '; SameSite=Lax' + secure;
+      }
+
+      function getLang(fallback) {
+        var value = getCookie('qb_lang');
+        return LANGS.indexOf(value) > -1 ? value : (fallback || 'uz');
+      }
+
+      function setLang(lang) {
+        if (LANGS.indexOf(lang) > -1) setCookie('qb_lang', lang);
+      }
+
+      var theme = getCookie('qb_theme');
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+
+      return { getCookie: getCookie, setCookie: setCookie, getLang: getLang, setLang: setLang };
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap">
 
-  {% block page_css %}<link rel="stylesheet" href="{% static 'css/styles.css' %}">{% endblock %}
-  <link rel="stylesheet" href="{% static 'css/base.css' %}">
-  {% block extra_head %}{% endblock %}
+      {% block page_css %}<link rel="stylesheet" href="{% static 'css/styles.css' %}">{% endblock %}
+      <link rel="stylesheet" href="{% static 'css/base.css' %}">
+      <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+      {% block extra_head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
 
 {# ===================== NAVBAR ===================== #}
 {% with page=request.resolver_match.url_name %}
-<header class="qb-header {% block header_theme %}{% endblock %}" id="qbHeader">
+<header class="qb-header" id="qbHeader">
   <div class="qb-progress" id="qbProgress" aria-hidden="true"></div>
 
   <div class="qb-header__inner">
-    <a href="{% url 'home' %}" class="qb-brand" aria-label="Qabul.uz">
+    <a href="{% url 'home' %}" class="qb-brand" aria-label="{{ APP_NAME }}">
       <span class="qb-brand__icon">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
       </span>
-      <span class="qb-brand__text">Qabul<span>.uz</span></span>
+      <!--<span class="qb-brand__text">Qabul<span>.uz</span></span>-->
+      
+      <span class="qb-brand__text">{{ APP_NAME }}</span>
     </a>
 
     <nav class="qb-nav" aria-label="Main navigation">
@@ -37,6 +83,12 @@
     </nav>
 
     <div class="qb-actions">
+      <button type="button" class="qb-theme" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark / Light" title="Dark / Light">
+        <span class="qb-theme__thumb" aria-hidden="true">
+          <svg class="qb-theme__ico qb-theme__ico--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="qb-theme__ico qb-theme__ico--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+      </button>
       <div class="qb-lang" role="group" aria-label="Language switcher">
         <button type="button" class="lang-btn" data-lang="uz">UZ</button>
         <button type="button" class="lang-btn" data-lang="ru">RU</button>
@@ -80,7 +132,9 @@
 {% block content %}{% endblock %}
 
 {# ===================== FOOTER ===================== #}
+
 {% block footer %}
+<div class="qb-bottom">
 
   {% block footer_cta %}
   <section class="qb-cta-band">
@@ -101,16 +155,18 @@
     <div class="qb-footer__inner">
 
       <div class="qb-footer__about">
-        <a href="{% url 'home' %}" class="qb-brand qb-brand--light" aria-label="Qabul.uz">
+        <a href="{% url 'home' %}" class="qb-brand qb-brand--light" aria-label="{{ APP_NAME }}">
           <span class="qb-brand__icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           </span>
-          <span class="qb-brand__text">Qabul<span>.uz</span></span>
+          <!--<span class="qb-brand__text">Qabul<span>.uz</span></span>-->
+          
+          <span class="qb-brand__text">{{ APP_NAME }}</span>
         </a>
         <p class="qb-footer__tag" data-i18n="p8_footer_tag">Ta'lim orqali katta imkoniyatlar.</p>
 
         <div class="qb-socials">
-          <a href="https://t.me/qabul_uz" target="_blank" rel="noopener noreferrer" class="qb-social" aria-label="Telegram">
+          <a href="https://t.me/Joha_JST" target="_blank" rel="noopener noreferrer" class="qb-social" aria-label="Telegram">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </a>
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="qb-social" aria-label="Instagram">
@@ -150,7 +206,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
             </span>
             <div>
-              <a href="tel:+998901234567">+998 90 123 45 67</a>
+              <a href="tel:+998901234567">+998 50 886 46 68</a>
               <small data-i18n="p8_hours">Har kuni 09:00 – 21:00</small>
             </div>
           </li>
@@ -159,7 +215,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </span>
             <div>
-              <a href="https://t.me/qabul_uz" target="_blank" rel="noopener noreferrer">@qabul_uz</a>
+              <a href="https://t.me/joha_jst" target="_blank" rel="noopener noreferrer">@Joha_JST</a>
               <small data-i18n="p8_tg_sub">Telegram'da yozing</small>
             </div>
           </li>
@@ -168,8 +224,8 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
             </span>
             <div>
-              <a href="https://maps.google.com/?q=Amir+Temur+100,+Tashkent,+Uzbekistan" target="_blank" rel="noopener noreferrer" data-i18n="p8_addr1">Toshkent, Yunusobod tumani</a>
-              <small data-i18n="p8_addr2">Amir Temur ko'chasi, 100</small>
+              <a href="https://maps.app.goo.gl/foPUHHtcCd3k9PfR7" target="_blank" rel="noopener noreferrer" data-i18n="p8_addr1">Toshkent, Olmazor tumani</a>
+              <small data-i18n="p8_addr2">Kichik Xalqa Yoli, 17</small>
             </div>
           </li>
         </ul>
@@ -178,7 +234,7 @@
 
     <div class="qb-footer__bottom">
       <div class="qb-footer__bottom-inner">
-        <span>© {% now "Y" %} Qabul.uz · <span data-i18n="p8_rights">Barcha huquqlar himoyalangan.</span></span>
+        <span>© {% now "Y" %} {{ APP_NAME }} · <span data-i18n="p8_rights">Barcha huquqlar himoyalangan.</span></span>
         <button type="button" class="qb-totop" id="qbToTop">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
           <span>Top</span>
@@ -186,6 +242,7 @@
       </div>
     </div>
   </footer>
+</div>
 {% endblock %}
 
 {% block page_js %}<script src="{% static 'js/app.js' %}"></script>{% endblock %}
