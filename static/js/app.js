@@ -33,6 +33,9 @@ const I18N = {
     nav_contact: "Aloqa",
     nav_login: "Kirish",
     nav_register: "Ro'yxatdan o'tish",
+    footer_pages: "Sahifalar",
+    footer_study: "O'qish",
+    footer_results: "Natijalar",
 
     // Page 1: Start Choice
     p1_title: "Sizga qaysi biri kerak?",
@@ -206,6 +209,9 @@ const I18N = {
     nav_contact: "Контакты",
     nav_login: "Войти",
     nav_register: "Регистрация",
+    footer_pages: "Страницы",
+    footer_study: "Обучение",
+    footer_results: "Результаты",
 
     p1_title: "Что вам нужно для старта?",
     p1_sub: "Первый шаг к высшему образованию начинается с правильного выбора.",
@@ -370,6 +376,9 @@ const I18N = {
     nav_contact: "Contact",
     nav_login: "Sign In",
     nav_register: "Get Started",
+    footer_pages: "Pages",
+    footer_study: "Study",
+    footer_results: "Results",
 
     p1_title: "Which path do you need?",
     p1_sub: "The first step toward higher education starts with the right choice.",

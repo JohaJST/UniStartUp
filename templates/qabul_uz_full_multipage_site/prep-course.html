@@ -1,38 +1,12 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:;">
-  <title>Qabul.uz — Turin'ga 3 oyda tayyorlaning (Tayyorlov kursi)</title>
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body class="has-mobile-cta">
+{% extends "base.html" %}
+{% load static %}
 
-  <!-- Integrated Dark Navy Navbar (Exact match to 08_prep_course.jpg) -->
-  <header class="navbar-dark">
-    <div class="container navbar-inner">
-      <a href="index.html" class="brand-dark">Qabul<span class="brand-amber">.uz</span></a>
+{% block title %}Qabul.uz — Turin'ga 3 oyda tayyorlaning (Tayyorlov kursi){% endblock %}
+{% block body_class %}has-mobile-cta{% endblock %}
+{% block header_theme %}qb-header--navy{% endblock %}
+{% block footer_cta %}{% endblock %}
 
-      <nav class="nav-menu" aria-label="Main navigation">
-        <a href="#dastur" class="nav-link active" data-i18n="nav_courses_short">Kurslar</a>
-        <a href="#nega-biz" class="nav-link" data-i18n="nav_about">Biz haqimizda</a>
-        <a href="#bitiruvchilar" class="nav-link" data-i18n="nav_alumni">Bitiruvchilar</a>
-        <a href="directions.html" class="nav-link" data-i18n="nav_blog">Blog</a>
-        <a href="#boglanish" class="nav-link" data-i18n="nav_contact">Aloqa</a>
-      </nav>
-
-      <div class="nav-actions">
-        <div class="lang-switch-dark" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
-          <button type="button" class="lang-btn" data-lang="ru">RU</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-        </div>
-        <!--<button type="button" class="btn-nav-outline-dark" onclick="openEnrollModal()" data-i18n="nav_login">Kirish</button>
-        <button type="button" class="btn-nav-amber-pill" onclick="openEnrollModal()" data-i18n="nav_register">Ro'yxatdan o'tish</button>-->
-      </div>
-    </div>
-  </header>
+{% block content %}
 
   <!-- HERO SECTION (Deep Navy #0F2A5C + Turin Skyline + Real IMG Student Photo + Stats) -->
   <section class="prep-hero">
@@ -106,7 +80,7 @@
         <!-- Student Photo as <img> (Replace images/hero-student.png with your photo) -->
         <div class="prep-student-photo-wrap">
           <img
-            src="images/smiling-male-student-with-books-and-backpack-isolated-on-a-transparent-background-symbolizing-education-and-learning-free-png.webp"
+                          src="{% static 'images/smiling-male-student-with-books-and-backpack-isolated-on-a-transparent-background-symbolizing-education-and-learning-free-png.webp' %}"
             alt="Politecnico di Torino talabasi — Qabul.uz tayyorlov kursi"
             class="prep-student-img"
             width="400"
@@ -242,7 +216,7 @@
         <article class="review-card">
           <div class="review-header">
             <div class="review-avatar">
-              <img src="images/avatar-sevinch.jpg" alt="Sevinch Abduqodirova" width="56" height="56" loading="lazy">
+                <img src="{% static 'images/avatar-sevinch.jpg' %}" alt="Sevinch Abduqodirova" width="56" height="56" loading="lazy">
             </div>
             <div>
               <div class="review-name">Sevinch Abduqodirova</div>
@@ -259,7 +233,7 @@
         <article class="review-card">
           <div class="review-header">
             <div class="review-avatar">
-              <img src="images/avatar-behzod.jpg" alt="Behzod Karimov" width="56" height="56" loading="lazy">
+                <img src="{% static 'images/avatar-behzod.jpg' %}" alt="Behzod Karimov" width="56" height="56" loading="lazy">
             </div>
             <div>
               <div class="review-name">Behzod Karimov</div>
@@ -276,7 +250,7 @@
         <article class="review-card">
           <div class="review-header">
             <div class="review-avatar">
-              <img src="images/avatar-mohira.jpg" alt="Mohira Tursunova" width="56" height="56" loading="lazy">
+                <img src="{% static 'images/avatar-mohira.jpg' %}" alt="Mohira Tursunova" width="56" height="56" loading="lazy">
             </div>
             <div>
               <div class="review-name">Mohira Tursunova</div>
@@ -484,6 +458,4 @@
   <!-- Toast Confirmation -->
   <div id="toastBox" class="toast-msg" role="status" aria-live="polite"></div>
 
-  <script src="js/app.js"></script>
-</body>
-</html>
+  {% endblock %}

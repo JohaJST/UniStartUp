@@ -1,18 +1,19 @@
-<!DOCTYPE html>
-<html lang="ru" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self';" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>UniPrep — Muhandislik & Qaysi univerlarda bor (Page 3)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}UniPrep — Muhandislik & Qaysi univerlarda bor (Page 3){% endblock %}
+{% block header_theme %}qb-header--dark{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/page3.css' %}" />{% endblock %}
+{% block extra_head %}
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/page3.css" />
-</head>
-<body>
+  <style>
+    /* общая шапка уже sticky, поэтому полоса с крошками едет со страницей */
+    .top-navbar { position: static; }
+    .left-info-panel { top: 96px; }
+  </style>
+{% endblock %}
+
+{% block content %}
   <!-- Subtle Ambient Glows -->
   <div class="ambient-glow glow-left" aria-hidden="true"></div>
   <div class="ambient-glow glow-right" aria-hidden="true"></div>
@@ -130,8 +131,6 @@
   </main>
 
   <span hidden="True" aria-hidden="true" id="TrackUrlId">track-detail.html</span>
+{% endblock %}
 
-  <script src="js/page3.js" defer></script>
-  <!--<script>let TrackUrl="track-detail.html"</script>-->
-</body>
-</html>
+{% block page_js %}<script src="{% static 'js/page3.js' %}" defer></script>{% endblock %}

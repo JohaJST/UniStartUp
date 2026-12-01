@@ -1,59 +1,8 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Qabul.uz — Matematika (Materiallar)</title>
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-  <!-- Top Prototype Quick Bar -->
-<!--<div class="proto-bar">
-  <div class="proto-bar-inner">
-    <span style="font-weight:700; color:#14B8A6;">Qabul.uz • 10 Pages UI/UX Prototype:</span>
-    <div class="proto-links">
-      <a href="index.html" class="">1. Tanlov</a>
-<a href="directions.html" class="">2a. Yo'nalishlar</a>
-<a href="universities.html" class="">2b. Universitetlar</a>
-<a href="direction-detail.html" class="">3a. Yo'nalish</a>
-<a href="university-detail.html" class="">3b. Universitet</a>
-<a href="track-detail.html" class="">4. Dastur (Track)</a>
-<a href="subject-materials.html" class="active">5. Materiallar</a>
-<a href="exam-format.html" class="">6. Imtihon + Test</a>
-<a href="result.html" class="">7. Natija</a>
-<a href="prep-course.html" class="">8. Tayyorlov kursi</a>
-    </div>
-  </div>
-</div>-->
+{% extends "base.html" %}
 
-<!-- Sticky Navbar (h 72px) -->
-<header class="navbar">
-  <div class="container navbar-inner">
-    <a href="index.html" class="brand">
-      <span class="brand-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-      </span>
-      <span>Qabul<span class="dot">.uz</span></span>
-    </a>
+{% block title %}Qabul.uz — Matematika (Materiallar){% endblock %}
 
-    <nav class="nav-menu">
-      <a href="index.html" class="nav-link " data-i18n="nav_home">Bosh sahifa</a>
-      <a href="directions.html" class="nav-link " data-i18n="nav_dirs">Yo'nalishlar</a>
-      <a href="universities.html" class="nav-link active" data-i18n="nav_unis">Universitetlar</a>
-      <a href="exam-format.html" class="nav-link " data-i18n="nav_exams">Imtihonlar</a>
-      <a href="prep-course.html" class="nav-link " data-i18n="nav_course">Tayyorlov kursi</a>
-    </nav>
-
-    <div class="nav-actions">
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
-        <button type="button" class="lang-btn" data-lang="ru">RU</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-      </div>
-      <!--<a href="prep-course.html" class="btn btn-sm btn-primary" data-i18n="nav_login">Kirish</a>-->
-    </div>
-  </div>
-</header>
+{% block content %}
 
   <main class="section">
     <div class="container animate-fade-up">
@@ -149,34 +98,12 @@
     </div>
   </main>
 
-  <!--<footer class="footer">
-  <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
-    <div style="display:flex; align-items:center; gap:10px; font-weight:800; color:var(--primary);">
-      <span>Qabul.uz</span>
-      <span style="font-weight:400; color:var(--muted);">— <span data-i18n="p1_footer">Qabul.uz — sizning imkoniyatlaringiz sari.</span></span>
-    </div>
-    <div style="display:flex; gap:20px;">
-      <a href="directions.html" data-i18n="nav_dirs">Yo'nalishlar</a>
-      <a href="universities.html" data-i18n="nav_unis">Universitetlar</a>
-      <a href="exam-format.html" data-i18n="nav_exams">Imtihonlar</a>
-      <a href="prep-course.html" data-i18n="nav_course">Tayyorlov kursi</a>
-    </div>
-  </div>
-</footer>-->
-  <script src="js/app.js"></script>
-  <script>
+  {% endblock %}
+  
+  {% block extra_js %}
+    <script>
     let matLang = localStorage.getItem(STORAGE_KEYS.MAT_LANG) || 'uz';
     let completedSteps = JSON.parse(localStorage.getItem(STORAGE_KEYS.STEPS) || '[0,1,2,3,4]');
-
-    function toggleStep(idx) {
-      if (completedSteps.includes(idx)) {
-        completedSteps = completedSteps.filter(i => i !== idx);
-      } else {
-        completedSteps.push(idx);
-      }
-      localStorage.setItem(STORAGE_KEYS.STEPS, JSON.stringify(completedSteps));
-      renderMaterialsPage();
-    }
 
     function renderMaterialsPage() {
       const params = new URLSearchParams(window.location.search);
@@ -207,7 +134,7 @@
       document.getElementById('stepperContainer').innerHTML = matData.instructions.map((step, idx) => {
         const isDone = completedSteps.includes(idx);
         return `
-          <div class="stepper-item ${isDone ? 'done' : ''}" onclick="toggleStep(${idx})" style="cursor:pointer;">
+          <div class="stepper-item ${isDone ? 'done' : ''}" style="cursor:pointer;">
             <div class="step-circle">${idx + 1}</div>
             <div style="padding-right:12px;">
               <div class="step-title" style="font-size:17px; font-weight:700; color:var(--primary); margin-bottom:2px;">${escapeHTML(step.title)}</div>
@@ -231,6 +158,5 @@
 
     window.onLanguageChanged = renderMaterialsPage;
     document.addEventListener('DOMContentLoaded', renderMaterialsPage);
-  </script>
-</body>
-</html>
+    </script>
+  {% endblock %}
