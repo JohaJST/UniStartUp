@@ -818,38 +818,33 @@ button { cursor: pointer; }
 }
 
 /* ==========================================================================
-   PAGE 6: EXAM FORMAT & SAMPLE TEST
+   PAGE 6: EXAM FORMAT & SAMPLE TEST (Single-Column Centered Layout)
    ========================================================================== */
 .exam-layout {
-  display: grid;
-  grid-template-columns: 230px 1fr;
-  gap: 32px;
-  align-items: start;
+  max-width: 960px;
+  margin: 0 auto;
 }
-.exam-sidebar {
-  background: #fff;
-  border: 1px solid var(--border);
+
+.exam-cta-banner {
+  background: linear-gradient(135deg, #0F2A5C 0%, #163B80 100%);
   border-radius: var(--radius-md);
-  padding: 20px 14px;
-  position: sticky;
-  top: 96px;
-}
-.side-nav-link {
+  padding: 22px 28px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: 4px;
-  transition: all 150ms ease;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow-card);
 }
-.side-nav-link:hover, .side-nav-link.active {
-  background: var(--primary-chip);
-  color: var(--primary);
+
+.sample-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 }
+
 .option-card {
   width: 100%;
   min-height: 58px;
@@ -1654,6 +1649,15 @@ button { cursor: pointer; }
     padding: 6px 0;
     border: none;
   }
+  .exam-cta-banner,
+    .sample-actions-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .sample-actions-bar > div {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
 
   /* Page 8 Mobile Adjustments */
   .pricing-card { grid-template-columns: 1fr; padding: 26px 22px; }
@@ -1697,3 +1701,12 @@ button { cursor: pointer; }
     transition-duration: 0.01ms !important;
   }
 }
+.exam-cta-banner,
+  .sample-actions-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sample-actions-bar > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
