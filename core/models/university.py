@@ -1,0 +1,72 @@
+from django.db import models
+
+from .base import TimeStampedModel
+
+
+class Direction(TimeStampedModel):
+    name = models.CharField(max_length=255)
+    employment_rate = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
+    general_achievements = models.TextField(null=True, blank=True)
+    logo = models.ImageField(upload_to="directions/logos/", max_length=255)
+
+    class Meta:
+        db_table = "direction"
+        verbose_name = "Направление"
+        verbose_name_plural = "Направления"
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class University(TimeStampedModel):
+    name = models.CharField(max_length=255)
+    description = models.TextField(null=True, blank=True)
+    website_url = models.URLField(max_length=500, null=True, blank=True)
+    logo = models.ImageField(upload_to="universities/logos/", max_length=255)
+
+    class Meta:
+        db_table = "university"
+        verbose_name = "Университет"
+        verbose_name_plural = "Университеты"
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class UniversityTrack(TimeStampedModel):
+    university = models.ForeignKey(
+        University,
+        on_delete=models.CASCADE,
+        related_name="tracks",
+    )
+    direction = models.ForeignKey(
+        Direction,
+        on_delete=models.PROTECT,
+        related_name="tracks",
+    )
+    track_name = models.CharField(max_length=255)
+    description = models.TextField(null=True, blank=True)
+    foundation_years = models.PositiveSmallIntegerField(null=True, blank=True)
+    bachelor_years = models.PositiveSmallIntegerField()
+    statistics = models.TextField(null=True, blank=True)
+    achievements = models.TextField(null=True, blank=True)
+    bg_img = models.ImageField(upload_to="tracks/backgrounds/", max_length=255)
+
+    subjects = models.ManyToManyField(
+        "core.Subject",
+        through="core.TrackSubject",
+        related_name="university_tracks",
+    )
+
+    class Meta:
+        db_table = "university_track"
+        verbose_name = "Программа обучения"
+        verbose_name_plural = "Программы обучения"
+
+    def __str__(self) -> str:
+        return f"{self.university.name} — {self.track_name}"

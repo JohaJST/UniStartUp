@@ -1,0 +1,30 @@
+from django.contrib import admin
+
+from .subjectMaterial import (
+    InstructionAdmin,
+    SubjectAdmin,
+    TopicMaterialAdmin,
+    TrackSubjectAdmin,
+)
+from .exam import EntranceExamAdmin, ExamSubjectRuleAdmin
+from .testing import SampleAnswerAdmin, SampleQuestionAdmin, SampleTestAdmin
+from .university import DirectionAdmin, UniversityAdmin, UniversityTrackAdmin
+
+admin.site.site_header = "Uni StartUp — Панель управления"
+admin.site.site_title = "Uni StartUp Admin"
+admin.site.index_title = "Управление контентом и экзаменами"
+
+__all__ = [
+    "DirectionAdmin",
+    "UniversityAdmin",
+    "UniversityTrackAdmin",
+    "SubjectAdmin",
+    "TrackSubjectAdmin",
+    "TopicMaterialAdmin",
+    "InstructionAdmin",
+    "EntranceExamAdmin",
+    "ExamSubjectRuleAdmin",
+    "SampleTestAdmin",
+    "SampleQuestionAdmin",
+    "SampleAnswerAdmin",
+]

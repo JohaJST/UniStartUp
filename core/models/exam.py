@@ -1,4 +1,58 @@
+from decimal import Decimal
+
 from django.db import models
 
-class University(models.Model):
-    name = models.CharField(255)
+from .base import TimeStampedModel
+
+
+class EntranceExam(TimeStampedModel):
+    university_track = models.ForeignKey(
+        "core.UniversityTrack",
+        on_delete=models.CASCADE,
+        related_name="entrance_exams",
+    )
+    name = models.CharField(max_length=255)
+    desc = models.TextField(null=True, blank=True)
+    correct_points = models.DecimalField(max_digits=5, decimal_places=2)
+    penalty_points = models.DecimalField(max_digits=5, decimal_places=2)
+    skip_points = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        default=Decimal("0.00"),
+    )
+
+    subjects = models.ManyToManyField(
+        "core.Subject",
+        through="core.ExamSubjectRule",
+        related_name="entrance_exams",
+    )
+
+    class Meta:
+        db_table = "entrance_exam"
+        verbose_name = "Вступительный экзамен"
+        verbose_name_plural = "Вступительные экзамены"
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.university_track})"
+
+
+class ExamSubjectRule(TimeStampedModel):
+    entrance_exam = models.ForeignKey(
+        EntranceExam,
+        on_delete=models.CASCADE,
+        related_name="subject_rules",
+    )
+    subject = models.ForeignKey(
+        "core.Subject",
+        on_delete=models.PROTECT,
+        related_name="exam_rules",
+    )
+    questions_count = models.PositiveIntegerField()
+
+    class Meta:
+        db_table = "exam_subject_rule"
+        verbose_name = "Правило предмета на экзамене"
+        verbose_name_plural = "Правила предметов на экзамене"
+
+    def __str__(self) -> str:
+        return f"{self.entrance_exam.name}: {self.subject.name} ({self.questions_count})"

@@ -1,0 +1,175 @@
+from django.contrib import admin
+from django.db.models import Count
+
+from core.models import Direction, EntranceExam, TrackSubject, University, UniversityTrack
+
+from .base import BaseModelAdmin
+
+
+class TrackSubjectInline(admin.TabularInline):
+    model = TrackSubject
+    extra = 1
+    autocomplete_fields = ("subject",)
+    fields = ("subject", "target_level", "avg_completion_time")
+
+
+class EntranceExamInline(admin.TabularInline):
+    model = EntranceExam
+    extra = 0
+    fields = ("name", "correct_points", "penalty_points", "skip_points")
+    show_change_link = True
+
+
+@admin.register(Direction)
+class DirectionAdmin(BaseModelAdmin):
+    list_display = ("logo_thumb", "name", "employment_rate", "tracks_count", "updated_at")
+    list_display_links = ("logo_thumb", "name")
+    search_fields = ("name",)
+    readonly_fields = ("logo_preview", "created_at", "updated_at")
+
+    fieldsets = (
+        (
+            "Основная информация",
+            {
+                "fields": ("name", "employment_rate", "general_achievements"),
+            },
+        ),
+        (
+            "Логотип",
+            {
+                "fields": ("logo", "logo_preview"),
+            },
+        ),
+        (
+            "Служебная информация",
+            {
+                "classes": ("collapse",),
+                "fields": ("created_at", "updated_at"),
+            },
+        ),
+    )
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(_tracks_count=Count("tracks"))
+
+    @admin.display(description="Лого")
+    def logo_thumb(self, obj: Direction) -> str:
+        return self.render_image(obj.logo, height=36)
+
+    @admin.display(description="Текущий логотип")
+    def logo_preview(self, obj: Direction) -> str:
+        return self.render_image(obj.logo, height=110)
+
+    @admin.display(description="Программ", ordering="_tracks_count")
+    def tracks_count(self, obj: Direction) -> int:
+        return obj._tracks_count
+
+
+@admin.register(University)
+class UniversityAdmin(BaseModelAdmin):
+    list_display = ("logo_thumb", "name", "website_link", "tracks_count", "updated_at")
+    list_display_links = ("logo_thumb", "name")
+    search_fields = ("name",)
+    readonly_fields = ("logo_preview", "created_at", "updated_at")
+
+    fieldsets = (
+        (
+            "Основная информация",
+            {
+                "fields": ("name", "website_url", "description"),
+            },
+        ),
+        (
+            "Логотип",
+            {
+                "fields": ("logo", "logo_preview"),
+            },
+        ),
+        (
+            "Служебная информация",
+            {
+                "classes": ("collapse",),
+                "fields": ("created_at", "updated_at"),
+            },
+        ),
+    )
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(_tracks_count=Count("tracks"))
+
+    @admin.display(description="Лого")
+    def logo_thumb(self, obj: University) -> str:
+        return self.render_image(obj.logo, height=36)
+
+    @admin.display(description="Текущий логотип")
+    def logo_preview(self, obj: University) -> str:
+        return self.render_image(obj.logo, height=110)
+
+    @admin.display(description="Сайт")
+    def website_link(self, obj: University) -> str:
+        return self.render_link(obj.website_url, "Сайт")
+
+    @admin.display(description="Программ", ordering="_tracks_count")
+    def tracks_count(self, obj: University) -> int:
+        return obj._tracks_count
+
+
+@admin.register(UniversityTrack)
+class UniversityTrackAdmin(BaseModelAdmin):
+    list_display = (
+        "bg_thumb",
+        "track_name",
+        "university",
+        "direction",
+        "foundation_years",
+        "bachelor_years",
+    )
+    list_display_links = ("bg_thumb", "track_name")
+    list_filter = ("university", "direction", "bachelor_years", "foundation_years")
+    list_select_related = ("university", "direction")
+    search_fields = ("track_name", "university__name", "direction__name")
+    autocomplete_fields = ("university", "direction")
+    readonly_fields = ("bg_preview", "created_at", "updated_at")
+    inlines = (TrackSubjectInline, EntranceExamInline)
+
+    fieldsets = (
+        (
+            "Привязка и название",
+            {
+                "fields": ("university", "direction", "track_name"),
+            },
+        ),
+        (
+            "Длительность обучения",
+            {
+                "fields": ("foundation_years", "bachelor_years"),
+            },
+        ),
+        (
+            "Описание и показатели",
+            {
+                "fields": ("description", "statistics", "achievements"),
+            },
+        ),
+        (
+            "Обложка",
+            {
+                "fields": ("bg_img", "bg_preview"),
+            },
+        ),
+        (
+            "Служебная информация",
+            {
+                "classes": ("collapse",),
+                "fields": ("created_at", "updated_at"),
+            },
+        ),
+    )
+
+    @admin.display(description="Фон")
+    def bg_thumb(self, obj: UniversityTrack) -> str:
+        return self.render_image(obj.bg_img, height=36)
+
+    @admin.display(description="Текущая обложка")
+    def bg_preview(self, obj: UniversityTrack) -> str:
+        return self.render_image(obj.bg_img, height=140)
