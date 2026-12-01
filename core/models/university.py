@@ -1,5 +1,4 @@
 from django.db import models
-
 from .base import TimeStampedModel
 
 
@@ -25,10 +24,14 @@ class Direction(TimeStampedModel):
 
 class University(TimeStampedModel):
     name = models.CharField(max_length=255)
-    description = models.TextField(null=True, blank=True)
+    desc = models.TextField(null=True, blank=True)
     website_url = models.URLField(max_length=500, null=True, blank=True)
     logo = models.ImageField(upload_to="universities/logos/", max_length=255)
-
+    bg = models.ImageField(upload_to="universities/bg/", max_length=255)
+    location = models.CharField(max_length=255)
+    kvota = models.IntegerField(default=0)
+    applications = models.IntegerField(default=0)
+        
     class Meta:
         db_table = "university"
         verbose_name = "Университет"
@@ -50,7 +53,7 @@ class UniversityTrack(TimeStampedModel):
         related_name="tracks",
     )
     track_name = models.CharField(max_length=255)
-    description = models.TextField(null=True, blank=True)
+    desc = models.TextField(null=True, blank=True)
     foundation_years = models.PositiveSmallIntegerField(null=True, blank=True)
     bachelor_years = models.PositiveSmallIntegerField()
     statistics = models.TextField(null=True, blank=True)
