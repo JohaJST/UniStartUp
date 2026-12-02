@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Qabul.uz — Unified Relational SQL Data Store, Full i18n (UZ/RU/EN), Security
+   {brand} — Unified Relational SQL Data Store, Full i18n (UZ/RU/EN), Security
    Supports ALL 10 pages (index, directions, universities, details, track,
    subject-materials, exam-format, result, prep-course) without omissions.
    ========================================================================== */
@@ -44,7 +44,7 @@ const I18N = {
     p1_dir_sub: "Muhandislik, IT, Iqtisodiyot...",
     p1_uni_title: "Universitet",
     p1_uni_sub: "Turin, INHA, TATU, Westminster",
-    p1_footer: "Qabul.uz — sizning imkoniyatlaringiz sari.",
+    p1_footer: "{brand} — sizning imkoniyatlaringiz sari.",
 
     // Page 2a: Directions List
     p2a_title: "Yo'nalishlar",
@@ -167,9 +167,9 @@ const I18N = {
     p8_w4_d: "To'liq imtihon simulyatsiyasi va tahlil",
     p8_rev_over: "BITIRUVCHILAR FIKRI",
     p8_rev_title: "Ular allaqachon orzulariga yaqinlashdi",
-    p8_rev1_q: "«Qabul.uz yordamida imtihonga ishonch bilan kirdim va qabul qilindim. Ustozlar va kuratorim har doim yonimda bo'ldi!»",
+    p8_rev1_q: "«{brand} yordamida imtihonga ishonch bilan kirdim va qabul qilindim. Ustozlar va kuratorim har doim yonimda bo'ldi!»",
     p8_rev2_q: "«Darslar juda tizimli va tushunarli. Mock testlar haqiqiy imtihondagi muhitni his qilishga yordam berdi.»",
-    p8_rev3_q: "«Qabul.uz — bu shunchaki kurs emas, bu maqsadingiz sari ishonchli hamroh. Barchaga tavsiya qilaman!»",
+    p8_rev3_q: "«{brand} — bu shunchaki kurs emas, bu maqsadingiz sari ishonchli hamroh. Barchaga tavsiya qilaman!»",
     p8_price_over: "NARX",
     p8_price_title: "Investitsiya qilinadigan eng yaxshi kelajak",
     p8_price_sub: "Sifatli ta'lim — katta imkoniyatlar eshigi.",
@@ -219,7 +219,7 @@ const I18N = {
     p1_dir_sub: "Инженерия, IT, Архитектура, Экономика...",
     p1_uni_title: "Университет",
     p1_uni_sub: "Turin, INHA, TATU, Westminster",
-    p1_footer: "Qabul.uz — навстречу вашим возможностям.",
+    p1_footer: "{brand} — навстречу вашим возможностям.",
 
     p2a_title: "Направления",
     p2a_sub: "Начните первый шаг к своему будущему вместе с нами",
@@ -334,9 +334,9 @@ const I18N = {
     p8_w4_d: "Полная симуляция экзамена и разбор",
     p8_rev_over: "ОТЗЫВЫ ВЫПУСКНИКОВ",
     p8_rev_title: "Они уже приблизились к своей мечте",
-    p8_rev1_q: "«Благодаря Qabul.uz я уверенно зашла на экзамен и поступила. Преподаватели и куратор всегда были рядом!»",
+    p8_rev1_q: "«Благодаря {brand} я уверенно зашла на экзамен и поступила. Преподаватели и куратор всегда были рядом!»",
     p8_rev2_q: "«Занятия очень системные и понятные. Mock-тесты помогли почувствовать атмосферу настоящего экзамена.»",
-    p8_rev3_q: "«Qabul.uz — это не просто курс, а надёжный спутник на пути к вашей цели. Рекомендую всем!»",
+    p8_rev3_q: "«{brand} — это не просто курс, а надёжный спутник на пути к вашей цели. Рекомендую всем!»",
     p8_price_over: "СТОИМОСТЬ",
     p8_price_title: "Лучшая инвестиция в ваше будущее",
     p8_price_sub: "Качественное образование — дверь к большим возможностям.",
@@ -386,7 +386,7 @@ const I18N = {
     p1_dir_sub: "Engineering, IT, Architecture, Economics...",
     p1_uni_title: "University",
     p1_uni_sub: "Turin, INHA, TATU, Westminster",
-    p1_footer: "Qabul.uz — towards your academic opportunities.",
+    p1_footer: "{brand} — towards your academic opportunities.",
 
     p2a_title: "Study Directions",
     p2a_sub: "Take the first step toward your future career with us",
@@ -501,9 +501,9 @@ const I18N = {
     p8_w4_d: "Full TIL exam simulations & error analysis",
     p8_rev_over: "ALUMNI REVIEWS",
     p8_rev_title: "They already reached their dream university",
-    p8_rev1_q: "“With Qabul.uz I entered the exam confident and got admitted. My mentors and curator supported me every step!”",
+    p8_rev1_q: "“With {brand} I entered the exam confident and got admitted. My mentors and curator supported me every step!”",
     p8_rev2_q: "“Very structured and clear lessons. Weekly mock tests prepared me for the exact real exam atmosphere.”",
-    p8_rev3_q: "“Qabul.uz is not just a course — it is a reliable partner toward your academic goal. Highly recommended!”",
+    p8_rev3_q: "“{brand} is not just a course — it is a reliable partner toward your academic goal. Highly recommended!”",
     p8_price_over: "PRICING",
     p8_price_title: "The best investment in your future",
     p8_price_sub: "Quality education opens doors to global opportunities.",
@@ -1007,9 +1007,16 @@ function setLang(lang) {
   }
 }
 
+function getBrand() {
+  return (document.body && document.body.dataset && document.body.dataset.brand) || '';
+}
+
 function t(key) {
   const lang = getLang();
-  return (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : (I18N.uz[key] !== undefined ? I18N.uz[key] : key);
+  const raw = (I18N[lang] && I18N[lang][key] !== undefined)
+    ? I18N[lang][key]
+    : (I18N.uz[key] !== undefined ? I18N.uz[key] : key);
+  return String(raw).split('{brand}').join(getBrand());
 }
 
 function applyTranslations() {
