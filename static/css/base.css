@@ -194,151 +194,188 @@
 .qb-cta:hover svg { transform: translateX(3px); }
 .qb-cta--lg { height: 52px; padding: 0 28px; font-size: 16px; }
 .qb-cta--block { width: 100%; height: 48px; font-size: 15px; }
-
-/* Theme switch */
+/* Theme switch — Dual-Track Celestial Pill */
 .qb-theme {
-  --qb-theme-w: 64px;
-  --qb-theme-h: 34px;
-  --qb-thumb: 26px;
-  --qb-thumb-gap: 3px;
-  /* ход ползунка = ширина - 2px рамки - ползунок - 2 отступа */
-  --qb-thumb-travel: calc(var(--qb-theme-w) - 2px - var(--qb-thumb) - var(--qb-thumb-gap) * 2);
+  --qb-theme-w: 68px;
+  --qb-theme-h: 36px;
+  --qb-theme-pad: 3px;
 
   position: relative;
   flex-shrink: 0;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
   width: var(--qb-theme-w);
   height: var(--qb-theme-h);
-  padding: 0;
-  border: 1px solid rgba(15, 42, 92, 0.16);
+  padding: var(--qb-theme-pad);
+  border: 1px solid var(--qb-border);
   border-radius: 999px;
-  background: linear-gradient(180deg, #7DB9F5 0%, #B9DCFB 100%);
-  box-shadow: inset 0 2px 4px rgba(15, 42, 92, 0.18);
+  background: #F1F4F9;
+  box-shadow: inset 0 1px 2px rgba(15, 42, 92, 0.08);
   cursor: pointer;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.45s var(--qb-ease), border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background 0.35s var(--qb-ease), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.qb-theme:hover { border-color: rgba(15, 42, 92, 0.32); }
+.qb-theme:hover {
+  border-color: rgba(15, 42, 92, 0.28);
+  background: #E8EEF6;
+}
 
 .qb-theme:focus-visible {
   outline: 2px solid var(--qb-teal);
   outline-offset: 3px;
 }
 
-/* Облако (светлая тема): 3 круга + основание, справа от ползунка */
-.qb-theme::before {
-  content: '';
-  position: absolute;
-  right: 8px;
-  top: 9px;
-  width: 30px;
-  height: 14px;
-  background:
-    radial-gradient(circle 5px at 8px 9px, #fff 97%, transparent 100%),
-    radial-gradient(circle 6px at 15px 6px, #fff 97%, transparent 100%),
-    radial-gradient(circle 5px at 22px 9px, #fff 97%, transparent 100%),
-    linear-gradient(#fff, #fff) 8px 9px / 14px 5px no-repeat;
-  opacity: 0.92;
-  pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.55s var(--qb-ease);
-}
-
-/* Звёзды (тёмная тема): слева от ползунка, мерцают */
+/* Тонкое звездное сияние в тёмной теме */
 .qb-theme::after {
   content: '';
   position: absolute;
-  left: 10px;
-  top: 8px;
+  left: 11px;
+  top: 9px;
   width: 2px;
   height: 2px;
   border-radius: 50%;
-  background: #fff;
+  background: #5EEAD4;
   box-shadow:
-    9px 7px 0 0 rgba(255, 255, 255, 0.9),
-    3px 14px 0 0 rgba(255, 255, 255, 0.65),
-    17px 3px 0 0 rgba(255, 255, 255, 0.8),
-    19px 15px 0 -0.5px rgba(255, 255, 255, 0.55);
+    11px 14px 0 0 rgba(255, 255, 255, 0.75),
+    15px 4px 0 -0.4px rgba(94, 234, 212, 0.85),
+    4px 16px 0 -0.4px rgba(255, 255, 255, 0.5);
   opacity: 0;
-  transform: translateY(10px);
+  transform: scale(0.6);
   pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.55s var(--qb-ease);
+  transition: opacity 0.35s ease, transform 0.45s var(--qb-ease);
 }
 
+/* Скользящая орбита */
 .qb-theme__thumb {
   position: absolute;
-  top: var(--qb-thumb-gap);
-  left: var(--qb-thumb-gap);
+  top: var(--qb-theme-pad);
+  left: var(--qb-theme-pad);
   z-index: 1;
-  width: var(--qb-thumb);
-  height: var(--qb-thumb);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(180deg, #FDBA3B 0%, #F59E0B 100%);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  width: calc((var(--qb-theme-w) - 2px - var(--qb-theme-pad) * 2) / 2);
+  height: calc(var(--qb-theme-h) - 2px - var(--qb-theme-pad) * 2);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+  box-shadow:
+    0 2px 8px rgba(245, 158, 11, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  will-change: transform;
   transition:
-    transform 0.55s var(--qb-ease),
-    width 0.2s ease,
-    background 0.4s ease,
-    color 0.4s ease,
-    box-shadow 0.4s ease;
+    transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .qb-theme:hover .qb-theme__thumb {
-  box-shadow: 0 3px 12px rgba(245, 158, 11, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 3px 12px rgba(245, 158, 11, 0.62),
+    inset 0 1px 1px rgba(255, 255, 255, 0.75);
 }
 
-/* «Растягивание» ползунка при нажатии */
-.qb-theme:active .qb-theme__thumb { width: calc(var(--qb-thumb) + 5px); }
+.qb-theme:active .qb-theme__thumb {
+  transform: scale(0.92);
+}
+
+.qb-theme__slot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
 
 .qb-theme__ico {
-  grid-area: 1 / 1;
   width: 15px;
   height: 15px;
-  transition: opacity 0.3s ease, transform 0.55s var(--qb-ease);
+  transition: color 0.3s ease, transform 0.45s var(--qb-ease), opacity 0.3s ease;
 }
 
-.qb-theme__ico--moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+.qb-theme__ico--sun {
+  color: #FFFFFF;
+}
+
+.qb-theme__ico--moon {
+  color: var(--qb-muted);
+  transform: rotate(-12deg);
+}
+
+.qb-theme:hover .qb-theme__ico--sun {
+  transform: rotate(45deg);
+}
+
+.qb-theme:hover .qb-theme__ico--moon {
+  color: var(--qb-navy);
+  transform: rotate(0deg) scale(1.08);
+}
 
 /* ---- Тёмная тема ---- */
 html[data-theme="dark"] .qb-theme {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: linear-gradient(180deg, #0B1330 0%, #1B2A55 100%);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+  border-color: rgba(94, 234, 212, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
-html[data-theme="dark"] .qb-theme:hover { border-color: rgba(255, 255, 255, 0.34); }
-
-html[data-theme="dark"] .qb-theme::before {
-  opacity: 0;
-  transform: translateY(-12px);
+html[data-theme="dark"] .qb-theme:hover {
+  border-color: rgba(94, 234, 212, 0.45);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 html[data-theme="dark"] .qb-theme::after {
   opacity: 1;
-  transform: translateY(0);
-  animation: qb-twinkle 3s ease-in-out infinite;
+  transform: scale(1);
+  animation: qb-twinkle 3.2s ease-in-out infinite;
 }
 
 html[data-theme="dark"] .qb-theme__thumb {
-  transform: translateX(var(--qb-thumb-travel));
-  background: linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 100%);
-  color: #0F2A5C;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  transform: translateX(100%);
+  background: linear-gradient(135deg, #1E3A8A 0%, #0F2A5C 100%);
+  box-shadow:
+    0 2px 10px rgba(20, 184, 166, 0.38),
+    inset 0 0 0 1px rgba(94, 234, 212, 0.5);
 }
 
 html[data-theme="dark"] .qb-theme:active .qb-theme__thumb {
-  transform: translateX(calc(var(--qb-thumb-travel) - 5px));
+  transform: translateX(100%) scale(0.92);
 }
 
-html[data-theme="dark"] .qb-theme__ico--sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
-html[data-theme="dark"] .qb-theme__ico--moon { opacity: 1; transform: rotate(0deg) scale(1); }
+html[data-theme="dark"] .qb-theme__ico--sun {
+  color: rgba(255, 255, 255, 0.42);
+  transform: scale(0.92);
+}
+
+html[data-theme="dark"] .qb-theme:hover .qb-theme__ico--sun {
+  color: #FCD34D;
+  transform: rotate(45deg) scale(1);
+}
+
+html[data-theme="dark"] .qb-theme__ico--moon {
+  color: #FCD34D;
+  transform: rotate(0deg);
+}
+
+html[data-theme="dark"] .qb-theme:hover .qb-theme__ico--moon {
+  color: #FDE68A;
+  transform: rotate(-14deg) scale(1.06);
+}
 
 @keyframes qb-twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.35; }
+}
+
+/* Оптимизация кругового View Transition при смене темы */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }
 
 /* Burger */
@@ -822,7 +859,7 @@ html[data-theme="dark"] .qb-header .qb-mobile__bottom { border-top-color: rgba(2
 
 @media (prefers-reduced-motion: reduce) {
   .qb-header *, .qb-footer *, .qb-cta-band *,
-  .qb-theme::before, .qb-theme::after {
+  .qb-theme::after {
     transition-duration: 0.01ms !important;
     animation: none !important;
   }

@@ -83,27 +83,30 @@
     </nav>
 
     <div class="qb-actions">
-      <button type="button" class="qb-theme" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark / Light" title="Dark / Light">
-        <span class="qb-theme__thumb" aria-hidden="true">
-          <svg class="qb-theme__ico qb-theme__ico--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="qb-theme__ico qb-theme__ico--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </span>
-      </button>
-      <div class="qb-lang" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn" data-lang="uz">UZ</button>
-        <button type="button" class="lang-btn" data-lang="ru">RU</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-      </div>
-
-      <a href="{% url 'prep_course' %}" class="qb-cta">
-        <span data-i18n="nav_course">Tayyorlov kursi</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-
-      <button type="button" class="qb-burger" id="qbBurger" aria-expanded="false" aria-controls="qbMobile" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+          <button type="button" class="qb-theme" data-theme-toggle role="switch" aria-checked="false" aria-label="Tungi rejimni yoqish" title="Tungi rejimni yoqish">
+            <span class="qb-theme__thumb" aria-hidden="true"></span>
+            <span class="qb-theme__slot qb-theme__slot--sun" aria-hidden="true">
+              <svg class="qb-theme__ico qb-theme__ico--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </span>
+            <span class="qb-theme__slot qb-theme__slot--moon" aria-hidden="true">
+              <svg class="qb-theme__ico qb-theme__ico--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+          </button>
+          <div class="qb-lang" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+            <button type="button" class="lang-btn" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+    
+          <a href="{% url 'prep_course' %}" class="qb-cta">
+            <span data-i18n="nav_course">Tayyorlov kursi</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+    
+          <button type="button" class="qb-burger" id="qbBurger" aria-expanded="false" aria-controls="qbMobile" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
   </div>
 
   {# Mobile panel #}
