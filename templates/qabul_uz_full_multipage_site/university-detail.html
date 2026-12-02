@@ -6,13 +6,13 @@
 
   <section class="hero-navy">
     <div class="container animate-fade-up">
-      <div class="breadcrumb" style="color:rgba(255,255,255,0.7);">
-        <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
-        <span class="sep">&gt;</span>
-        <a href="universities.html" data-i18n="nav_unis">Universitetlar</a>
-        <span class="sep">&gt;</span>
-        <span id="uniCrumb" style="color:#fff; font-weight:600;">Turin Polytechnic</span>
-      </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
+          <span class="sep" aria-hidden="true">&gt;</span>
+          <a href="{% url 'universities' %}" data-i18n="nav_unis">Universitetlar</a>
+          <span class="sep" aria-hidden="true">&gt;</span>
+          <span id="uniCrumb" class="current" aria-current="page">Turin Polytechnic</span>
+        </nav>
 
       <div class="grid-12" style="align-items:center;">
         <div class="col-7">
@@ -63,7 +63,9 @@
       const id = parseInt(params.get('id') || '1', 10);
       const uni = SQL_DB.universities.find(u => u.id === id) || SQL_DB.universities[0];
 
-      document.getElementById('uniCrumb').textContent = uni.name;
+      const uniCrumb = document.getElementById('uniCrumb');
+      uniCrumb.textContent = uni.name;
+      uniCrumb.setAttribute('title', uni.name);
       document.getElementById('uniHeroTitle').textContent = uni.name;
       document.getElementById('uniHeroBadge').textContent = uni.badge_text;
       document.getElementById('uniHeroSub').textContent = `${uni.city[lang] || uni.city.uz} • ${uni.website_url}`;

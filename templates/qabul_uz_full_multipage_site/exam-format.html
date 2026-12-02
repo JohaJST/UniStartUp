@@ -9,14 +9,14 @@
       <div class="exam-layout">
         <!-- Header & Breadcrumb -->
         <div class="exam-header">
-          <div class="breadcrumb">
-            <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
-            <span class="sep">&gt;</span>
-            <a href="track-detail.html">Italian track</a>
-            <span class="sep">&gt;</span>
-            <span class="current">Imtihon formati (TIL)</span>
-          </div>
-
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
+              <span class="sep" aria-hidden="true">&gt;</span>
+              <a href="{% url 'track_detail' %}">Italian track</a>
+              <span class="sep" aria-hidden="true">&gt;</span>
+              <span class="current" aria-current="page">Imtihon formati (TIL)</span>
+            </nav>
+            
           <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:10px;">
             <h1 style="font-size:clamp(2rem, 3.8vw, 2.75rem); margin:0;">
               <span data-i18n="p6_title_prefix">Kirish imtihoni:</span> TIL

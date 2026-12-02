@@ -6,11 +6,11 @@
 
   <main class="section">
     <div class="container animate-fade-up">
-      <div class="breadcrumb">
-        <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
-        <span class="sep">/</span>
-        <span class="current" data-i18n="p2a_title">Yo'nalishlar</span>
-      </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="current" aria-current="page" data-i18n="p2a_title">Yo'nalishlar</span>
+        </nav>
 
       <h1 data-i18n="p2a_title" style="margin-bottom:8px;">Yo'nalishlar</h1>
       <p data-i18n="p2a_sub" style="font-size:18px; color:var(--muted); margin-bottom:32px;">O'z kelajagingiz sari ilk qadamni biz bilan boshlang</p>

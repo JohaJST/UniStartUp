@@ -6,15 +6,15 @@
 
   <main class="section">
     <div class="container animate-fade-up">
-      <div class="breadcrumb">
-        <a href="{% url 'home' %}">⌂</a>
-        <span class="sep">&gt;</span>
-        <a href="university-detail.html">Turin</a>
-        <span class="sep">/</span>
-        <a href="track-detail.html">Italian track</a>
-        <span class="sep">/</span>
-        <span id="matSubjCrumb" class="current">Matematika</span>
-      </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'home' %}" aria-label="Bosh sahifa">⌂</a>
+          <span class="sep" aria-hidden="true">&gt;</span>
+          <a href="{% url 'university_detail' %}">Turin</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="{% url 'track_detail' %}">Italian track</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span id="matSubjCrumb" class="current" aria-current="page">Matematika</span>
+        </nav>
 
       <!-- Top Header + Segmented Language Tabs (O'zbekcha / Русский / English) -->
       <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:20px; margin-bottom:32px;">
@@ -140,9 +140,7 @@
               <div class="step-title" style="font-size:17px; font-weight:700; color:var(--primary); margin-bottom:2px;">${escapeHTML(step.title)}</div>
               <div style="font-size:14px; color:var(--muted);">${escapeHTML(step.desc)}</div>
             </div>
-            <button type="button" class="step-check" aria-label="Toggle step completion">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-            </button>
+            
           </div>
         `;
       }).join('');

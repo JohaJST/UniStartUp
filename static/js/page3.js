@@ -248,6 +248,35 @@
   let currentFilter = 'all';
   let searchQuery = '';
 
+  const CRUMB_LABELS = Object.freeze({
+    uz: Object.freeze({ direction: "Yo'nalishlar", university: 'Universitetlar' }),
+    ru: Object.freeze({ direction: 'Направления', university: 'Университеты' }),
+    en: Object.freeze({ direction: 'Directions', university: 'Universities' })
+  });
+
+  function getEntity() {
+    const sourceGroup = currentMode === 'university' ? DB.universities : DB.directions;
+    return sourceGroup[currentId] || DB.directions.muhandislik;
+  }
+
+  function renderBreadcrumb(entity) {
+    const modeEl = document.getElementById('crumb-mode');
+    const currentEl = document.getElementById('crumb-current');
+    if (!modeEl || !currentEl) return;
+
+    const lang = (window.QB && window.QB.getLang('uz')) || 'uz';
+    const labels = CRUMB_LABELS[lang] || CRUMB_LABELS.uz;
+    const isUniversity = currentMode === 'university';
+
+    modeEl.textContent = isUniversity ? labels.university : labels.direction;
+
+    const url = modeEl.getAttribute(isUniversity ? 'data-url-universities' : 'data-url-directions');
+    if (url) modeEl.setAttribute('href', url);
+
+    currentEl.textContent = entity.name;
+    currentEl.setAttribute('title', entity.name);
+  }
+
   function sanitizeString(input) {
     if (typeof input !== 'string') return '';
     return input.replace(/[<>'"`\\]/g, '').trim().slice(0, 60);
@@ -294,9 +323,7 @@
     const sourceGroup = currentMode === 'university' ? DB.universities : DB.directions;
     const entity = sourceGroup[currentId] || DB.directions.muhandislik;
 
-    document.getElementById('crumb-mode').textContent =
-      currentMode === 'university' ? 'Universitetlar' : "Yo'nalishlar";
-    document.getElementById('crumb-current').textContent = entity.name;
+    renderBreadcrumb(entity);
     // document.getElementById('view-mode-tag').textContent =
     //   currentMode === 'university' ? 'University View' : 'Direction View';
 
@@ -498,6 +525,13 @@
     parseUrlParams();
     renderPage();
 
+    // Смена языка в шапке: base.js пишет cookie, затем перерисовываем крошки
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTimeout(() => renderBreadcrumb(getEntity()), 0);
+      });
+    });
+    
     // document.querySelectorAll('.entity-tab').forEach((tab) => {
     //   tab.addEventListener('click', () => {
     //     const mode = tab.getAttribute('data-mode');

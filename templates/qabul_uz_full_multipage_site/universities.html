@@ -6,11 +6,11 @@
 
   <main class="section">
     <div class="container animate-fade-up">
-      <div class="breadcrumb">
-        <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
-        <span class="sep">&gt;</span>
-        <span class="current" data-i18n="p2b_title">Universitetlar</span>
-      </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
+          <span class="sep" aria-hidden="true">&gt;</span>
+          <span class="current" aria-current="page" data-i18n="p2b_title">Universitetlar</span>
+        </nav>
 
       <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:24px; margin-bottom:36px;">
         <div style="max-width:540px;">

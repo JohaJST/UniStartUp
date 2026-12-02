@@ -6,15 +6,15 @@
 
   <main class="section">
     <div class="container animate-fade-up">
-      <div class="breadcrumb">
-        <a href="{% url 'home' %}">⌂</a>
-        <span class="sep">&gt;</span>
-        <a href="exam-format.html">Testlar</a>
-        <span class="sep">&gt;</span>
-        <a href="exam-format.html">Namunaviy test</a>
-        <span class="sep">&gt;</span>
-        <span class="current">Natija</span>
-      </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'home' %}" aria-label="Bosh sahifa">⌂</a>
+          <span class="sep" aria-hidden="true">&gt;</span>
+          <a href="{% url 'exam_format' %}">Testlar</a>
+          <span class="sep" aria-hidden="true">&gt;</span>
+          <a href="{% url 'exam_format' %}">Namunaviy test</a>
+          <span class="sep" aria-hidden="true">&gt;</span>
+          <span class="current" aria-current="page">Natija</span>
+        </nav>
 
       <!-- 8 / 4 Columns Grid (Exact match to 07_result.jpg) -->
       <div class="grid-12">
