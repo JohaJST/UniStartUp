@@ -628,7 +628,7 @@ const SQL_DB = {
   universities: [
     {
       id: 1,
-      name: "Turin Polytechnic",
+      name: "TTPU",
       full_name: "Politecnico di Torino (Tashkent)",
       country: { uz: "Italiya", ru: "Италия", en: "Italy" },
       city: { uz: "Turin, Italiya / Toshkent", ru: "Турин, Италия / Ташкент", en: "Turin, Italy / Tashkent" },
@@ -739,7 +739,7 @@ const SQL_DB = {
       short_track: "Italian track",
       foundation_years: 1,
       bachelor_years: 3,
-      tags: ["Italian track", "Muhandislik", "Xalqaro diplom"],
+      tags: ["Italian track", "Muhandislik"],
       statistics: { applicants: 1200, seats: 300 },
       description: {
         uz: "Turin Polytechnic (Politecnico di Torino) — Italiyadagi yetakchi texnik universitetlardan biri bo'lib, muhandislik, arxitektura va texnologiyalar sohasida yuqori sifatli ta'lim beradi. Ushbu dastur Italian track yo'nalishida olib boriladi va xalqaro talabalar uchun maxsus tayyorlov yili (Foundation) hamda 3 yillik bakalavr bosqichini o'z ichiga oladi.",
@@ -760,7 +760,7 @@ const SQL_DB = {
       short_track: "Computer Engineering",
       foundation_years: 1,
       bachelor_years: 3,
-      tags: ["SOCIE", "Muhandislik", "Xalqaro diplom"],
+      tags: ["SOCIE", "Muhandislik"],
       statistics: { applicants: 1450, seats: 350 },
       description: {
         uz: "INHA universitetining SOCIE fakulteti Janubiy Koreya o'quv dasturi asosida tizimli muhandislar va dasturchilarni tayyorlaydi.",
@@ -781,7 +781,7 @@ const SQL_DB = {
       short_track: "Telekommunikatsiya",
       foundation_years: null,
       bachelor_years: 4,
-      tags: ["Telekommunikatsiya", "Muhandislik", "Amaliy ta'lim"],
+      tags: ["Telekommunikatsiya", "Muhandislik"],
       statistics: { applicants: 2400, seats: 500 },
       description: {
         uz: "TATU ning asosiy muhandislik dasturi tarmoq texnologiyalari, kiberxavfsizlik va mikroprotsessor tizimlarini qamrab oladi.",

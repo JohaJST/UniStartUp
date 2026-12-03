@@ -1,140 +1,138 @@
 {% extends "base.html" %}
-{% load static %}
 
-{% block title %}{{ APP_NAME }} — Muhandislik & Qaysi univerlarda bor (Page 3){% endblock %}
-{% block header_theme %}qb-header--dark{% endblock %}
-{% block page_css %}<link rel="stylesheet" href="{% static 'css/page3.css' %}" />{% endblock %}
-{% block extra_head %}
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    /* общая шапка уже sticky, поэтому полоса с крошками едет со страницей */
-    .top-navbar { position: static; }
-    .left-info-panel { top: 96px; }
-  </style>
-{% endblock %}
+{% block title %}{{ APP_NAME }} — Muhandislik (Yo'nalish){% endblock %}
 
 {% block content %}
-  <!-- Subtle Ambient Glows -->
-  <div class="ambient-glow glow-left" aria-hidden="true"></div>
-  <div class="ambient-glow glow-right" aria-hidden="true"></div>
 
-  <!-- Top Navigation Bar -->
-  <header class="top-navbar">
-    <div class="navbar-inner">
-      <div class="nav-left">
-          <a href="{% url 'home' %}" class="back-btn" aria-label="Bosh sahifa / Home">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M19 12H5M12 19l-7-7 7-7"/>
-            </svg>
-            <span>Home</span>
-          </a>
-          <nav class="breadcrumbs" aria-label="Breadcrumb">
-            <a
-              class="crumb-muted"
-              id="crumb-mode"
-              href="{% url 'directions' %}"
-              data-url-directions="{% url 'directions' %}"
-              data-url-universities="{% url 'universities' %}"
-            >Yo'nalishlar</a>
-            <span class="crumb-sep" aria-hidden="true">/</span>
-            <span class="crumb-active" id="crumb-current" aria-current="page">Muhandislik</span>
-          </nav>
+  <!-- Navy Hero Section -->
+  <section class="hero-navy">
+    <div class="container animate-fade-up">
+      <div class="breadcrumb" style="color:rgba(255,255,255,0.7);">
+        <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
+        <span class="sep">&gt;</span>
+        <a href="{% url 'directions' %}" data-i18n="nav_dirs">Yo'nalishlar</a>
+        <span class="sep">&gt;</span>
+        <span id="dirHeroCrumb" style="color:#fff; font-weight:600;">Muhandislik</span>
       </div>
 
-      <!--<div class="nav-right">
-        <div class="entity-switcher" role="tablist" aria-label="Переключение просмотра">
-          <button type="button" class="entity-tab active" data-mode="direction" data-id="muhandislik" role="tab" aria-selected="true">
-            Muhandislik
-          </button>
-          <button type="button" class="entity-tab" data-mode="direction" data-id="ad" role="tab" aria-selected="false">
-            AD (45%)
-          </button>
-          <button type="button" class="entity-tab" data-mode="university" data-id="turin" role="tab" aria-selected="false">
-            Turin View
-          </button>
+      <div class="grid-12" style="align-items:center;">
+        <div class="col-7">
+          <h1 id="dirHeroTitle" style="font-size:clamp(2.5rem, 5vw, 4.25rem); margin-bottom:16px;">Muhandislik</h1>
+          <p id="dirHeroDesc" style="font-size:18px; color:rgba(255,255,255,0.85); max-width:580px; margin-bottom:24px;">
+            Muhandislik yo'nalishi — zamonaviy dunyoni shakllantiradigan texnologiyalar, yechimlar va innovatsiyalarni yaratishga qaratilgan keng imkoniyatlar sohasidir.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;">Texnologiya</span>
+            <span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;">Innovatsiya</span>
+            <span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;">Barqaror kelajak</span>
+          </div>
         </div>
-        <span class="view-mode-tag mono" id="view-mode-tag">Direction View</span>
-      </div>-->
+
+        <div class="col-5">
+          <div class="glass-stat-grid">
+            <!--<div class="glass-stat">
+              <div class="stat-num" data-count="58" data-suffix="%">58%</div>
+              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="p3_emp">ishga kirish</div>
+              <svg style="margin:0 auto; opacity:0.75;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>-->
+            <div class="glass-stat">
+              <div class="stat-num" data-count="5">5</div>
+              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="p3_unis">universitet</div>
+              <svg style="margin:0 auto; opacity:0.75;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+            </div>
+            <div class="glass-stat">
+              <div class="stat-num" data-count="12">12</div>
+              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="p3_tracks">dastur</div>
+              <svg style="margin:0 auto; opacity:0.75;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <!-- Main 12-Column Split Layout -->
-  <main class="page3-container">
-    <!-- LEFT PANEL (Exact match to image_9a9d63.png) -->
-    <aside class="left-info-panel" aria-labelledby="entity-title">
-      <div class="panel-card">
-        <div class="panel-meta-top">
-          <span id="emp-badge" class="emp-pill mono">58% Ishga kirish</span>
-          <span id="entity-id-label" class="entity-id-label mono">ID: direction #1</span>
+
+  <!-- Section: Qaysi universitetlarda bor -->
+  <section class="section" style="padding-top:16px;">
+    <div class="container">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
+        <div>
+          <h2 data-i18n="p3_where_title" style="margin-bottom:6px;">Qaysi universitetlarda bor</h2>
+          <p data-i18n="p3_where_sub" style="color:var(--muted);">Muhandislik yo'nalishi quyidagi nufuzli universitetlarda mavjud. O'zingizga mos dasturni tanlab, kelajagingiz sari qadam tashlang.</p>
         </div>
-
-        <h1 id="entity-title" class="entity-title">Muhandislik</h1>
-        <p id="entity-subtitle" class="entity-subtitle">
-          Инженерное направление охватывает автоматизацию производства, автомобилестроение, робототехнику и компьютерное проектирование.
-        </p>
-
-        <section class="achievement-box" aria-labelledby="ach-heading">
-          <div class="ach-header">
-            <span class="trophy-icon" aria-hidden="true">🏆</span>
-            <h2 id="ach-heading" class="ach-title">O'quvchilar achievement (general_achievements)</h2>
-          </div>
-          <ul id="ach-list" class="ach-bullet-list"></ul>
-        </section>
-      </div>
-    </aside>
-
-    <!-- RIGHT PANEL: Preserved list-header-card + Bento Cards Grid -->
-    <section class="right-list-panel" aria-labelledby="list-heading">
-      <!-- Preserved .list-header-card styled cleanly to match the visual reference -->
-      <div class="list-header-card">
-        <div class="list-title-row">
-          <div class="list-heading-group">
-            <span class="list-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
-                <path d="M9 22v-4h6v4"/>
-                <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
-              </svg>
-            </span>
-            <h2 id="list-heading" class="list-heading">Qaysi univerlarda bor (Доступно в 3 ВУЗах)</h2>
-          </div>
-          <div class="list-meta-right">
-            <span class="list-hint" id="list-hint">Выберите вуз для просмотра трека</span>
-            <span class="count-badge mono" id="results-counter">3 ta natija</span>
-          </div>
-        </div>
-
-        <div class="filter-toolbar">
-          <div class="search-box">
-            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/>
-              <path d="M21 21l-4.35-4.35"/>
-            </svg>
-            <input
-              type="search"
-              id="search-input"
-              class="search-input"
-              placeholder="Поиск по университету или треку (Turin, INHA, TATU)..."
-              maxlength="60"
-              autocomplete="off"
-              aria-label="Поиск по списку"
-            />
-          </div>
-
-          <div class="filter-pills" role="group" aria-label="Фильтры">
-            <button type="button" class="filter-pill active" data-filter="all">Barchasi</button>
-            <button type="button" class="filter-pill" data-filter="prep">🔥 Prep kurs bor</button>
-            <button type="button" class="filter-pill" data-filter="foundation">⏳ 1+3 Foundation</button>
-          </div>
-        </div>
+        <a href="universities.html" class="btn btn-sm btn-secondary">
+          <span>Barcha universitetlarni ko'rish</span>
+          <span>→</span>
+        </a>
       </div>
 
-      <!-- Cards Grid (TURIN, INHA, TATU matching image_9a9d63.png) -->
-      <div id="cards-container" class="bento-cards-grid" role="region" aria-live="polite"></div>
-    </section>
-  </main>
+      <div id="whereUniList" style="display:flex; flex-direction:column; gap:18px;"></div>
+    </div>
+  </section>
 
-  <span hidden="True" aria-hidden="true" id="TrackUrlId">track-detail.html</span>
-{% endblock %}
 
-{% block page_js %}<script src="{% static 'js/page3.js' %}" defer></script>{% endblock %}
+  {% endblock %}
+  
+  {% block extra_js %}
+  <script>
+    function renderDirectionDetail() {
+      const lang = getLang();
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id') || '1', 10);
+      const dir = SQL_DB.directions.find(d => d.id === id) || SQL_DB.directions[0];
+
+      document.getElementById('dirHeroCrumb').textContent = dir.name[lang] || dir.name.uz;
+      document.getElementById('dirHeroTitle').textContent = dir.name[lang] || dir.name.uz;
+      document.getElementById('dirHeroDesc').textContent = dir.description[lang] || dir.description.uz;
+
+
+
+      // Linked Universities via UniversityTrack
+      const tracks = SQL_DB.universityTracks;
+      document.getElementById('whereUniList').innerHTML = tracks.map(tr => {
+        const uni = SQL_DB.universities.find(u => u.id === tr.university_id);
+        const yearsLabel = tr.foundation_years ? `${tr.foundation_years}+${tr.bachelor_years} yil` : `${tr.bachelor_years} yil`;
+        return `
+          <div class="horiz-card" onclick="window.location.href='track-detail.html?id=${tr.id}'" style="cursor:pointer;">
+            <div style="display:flex; align-items:center; gap:14px; border-right:1px solid var(--border); padding-right:16px;">
+              <div style="width:64px; height:64px; border-radius:50%; background:${uni.badge_bg}; color:#fff; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; text-align:center; padding:6px; flex-shrink:0;">
+                ${escapeHTML(uni.badge_text)}
+              </div>
+              <div style="font-weight:800; font-size:15px; color:var(--primary); line-height:1.25;">${escapeHTML(uni.name)}</div>
+            </div>
+
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+                <h3 style="font-size:22px;">${escapeHTML(uni.name)}</h3>
+                <span class="badge">${escapeHTML(yearsLabel)}</span>
+              </div>
+              <div style="font-size:14px; color:var(--muted); margin-bottom:10px;">${escapeHTML(uni.full_name)}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${tr.tags.map((tg, idx) => `<span class="badge ${idx===0 ? 'badge-teal' : ''}" style="height:24px; font-size:12px;">${escapeHTML(tg)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--primary); margin-bottom:6px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>${escapeHTML(uni.city[lang] || uni.city.uz)}</span>
+              </div>
+              <p style="font-size:13.5px; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                ${escapeHTML(uni.description[lang] || uni.description.uz)}
+              </p>
+            </div>
+
+            <div>
+              <a href="track-detail.html?id=${tr.id}" class="btn btn-accent" style="width:44px; height:44px; padding:0; border-radius:12px;" aria-label="View Track">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.onLanguageChanged = renderDirectionDetail;
+    document.addEventListener('DOMContentLoaded', renderDirectionDetail);
+  </script>
+  {% endblock %}
