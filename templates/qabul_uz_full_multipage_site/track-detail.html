@@ -1,7 +1,96 @@
-
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ APP_NAME }} — Turin Polytechnic (Italian Track){% endblock %}
+
+{% block extra_head %}
+<style>
+  /* ===== Hero: фон-картинка + затемнение ===== */
+  .trk-hero {
+    background-image:
+      linear-gradient(135deg, rgba(15,42,92,0.93) 0%, rgba(21,56,120,0.80) 55%, rgba(13,34,74,0.90) 100%),
+      url("{% static 'images/turin_bg.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  /* убираем синюю сетку поверх фона (.hero-navy::before из styles.css) */
+  .trk-hero::before { display: none; }
+
+  /* ===== Логотип вуза (круг под img) + short name ===== */
+  .trk-brand { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+  .trk-logo {
+    position:relative; width:64px; height:64px; border-radius:50%; overflow:hidden; flex-shrink:0;
+    display:grid; place-items:center;
+    background:rgba(255,255,255,0.14); border:2px solid rgba(255,255,255,0.5);
+    font-family:'Manrope',sans-serif; font-weight:800; font-size:12px; color:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+  }
+  .trk-logo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff; }
+  .trk-short { font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; letter-spacing:.04em; color:#fff; }
+
+  /* ===== Meta-строка в hero ===== */
+  .trk-meta { display:flex; flex-wrap:wrap; gap:24px; font-size:14px; color:rgba(255,255,255,0.88); }
+  .trk-meta > * { display:inline-flex; align-items:center; gap:6px; }
+  .trk-meta a:hover { color:#FCD34D; }
+  .trk-phone { font-weight:700; }
+
+  /* ===== Ссылка на страницу университета ===== */
+  .uni-link {
+    position:relative; overflow:hidden;
+    display:inline-flex; align-items:center; gap:14px;
+    padding:12px 18px 12px 14px; border-radius:16px; color:#fff;
+    background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.24);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    transition:transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .uni-link::after {
+    content:''; position:absolute; top:0; left:-60%; width:40%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,0.28), transparent);
+    transform:skewX(-20deg); transition:left .6s ease;
+  }
+  .uni-link:hover { transform:translateY(-2px); background:rgba(255,255,255,0.2); border-color:#FCD34D; box-shadow:0 10px 26px rgba(0,0,0,0.25); }
+  .uni-link:hover::after { left:120%; }
+  .uni-link__ico {
+    width:42px; height:42px; border-radius:12px; flex-shrink:0; display:grid; place-items:center;
+    background:linear-gradient(135deg,#FBBF24,#F59E0B); color:#0F2A5C;
+  }
+  .uni-link__title { font-family:'Manrope',sans-serif; font-weight:800; font-size:16px; line-height:1.2; }
+  .uni-link__sub { font-size:12px; opacity:.8; margin-top:2px; }
+  .uni-link__arrow { margin-left:6px; transition:transform .25s ease; }
+  .uni-link:hover .uni-link__arrow { transform:translateX(5px); }
+
+  /* ===== Карточка «Путь обучения» (1+3) ===== */
+  .path-card { padding:26px; position:relative; overflow:hidden; }
+  .path-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
+  .path-big { font-family:'Manrope',sans-serif; font-weight:800; font-size:46px; line-height:1; color:var(--primary); letter-spacing:-0.03em; }
+  .path-cap { font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+
+  .path-bar { display:flex; gap:4px; height:12px; margin-bottom:24px; }
+  .path-bar .seg { border-radius:999px; transform-origin:left center; animation:pathGrow 900ms cubic-bezier(0.16,1,0.3,1) both; }
+  .path-bar .seg.f { background:var(--cta); }
+  .path-bar .seg.b { background:var(--accent); animation-delay:150ms; }
+  @keyframes pathGrow { from { transform:scaleX(0); opacity:.3; } to { transform:scaleX(1); opacity:1; } }
+
+  .path-steps { display:flex; flex-direction:column; }
+  .path-step { position:relative; display:flex; gap:14px; padding-bottom:20px; }
+  .path-step:last-child { padding-bottom:0; }
+  .path-step:not(:last-child)::after { content:''; position:absolute; left:19px; top:42px; bottom:2px; width:2px; background:var(--border); }
+  .path-node {
+    width:40px; height:40px; border-radius:50%; flex-shrink:0; display:grid; place-items:center; z-index:1;
+    font-family:'Manrope',sans-serif; font-weight:800; font-size:16px; color:#0F2A5C;
+    transition:transform .25s ease;
+  }
+  .path-step:hover .path-node { transform:scale(1.1); }
+  .path-node.f { background:#FDE68A; }
+  .path-node.b { background:#99F6E4; }
+  .path-years { font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:var(--primary); line-height:1.1; }
+  .path-name { font-size:14px; font-weight:700; color:var(--text); margin:2px 0 4px; }
+  .path-note { font-size:13px; line-height:1.5; color:var(--muted); }
+
+  html[data-theme="dark"] .path-node.f { background:#6B5316; color:#FDE68A; }
+  html[data-theme="dark"] .path-node.b { background:#14504B; color:#99F6E4; }
+</style>
+{% endblock %}
 
 {% block content %}
   <!-- Sticky Subbar that appears on scroll ("After scroll: title of univer/direction again") -->
@@ -19,47 +108,50 @@
     </div>
   </div>
 
-  <!-- Track Hero with City Skyline Silhouette & Gradient -->
-  <section class="hero-navy" style="background-image: {% static 'images/smiling-male-student-with-books-and-backpack-isolated-on-a-transparent-background-symbolizing-education-and-learning-free-png.webp' %};">
+  <!-- Track Hero: background image (static/images/turin_bg.jpg) -->
+  <section class="hero-navy trk-hero">
     <div class="container animate-fade-up" style="position:relative; z-index:1;">
       <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px;">
         <div>
-          <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
-            <div style="width:58px; height:58px; border-radius:50%; border:2px solid rgba(255,255,255,0.4); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:10px; text-align:center;">1859<br>TORINO</div>
-            <div style="font-weight:700; font-size:16px; color:rgba(255,255,255,0.9);">Politecnico<br>di Torino</div>
+          <!-- Round logo slot (img) + short name -->
+          <div class="trk-brand">
+            <div class="trk-logo">
+              <span>TTPU</span>
+              <img src="{% static 'images/turin_logo.png' %}" alt="TTPU" onerror="this.remove()">
+            </div>
+            <div class="trk-short">TTPU</div>
           </div>
 
           <h1 style="font-size:clamp(2.4rem, 4.5vw, 3.75rem); margin-bottom:8px;">Turin Polytechnic</h1>
           <div style="font-size:22px; color:rgba(255,255,255,0.85); font-weight:500; margin-bottom:22px;">Muhandislik · Italian track</div>
 
-          <div style="display:flex; flex-wrap:wrap; gap:24px; font-size:14px; color:rgba(255,255,255,0.85);">
-            <span style="display:inline-flex; align-items:center; gap:6px;">
+          <div class="trk-meta">
+            <span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
               Turin, Italiya
             </span>
-            <span style="display:inline-flex; align-items:center; gap:6px;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              Davlat universiteti
-            </span>
-            <a href="https://www.polito.it" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; text-decoration:underline;">
+            <a href="tel:+998712030777" class="trk-phone">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+              +998 (71) 203-07-77
+            </a>
+            <a href="https://www.polito.it" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               www.polito.it
             </a>
           </div>
         </div>
 
-        <!-- Italy Flag Glass Pill -->
-        <div style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); backdrop-filter:blur(8px); padding:10px 16px; border-radius:14px; display:flex; align-items:center; gap:12px;">
-          <span style="display:inline-flex; width:28px; height:20px; border-radius:4px; overflow:hidden;">
-            <span style="flex:1; background:#009246;"></span>
-            <span style="flex:1; background:#FFFFFF;"></span>
-            <span style="flex:1; background:#CE2B37;"></span>
+        <!-- Link to university page -->
+        <a href="{% url 'university_detail' %}" class="uni-link" id="uniLink">
+          <span class="uni-link__ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21v-6h6v6"/><path d="m2 10 10-7 10 7"/></svg>
           </span>
-          <div>
-            <div style="font-weight:700; font-size:14px;">Italiya</div>
-            <div style="font-size:11px; opacity:0.8;">ta'lim sifati, global imkoniyatlar</div>
-          </div>
-        </div>
+          <span>
+            <span class="uni-link__title" id="uniLinkTitle" style="display:block;">Universitet haqida bilib oling</span>
+            <span class="uni-link__sub" id="uniLinkSub" style="display:block;">Fakultetlar, dasturlar va qabul</span>
+          </span>
+          <span class="uni-link__arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -68,36 +160,50 @@
   <section class="section">
     <div class="container">
       <div class="grid-12">
-        <!-- Left 8 cols: Description + 1+3 Timeline -->
+        <!-- Left 8 cols: Description -->
         <div class="col-8">
           <h2 data-i18n="p4_about" style="margin-bottom:14px;">Dastur haqida</h2>
           <p id="trackDescText" style="font-size:16.5px; color:#334155; margin-bottom:28px; line-height:1.7;">
             Turin Polytechnic (Politecnico di Torino) — Italiyadagi yetakchi texnik universitetlardan biri bo'lib, muhandislik, arxitektura va texnologiyalar sohasida yuqori sifatli ta'lim beradi. Ushbu dastur <strong>Italian track</strong> yo'nalishida olib boriladi va xalqaro talabalar uchun maxsus tayyorlov yili (foundation) hamda bakalavr bosqichini o'z ichiga oladi.
           </p>
-
-
         </div>
 
-        <!-- Right 4 cols: Statistics & Achievements -->
-        <div class="col-4" style="display:flex; flex-direction:column; gap:20px;">
-          <div class="card" style="background:#F8FAFC;">
-              <div style="display:flex; align-items:flex-start; gap:16px;">
-                <div style="width:42px; height:42px; border-radius:50%; background:#DBEAFE; color:#1D4ED8; font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
-                <div>
-                  <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:var(--primary);">1 yil</div>
-                  <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px;">Foundation</div>
-                </div>
+        <!-- Right 4 cols: Study path 1+3 -->
+        <div class="col-4">
+          <div class="card path-card">
+            <div class="path-head">
+              <div>
+                <div class="path-big">1+3</div>
+                <div class="path-cap" id="pathCap">O'qish yo'li</div>
               </div>
-  
-              <div style="display:flex; align-items:flex-start; gap:16px;">
-                <div style="width:42px; height:42px; border-radius:50%; background:#DBEAFE; color:#1D4ED8; font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
-                <div>
-                  <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:var(--primary);">3 yil</div>
-                  <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px;">Bakalavr</div>
-                </div>
-              </div>
-          </div>
+              <span class="badge badge-teal" id="pathTotal">Jami 4 yil</span>
+            </div>
 
+            <div class="path-bar" aria-hidden="true">
+              <span class="seg f" style="flex:1;"></span>
+              <span class="seg b" style="flex:3;"></span>
+            </div>
+
+            <div class="path-steps">
+              <div class="path-step">
+                <div class="path-node f">1</div>
+                <div>
+                  <div class="path-years" id="pathFYears">1 yil</div>
+                  <div class="path-name">Foundation</div>
+                  <p class="path-note" id="pathFNote">Tayyorlov yili: til va profil fanlar</p>
+                </div>
+              </div>
+
+              <div class="path-step">
+                <div class="path-node b">2</div>
+                <div>
+                  <div class="path-years" id="pathBYears">3 yil</div>
+                  <div class="path-name" id="pathBName">Bakalavr</div>
+                  <p class="path-note" id="pathBNote">Kompyuter yoki mexanika injiniringi bo'yicha asosiy bakalavr bosqichi</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -146,9 +252,45 @@
     </div>
   </section>
   {% endblock %}
-  
+
   {% block extra_js %}
     <script>
+    /* Тексты новых блоков (UZ / RU / EN). Не через data-i18n, чтобы не зависеть от словаря app.js */
+    const TRK_UI = {
+      uz: {
+        linkTitle: "Universitet haqida bilib oling", linkSub: "Fakultetlar, dasturlar va qabul",
+        cap: "O'qish yo'li", total: "Jami 4 yil",
+        fYears: "1 yil", fNote: "Tayyorlov yili: til va profil fanlar",
+        bYears: "3 yil", bName: "Bakalavr", bNote: "Kompyuter yoki mexanika injiniringi bo'yicha asosiy bakalavr bosqichi"
+      },
+      ru: {
+        linkTitle: "Узнать об университете", linkSub: "Факультеты, программы и приём",
+        cap: "Путь обучения", total: "Всего 4 года",
+        fYears: "1 год", fNote: "Подготовительный год: язык и профильные предметы",
+        bYears: "3 года", bName: "Бакалавриат", bNote: "Основной бакалавриат по компьютерной или механической инженерии"
+      },
+      en: {
+        linkTitle: "Explore the university", linkSub: "Faculties, programs and admission",
+        cap: "Study path", total: "4 years in total",
+        fYears: "1 year", fNote: "Preparatory year: language and core subjects",
+        bYears: "3 years", bName: "Bachelor", bNote: "Main bachelor's stage in Computer or Mechanical Engineering"
+      }
+    };
+
+    function renderTrackTexts() {
+      const ui = TRK_UI[getLang()] || TRK_UI.uz;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set('uniLinkTitle', ui.linkTitle);
+      set('uniLinkSub', ui.linkSub);
+      set('pathCap', ui.cap);
+      set('pathTotal', ui.total);
+      set('pathFYears', ui.fYears);
+      set('pathFNote', ui.fNote);
+      set('pathBYears', ui.bYears);
+      set('pathBName', ui.bName);
+      set('pathBNote', ui.bNote);
+    }
+
     function renderTrackSubjects() {
       const lang = getLang();
       const container = document.getElementById('trackSubjectsList');
@@ -185,7 +327,12 @@
       }).join('');
     }
 
-    window.onLanguageChanged = renderTrackSubjects;
-    document.addEventListener('DOMContentLoaded', renderTrackSubjects);
+    function renderTrackPage() {
+      renderTrackTexts();
+      renderTrackSubjects();
+    }
+
+    window.onLanguageChanged = renderTrackPage;
+    document.addEventListener('DOMContentLoaded', renderTrackPage);
     </script>
   {% endblock %}
