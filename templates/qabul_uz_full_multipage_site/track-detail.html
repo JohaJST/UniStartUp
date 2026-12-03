@@ -1,5 +1,6 @@
-{% extends "base.html" %}
 
+{% extends "base.html" %}
+{% load static %}
 {% block title %}{{ APP_NAME }} — Turin Polytechnic (Italian Track){% endblock %}
 
 {% block content %}
@@ -19,7 +20,7 @@
   </div>
 
   <!-- Track Hero with City Skyline Silhouette & Gradient -->
-  <section class="hero-navy" style="background:linear-gradient(90deg, #0F2A5C 0%, #153878 58%, #1E3A8A 100%);">
+  <section class="hero-navy" style="background-image: {% static 'images/smiling-male-student-with-books-and-backpack-isolated-on-a-transparent-background-symbolizing-education-and-learning-free-png.webp' %};">
     <div class="container animate-fade-up" style="position:relative; z-index:1;">
       <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px;">
         <div>
@@ -74,62 +75,29 @@
             Turin Polytechnic (Politecnico di Torino) — Italiyadagi yetakchi texnik universitetlardan biri bo'lib, muhandislik, arxitektura va texnologiyalar sohasida yuqori sifatli ta'lim beradi. Ushbu dastur <strong>Italian track</strong> yo'nalishida olib boriladi va xalqaro talabalar uchun maxsus tayyorlov yili (foundation) hamda bakalavr bosqichini o'z ichiga oladi.
           </p>
 
-          <!-- Timeline Card (Foundation 1 yil -> Bakalavr 3 yil) -->
-          <div style="background:#F1F5FD; border:1px solid #DBEAFE; border-radius:var(--radius-md); padding:28px; display:grid; grid-template-columns:1fr 1fr; gap:24px; position:relative;">
-            <div style="display:flex; align-items:flex-start; gap:16px;">
-              <div style="width:42px; height:42px; border-radius:50%; background:#DBEAFE; color:#1D4ED8; font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
-              <div>
-                <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:var(--primary);">1 yil</div>
-                <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px;">Foundation</div>
-                <div style="font-size:14px; color:#475569;">Italian tili va asosiy fanlar bo'yicha tayyorlov</div>
-              </div>
-            </div>
 
-            <div style="display:flex; align-items:flex-start; gap:16px;">
-              <div style="width:42px; height:42px; border-radius:50%; background:#DBEAFE; color:#1D4ED8; font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
-              <div>
-                <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:var(--primary);">3 yil</div>
-                <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px;">Bakalavr</div>
-                <div style="font-size:14px; color:#475569;">Tanlangan yo'nalish bo'yicha asosiy ta'lim</div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- Right 4 cols: Statistics & Achievements -->
         <div class="col-4" style="display:flex; flex-direction:column; gap:20px;">
           <div class="card" style="background:#F8FAFC;">
-            <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
-              <div style="width:42px; height:42px; border-radius:12px; background:#DBEAFE; color:#1D4ED8; display:flex; align-items:center; justify-content:center;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <div style="display:flex; align-items:flex-start; gap:16px;">
+                <div style="width:42px; height:42px; border-radius:50%; background:#DBEAFE; color:#1D4ED8; font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+                <div>
+                  <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:var(--primary);">1 yil</div>
+                  <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px;">Foundation</div>
+                </div>
               </div>
-              <h3 style="font-size:18px;" data-i18n="p4_stat">Qabul statistikasi</h3>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; text-align:center; border-top:1px solid var(--border); padding-top:16px;">
-              <div style="border-right:1px solid var(--border);">
-                <div class="stat-num" style="font-size:32px; font-weight:800;" data-count="1200">1200</div>
-                <div style="font-size:14px; color:var(--muted);" data-i18n="p4_apps">ariza</div>
+  
+              <div style="display:flex; align-items:flex-start; gap:16px;">
+                <div style="width:42px; height:42px; border-radius:50%; background:#DBEAFE; color:#1D4ED8; font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+                <div>
+                  <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:var(--primary);">3 yil</div>
+                  <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px;">Bakalavr</div>
+                </div>
               </div>
-              <div>
-                <div class="stat-num" style="font-size:32px; font-weight:800;" data-count="300">300</div>
-                <div style="font-size:14px; color:var(--muted);" data-i18n="p4_seats">joy</div>
-              </div>
-            </div>
           </div>
 
-          <div class="card" style="background:var(--cta-bg); border-color:#FDE68A;">
-            <div style="display:flex; align-items:flex-start; gap:14px;">
-              <div style="width:44px; height:44px; border-radius:50%; background:#FEF3C7; color:#D97706; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-              </div>
-              <div>
-                <h3 style="font-size:17px; margin-bottom:6px;" data-i18n="p4_uni_ach">Universitet yutuqlari</h3>
-                <p id="trackAchText" style="font-size:14px; color:#57534E;">
-                  Yevropaning yetakchi texnik universitetlari qatorida, innovatsiyalar va tadqiqotlar bo'yicha yuqori reytingda.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
