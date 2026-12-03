@@ -1,9 +1,17 @@
 {% extends "base.html" %}
-
+{% load static %}
 {% block title %}{{ APP_NAME }} — Yo'nalish{% endblock %}
 
 {% block extra_head %}
 <style>
+    .trk-hero {
+      background-image:
+        linear-gradient(135deg, rgba(15,42,92,0.93) 0%, rgba(21,56,120,0.80) 55%, rgba(13,34,74,0.90) 100%),
+        url("{% static 'images/it_direction_bg.jfif' %}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
   /* ===== Program rows (direction-detail) ===== */
   .prog-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:22px; }
   .prog-toolbar .search-box { max-width:380px; }
@@ -59,7 +67,7 @@
 {% block content %}
 
   <!-- Navy Hero Section -->
-  <section class="hero-navy">
+  <section class="hero-navy trk-hero">
     <div class="container animate-fade-up">
       <div class="breadcrumb" style="color:rgba(255,255,255,0.7);">
         <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
