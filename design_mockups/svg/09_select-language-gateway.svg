@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+  <title>UniGo — Select Your Language Gateway (Between Track Detail &amp; Subject Materials)</title>
+  <defs>
+    <filter id="shadowCard" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#0F2A5C" flood-opacity="0.06"/>
+    </filter>
+    <filter id="shadowElevated" x="-10%" y="-10%" width="120%" height="128%">
+      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#0F2A5C" flood-opacity="0.14"/>
+    </filter>
+    <filter id="shadowNav" x="-5%" y="-20%" width="110%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#0F2A5C" flood-opacity="0.07"/>
+    </filter>
+    <linearGradient id="gradNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B2048"/>
+      <stop offset="55%" stop-color="#0F2A5C"/>
+      <stop offset="100%" stop-color="#19428A"/>
+    </linearGradient>
+    <linearGradient id="gradNavyHero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09193A"/>
+      <stop offset="60%" stop-color="#0F2A5C"/>
+      <stop offset="100%" stop-color="#163E82"/>
+    </linearGradient>
+    <linearGradient id="gradAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="gradCream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#FEF3D2"/>
+    </linearGradient>
+    <linearGradient id="gradTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="gradScoreRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0F2A5C"/>
+    </linearGradient>
+    <radialGradient id="orbTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#FFFFFF" opacity="0.14"/>
+    </pattern>
+    <pattern id="graphGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+<rect x="0" y="0" width="1440" height="960" rx="0" fill="#F7F8FB" opacity="1"/><g id="Navbar"><rect x="0" y="0" width="1440" height="72" rx="0" fill="#FFFFFF" opacity="1" filter="url(#shadowNav)"/><line x1="0" y1="72" x2="1440" y2="72" stroke="#E5E8EF" stroke-width="1" opacity="1"/><rect x="120" y="18" width="36" height="36" rx="10" fill="#0F2A5C" opacity="1"/><g transform="translate(128,26) scale(0.833)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></g><text x="166" y="43" font-family="Manrope, 'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="800" fill="#0F2A5C" text-anchor="start" letter-spacing="-0.02em" opacity="1">UniGo</text><text x="489.0" y="41" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" fill="#475569" text-anchor="middle" letter-spacing="0" opacity="1">Home</text><text x="599.0" y="41" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" fill="#475569" text-anchor="middle" letter-spacing="0" opacity="1">Directions</text><rect x="660" y="19" width="116" height="34" rx="17" fill="#0F2A5C" opacity="1"/><text x="718.0" y="41" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0" opacity="1">Universities</text><text x="837.0" y="41" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" fill="#475569" text-anchor="middle" letter-spacing="0" opacity="1">Exams</text><rect x="976" y="20" width="56" height="32" rx="16" fill="#F1F5F9" opacity="1"/><circle cx="992" cy="36" r="11" fill="#FFFFFF" opacity="1"/><circle cx="992" cy="36" r="4.5" fill="#F59E0B" opacity="1"/><rect x="1042" y="20" width="96" height="32" rx="16" fill="#F1F5F9" opacity="1"/><text x="1062" y="40" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="middle" letter-spacing="0" opacity="1">UZ</text><rect x="1078" y="23" width="28" height="26" rx="13" fill="#0F2A5C" opacity="1"/><text x="1092" y="40" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0" opacity="1">EN</text><text x="1122" y="40" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="middle" letter-spacing="0" opacity="1">RU</text><g><rect x="1152" y="16" width="168" height="40" rx="20" fill="url(#gradAmber)" opacity="1"/><text x="1236.0" y="40.86" font-family="Manrope, 'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#0F2A5C" text-anchor="middle" letter-spacing="0" opacity="1">Prep Course →</text></g></g><circle cx="360" cy="440" r="260" fill="url(#orbTeal)" opacity="0.55"/><circle cx="1080" cy="460" r="260" fill="url(#orbAmber)" opacity="0.45"/><g id="02_Gateway_Step_Bar"><text x="120" y="122" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#0F2A5C" text-anchor="start" letter-spacing="0" opacity="1">←  Back to Turin Polytechnic (Italian Track)</text><rect x="804" y="100" width="132" height="32" rx="16" fill="#FFFFFF" opacity="1" stroke="#E5E8EF" stroke-width="1"/><text x="870.0" y="120" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0" opacity="1">1. Subject: Math</text><rect x="946" y="100" width="152" height="32" rx="16" fill="#0F2A5C" opacity="1"/><text x="1022.0" y="120" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0" opacity="1">2. Select Language</text><rect x="1108" y="100" width="132" height="32" rx="16" fill="#FFFFFF" opacity="1" stroke="#E5E8EF" stroke-width="1"/><text x="1174.0" y="120" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0" opacity="1">3. Materials</text></g><g id="03_Select_Language_Card"><rect x="360" y="178" width="720" height="626" rx="28" fill="#FFFFFF" opacity="1" stroke="#E5E8EF" stroke-width="1.4" filter="url(#shadowElevated)"/><g><rect x="572" y="222" width="296" height="30" rx="15" fill="#E6F8F6" opacity="1" stroke="#99F6E4" stroke-width="1"/><text x="720" y="240.85" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="0" opacity="1">KURS UCHUN  ·  MATHEMATICS (0 → LOG)</text></g><text x="720.0" y="302" font-family="Manrope, 'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="800" fill="#0F2A5C" text-anchor="middle" letter-spacing="-0.02em" opacity="1">Select your language</text><text x="720.0" y="334" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="500" fill="#64748B" text-anchor="middle" letter-spacing="0" opacity="1">Choose the instruction language for video lessons, textbook PDF, and study guide.</text><rect x="436" y="374" width="568" height="82" rx="18" fill="#EEF3FF" opacity="1" stroke="#0F2A5C" stroke-width="2.2"/><circle cx="474" cy="415" r="11" fill="#0F2A5C" opacity="1"/><circle cx="474" cy="415" r="4.2" fill="#FFFFFF" opacity="1"/><text x="504" y="411" font-family="Manrope, 'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="800" fill="#0F2A5C" text-anchor="start" letter-spacing="0" opacity="1">Uzbek</text><text x="504" y="432" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500" fill="#64748B" text-anchor="start" letter-spacing="0" opacity="1">O'zbek tili</text><rect x="436" y="474" width="568" height="82" rx="18" fill="#FFFFFF" opacity="1" stroke="#E5E8EF" stroke-width="1.4"/><circle cx="474" cy="515" r="11" fill="#FFFFFF" opacity="1" stroke="#CBD5E1" stroke-width="1.8"/><text x="504" y="511" font-family="Manrope, 'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="800" fill="#0B1220" text-anchor="start" letter-spacing="0" opacity="1">Russian</text><text x="504" y="532" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500" fill="#64748B" text-anchor="start" letter-spacing="0" opacity="1">Русский язык</text><rect x="436" y="574" width="568" height="82" rx="18" fill="#FFFFFF" opacity="1" stroke="#E5E8EF" stroke-width="1.4"/><circle cx="474" cy="615" r="11" fill="#FFFFFF" opacity="1" stroke="#CBD5E1" stroke-width="1.8"/><text x="504" y="611" font-family="Manrope, 'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="800" fill="#0B1220" text-anchor="start" letter-spacing="0" opacity="1">English</text><text x="504" y="632" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500" fill="#64748B" text-anchor="start" letter-spacing="0" opacity="1">English language</text><line x1="436" y1="694" x2="1004" y2="694" stroke="#E5E8EF" stroke-width="1" opacity="1"/><text x="436" y="744" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="500" fill="#64748B" text-anchor="start" letter-spacing="0" opacity="1">You can switch language anytime on the Materials page.</text><g><rect x="834" y="714" width="170" height="50" rx="14" fill="url(#gradNavy)" opacity="1" filter="url(#shadowCard)"/><text x="919.0" y="744.58" font-family="Manrope, 'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0" opacity="1">Continue  →</text></g></g><rect x="0" y="888" width="1440" height="72" rx="0" fill="#0B2048" opacity="1"/><text x="120" y="930" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#94A3B8" text-anchor="start" letter-spacing="0" opacity="1">© 2026 UniGo · Subject Language Gateway</text><text x="1320" y="930" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#CBD5E1" text-anchor="end" letter-spacing="0" opacity="1">Figma Concept · Between Track Detail &amp; Subject Materials</text>
+</svg>
