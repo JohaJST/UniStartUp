@@ -5,79 +5,8 @@
 (function () {
   'use strict';
 
-  const I18N = Object.freeze({
-    ru: Object.freeze({
-      hero_pill: 'Платформа поступления в топ-вузы',
-      hero_title: 'Sizga qaysi biri kerak?',
-      hero_desc:
-        'Начните поиск с интересующей профессии и статистики трудоустройства или сразу выберите конкретный университет',
-      dir_title: "Yo'nalish",
-      dir_desc:
-        'Изучите направления (Muhandislik, AD, IT), сравните процент трудоустройства выпускников и узнайте, в каких вузах они есть.',
-      dir_meta: '12 направлений • Статистика Ishga kirish',
-      uni_title: 'Universitet',
-      uni_desc:
-        'Перейдите напрямую к вузам (Turin, INHA, TATU, Westminster), изучите факультеты, формат экзамена TIL и Prep-курсы.',
-      uni_meta: '10 университетов • 2 эксклюзивных Prep',
-      cta_select: 'Выбрать',
-      loading: 'Переход на страницу...'
-    }),
-    uz: Object.freeze({
-      hero_pill: 'Top-OTMlarga kirish platformasi',
-      hero_title: 'Sizga qaysi biri kerak?',
-      hero_desc:
-        "Qiziqtirgan kasbingiz va ishga kirish statistikasidan boshlang yoki to'g'ridan-to'g'ri aniq universitetni tanlang",
-      dir_title: "Yo'nalish",
-      dir_desc:
-        "Yo'nalishlarni (Muhandislik, AD, IT) o'rganing, bitiruvchilarning ishga kirish foizini solishtiring va qaysi OTMlarda borligini biling.",
-      dir_meta: "12 ta yo'nalish • Ishga kirish statistikasi",
-      uni_title: 'Universitet',
-      uni_desc:
-        "To'g'ridan-to'g'ri OTMlarga (Turin, INHA, TATU, Westminster) o'ting, fakultetlar, TIL imtihon formati va Prep-kurslarni ko'ring.",
-      uni_meta: '10 ta universitet • 2 ta eksklyuziv Prep',
-      cta_select: 'Tanlash',
-      loading: 'Sahifa yuklanmoqda...'
-    }),
-    en: Object.freeze({
-      hero_pill: 'Top university admissions platform',
-      hero_title: 'Sizga qaysi biri kerak?',
-      hero_desc:
-        'Start by exploring career directions and employment statistics, or go straight to your target university',
-      dir_title: "Yo'nalish",
-      dir_desc:
-        'Explore fields (Muhandislik, AD, IT), compare graduate employment rates, and see which universities offer each major.',
-      dir_meta: '12 directions • Ishga kirish statistics',
-      uni_title: 'Universitet',
-      uni_desc:
-        'Jump directly to universities (Turin, INHA, TATU, Westminster), review faculties, TIL exam format, and Prep courses.',
-      uni_meta: '10 universities • 2 exclusive Prep',
-      cta_select: 'Select',
-      loading: 'Loading page...'
-    })
-  });
-
-    let currentLang = (window.QB && QB.getLang('uz')) || 'uz';
-
-
-  function applyLanguage(lang) {
-    if (!Object.prototype.hasOwnProperty.call(I18N, lang)) return;
-    currentLang = lang;
-    const dict = I18N[lang];
-    document.documentElement.setAttribute('lang', lang);
-
-    document.querySelectorAll('[data-i18n]').forEach((node) => {
-      const key = node.getAttribute('data-i18n');
-      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
-        node.textContent = dict[key];
-      }
-    });
-
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      const isMatch = btn.getAttribute('data-lang') === lang;
-      btn.classList.toggle('active', isMatch);
-      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-    });
-  }
+  // Тексты страницы — data-i18n="home_*" в index.html, переводы в static/i18n/<lang>.json
+  // (их подставляет static/js/i18n.js, он же обслуживает переключатель языка).
 
   function navigateSafely(targetUrl) {
 
@@ -196,14 +125,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const lang = btn.getAttribute('data-lang');
-        if (lang) applyLanguage(lang);
-      });
-    });
-
-    applyLanguage(currentLang);
     initCardInteractions();
     initAmbientCanvas();
     initKeyboardShortcuts();

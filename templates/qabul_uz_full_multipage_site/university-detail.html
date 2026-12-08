@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title_key %}title_university{% endblock %}
 {% block title %}{{ APP_NAME }} — Universitet{% endblock %}
 
 {% block extra_head %}
@@ -44,7 +45,7 @@
 
   <section class="hero-navy uni-hero" id="uniHero">
     <div class="container animate-fade-up" style="position:relative; z-index:1;">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:a11y_breadcrumb">
           <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
           <span class="sep" aria-hidden="true">&gt;</span>
           <a href="{% url 'universities' %}" data-i18n="nav_unis">Universitetlar</a>
@@ -211,11 +212,11 @@
       }
     ];
 
-    const UNI_UI = {
-      uz: { students: 'talaba', programs: 'dastur', exam: 'Imtihon', open: 'Dasturni ochish', years: (f, b) => f ? `${f}+${b} yil` : `${b} yil` },
-      ru: { students: 'студентов', programs: 'программ', exam: 'Экзамен', open: 'Открыть программу', years: (f, b) => f ? `${f}+${b} года` : `${b} года` },
-      en: { students: 'students', programs: 'programs', exam: 'Exam', open: 'Open program', years: (f, b) => f ? `${f}+${b} years` : `${b} years` }
-    };
+    /* UI strings: static/i18n/<lang>.json (ключи common_*) */
+    const UNI_UI = () => ({
+      students: n => t('common_students_label', { n }), programs: n => t('common_programs_label', { n }),
+      exam: t('common_exam'), open: t('common_open_program'), years: (f, b) => yearsLabel(f, b)
+    });
 
     function pick(obj, lang) { return obj[lang] || obj.uz || obj.en; }
 
@@ -239,7 +240,7 @@
 
     function renderUniDetail() {
       const lang = getLang();
-      const ui = UNI_UI[lang] || UNI_UI.uz;
+      const ui = UNI_UI();
       const params = new URLSearchParams(window.location.search);
       const rawId = (params.get('id') || '1').toLowerCase();
       const key = UNI_PAGE[rawId] ? rawId : (UNI_ID_MAP[rawId] || 'ttpu');
@@ -286,8 +287,8 @@
       /* Статистика: программы (авто) + студенты */
       countUp('uniProgCount', progs.length);
       countUp('uniStudCount', uni.students);
-      document.getElementById('uniProgLabel').textContent = ui.programs;
-      document.getElementById('uniStudLabel').textContent = ui.students;
+      document.getElementById('uniProgLabel').textContent = ui.programs(progs.length);
+      document.getElementById('uniStudLabel').textContent = ui.students(uni.students);
 
       const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
       const examIco = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>';

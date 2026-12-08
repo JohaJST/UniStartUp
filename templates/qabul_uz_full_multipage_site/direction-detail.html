@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ APP_NAME }} — Yo'nalish{% endblock %}
+{% block title_key %}title_direction{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -82,9 +83,9 @@
           <h1 id="dirHeroTitle" style="font-size:clamp(2.5rem, 5vw, 4.25rem); margin-bottom:16px;">IT</h1>
           <p id="dirHeroDesc" style="font-size:18px; color:rgba(255,255,255,0.85); max-width:580px; margin-bottom:24px;"></p>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;">Technology</span>
-            <span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;">Innovation</span>
-            <span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;">AI &amp; Security</span>
+            <span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;" data-i18n="p3_tag_tech">Technology</span>
+            <span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;" data-i18n="p3_tag_innovation">Innovation</span>
+            <span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;" data-i18n="p3_tag_ai">AI &amp; Security</span>
           </div>
         </div>
 
@@ -92,12 +93,12 @@
           <div class="glass-stat-grid">
             <div class="glass-stat">
               <div class="stat-num" data-count="3">3</div>
-              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="p3_unis">universitet</div>
+              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="common_unis_label" data-i18n-args='{"n": 3}'>universitet</div>
               <svg style="margin:0 auto; opacity:0.75;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
             </div>
             <div class="glass-stat">
               <div class="stat-num" data-count="5">5</div>
-              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="p3_tracks">dastur</div>
+              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="common_programs_label" data-i18n-args='{"n": 5}'>dastur</div>
               <svg style="margin:0 auto; opacity:0.75;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
           </div>
@@ -210,11 +211,12 @@
   ];
 
   /* ---------- UI strings (UZ / RU / EN) ---------- */
-  const PROG_UI = {
-    uz: { title: 'Dasturlar', sub: "Tanlangan yo'nalish bo'yicha mavjud dasturlar. O'zingizga mosini tanlang.", all: 'Barchasi', search: 'Dastur nomi yoki tavsif bo\'yicha qidirish...', allUnis: "Barcha universitetlarni ko'rish", count: n => `${n} ta dastur`, empty: 'Hech narsa topilmadi', open: 'Dasturni ochish', years: (f, b) => f ? `${f}+${b} yil` : `${b} yil` },
-    ru: { title: 'Программы обучения', sub: 'Доступные программы по выбранному направлению. Выберите подходящую.', all: 'Все', search: 'Поиск по названию или описанию программы...', allUnis: 'Все университеты', count: n => `Найдено программ: ${n}`, empty: 'Ничего не найдено', open: 'Открыть программу', years: (f, b) => { const t = f ? f + b : b; return f ? `${f}+${b} года` : `${b} года`; } },
-    en: { title: 'Study programs', sub: 'Programs available in this direction. Pick the one that fits you.', all: 'All', search: 'Search by program name or description...', allUnis: 'View all universities', count: n => `${n} programs`, empty: 'Nothing found', open: 'Open program', years: (f, b) => f ? `${f}+${b} years` : `${b} years` }
-  };
+  /* ---------- UI strings: static/i18n/<lang>.json (ключи p3p_*, common_*) ---------- */
+  const PROG_UI = () => ({
+    title: t('p3p_title'), sub: t('p3p_sub'), all: t('common_all'), search: t('p3p_search'),
+    allUnis: t('p3p_all_unis'), count: n => t('p3p_count', { n }), empty: t('common_empty'),
+    open: t('common_open_program'), years: (f, b) => yearsLabel(f, b)
+  });
 
   let progUni = 'all';
   let progQuery = '';
@@ -223,7 +225,7 @@
 
   function renderPrograms() {
     const lang = getLang();
-    const ui = PROG_UI[lang] || PROG_UI.uz;
+    const ui = PROG_UI();
     const params = new URLSearchParams(window.location.search);
     const id = parseInt(params.get('id') || '3', 10);
     const dir = SQL_DB.directions.find(d => d.id === id) || SQL_DB.directions.find(d => d.id === 3) || SQL_DB.directions[0];

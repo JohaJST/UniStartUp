@@ -1,19 +1,20 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationStackedInline, TranslationTabularInline
 from django.db.models import Count, Q
 
 from core.models import SampleAnswer, SampleQuestion, SampleTest
 
-from .base import BaseModelAdmin
+from .base import BaseModelAdmin, TranslatedModelAdmin
 
 
-class SampleQuestionInline(admin.StackedInline):
+class SampleQuestionInline(TranslationStackedInline):
     model = SampleQuestion
     extra = 1
     fields = ("text", "img")
     show_change_link = True  # Ссылка для быстрого перехода к редактированию ответов
 
 
-class SampleAnswerInline(admin.TabularInline):
+class SampleAnswerInline(TranslationTabularInline):
     model = SampleAnswer
     extra = 4
     fields = ("text", "is_correct", "analiz", "img", "img_preview")
@@ -25,7 +26,7 @@ class SampleAnswerInline(admin.TabularInline):
 
 
 @admin.register(SampleTest)
-class SampleTestAdmin(BaseModelAdmin):
+class SampleTestAdmin(TranslatedModelAdmin):
     list_display = ("title", "entrance_exam", "questions_count", "updated_at")
     list_filter = ("entrance_exam__university_track__university", "entrance_exam")
     list_select_related = (
@@ -66,7 +67,7 @@ class SampleTestAdmin(BaseModelAdmin):
 
 
 @admin.register(SampleQuestion)
-class SampleQuestionAdmin(BaseModelAdmin):
+class SampleQuestionAdmin(TranslatedModelAdmin):
     list_display = (
         "id",
         "short_text",
@@ -137,7 +138,7 @@ class SampleQuestionAdmin(BaseModelAdmin):
 
 
 @admin.register(SampleAnswer)
-class SampleAnswerAdmin(BaseModelAdmin):
+class SampleAnswerAdmin(TranslatedModelAdmin):
     list_display = (
         "id",
         "short_text",

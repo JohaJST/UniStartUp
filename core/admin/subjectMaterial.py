@@ -1,9 +1,10 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationTabularInline
 from django.db.models import Count
 
 from core.models import Instruction, Subject, TopicMaterial, TrackSubject
 
-from .base import BaseModelAdmin
+from .base import BaseModelAdmin, TranslatedModelAdmin
 
 
 class TopicMaterialInline(admin.TabularInline):
@@ -13,14 +14,14 @@ class TopicMaterialInline(admin.TabularInline):
     show_change_link = True
 
 
-class InstructionInline(admin.TabularInline):
+class InstructionInline(TranslationTabularInline):
     model = Instruction
     extra = 2
     fields = ("text",)
 
 
 @admin.register(Subject)
-class SubjectAdmin(BaseModelAdmin):
+class SubjectAdmin(TranslatedModelAdmin):
     list_display = ("name", "materials_count", "tracks_count", "updated_at")
     search_fields = ("name",)
     inlines = (TopicMaterialInline,)
@@ -56,7 +57,7 @@ class SubjectAdmin(BaseModelAdmin):
 
 
 @admin.register(TrackSubject)
-class TrackSubjectAdmin(BaseModelAdmin):
+class TrackSubjectAdmin(TranslatedModelAdmin):
     list_display = ("university_track", "subject", "avg_completion_time", "updated_at")
     list_filter = ("subject", "university_track__university")
     list_select_related = ("university_track", "university_track__university", "subject")
@@ -130,7 +131,7 @@ class TopicMaterialAdmin(BaseModelAdmin):
 
 
 @admin.register(Instruction)
-class InstructionAdmin(BaseModelAdmin):
+class InstructionAdmin(TranslatedModelAdmin):
     list_display = ("short_text", "topic_material", "created_at")
     list_filter = ("topic_material__subject", "topic_material__language")
     list_select_related = ("topic_material", "topic_material__subject")

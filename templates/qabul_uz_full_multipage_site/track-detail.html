@@ -99,11 +99,11 @@
       <div style="display:flex; align-items:center; gap:12px;">
         <span style="font-weight:800; font-size:17px;">Turin Polytechnic</span>
         <span style="opacity:0.5;">•</span>
-        <span style="color:#5EEAD4; font-weight:600; font-size:14px;">Muhandislik · Italian track (1+3 yil)</span>
+        <span style="color:#5EEAD4; font-weight:600; font-size:14px;"><span data-track-dir>Muhandislik</span> · Italian track (<span data-track-years>1+3 yil</span>)</span>
       </div>
       <div style="display:flex; gap:10px;">
-        <a href="exam-format.html" class="btn btn-sm btn-secondary" style="height:34px; font-size:13px;">Imtihon formati</a>
-        <a href="prep-course.html" class="btn btn-sm btn-cta" style="height:34px; font-size:13px;">Tayyorlov kursi</a>
+        <a href="exam-format.html" class="btn btn-sm btn-secondary" style="height:34px; font-size:13px;" data-i18n="p4_cta_exam_t">Imtihon formati</a>
+        <a href="prep-course.html" class="btn btn-sm btn-cta" style="height:34px; font-size:13px;" data-i18n="nav_course">Tayyorlov kursi</a>
       </div>
     </div>
   </div>
@@ -123,7 +123,7 @@
           </div>
 
           <h1 style="font-size:clamp(2.4rem, 4.5vw, 3.75rem); margin-bottom:8px;">Turin Polytechnic</h1>
-          <div style="font-size:22px; color:rgba(255,255,255,0.85); font-weight:500; margin-bottom:22px;">Muhandislik · Italian track</div>
+          <div style="font-size:22px; color:rgba(255,255,255,0.85); font-weight:500; margin-bottom:22px;"><span data-track-dir>Muhandislik</span> · Italian track</div>
 
           <div class="trk-meta">
             <span>
@@ -147,8 +147,8 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21v-6h6v6"/><path d="m2 10 10-7 10 7"/></svg>
           </span>
           <span>
-            <span class="uni-link__title" id="uniLinkTitle" style="display:block;">Universitet haqida bilib oling</span>
-            <span class="uni-link__sub" id="uniLinkSub" style="display:block;">Fakultetlar, dasturlar va qabul</span>
+            <span class="uni-link__title" id="uniLinkTitle" style="display:block;" data-i18n="p4_link_title">Universitet haqida bilib oling</span>
+            <span class="uni-link__sub" id="uniLinkSub" style="display:block;" data-i18n="p4_link_sub">Fakultetlar, dasturlar va qabul</span>
           </span>
           <span class="uni-link__arrow" aria-hidden="true">→</span>
         </a>
@@ -174,9 +174,9 @@
             <div class="path-head">
               <div>
                 <div class="path-big">1+3</div>
-                <div class="path-cap" id="pathCap">O'qish yo'li</div>
+                <div class="path-cap" id="pathCap" data-i18n="p4_path_cap">O'qish yo'li</div>
               </div>
-              <span class="badge badge-teal" id="pathTotal">Jami 4 yil</span>
+              <span class="badge badge-teal" id="pathTotal" data-i18n="common_years_total" data-i18n-args='{"n": 4}'>Jami 4 yil</span>
             </div>
 
             <div class="path-bar" aria-hidden="true">
@@ -188,18 +188,18 @@
               <div class="path-step">
                 <div class="path-node f">1</div>
                 <div>
-                  <div class="path-years" id="pathFYears">1 yil</div>
+                  <div class="path-years" id="pathFYears" data-i18n="common_years" data-i18n-args='{"n": 1}'>1 yil</div>
                   <div class="path-name">Foundation</div>
-                  <p class="path-note" id="pathFNote">Tayyorlov yili: til va profil fanlar</p>
+                  <p class="path-note" id="pathFNote" data-i18n="p4_path_f_note">Tayyorlov yili: til va profil fanlar</p>
                 </div>
               </div>
 
               <div class="path-step">
                 <div class="path-node b">2</div>
                 <div>
-                  <div class="path-years" id="pathBYears">3 yil</div>
-                  <div class="path-name" id="pathBName">Bakalavr</div>
-                  <p class="path-note" id="pathBNote">Kompyuter yoki mexanika injiniringi bo'yicha asosiy bakalavr bosqichi</p>
+                  <div class="path-years" id="pathBYears" data-i18n="common_years" data-i18n-args='{"n": 3}'>3 yil</div>
+                  <div class="path-name" id="pathBName" data-i18n="p4_path_b_name">Bakalavr</div>
+                  <p class="path-note" id="pathBNote" data-i18n="p4_path_b_note">Kompyuter yoki mexanika injiniringi bo'yicha asosiy bakalavr bosqichi</p>
                 </div>
               </div>
             </div>
@@ -255,42 +255,7 @@
 
   {% block extra_js %}
     <script>
-    /* Тексты новых блоков (UZ / RU / EN). Не через data-i18n, чтобы не зависеть от словаря app.js */
-    const TRK_UI = {
-      uz: {
-        linkTitle: "Universitet haqida bilib oling", linkSub: "Fakultetlar, dasturlar va qabul",
-        cap: "O'qish yo'li", total: "Jami 4 yil",
-        fYears: "1 yil", fNote: "Tayyorlov yili: til va profil fanlar",
-        bYears: "3 yil", bName: "Bakalavr", bNote: "Kompyuter yoki mexanika injiniringi bo'yicha asosiy bakalavr bosqichi"
-      },
-      ru: {
-        linkTitle: "Узнать об университете", linkSub: "Факультеты, программы и приём",
-        cap: "Путь обучения", total: "Всего 4 года",
-        fYears: "1 год", fNote: "Подготовительный год: язык и профильные предметы",
-        bYears: "3 года", bName: "Бакалавриат", bNote: "Основной бакалавриат по компьютерной или механической инженерии"
-      },
-      en: {
-        linkTitle: "Explore the university", linkSub: "Faculties, programs and admission",
-        cap: "Study path", total: "4 years in total",
-        fYears: "1 year", fNote: "Preparatory year: language and core subjects",
-        bYears: "3 years", bName: "Bachelor", bNote: "Main bachelor's stage in Computer or Mechanical Engineering"
-      }
-    };
-
-    function renderTrackTexts() {
-      const ui = TRK_UI[getLang()] || TRK_UI.uz;
-      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      set('uniLinkTitle', ui.linkTitle);
-      set('uniLinkSub', ui.linkSub);
-      set('pathCap', ui.cap);
-      set('pathTotal', ui.total);
-      set('pathFYears', ui.fYears);
-      set('pathFNote', ui.fNote);
-      set('pathBYears', ui.bYears);
-      set('pathBName', ui.bName);
-      set('pathBNote', ui.bNote);
-    }
-
+    /* Статические тексты страницы — data-i18n в разметке (static/i18n/<lang>.json) */
     function renderTrackSubjects() {
       const lang = getLang();
       const container = document.getElementById('trackSubjectsList');
@@ -307,11 +272,11 @@
             </div>
 
             <div style="font-size:15px; font-weight:500; color:#334155;">
-              ${escapeHTML(ts.target_level)}
+              ${escapeHTML(ts.target_level[lang] || ts.target_level.uz)}
             </div>
 
             <div>
-              <span class="badge badge-teal">${escapeHTML(t('p4_goal'))} ${escapeHTML(ts.goal_chip)}</span>
+              <span class="badge badge-teal">${escapeHTML(t('p4_goal'))} ${escapeHTML(ts.goal_chip[lang] || ts.goal_chip.uz)}</span>
             </div>
 
             <div style="display:flex; align-items:center; gap:6px; font-size:14px; color:var(--muted); font-weight:600;">
@@ -327,8 +292,24 @@
       }).join('');
     }
 
+    /* Данные программы (позже придут из БД, где их переводит modeltranslation) */
+    function renderTrackData() {
+      const lang = getLang();
+      const track = SQL_DB.universityTracks.find(tr => tr.id === 1);
+      const dir = track && SQL_DB.directions.find(d => d.id === track.direction_id);
+      if (!track) return;
+      document.querySelectorAll('[data-track-dir]').forEach(el => {
+        if (dir) el.textContent = dir.name[lang] || dir.name.uz;
+      });
+      document.querySelectorAll('[data-track-years]').forEach(el => {
+        el.textContent = yearsLabel(track.foundation_years, track.bachelor_years);
+      });
+      const desc = document.getElementById('trackDescText');
+      if (desc && track.description) desc.textContent = track.description[lang] || track.description.uz;
+    }
+
     function renderTrackPage() {
-      renderTrackTexts();
+      renderTrackData();
       renderTrackSubjects();
     }
 

@@ -1,13 +1,13 @@
 {% load static %}<!DOCTYPE html>
-<html lang="{% if request.COOKIES.qb_lang == 'ru' or request.COOKIES.qb_lang == 'en' %}{{ request.COOKIES.qb_lang }}{% else %}uz{% endif %}">
+<html lang="{{ I18N_LANG }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FFFFFF">
-  <title>{% block title %}Brand Name{% endblock %}</title>
+  <title data-i18n="{% block title_key %}{% endblock %}">{% block title %}{{ APP_NAME }}{% endblock %}</title>
 
-  {# Cookies + тема ДО отрисовки (без мигания). window.QB используют app.js, page1.js и base.js #}
+  {# Cookies + тема ДО отрисовки (без мигания). window.QB используют app.js и base.js #}
   <script>
     window.QB = (function () {
       var LANGS = ['uz', 'ru', 'en'];
@@ -30,12 +30,15 @@
           '; path=/; max-age=' + (365 * 24 * 60 * 60) + '; SameSite=Lax' + secure;
       }
 
+      // Язык: единый источник — window.I18n (static/js/i18n.js), здесь только прокси
       function getLang(fallback) {
+        if (window.I18n) return window.I18n.getLang();
         var value = getCookie('qb_lang');
         return LANGS.indexOf(value) > -1 ? value : (fallback || 'uz');
       }
 
       function setLang(lang) {
+        if (window.I18n) return window.I18n.setLang(lang);
         if (LANGS.indexOf(lang) > -1) setCookie('qb_lang', lang);
       }
 
@@ -49,6 +52,11 @@
     })();
   </script>
 
+  {# Переводы интерфейса: словарь текущего языка (static/i18n/<lang>.json) + движок I18n #}
+  <style>html.i18n-pending [data-i18n]{visibility:hidden}</style>
+  {{ I18N_SCRIPT }}
+  <script src="{% static 'js/i18n.js' %}" data-i18n-url="{% static 'i18n/' %}" data-i18n-version="{{ I18N_VERSION }}"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap">
@@ -58,7 +66,7 @@
       <link rel="stylesheet" href="{% static 'css/theme.css' %}">
       {% block extra_head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}" data-brand="{{ APP_NAME }}">
+<body class="{% block body_class %}{% endblock %}" data-brand="{{ APP_NAME }}" data-i18n-mode="{% block i18n_mode %}live{% endblock %}">
 
 {# ===================== NAVBAR ===================== #}
 {% with page=request.resolver_match.url_name %}
@@ -75,7 +83,7 @@
       <span class="qb-brand__text">{{ APP_NAME }}</span>
     </a>
 
-    <nav class="qb-nav" aria-label="Main navigation">
+    <nav class="qb-nav" aria-label="Main navigation" data-i18n-attr="aria-label:a11y_main_nav">
       <a class="qb-link{% if page == 'home' %} is-active{% endif %}" href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
       <a class="qb-link{% if page == 'directions' or page == 'direction_detail' %} is-active{% endif %}" href="{% url 'directions' %}" data-i18n="nav_dirs">Yo'nalishlar</a>
       <a class="qb-link{% if page == 'universities' or page == 'university_detail' or page == 'track_detail' or page == 'subject_materials' %} is-active{% endif %}" href="{% url 'universities' %}" data-i18n="nav_unis">Universitetlar</a>
@@ -92,10 +100,10 @@
               <svg class="qb-theme__ico qb-theme__ico--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </span>
           </button>
-          <div class="qb-lang" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn" data-lang="uz">UZ</button>
-            <button type="button" class="lang-btn" data-lang="ru">RU</button>
-            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <div class="qb-lang" role="group" aria-label="Language switcher" data-i18n-attr="aria-label:a11y_lang_switch">
+            <button type="button" class="lang-btn{% if I18N_LANG == 'uz' %} active{% endif %}" data-lang="uz" lang="uz" title="O'zbekcha" aria-pressed="{% if I18N_LANG == 'uz' %}true{% else %}false{% endif %}">UZ</button>
+            <button type="button" class="lang-btn{% if I18N_LANG == 'ru' %} active{% endif %}" data-lang="ru" lang="ru" title="Русский" aria-pressed="{% if I18N_LANG == 'ru' %}true{% else %}false{% endif %}">RU</button>
+            <button type="button" class="lang-btn{% if I18N_LANG == 'en' %} active{% endif %}" data-lang="en" lang="en" title="English" aria-pressed="{% if I18N_LANG == 'en' %}true{% else %}false{% endif %}">EN</button>
           </div>
     
           <a href="{% url 'prep_course' %}" class="qb-cta">
@@ -103,7 +111,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
     
-          <button type="button" class="qb-burger" id="qbBurger" aria-expanded="false" aria-controls="qbMobile" aria-label="Menu">
+          <button type="button" class="qb-burger" id="qbBurger" aria-expanded="false" aria-controls="qbMobile" aria-label="Menu" data-i18n-attr="aria-label:a11y_menu">
             <span></span><span></span><span></span>
           </button>
         </div>
@@ -117,10 +125,10 @@
     <a class="qb-link{% if page == 'exam_format' or page == 'result' %} is-active{% endif %}" href="{% url 'exam_format' %}" data-i18n="nav_exams">Imtihonlar</a>
 
     <div class="qb-mobile__bottom">
-      <div class="qb-lang" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn" data-lang="uz">UZ</button>
-        <button type="button" class="lang-btn" data-lang="ru">RU</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <div class="qb-lang" role="group" aria-label="Language switcher" data-i18n-attr="aria-label:a11y_lang_switch">
+        <button type="button" class="lang-btn{% if I18N_LANG == 'uz' %} active{% endif %}" data-lang="uz" lang="uz" title="O'zbekcha" aria-pressed="{% if I18N_LANG == 'uz' %}true{% else %}false{% endif %}">UZ</button>
+        <button type="button" class="lang-btn{% if I18N_LANG == 'ru' %} active{% endif %}" data-lang="ru" lang="ru" title="Русский" aria-pressed="{% if I18N_LANG == 'ru' %}true{% else %}false{% endif %}">RU</button>
+        <button type="button" class="lang-btn{% if I18N_LANG == 'en' %} active{% endif %}" data-lang="en" lang="en" title="English" aria-pressed="{% if I18N_LANG == 'en' %}true{% else %}false{% endif %}">EN</button>
       </div>
       <a href="{% url 'prep_course' %}" class="qb-cta qb-cta--block">
         <span data-i18n="nav_course">Tayyorlov kursi</span>
@@ -240,7 +248,7 @@
         <span>© {% now "Y" %} {{ APP_NAME }} · <span data-i18n="p8_rights">Barcha huquqlar himoyalangan.</span></span>
         <button type="button" class="qb-totop" id="qbToTop">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-          <span>Top</span>
+          <span data-i18n="footer_top">Top</span>
         </button>
       </div>
     </div>
