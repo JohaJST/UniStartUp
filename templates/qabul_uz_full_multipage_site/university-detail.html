@@ -42,7 +42,7 @@
 
 {% block content %}
 
-  <section class="hero-navy uni-hero" id="uniHero">
+  <section class="hero-navy uni-hero ug-hero" id="uniHero">
     <div class="container animate-fade-up" style="position:relative; z-index:1;">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
@@ -113,7 +113,7 @@
     const TRACK_URL = "{% url 'track_detail' %}";
 
     /* ---------- Universities ----------
-       Картинки лежат в static/images/: <bg> — фон hero, <logo> — круглый логотип.
+       Фон hero и логотип берутся из static/js/media.js (UG_MEDIA.universities).
        students — ПЛЕЙСХОЛДЕР, замените на реальные цифры. */
     const UNI_PAGE = {
       ttpu: {
@@ -256,17 +256,18 @@
       document.getElementById('uniLogoText').textContent = uni.short;
 
       /* Фон hero */
-      document.getElementById('uniHero').style.backgroundImage =
-        `linear-gradient(135deg, rgba(15,42,92,0.93) 0%, rgba(21,56,120,0.80) 55%, rgba(13,34,74,0.90) 100%), url('${STATIC_IMG}${uni.bg}')`;
+      /* Фон hero: рисунок кампуса + реальное фото вуза, если оно есть (static/js/media.js) */
+      UG_MEDIA.setBg('uniHero', UG_MEDIA.universityBg(key));
 
       /* Логотип (img поверх текста-заглушки; если файла нет — остаётся текст) */
       const logo = document.getElementById('uniLogoImg');
       logo.onload = () => { logo.style.display = 'block'; };
       logo.onerror = () => { logo.style.display = 'none'; };
+      const logoUrl = UG_MEDIA.uniLogoUrl(key);
       if (logo.getAttribute('data-key') !== key) {
         logo.setAttribute('data-key', key);
         logo.alt = uni.short;
-        logo.src = STATIC_IMG + uni.logo;
+        if (logoUrl) logo.src = logoUrl; else { logo.removeAttribute('src'); logo.style.display = 'none'; }
       }
 
       /* Meta: город, call-центр, сайт */

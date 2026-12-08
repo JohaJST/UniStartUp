@@ -109,7 +109,7 @@
   </div>
 
   <!-- Track Hero: background image (static/images/turin_bg.jpg) -->
-  <section class="hero-navy trk-hero">
+  <section class="hero-navy trk-hero ug-hero" id="trkHero">
     <div class="container animate-fade-up" style="position:relative; z-index:1;">
       <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px;">
         <div>
@@ -117,7 +117,6 @@
           <div class="trk-brand">
             <div class="trk-logo">
               <span>TTPU</span>
-              <img src="{% static 'images/turin_logo.png' %}" alt="TTPU" onerror="this.remove()">
             </div>
             <div class="trk-short">TTPU</div>
           </div>
@@ -300,9 +299,7 @@
         return `
           <a href="subject-materials.html?subjectId=${subj.id}" class="subject-row">
             <div style="display:flex; align-items:center; gap:14px;">
-              <div style="width:46px; height:46px; border-radius:12px; background:${subj.bg}; color:${subj.color}; display:flex; align-items:center; justify-content:center; font-weight:800;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
-              </div>
+              ${UG_MEDIA.tile(subj.icon, subj.color, { size: 46 })}
               <span style="font-size:18px; font-weight:700; color:var(--primary);">${escapeHTML(subj.name[lang] || subj.name.uz)}</span>
             </div>
 
@@ -326,6 +323,19 @@
         `;
       }).join('');
     }
+
+    /* Фон hero (путь обучения поверх фото вуза) и логотип из static/js/media.js */
+    (function applyTrackMedia() {
+      UG_MEDIA.setBg('trkHero', UG_MEDIA.trackBg('ttpu'));
+      const url = UG_MEDIA.uniLogoUrl('ttpu');
+      const slot = document.querySelector('#trkHero .trk-logo');
+      if (url && slot) {
+        const img = new Image();
+        img.alt = 'TTPU';
+        img.onload = () => slot.appendChild(img);
+        img.src = url;
+      }
+    })();
 
     function renderTrackPage() {
       renderTrackTexts();

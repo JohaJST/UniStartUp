@@ -1,0 +1,118 @@
+/* ==========================================================================
+   UniGo media: плитки иконок, знаки вузов, фоны hero-navy.
+   Пара к static/js/media.js. Светлая и тёмная тема.
+   ========================================================================== */
+
+/* ---------- Иконки (duotone) ---------- */
+.ug-ico { display: block; flex-shrink: 0; overflow: visible; }
+.ug-ico .ug-d { fill: currentColor; stroke: none; opacity: 0.16; }
+
+/* ---------- Плитка иконки ---------- */
+.ug-tile {
+  --ic: #2563EB;
+  --ts: 64px;
+  position: relative;
+  width: var(--ts);
+  height: var(--ts);
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: calc(var(--ts) * 0.28);
+  color: var(--ic);
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(145deg, color-mix(in srgb, var(--ic) 10%, #fff) 0%, color-mix(in srgb, var(--ic) 22%, #fff) 100%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ic) 22%, transparent),
+    0 6px 16px -8px color-mix(in srgb, var(--ic) 55%, transparent);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
+}
+/* маленькая «искра» в углу, чтобы плитка выглядела живее */
+.ug-tile::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  right: 18%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ic);
+  opacity: 0.35;
+}
+.ug-tile .ug-ico { position: relative; z-index: 1; }
+
+:is(.dir-row, .subject-row, .card-hover, a):hover .ug-tile {
+  transform: translateY(-2px) rotate(-4deg);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ic) 35%, transparent),
+    0 10px 22px -8px color-mix(in srgb, var(--ic) 70%, transparent);
+}
+
+html[data-theme="dark"] .ug-tile {
+  color: color-mix(in srgb, var(--ic) 45%, #fff);
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(145deg, color-mix(in srgb, var(--ic) 22%, #0F172A) 0%, color-mix(in srgb, var(--ic) 34%, #0B1220) 100%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ic) 40%, transparent),
+    0 6px 16px -8px rgba(0, 0, 0, 0.6);
+}
+html[data-theme="dark"] .ug-tile::after { background: color-mix(in srgb, var(--ic) 45%, #fff); opacity: 0.45; }
+html[data-theme="dark"] .ug-ico .ug-d { opacity: 0.22; }
+
+/* В старой разметке .dir-icon-box имела инлайн-фон: плитка внутри её перекрывает */
+.dir-icon-box:has(.ug-tile) { background: none !important; width: auto; height: auto; }
+
+/* ---------- Знак вуза (логотип или монограмма) ---------- */
+.ug-mark {
+  --mc: #0F2A5C;
+  --ms: 76px;
+  position: relative;
+  width: var(--ms);
+  height: var(--ms);
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(145deg, color-mix(in srgb, var(--mc) 80%, #fff) 0%, var(--mc) 70%);
+  border: 3px solid var(--border, #E2E8F0);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mc) 70%, transparent), 0 8px 18px -10px var(--mc);
+}
+.ug-mark__mono {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: calc(var(--ms) * 0.145);
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-align: center;
+  padding: 0 10%;
+  overflow-wrap: normal;
+}
+.ug-mark.is-long .ug-mark__mono { font-size: calc(var(--ms) * 0.115); }
+/* С логотипом: белая «монета», логотип с прозрачным фоном вписан целиком */
+.ug-mark.has-logo { background: #fff; }
+.ug-mark img { width: 78%; height: 78%; object-fit: contain; }
+html[data-theme="dark"] .ug-mark { border-color: var(--border); }
+
+/* Реальный логотип (прозрачный PNG/SVG) в существующих круглых слотах:
+   белая «монета», логотип вписан целиком, без обрезки */
+.prog-logo:has(img), .trk-logo:has(img[src]) { background: #fff; }
+.prog-logo img, .trk-logo img { object-fit: contain !important; padding: 11%; background: #fff; }
+
+/* ---------- Hero-navy с фоном-рисунком ---------- */
+.hero-navy.ug-hero { background-size: cover, cover, cover; background-position: right center, center, center; background-repeat: no-repeat; }
+.hero-navy.ug-hero::before { display: none; }
+.hero-navy.ug-hero > .container { position: relative; z-index: 1; }
+/* На телефоне текст идёт поверх рисунка: приглушаем фон вуалью */
+@media (max-width: 768px) {
+  .hero-navy.ug-hero { background-position: 70% center, center, center; }
+  .hero-navy.ug-hero::before {
+    display: block; inset: 0; width: auto; opacity: 1;
+    background: linear-gradient(180deg, rgba(13, 34, 74, 0.55) 0%, rgba(13, 34, 74, 0.7) 100%);
+    background-size: auto;
+  }
+}
