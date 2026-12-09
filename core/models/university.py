@@ -1,6 +1,5 @@
-from turtle import mode
-
 from django.db import models
+
 from .base import TimeStampedModel
 
 

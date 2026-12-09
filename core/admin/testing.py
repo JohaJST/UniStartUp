@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.db.models import Count, Q
 
 from core.models import SampleAnswer, SampleQuestion, SampleTest
+from core.models.testing import Analiz_Steps
 
 from .base import BaseModelAdmin
 
@@ -21,6 +22,18 @@ class SampleAnswerInline(admin.TabularInline):
 
     @admin.display(description="Превью")
     def img_preview(self, obj: SampleAnswer) -> str:
+        return BaseModelAdmin.render_image(obj.img, height=40)
+
+
+class AnalizStepsInline(admin.TabularInline):
+    model = Analiz_Steps
+    extra = 1
+    fields = ("step_num", "text", "img", "img_preview")
+    readonly_fields = ("img_preview",)
+    ordering = ("step_num",)
+
+    @admin.display(description="Превью")
+    def img_preview(self, obj: Analiz_Steps) -> str:
         return BaseModelAdmin.render_image(obj.img, height=40)
 
 
@@ -153,6 +166,7 @@ class SampleAnswerAdmin(BaseModelAdmin):
     search_fields = ("text", "analiz", "sample_question__text")
     autocomplete_fields = ("sample_question",)
     readonly_fields = ("img_preview", "created_at", "updated_at")
+    inlines = (AnalizStepsInline,)
 
     fieldsets = (
         (
@@ -186,4 +200,50 @@ class SampleAnswerAdmin(BaseModelAdmin):
 
     @admin.display(description="Текущая картинка")
     def img_preview(self, obj: SampleAnswer) -> str:
+        return self.render_image(obj.img, height=130)
+
+
+
+@admin.register(Analiz_Steps)
+class AnalizStepsAdmin(BaseModelAdmin):
+    list_display = ("id", "answer", "step_num", "short_text", "img_thumb")
+    list_display_links = ("id", "short_text")
+    list_select_related = ("answer",)
+    search_fields = ("text",)
+    autocomplete_fields = ("answer",)
+    ordering = ("answer_id", "step_num")
+    readonly_fields = ("img_preview", "created_at", "updated_at")
+
+    fieldsets = (
+        (
+            "Шаг разбора",
+            {
+                "fields": ("answer", "step_num", "text"),
+            },
+        ),
+        (
+            "Изображение к шагу",
+            {
+                "fields": ("img", "img_preview"),
+            },
+        ),
+        (
+            "Служебная информация",
+            {
+                "classes": ("collapse",),
+                "fields": ("created_at", "updated_at"),
+            },
+        ),
+    )
+
+    @admin.display(description="Текст шага")
+    def short_text(self, obj: Analiz_Steps) -> str:
+        return obj.text[:60] + ("..." if len(obj.text) > 60 else "")
+
+    @admin.display(description="Картинка")
+    def img_thumb(self, obj: Analiz_Steps) -> str:
+        return self.render_image(obj.img, height=36)
+
+    @admin.display(description="Текущая картинка")
+    def img_preview(self, obj: Analiz_Steps) -> str:
         return self.render_image(obj.img, height=130)

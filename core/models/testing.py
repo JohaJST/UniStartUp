@@ -72,7 +72,7 @@ class Analiz_Steps(TimeStampedModel):
     step_num = models.SmallIntegerField()
     text = models.CharField(max_length=255)
     img = models.ImageField(null=True, blank=True)
-    answer = models.ForeignKey(SampleAnswer, on_delete=models.CASCADE, related_name="analiz")
+    answer = models.ForeignKey(SampleAnswer, on_delete=models.CASCADE, related_name="analiz_steps")
 
     class Meta:
         db_table = "sample_analiz_steps"
