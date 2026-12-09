@@ -13,6 +13,7 @@
 from modeltranslation.translator import TranslationOptions, register
 
 from core.models import (
+    Analiz_Steps,
     Direction,
     EntranceExam,
     Instruction,
@@ -28,7 +29,7 @@ from core.models import (
 
 @register(Direction)
 class DirectionTranslationOptions(TranslationOptions):
-    fields = ("name", "general_achievements")
+    fields = ("name", "desc", "jobs")
 
 
 @register(University)
@@ -74,3 +75,8 @@ class SampleQuestionTranslationOptions(TranslationOptions):
 @register(SampleAnswer)
 class SampleAnswerTranslationOptions(TranslationOptions):
     fields = ("text", "analiz")
+
+
+@register(Analiz_Steps)
+class AnalizStepsTranslationOptions(TranslationOptions):
+    fields = ("text",)

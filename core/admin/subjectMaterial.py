@@ -17,7 +17,8 @@ class TopicMaterialInline(admin.TabularInline):
 class InstructionInline(TranslationTabularInline):
     model = Instruction
     extra = 2
-    fields = ("text",)
+    fields = ("num", "text")
+    ordering = ("num", "id")
 
 
 @admin.register(Subject)
@@ -132,14 +133,14 @@ class TopicMaterialAdmin(BaseModelAdmin):
 
 @admin.register(Instruction)
 class InstructionAdmin(TranslatedModelAdmin):
-    list_display = ("short_text", "topic_material", "created_at")
+    list_display = ("short_text", "num", "topic_material", "created_at")
     list_filter = ("topic_material__subject", "topic_material__language")
     list_select_related = ("topic_material", "topic_material__subject")
     search_fields = ("text", "topic_material__subject__name")
     autocomplete_fields = ("topic_material",)
 
     fieldsets = (
-        (None, {"fields": ("topic_material", "text")}),
+        (None, {"fields": ("topic_material", "num", "text")}),
         (
             "Служебная информация",
             {

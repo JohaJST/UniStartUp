@@ -23,22 +23,22 @@ class EntranceExamInline(TranslationTabularInline):
 
 @admin.register(Direction)
 class DirectionAdmin(TranslatedModelAdmin):
-    list_display = ("logo_thumb", "name", "employment_rate", "tracks_count", "updated_at")
+    list_display = ("logo_thumb", "name", "desc", "tracks_count", "updated_at")
     list_display_links = ("logo_thumb", "name")
-    search_fields = ("name",)
-    readonly_fields = ("logo_preview", "created_at", "updated_at")
+    search_fields = ("name", "desc", "jobs")
+    readonly_fields = ("logo_preview", "bg_preview", "created_at", "updated_at")
 
     fieldsets = (
         (
             "Основная информация",
             {
-                "fields": ("name", "employment_rate", "general_achievements"),
+                "fields": ("name", "desc", "jobs"),
             },
         ),
         (
-            "Логотип",
+            "Изображения",
             {
-                "fields": ("logo", "logo_preview"),
+                "fields": ("logo", "logo_preview", "bg_img", "bg_preview"),
             },
         ),
         (
@@ -61,6 +61,10 @@ class DirectionAdmin(TranslatedModelAdmin):
     def logo_preview(self, obj: Direction) -> str:
         return self.render_image(obj.logo, height=110)
 
+    @admin.display(description="Текущий фон")
+    def bg_preview(self, obj: Direction) -> str:
+        return self.render_image(obj.bg_img, height=140)
+
     @admin.display(description="Программ", ordering="_tracks_count")
     def tracks_count(self, obj: Direction) -> int:
         return obj._tracks_count
@@ -68,22 +72,30 @@ class DirectionAdmin(TranslatedModelAdmin):
 
 @admin.register(University)
 class UniversityAdmin(TranslatedModelAdmin):
-    list_display = ("logo_thumb", "name", "website_link", "tracks_count", "updated_at")
+    list_display = (
+        "logo_thumb",
+        "name",
+        "location",
+        "phone",
+        "website_link",
+        "tracks_count",
+        "updated_at",
+    )
     list_display_links = ("logo_thumb", "name")
-    search_fields = ("name",)
-    readonly_fields = ("logo_preview", "created_at", "updated_at")
+    search_fields = ("name", "location")
+    readonly_fields = ("logo_preview", "bg_preview", "created_at", "updated_at")
 
     fieldsets = (
         (
             "Основная информация",
             {
-                "fields": ("name", "location", "website_url", "desc"),
+                "fields": ("name", "location", "phone", "website_url", "desc"),
             },
         ),
         (
-            "Логотип",
+            "Изображения",
             {
-                "fields": ("logo", "logo_preview"),
+                "fields": ("logo", "logo_preview", "bg", "bg_preview"),
             },
         ),
         (
@@ -105,6 +117,10 @@ class UniversityAdmin(TranslatedModelAdmin):
     @admin.display(description="Текущий логотип")
     def logo_preview(self, obj: University) -> str:
         return self.render_image(obj.logo, height=110)
+
+    @admin.display(description="Текущий фон")
+    def bg_preview(self, obj: University) -> str:
+        return self.render_image(obj.bg, height=140)
 
     @admin.display(description="Сайт")
     def website_link(self, obj: University) -> str:

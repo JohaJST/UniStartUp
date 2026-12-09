@@ -114,6 +114,9 @@ class LanguageSelectionTests(SimpleTestCase):
 
 
 class ModelTranslationTests(SimpleTestCase):
+    # makemigrations --check читает таблицу применённых миграций.
+    databases = {"default"}
+
     def test_translated_fields_registered(self):
         from modeltranslation.translator import translator
 
@@ -124,3 +127,27 @@ class ModelTranslationTests(SimpleTestCase):
             self.assertIn(field, options.fields)
             for lang in LANGS:
                 model._meta.get_field(f"{field}_{lang}")
+
+    def test_all_translated_fields_have_columns(self):
+        """Каждое поле из core/translation.py существует в модели и имеет _uz/_ru/_en."""
+        from modeltranslation.translator import translator
+
+        for model in translator.get_registered_models():
+            if model._meta.app_label != "core":
+                continue
+            for field in translator.get_options_for_model(model).fields:
+                model._meta.get_field(field)
+                for lang in LANGS:
+                    model._meta.get_field(f"{field}_{lang}")
+
+    def test_no_missing_migrations(self):
+        """Модели (включая колонки переводов) совпадают с миграциями."""
+        from io import StringIO
+
+        from django.core.management import call_command
+
+        out = StringIO()
+        try:
+            call_command("makemigrations", "--check", "--dry-run", stdout=out, stderr=out)
+        except SystemExit:
+            self.fail("Есть незамигрированные изменения моделей:\n" + out.getvalue())
