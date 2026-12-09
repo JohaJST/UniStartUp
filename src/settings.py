@@ -70,6 +70,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'src.context_processors.APP_NAME',
                 'src.context_processors.I18N',
+                'src.context_processors.UNI_LOGOS',
             ],
         },
     },

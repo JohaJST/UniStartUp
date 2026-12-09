@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ APP_NAME }} — Sample exam: instructions{% endblock %}
+{% block title_key %}title_exam_intro{% endblock %}
+
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/flow.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
+
+{% block content %}
+  <main class="section">
+    <div class="container animate-fade-up">
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:a11y_breadcrumb">
+        <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
+        <span class="sep" aria-hidden="true">&gt;</span>
+        <a href="{% url 'track_detail' %}">Italian track</a>
+        <span class="sep" aria-hidden="true">&gt;</span>
+        <span class="current" aria-current="page" data-i18n="ei_crumb">Namunaviy imtihon</span>
+      </nav>
+
+      <div class="ei-head">
+        <h1 data-i18n="ei_title">Namunaviy imtihon</h1>
+        <span class="badge badge-amber" data-i18n="ei_badge">Bepul · ro'yxatdan o'tmasdan</span>
+      </div>
+      <p class="ei-lead" id="eiLead" data-i18n="ei_lead">Haqiqiy kirish imtihoni formatidagi qisqa mashq: savollar, taymer va ballar tizimi real imtihondagidek.</p>
+
+      <div class="ei-facts">
+        <div class="ei-fact">
+          <span class="ei-fact__ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <div><b id="eiCount">6</b><span data-i18n="ei_f_questions">savol</span></div>
+        </div>
+        <div class="ei-fact">
+          <span class="ei-fact__ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <div><b id="eiMinutes">10</b><span data-i18n="ei_f_minutes">daqiqa</span></div>
+        </div>
+        <div class="ei-fact">
+          <span class="ei-fact__ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span>
+          <div><b data-i18n="ei_f_instant">Darhol</b><span data-i18n="ei_f_result">natija va tahlil</span></div>
+        </div>
+      </div>
+
+      <div class="ei-cols">
+        <section class="ei-box">
+          <h2 data-i18n="ei_rules_t">Qoidalar</h2>
+          <ol class="ei-rules">
+            <li data-i18n="ei_r1">Taymer «Boshlash» tugmasini bosganingizdan keyin ishga tushadi va to'xtatilmaydi.</li>
+            <li data-i18n="ei_r2">Savollar orasida erkin o'tishingiz va javobni o'zgartirishingiz mumkin.</li>
+            <li data-i18n="ei_r3">Shubhali savolni bayroqcha bilan belgilang, u qizil rangga o'tadi.</li>
+            <li data-i18n="ei_r4">Imtihon vaqtida saytning boshqa sahifalariga o'tib bo'lmaydi: chiqsangiz, urinish bekor bo'ladi.</li>
+            <li data-i18n="ei_r5">Vaqt tugasa yoki «Yakunlash» bosilsa, natija va har bir savol tahlili ochiladi.</li>
+          </ol>
+        </section>
+
+        <section class="ei-box">
+          <h2 data-i18n="ei_score_t">Ballar</h2>
+          <div class="ei-score">
+            <div class="is-ok"><b id="eiPlus">+1</b><span data-i18n="ei_s_ok">to'g'ri javob</span></div>
+            <div class="is-bad"><b id="eiMinus">−0.25</b><span data-i18n="ei_s_bad">noto'g'ri javob</span></div>
+            <div class="is-zero"><b>0</b><span data-i18n="ei_s_skip">javobsiz savol</span></div>
+          </div>
+          <div class="ei-warn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex:none;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+            <span id="eiWarn"></span>
+          </div>
+        </section>
+      </div>
+
+      <div class="ei-start">
+        <a class="xm-btn" href="{% url 'track_detail' %}"><span aria-hidden="true">←</span> <span data-i18n="ei_back">Dasturga qaytish</span></a>
+        <a class="xm-btn xm-btn--dark" id="eiStart" href="{% url 'exam_format' %}"><span data-i18n="ei_start">Imtihonni boshlash</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  /* Числа берём из данных теста и правил экзамена, а не пишем руками */
+  function renderIntro() {
+    const test = SQL_DB.sampleTest, exam = SQL_DB.entranceExam;
+    document.getElementById('eiCount').textContent = test.questions.length;
+    document.getElementById('eiMinutes').textContent = test.duration_minutes;
+    document.getElementById('eiPlus').textContent = '+' + exam.correct_points;
+    document.getElementById('eiMinus').textContent = '−' + exam.penalty_points;
+    const lang = getLang();
+    document.getElementById('eiWarn').textContent = exam.warning[lang] || exam.warning.uz;
+  }
+  window.onLanguageChanged = renderIntro;
+  document.addEventListener('DOMContentLoaded', renderIntro);
+</script>
+{% endblock %}

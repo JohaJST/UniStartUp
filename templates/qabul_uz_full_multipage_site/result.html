@@ -1,290 +1,208 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}{{ APP_NAME }} — Test Natijasi (Result){% endblock %}
+{% block title %}{{ APP_NAME }} — Test result{% endblock %}
 {% block title_key %}title_result{% endblock %}
 
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/flow.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
+
+{# Реклама курса уже есть на странице (блок слева), общую полосу не дублируем #}
+{% block footer_cta %}{% endblock %}
+
 {% block content %}
-
   <main class="section">
-    <div class="container animate-fade-up">
-        <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:a11y_breadcrumb">
-          <a href="{% url 'home' %}" aria-label="Bosh sahifa" data-i18n-attr="aria-label:nav_home">⌂</a>
-          <span class="sep" aria-hidden="true">&gt;</span>
-          <a href="{% url 'exam_format' %}" data-i18n="p7_crumb_tests">Testlar</a>
-          <span class="sep" aria-hidden="true">&gt;</span>
-          <a href="{% url 'exam_format' %}" data-i18n="p7_crumb_sample">Namunaviy test</a>
-          <span class="sep" aria-hidden="true">&gt;</span>
-          <span class="current" aria-current="page" data-i18n="p7_crumb_result">Natija</span>
-        </nav>
+    <div class="container animate-fade-up" id="rsRoot" hidden>
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:a11y_breadcrumb">
+        <a href="{% url 'home' %}" aria-label="Bosh sahifa" data-i18n-attr="aria-label:nav_home">⌂</a>
+        <span class="sep" aria-hidden="true">&gt;</span>
+        <a href="{% url 'exam_instructions' %}" data-i18n="ei_crumb">Namunaviy imtihon</a>
+        <span class="sep" aria-hidden="true">&gt;</span>
+        <span class="current" aria-current="page" data-i18n="p7_crumb_result">Natija</span>
+      </nav>
 
-      <!-- 8 / 4 Columns Grid (Exact match to 07_result.jpg) -->
-      <div class="grid-12">
-        <!-- Left 8 Cols: Score Ring Card + Question Breakdown -->
-        <div class="col-8" style="display:flex; flex-direction:column; gap:28px;">
-          <!-- Main Score Ring Card -->
-          <div class="card" style="display:flex; align-items:center; gap:36px; flex-wrap:wrap; position:relative; overflow:hidden;">
-            <!-- SVG Circular Gauge (240px) -->
-            <div style="position:relative; width:230px; height:230px; flex-shrink:0; margin:0 auto;">
-              <svg width="230" height="230" viewBox="0 0 230 230" style="transform:rotate(-90deg);">
-                <defs>
-                  <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#14B8A6"/>
-                    <stop offset="100%" stop-color="#0F2A5C"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="115" cy="115" r="92" fill="none" stroke="#E5E8EF" stroke-width="24"/>
-                <circle id="scoreRingCircle" cx="115" cy="115" r="92" fill="none" stroke="url(#scoreGrad)" stroke-width="24" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578" style="transition:stroke-dashoffset 1.2s cubic-bezier(0.16,1,0.3,1);"/>
-              </svg>
-              <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-                <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:38px; color:var(--primary); line-height:1.1;">
-                  <span id="scoreValText">2.75</span><span style="font-size:24px; color:var(--muted);"> / 4</span>
-                </div>
-                <div style="font-size:15px; font-weight:600; color:var(--muted);" data-i18n="p7_points">ball</div>
-              </div>
-            </div>
-
-            <!-- Right Summary inside Score Card -->
-            <div style="flex:1; min-width:260px;">
-              <span class="badge badge-amber" style="margin-bottom:12px;">
-                <span>🏆</span>
-                <span data-i18n="p7_badge">Test yakunlandi</span>
-              </span>
-
-              <h1 style="font-size:34px; margin-bottom:6px;">
-                <span id="verdictTitle" data-i18n="p7_good">Yaxshi natija!</span>
-                <span id="verdictPct" style="color:var(--accent);">69%</span>
-              </h1>
-              <div style="font-size:18px; font-weight:700; color:var(--primary); margin-bottom:8px;" data-i18n="p7_sub">Siz Turin imtihoniga yaqinsiz</div>
-              <p style="font-size:14.5px; color:var(--muted); margin-bottom:22px;" data-i18n="p7_desc">
-                Bu natija sizning bilim darajangiz yaxshi ekanini ko'rsatadi. Biroz yana mashq qilsangiz, 100% natijaga erishishingiz mumkin!
-              </p>
-
-              <!-- 3 Mini Pills: Correct / Wrong (-0.25) / Skipped -->
-              <div class="grid-3" style="gap:12px;">
-                <div style="background:#ECFDF5; border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
-                  <span style="width:26px; height:26px; border-radius:50%; background:#10B981; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;">✓</span>
-                  <div>
-                    <div id="cntCorrect" style="font-weight:800; font-size:18px; color:#065F46; line-height:1;">3</div>
-                    <div style="font-size:12px; color:#047857;" data-i18n="p7_cnt_correct">to'g'ri</div>
-                  </div>
-                </div>
-
-                <div style="background:#FEF2F2; border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
-                  <span style="width:26px; height:26px; border-radius:50%; background:#EF4444; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;">✕</span>
-                  <div>
-                    <div id="cntWrong" style="font-weight:800; font-size:18px; color:#991B1B; line-height:1;">1</div>
-                    <div style="font-size:12px; color:#B91C1C;" data-i18n="p7_cnt_wrong">noto'g'ri (-0.25)</div>
-                  </div>
-                </div>
-
-                <div style="background:#F1F5F9; border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
-                  <span style="width:26px; height:26px; border-radius:50%; background:#64748B; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;">−</span>
-                  <div>
-                    <div id="cntSkip" style="font-weight:800; font-size:18px; color:#334155; line-height:1;">0</div>
-                    <div style="font-size:12px; color:var(--muted);" data-i18n="p7_cnt_skip">o'tkazilgan</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <div class="rs-top">
+        <div>
+          <h1 data-i18n="rs_title">Imtihon natijasi</h1>
+          <a class="rs-retake" href="{% url 'exam_instructions' %}" data-i18n="rs_retake">Qayta topshirish</a>
+        </div>
+        <div class="rs-chips">
+          <div class="rs-chip">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6h4"/></svg>
+            <div><small data-i18n="rs_time">Sarflangan vaqt</small><b id="rsTime">00:00</b></div>
           </div>
-
-          <!-- Savollarning tahlili (Questions Analysis with Filter Tabs) -->
-          <div class="card">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:22px;">
-              <h2 style="font-size:22px;" data-i18n="p7_analysis">Savollarning tahlili</h2>
-              <div class="chip-group" id="analysisFilterTabs">
-                <button type="button" class="chip active" data-filter="all" style="height:34px; font-size:13px;" data-i18n="p7_filter_all" data-i18n-args='{"n": 4}'>Barchasi (4)</button>
-                <button type="button" class="chip" data-filter="correct" style="height:34px; font-size:13px;" data-i18n="p7_filter_correct">To'g'ri</button>
-                <button type="button" class="chip" data-filter="wrong" style="height:34px; font-size:13px;" data-i18n="p7_filter_wrong">Noto'g'ri</button>
-              </div>
-            </div>
-
-            <div id="analysisList" style="display:flex; flex-direction:column; gap:12px;"></div>
+          <div class="rs-chip">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a6 6 0 100-12 6 6 0 000 12z"/><path d="M8.2 13.9 7 22l5-3 5 3-1.2-8.1"/></svg>
+            <div><small data-i18n="rs_score">Ball</small><b id="rsScore">0 / 0</b></div>
           </div>
         </div>
+      </div>
 
-        <!-- Right 4 Cols: Amber Promo Card + Keyingi qadamlar + Quote -->
-        <div class="col-4" style="display:flex; flex-direction:column; gap:22px;">
-          <!-- Amber Promo Card -->
-          <div class="card" style="background:linear-gradient(145deg, #FCD34D 0%, #F59E0B 100%); border:none; position:relative; overflow:hidden;">
-            <div style="width:48px; height:48px; border-radius:14px; background:rgba(255,255,255,0.45); color:var(--primary); display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <div class="rs-grid">
+        <aside class="rs-side">
+          <section class="xm-card rs-box">
+            <h2 data-i18n="rs_progress">Umumiy natija</h2>
+            <div class="rs-prog">
+              <div class="rs-donut" id="rsDonut"><b id="rsPct">0%</b></div>
+              <ul class="rs-counts">
+                <li><i class="rs-ok">✓</i><span id="rsCorrect"></span></li>
+                <li><i class="rs-bad">✕</i><span id="rsWrong"></span></li>
+                <li><i class="rs-skip"></i><span id="rsSkipped"></span></li>
+              </ul>
             </div>
-            <h2 style="font-size:26px; margin-bottom:10px; line-height:1.2;" data-i18n="p7_promo_t">100% natijaga tayyorlaning — Tayyorlov kursi</h2>
-            <p style="font-size:14.5px; color:#1E293B; margin-bottom:22px;" data-i18n="p7_promo_d">
-              Asosiy mavzular, test strategiyalari va repetitorlar bilan yanada yuqori natijalarga erishing.
-            </p>
-            <a href="prep-course.html" class="btn btn-primary" style="width:100%; margin-bottom:10px;">
-              <span data-i18n="p7_promo_btn">Kursga yozilish</span>
-              <span class="arrow-icon">→</span>
-            </a>
-            <button type="button" id="retryTestBtn" class="btn" style="width:100%; background:rgba(255,255,255,0.35); color:var(--primary);">
-              <span>↻</span>
-              <span data-i18n="p7_retry">Qayta urinish</span>
+          </section>
+
+          <section class="xm-card rs-box">
+            <h2>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20V8"/></svg>
+              <span data-i18n="rs_topics">Mavzular bo'yicha</span>
+            </h2>
+            <ul class="rs-topics" id="rsTopics"></ul>
+          </section>
+
+          <!-- Реклама подготовительного курса -->
+          <section class="rs-promo" aria-labelledby="rsPromoT">
+            <span class="rs-promo__badge">★ {{ APP_NAME }} Prep</span>
+            <h2 id="rsPromoT" data-i18n="rs_promo_t">Haqiqiy imtihonga {{ APP_NAME }} Prep bilan tayyorlaning</h2>
+            <ul>
+              <li data-i18n="rs_promo_1">Kirish imtihonlarining real savollari</li>
+              <li data-i18n="rs_promo_2">Har bir savolga tushuntirishli yechim</li>
+              <li data-i18n="rs_promo_3">Taymerli sinov imtihonlari va xatolar statistikasi</li>
+            </ul>
+            <a class="rs-promo__btn" href="{% url 'prep_course' %}"><span data-i18n="rs_promo_btn">3 kunni bepul boshlash</span> <span aria-hidden="true">→</span></a>
+            <div class="rs-promo__note" data-i18n="rs_promo_note">Kursning batafsil sahifasiga o'tasiz</div>
+          </section>
+        </aside>
+
+        <div class="rs-main">
+          <section class="xm-card rs-q">
+            <div class="xm-q__head">
+              <span class="xm-pill" id="rsPill"></span>
+              <span class="xm-tag" id="rsTag"></span>
+              <span class="badge" id="rsStatus" style="margin-left:auto;"></span>
+            </div>
+            <div class="xm-text" id="rsText"></div>
+            <div id="rsFig"></div>
+            <div class="xm-opts" id="rsOpts"></div>
+          </section>
+
+          <section class="xm-card rs-sol" id="rsSol">
+            <button type="button" class="rs-sol__head" id="rsSolToggle" aria-expanded="true">
+              <span class="xm-pill" data-i18n="rs_solution">Yechim</span>
+              <span class="rs-sol__ok" id="rsRight"></span>
+              <svg class="rs-sol__chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
             </button>
-          </div>
-
-          <!-- Keyingi qadamlar -->
-          <div class="card">
-            <h3 style="font-size:18px; margin-bottom:16px;" data-i18n="p7_next_title">Keyingi qadamlar</h3>
-            <div style="display:flex; flex-direction:column; gap:16px;">
-              <a href="subject-materials.html" style="display:flex; align-items:flex-start; gap:12px;">
-                <div style="width:36px; height:36px; border-radius:10px; background:#DBEAFE; color:#1D4ED8; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
-                <div>
-                  <div style="font-weight:700; font-size:15px; color:var(--primary);" data-i18n="p7_step1_t">Mavzularni takrorlang</div>
-                  <div style="font-size:13px; color:var(--muted);" data-i18n="p7_step1_d">Noto'g'ri javob bergan mavzularni yana bir bor ko'rib chiqing.</div>
-                </div>
-              </a>
-              <a href="prep-course.html" style="display:flex; align-items:flex-start; gap:12px;">
-                <div style="width:36px; height:36px; border-radius:10px; background:#DBEAFE; color:#1D4ED8; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
-                <div>
-                  <div style="font-weight:700; font-size:15px; color:var(--primary);" data-i18n="p7_step2_t">Tayyorlov kursida o'qing</div>
-                  <div style="font-size:13px; color:var(--muted);" data-i18n="p7_step2_d">Tizimli darslar va ko'proq testlar bilan bilimingizni mustahkamlang.</div>
-                </div>
-              </a>
-              <a href="exam-format.html" style="display:flex; align-items:flex-start; gap:12px;">
-                <div style="width:36px; height:36px; border-radius:10px; background:#F3E8FF; color:#7E22CE; display:flex; align-items:center; justify-content:center; flex-shrink:0;">3</div>
-                <div>
-                  <div style="font-weight:700; font-size:15px; color:var(--primary);" data-i18n="p7_step3_t">Yana bir bor urinib ko'ring</div>
-                  <div style="font-size:13px; color:var(--muted);" data-i18n="p7_step3_d">Natijangizni yaxshilash uchun testni qayta topshiring.</div>
-                </div>
-              </a>
+            <div class="rs-sol__body">
+              <div class="rs-sol__steps" id="rsSteps" tabindex="0"></div>
+              <div class="rs-sol__why">
+                <h3 data-i18n="rs_why">Nega boshqa variantlar noto'g'ri?</h3>
+                <div id="rsWhy"></div>
+              </div>
             </div>
-          </div>
+          </section>
 
-          <!-- Motivational Quote Card -->
-          <div class="card" style="background:var(--accent-light); border-color:#99F6E4; padding:20px;">
-            <div style="font-size:28px; line-height:1; color:var(--accent); font-weight:800; margin-bottom:4px;">“</div>
-            <p style="font-weight:700; font-size:15px; color:var(--primary); margin-bottom:6px;" data-i18n="p7_quote">Kichik qadamlar ham katta natijalarga olib keladi!</p>
-            <div style="font-size:13px; color:#0F766E;" data-i18n="p7_quote_by">{{ APP_NAME }} jamoasi</div>
+          <div class="xm-card rs-pager">
+            <button type="button" class="xm-btn" id="rsPrev"><span aria-hidden="true">←</span> <span data-i18n="ex_prev">Oldingi</span></button>
+            <span class="rs-count" id="rsCount"></span>
+            <button type="button" class="xm-btn xm-btn--dark" id="rsNext"><span data-i18n="ex_next">Keyingi</span> <span aria-hidden="true">→</span></button>
+            <a class="rs-exit" id="rsExit" href="{% url 'prep_course' %}" hidden><b data-i18n="rs_exit">Tayyorgarlikni boshlash</b> <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
     </div>
   </main>
+{% endblock %}
 
-  {% endblock %}
-  
-  {% block extra_js %}
-    <script>
-    let currentFilter = 'all';
+{% block extra_js %}
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const TEST = SQL_DB.sampleTest, EXAM = SQL_DB.entranceExam, Q = TEST.questions, TOTAL = Q.length;
+  const pick = o => o[getLang()] || o.uz;
+  const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 
-    function renderResultPage() {
-      const lang = getLang();
-      const savedAnswers = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEST_ANSWERS) || '{"101":"a","102":"b","103":"b","104":"c"}');
-      const questions = SQL_DB.sampleTest.questions;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXAM_RESULT) || 'null'); } catch (e) { /* ignore */ }
+  if (!saved) { location.replace("{% url 'exam_instructions' %}"); return; }
+  $('rsRoot').hidden = false;
 
-      let rightCount = 0;
-      let wrongCount = 0;
-      let skipCount = 0;
-      let rawScore = 0;
+  let cur = 0;
 
-      const enriched = questions.map((q, idx) => {
-        const userAnsId = savedAnswers[q.id];
-        const rightObj = q.answers.find(a => a.is_correct);
-        const userObj = q.answers.find(a => a.id === userAnsId);
+  const rows = Q.map(q => {
+    const mine = q.answers.find(a => a.id === saved.answers[q.id]) || null;
+    const right = q.answers.find(a => a.is_correct);
+    return { q, mine, right, status: !mine ? 'skip' : (mine.is_correct ? 'ok' : 'bad') };
+  });
+  const nOk = rows.filter(r => r.status === 'ok').length;
+  const nBad = rows.filter(r => r.status === 'bad').length;
+  const nSkip = TOTAL - nOk - nBad;
+  const points = Math.max(0, nOk * EXAM.correct_points - nBad * EXAM.penalty_points);
+  const maxPoints = TOTAL * EXAM.correct_points;
+  const pct = Math.round(100 * points / maxPoints);
+  const fmt = n => String(Math.round(n * 100) / 100);
 
-        let status = 'skip';
-        if (!userObj) {
-          skipCount++;
-        } else if (userObj.is_correct) {
-          status = 'correct';
-          rightCount++;
-          rawScore += SQL_DB.entranceExam.correct_points;
-        } else {
-          status = 'wrong';
-          wrongCount++;
-          rawScore -= SQL_DB.entranceExam.penalty_points;
-        }
-        return { q, idx, status, userObj, rightObj };
-      });
+  const DIAGRAM = `<div class="xm-fig"><svg width="190" height="128" viewBox="0 0 240 160" fill="none" aria-hidden="true">
+    <line x1="20" y1="130" x2="210" y2="130" stroke="currentColor" stroke-width="2"/><line x1="50" y1="150" x2="50" y2="15" stroke="currentColor" stroke-width="2"/>
+    <path d="M 160 130 A 110 110 0 0 0 50 20" stroke="#94A3B8" stroke-width="1.5"/><line x1="50" y1="130" x2="138" y2="64" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="138" y1="64" x2="138" y2="130" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="138" cy="64" r="4.5" fill="#14B8A6"/></svg></div>`;
 
-      const finalScore = Math.max(0, rawScore);
-      const maxScore = questions.length * SQL_DB.entranceExam.correct_points;
-      const pct = Math.round((finalScore / maxScore) * 100);
+  function renderStatic() {
+    $('rsTime').textContent = mmss(saved.elapsed || 0);
+    $('rsScore').textContent = fmt(points) + ' / ' + fmt(maxPoints);
+    $('rsPct').textContent = pct + '%';
+    $('rsDonut').style.setProperty('--p', pct + '%');
+    $('rsCorrect').textContent = t('rs_n_correct', { n: nOk });
+    $('rsWrong').textContent = t('rs_n_wrong', { n: nBad });
+    $('rsSkipped').textContent = t('rs_n_skipped', { n: nSkip });
 
-      document.getElementById('scoreValText').textContent = finalScore.toFixed(2).replace(/\.00$/, '');
-      document.getElementById('verdictPct').textContent = pct + '%';
-      document.getElementById('cntCorrect').textContent = rightCount;
-      document.getElementById('cntWrong').textContent = wrongCount;
-      document.getElementById('cntSkip').textContent = skipCount;
-      const allChip = document.querySelector('#analysisFilterTabs [data-filter="all"]');
-      allChip.setAttribute('data-i18n-args', JSON.stringify({ n: questions.length }));
-      allChip.textContent = t('p7_filter_all', { n: questions.length });
-
-      const verdictEl = document.getElementById('verdictTitle');
-      if (pct >= 80) verdictEl.textContent = t('p7_excellent');
-      else if (pct >= 50) verdictEl.textContent = t('p7_good');
-      else verdictEl.textContent = t('p7_start');
-
-      // Animate SVG Ring (circumference = 2 * pi * 92 = 578)
-      setTimeout(() => {
-        const offset = 578 - (578 * (pct / 100));
-        document.getElementById('scoreRingCircle').style.strokeDashoffset = String(offset);
-      }, 100);
-
-      // Filter & Render Analysis Items
-      const filtered = enriched.filter(item => {
-        if (currentFilter === 'all') return true;
-        return item.status === currentFilter;
-      });
-
-      document.getElementById('analysisList').innerHTML = filtered.map(item => {
-        const isOk = item.status === 'correct';
-        const isWrong = item.status === 'wrong';
-        const badgeBg = isOk ? '#10B981' : (isWrong ? '#EF4444' : '#64748B');
-        const badgeIcon = isOk ? '✓' : (isWrong ? '✕' : '−');
-        const userText = item.userObj ? item.userObj.text : '—';
-
-        return `
-          <details style="border:1px solid var(--border); border-radius:12px; padding:14px 18px; background:#FAFBFD;">
-            <summary style="display:grid; grid-template-columns:auto 1fr auto auto auto; align-items:center; gap:16px; cursor:pointer; list-style:none;">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <span style="font-weight:700; color:var(--muted); width:16px;">${item.idx + 1}</span>
-                <span style="width:26px; height:26px; border-radius:50%; background:${badgeBg}; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800;">${badgeIcon}</span>
-              </div>
-
-              <div>
-                <div style="font-weight:700; font-size:15px; color:var(--primary); margin-bottom:4px;">${escapeHTML(item.q.text[lang] || item.q.text.uz)}</div>
-                <span class="badge" style="height:22px; font-size:11px;">${escapeHTML(item.q.subject_tag[lang] || item.q.subject_tag.uz)}</span>
-              </div>
-
-              <div style="text-align:left; min-width:110px;">
-                <div style="font-size:11px; color:var(--muted);">${escapeHTML(t('p7_your_ans'))}</div>
-                <div style="font-weight:700; font-size:14px; color:${isOk ? '#059669' : (isWrong ? '#DC2626' : 'var(--muted)')};">${escapeHTML(userText)}</div>
-              </div>
-
-              <div style="text-align:left; min-width:100px;">
-                <div style="font-size:11px; color:var(--muted);">${escapeHTML(t('p7_right_ans'))}</div>
-                <div style="font-weight:700; font-size:14px; color:var(--primary);">${escapeHTML(item.rightObj.text)}</div>
-              </div>
-
-              <span style="color:var(--muted); font-size:14px;">⌄</span>
-            </summary>
-            <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); font-size:14px; color:#334155;">
-              <strong>${escapeHTML(t('p7_solution'))}</strong> ${escapeHTML(item.q.explanation[lang] || item.q.explanation.uz)}
-            </div>
-          </details>
-        `;
-      }).join('');
-    }
-
-    document.querySelectorAll('#analysisFilterTabs .chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#analysisFilterTabs .chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.getAttribute('data-filter');
-        renderResultPage();
-      });
+    const groups = {};
+    rows.forEach(r => {
+      const key = r.q.subject_tag.en;
+      (groups[key] = groups[key] || { tag: r.q.subject_tag, n: 0, ok: 0 });
+      groups[key].n++;
+      if (r.status === 'ok') groups[key].ok++;
     });
+    $('rsTopics').innerHTML = Object.values(groups).map(g => {
+      const p = Math.round(100 * g.ok / g.n);
+      return `<li><div class="row"><span>${escapeHTML(pick(g.tag))}</span><b>${g.ok} / ${g.n}</b></div><div class="bar"><i style="width:${p}%"></i></div></li>`;
+    }).join('');
+  }
 
-    document.getElementById('retryTestBtn').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEYS.TEST_ANSWERS);
-      localStorage.setItem(STORAGE_KEYS.TEST_CURR_IDX, '0');
-      window.location.href = 'exam-format.html#sampleTryBox';
-    });
+  function renderQuestion() {
+    const r = rows[cur], q = r.q;
+    $('rsPill').textContent = t('ex_question', { n: cur + 1 });
+    $('rsTag').textContent = pick(q.subject_tag);
+    $('rsStatus').textContent = t({ ok: 'rs_st_ok', bad: 'rs_st_bad', skip: 'rs_st_skip' }[r.status]);
+    $('rsText').textContent = pick(q.text);
+    $('rsFig').innerHTML = q.has_diagram ? DIAGRAM : '';
+    $('rsOpts').innerHTML = q.answers.map(a => {
+      const cls = a.is_correct ? 'is-right' : (r.mine && r.mine.id === a.id ? 'is-wrong' : '');
+      const mark = a.is_correct ? t('rs_mark_right') : (cls ? t('rs_mark_yours') : '');
+      return `<div class="xm-opt ${cls}"><span class="xm-letter">${escapeHTML(a.letter)})</span><span>${escapeHTML(a.text)}</span>${mark ? `<span class="xm-mark">${escapeHTML(mark)}</span>` : ''}</div>`;
+    }).join('');
 
-    window.onLanguageChanged = renderResultPage;
-    document.addEventListener('DOMContentLoaded', renderResultPage);
-    </script>
-  {% endblock %}
+    $('rsRight').textContent = t('rs_right_is', { letter: r.right.letter });
+    $('rsSteps').innerHTML = q.steps.map((s, i) => `<div class="rs-step"><b>${i + 1}</b><span>${escapeHTML(pick(s))}</span></div>`).join('');
+    $('rsSteps').scrollTop = 0;
+    $('rsWhy').innerHTML = q.answers.filter(a => !a.is_correct).map(a =>
+      `<div class="rs-why${r.mine && r.mine.id === a.id ? ' is-mine' : ''}"><b>${escapeHTML(a.letter)}</b><span>${escapeHTML(pick(a.analiz))}</span></div>`).join('');
+
+    $('rsCount').textContent = (cur + 1) + ' / ' + TOTAL;
+    const last = cur === TOTAL - 1;
+    $('rsPrev').disabled = cur === 0;
+    $('rsNext').hidden = last;
+    $('rsExit').hidden = !last;
+  }
+
+  const render = () => { renderStatic(); renderQuestion(); };
+  $('rsPrev').onclick = () => { cur--; renderQuestion(); };
+  $('rsNext').onclick = () => { cur++; renderQuestion(); };
+  $('rsSolToggle').onclick = () => {
+    const closed = $('rsSol').classList.toggle('is-closed');
+    $('rsSolToggle').setAttribute('aria-expanded', String(!closed));
+  };
+
+  window.onLanguageChanged = render;
+  document.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+{% endblock %}

@@ -1,340 +1,270 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}{{ APP_NAME }} — Kirish imtihoni: TIL + Sample Try{% endblock %}
+{% block title %}{{ APP_NAME }} — Sample exam{% endblock %}
 {% block title_key %}title_exam{% endblock %}
 
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/flow.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
+
+{# На странице идёт экзамен: навигацию и CTA-полосу блокирует JS (всплывающее окно выхода) #}
+{% block footer_cta %}{% endblock %}
+
 {% block content %}
-
-  <main class="section">
+  <main class="section" id="xmRoot">
     <div class="container animate-fade-up">
-      <div class="exam-layout">
-        <!-- Header & Breadcrumb -->
-        <div class="exam-header">
-            <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:a11y_breadcrumb">
-              <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
-              <span class="sep" aria-hidden="true">&gt;</span>
-              <a href="{% url 'track_detail' %}">Italian track</a>
-              <span class="sep" aria-hidden="true">&gt;</span>
-              <span class="current" aria-current="page" data-i18n="p6_crumb">Imtihon formati (TIL)</span>
-            </nav>
-            
-          <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:10px;">
-            <h1 style="font-size:clamp(2rem, 3.8vw, 2.75rem); margin:0;">
-              <span data-i18n="p6_title_prefix">Kirish imtihoni:</span> TIL
-            </h1>
-            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding-top:6px;">
-              <span class="badge">Test in Laib</span>
-              <span class="badge badge-teal"><span data-i18n="common_questions" data-i18n-args='{"n": 30}'>30 savol</span> • <span data-i18n="common_minutes" data-i18n-args='{"n": 75}'>75 daqiqa</span></span>
-            </div>
+      <div class="xm-top">
+        <div>
+          <div class="xm-lock">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span data-i18n="ex_lock">Imtihon rejimi: boshqa sahifaga o'tsangiz, urinish bekor bo'ladi</span>
           </div>
-
-          <p id="examDescText" style="font-size:16px; color:var(--muted); max-width:760px; margin-bottom:24px;">
-            TIL yo'nalishi bo'yicha kirish imtihoni formati, fanlar kesimida savollar soni va baholash tizimi bilan tanishib chiqing.
-          </p>
+          <h1 style="margin-top:12px;" data-i18n="ex_title">Kirish imtihoni (namuna)</h1>
         </div>
+      </div>
 
-        <!-- Amber Penalty Warning Alert -->
-        <div style="background:#FFF8E1; border:1px solid #FCD34D; border-radius:14px; padding:16px 20px; display:flex; align-items:center; gap:14px; color:#92400E; font-weight:600; font-size:15px; margin-bottom:28px;">
-          <div style="width:36px; height:36px; border-radius:10px; background:#FEF3C7; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
-          </div>
-          <span id="examWarnText">Javoblarni tasodifiy belgilamang — noto'g'ri javob uchun jarima.</span>
-        </div>
-
-        <!-- 3 Scoring Rules Cards (+1.0 / -0.25 / 0) -->
-        <div class="grid-3" style="margin-bottom:32px;">
-          <div class="card" style="background:#ECFDF5; border-color:#A7F3D0; padding:24px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-              <div class="stat-num" style="font-size:34px; font-weight:800; color:#059669; line-height:1;">+1.0</div>
-              <div style="width:38px; height:38px; border-radius:50%; background:#10B981; color:#fff; display:flex; align-items:center; justify-content:center;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              </div>
-            </div>
-            <div style="font-weight:700; font-size:16px; color:var(--primary); margin-bottom:4px;" data-i18n="p6_correct">To'g'ri javob</div>
-            <p style="font-size:13.5px; color:#047857;" data-i18n="p6_correct_d">Har bir to'g'ri javob uchun 1.0 ball beriladi.</p>
-          </div>
-
-          <div class="card" style="background:#FEF2F2; border-color:#FECACA; padding:24px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-              <div class="stat-num" style="font-size:34px; font-weight:800; color:#DC2626; line-height:1;">−0.25</div>
-              <div style="width:38px; height:38px; border-radius:50%; background:#EF4444; color:#fff; display:flex; align-items:center; justify-content:center;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
-              </div>
-            </div>
-            <div style="font-weight:700; font-size:16px; color:var(--primary); margin-bottom:4px;" data-i18n="p6_wrong">Noto'g'ri javob</div>
-            <p style="font-size:13.5px; color:#B91C1C;" data-i18n="p6_wrong_d">Har bir noto'g'ri javob uchun 0.25 ball ayiriladi.</p>
-          </div>
-
-          <div class="card" style="background:#F8FAFC; border-color:#E2E8F0; padding:24px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-              <div class="stat-num" style="font-size:34px; font-weight:800; color:#334155; line-height:1;">0</div>
-              <div style="width:38px; height:38px; border-radius:50%; background:#64748B; color:#fff; display:flex; align-items:center; justify-content:center;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" x2="19" y1="12" y2="12"/></svg>
-              </div>
-            </div>
-            <div style="font-weight:700; font-size:16px; color:var(--primary); margin-bottom:4px;" data-i18n="p6_skip">O'tkazib yuborilgan</div>
-            <p style="font-size:13.5px; color:var(--muted);" data-i18n="p6_skip_d">Javob belgilanmagan savol uchun ball berilmaydi.</p>
-          </div>
-        </div>
-
-        <!-- Subject Breakdown Table (ExamSubjectRule) -->
-        <div class="card" style="padding:28px; margin-bottom:28px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
-            <h3 style="font-size:20px; margin:0;" data-i18n="p6_table_title">Fanlar bo'yicha savollar soni</h3>
-            <span class="badge" data-i18n="p6_max_score" data-i18n-args='{"n": "30.0"}'>Maksimal ball: 30.0</span>
-          </div>
-          <div style="border:1px solid var(--border); border-radius:12px; overflow:hidden;">
-            <table class="dir-table" style="font-size:15px;">
-              <thead>
-                <tr>
-                  <th style="height:46px; padding:0 18px; width:56px;">#</th>
-                  <th style="height:46px; padding:0 18px;" data-i18n="p6_col_subj">Fan</th>
-                  <th style="height:46px; padding:0 18px;" data-i18n="p6_col_cnt">Savollar soni</th>
-                  <th style="height:46px; padding:0 18px; width:36%;" data-i18n="p6_col_share">Ulushi</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td style="height:58px; padding:10px 18px; color:var(--muted); font-weight:600;">1</td>
-                  <td style="height:58px; padding:10px 18px; font-weight:700; color:var(--primary);" data-i18n="subj_math">Matematika</td>
-                  <td style="height:58px; padding:10px 18px;" data-i18n="common_questions" data-i18n-args='{"n": 18}'>18 savol</td>
-                  <td style="height:58px; padding:10px 18px;">
-                    <div style="display:flex; align-items:center; gap:12px;">
-                      <div class="progress-track"><div class="progress-fill navy" style="width:60%;"></div></div>
-                      <span style="font-weight:700; min-width:42px; text-align:right;">60%</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td style="height:58px; padding:10px 18px; color:var(--muted); font-weight:600;">2</td>
-                  <td style="height:58px; padding:10px 18px; font-weight:700; color:var(--primary);" data-i18n="subj_phys">Fizika</td>
-                  <td style="height:58px; padding:10px 18px;" data-i18n="common_questions" data-i18n-args='{"n": 12}'>12 savol</td>
-                  <td style="height:58px; padding:10px 18px;">
-                    <div style="display:flex; align-items:center; gap:12px;">
-                      <div class="progress-track"><div class="progress-fill" style="width:40%;"></div></div>
-                      <span style="font-weight:700; min-width:42px; text-align:right;">40%</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr style="background:#F8FAFC; font-weight:800;">
-                  <td style="height:58px; padding:10px 18px;"></td>
-                  <td style="height:58px; padding:10px 18px; color:var(--primary);" data-i18n="common_total">Jami</td>
-                  <td style="height:58px; padding:10px 18px; color:var(--primary);" data-i18n="common_questions" data-i18n-args='{"n": 30}'>30 savol</td>
-                  <td style="height:58px; padding:10px 18px;">
-                    <div style="display:flex; align-items:center; gap:12px;">
-                      <div class="progress-track"><div class="progress-fill navy" style="width:100%;"></div></div>
-                      <span style="font-weight:800; min-width:42px; text-align:right; color:var(--primary);">100%</span>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Motivational & Prep Course CTA Banner (replaces removed sidebar card + full-width banner) -->
-        <div class="exam-cta-banner" style="margin-bottom:36px;">
-          <div style="display:flex; align-items:center; gap:16px;">
-            <div style="width:48px; height:48px; border-radius:14px; background:rgba(245, 158, 11, 0.16); color:var(--cta); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            </div>
-            <div>
-              <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:17px; color:#fff; margin-bottom:2px;" data-i18n="p6_banner_t">
-                Maqsadingiz katta. Biz ham siz bilan!
-              </div>
-              <div style="font-size:13.5px; color:rgba(255,255,255,0.78);" data-i18n="p6_banner_d">
-                TIL imtihoniga 12 haftalik tizimli dastur asosida tayyorlaning.
-              </div>
-            </div>
-          </div>
-          <a href="prep-course.html" class="btn btn-cta" style="height:48px; padding:0 24px; font-size:15px; flex-shrink:0;">
-            <span data-i18n="p6_cta_banner">Tayyorlov kursiga yozilish</span>
-            <span class="arrow-icon">→</span>
-          </a>
-        </div>
-
-        <!-- Interactive Sample Try Block (4 Questions with LocalStorage Persistence) -->
-        <div class="card" id="sampleTryBox" style="padding:36px;">
-          <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:16px;">
-            <div>
-              <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
-                <h2 style="font-size:24px; margin:0;">Sample Try</h2>
-                <span class="badge badge-amber" data-i18n="p6_mini_sim">Mini-simulyatsiya</span>
-              </div>
-              <p id="sampleDesc" style="font-size:14.5px; color:var(--muted);">Imtihon formatini amaliy ravishda sinab ko'ring.</p>
-            </div>
-            <div style="display:flex; align-items:center; gap:12px;">
-              <div id="questionPills" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
-              <div id="questionCounter" style="font-family:'Manrope',sans-serif; font-weight:800; font-size:16px; color:var(--primary); background:var(--primary-light); padding:6px 14px; border-radius:10px;">2 / 4</div>
-            </div>
-          </div>
-
-          <!-- Progress bar -->
-          <div class="progress-track" style="height:8px; margin-bottom:28px;">
-            <div id="sampleProgressBar" class="progress-fill navy" style="width:50%;"></div>
-          </div>
-
-          <!-- Question Text & Optional SVG Diagram -->
-          <div id="questionContentArea" style="margin-bottom:24px;"></div>
-
-          <!-- Answer Options (A, B, C, D) -->
-          <div id="answerOptionsArea" style="display:flex; flex-direction:column; gap:12px; margin-bottom:28px;"></div>
-
-          <!-- Prev / Next & Check Result Actions -->
-          <div class="sample-actions-bar">
-            <div style="display:flex; gap:10px;">
-              <button type="button" id="prevQBtn" class="btn btn-secondary" style="height:48px; padding:0 20px; font-size:15px;">
-                ← <span data-i18n="p6_prev">Oldingi</span>
-              </button>
-              <button type="button" id="nextQBtn" class="btn btn-secondary" style="height:48px; padding:0 20px; font-size:15px;">
-                <span data-i18n="p6_next">Keyingi</span> →
-              </button>
-            </div>
-
-            <button type="button" id="submitTestBtn" class="btn btn-primary" style="height:48px; padding:0 28px; font-size:15.5px;">
-              <span data-i18n="p6_check_btn">Natijani tekshirish</span>
-              <span class="arrow-icon">→</span>
+      <div class="xm-grid">
+        <!-- Вопрос -->
+        <section class="xm-main xm-card xm-q" aria-live="polite">
+          <div class="xm-q__head">
+            <span class="xm-pill" id="xmPill"></span>
+            <span class="xm-tag" id="xmTag"></span>
+            <button type="button" class="xm-btn xm-flag" id="xmFlag" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4c5-3 9 3 14 0v11c-5 3-9-3-14 0"/></svg>
+              <span id="xmFlagText"></span>
             </button>
           </div>
-        </div>
+
+          <div class="xm-text" id="xmText"></div>
+          <div id="xmFig"></div>
+          <div class="xm-opts" id="xmOpts" role="group"></div>
+
+          <div class="xm-foot">
+            <div>
+              <button type="button" class="xm-btn" id="xmPrev"><span aria-hidden="true">←</span> <span data-i18n="ex_prev">Oldingi</span></button>
+              <button type="button" class="xm-btn xm-btn--dark" id="xmNext"><span data-i18n="ex_next">Keyingi</span> <span aria-hidden="true">→</span></button>
+            </div>
+            <button type="button" class="xm-btn xm-btn--dark" id="xmSubmit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>
+              <span data-i18n="ex_submit">Imtihonni yakunlash</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Таймер и мини-навигация: правый верхний угол -->
+        <aside class="xm-side" aria-label="Exam panel" data-i18n-attr="aria-label:ex_panel">
+          <div class="xm-card xm-timer" id="xmTimerBox">
+            <div class="xm-timer__row">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6h4"/></svg>
+              <div><small data-i18n="ex_time_left">Qolgan vaqt</small><b id="xmClock" role="timer">--:--</b></div>
+            </div>
+            <div class="xm-track"><i id="xmProgress"></i></div>
+            <div class="xm-timer__of" id="xmOf"></div>
+          </div>
+
+          <div class="xm-card xm-nav">
+            <h2 data-i18n="ex_nav_t">Savollar</h2>
+            <div class="xm-cells" id="xmCells"></div>
+            <ul class="xm-legend">
+              <li><i style="background:var(--xm-navy)"></i><span data-i18n="ex_lg_cur">Joriy</span></li>
+              <li><i style="border:2px solid #A7B0CB"></i><span data-i18n="ex_lg_none">Javobsiz</span></li>
+              <li><i style="background:#5CAB47"></i><span data-i18n="ex_lg_done">Javob berilgan</span></li>
+              <li><i style="color:#E8404A; line-height:14px; font-style:normal; font-size:15px;">⚑</i><span data-i18n="ex_lg_flag">Belgilangan</span></li>
+            </ul>
+          </div>
+        </aside>
       </div>
     </div>
   </main>
 
-  <!-- Modal for Unanswered Questions Confirmation -->
-  <div class="modal-backdrop" id="skipModal">
-    <div class="modal-box">
-      <h3 style="font-size:22px; margin-bottom:10px;" data-i18n="p6_skip_title">O'tkazib yuborilgan savollar bor</h3>
-      <p id="skipModalText" style="color:var(--muted); margin-bottom:24px;" data-i18n="p6_skip_text">Sizda javob belgilanmagan savollar bor (0 ball). Baribir natijani tekshirishni xohlaysizmi?</p>
-      <div style="display:flex; justify-content:flex-end; gap:12px;">
-        <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('skipModal').classList.remove('open')" data-i18n="p6_skip_back">Qaytish</button>
-        <a href="result.html" class="btn btn-sm btn-primary"><span data-i18n="p6_skip_go">Ha, natijani ko'rish</span> →</a>
+  <!-- Подтверждение: выход из экзамена / завершение с пропущенными вопросами -->
+  <div class="xm-modal" id="xmModal" role="dialog" aria-modal="true" aria-labelledby="xmModalTitle" aria-hidden="true">
+    <div class="xm-modal__box">
+      <div class="xm-modal__ico" id="xmModalIco"></div>
+      <h2 id="xmModalTitle"></h2>
+      <p id="xmModalText"></p>
+      <div class="xm-modal__stats">
+        <span id="xmStAnswered"></span>
+        <span id="xmStFlag"></span>
+      </div>
+      <div class="xm-modal__actions">
+        <button type="button" class="xm-btn" id="xmModalBack"></button>
+        <button type="button" class="xm-btn" id="xmModalGo"></button>
       </div>
     </div>
   </div>
-
 {% endblock %}
 
 {% block extra_js %}
-  <script>
-    // Default answers pre-populated to match mockup 06/07 (3 right, 1 wrong = 2.75/4) if empty
-    let savedAnswers = JSON.parse(localStorage.getItem(STORAGE_KEYS.TEST_ANSWERS) || 'null');
-    if (!savedAnswers) {
-      savedAnswers = { "101": "a", "102": "b", "103": "b", "104": "c" };
-      localStorage.setItem(STORAGE_KEYS.TEST_ANSWERS, JSON.stringify(savedAnswers));
-    }
-    let currentQIdx = parseInt(localStorage.getItem(STORAGE_KEYS.TEST_CURR_IDX) || '1', 10);
-    if (isNaN(currentQIdx) || currentQIdx < 0 || currentQIdx >= SQL_DB.sampleTest.questions.length) {
-      currentQIdx = 1; // Question 2 (sin x = 0.6) shown by default
-    }
+<script>
+(function () {
+  const TEST = SQL_DB.sampleTest;
+  const Q = TEST.questions;
+  const TOTAL = Q.length;
+  const DURATION = TEST.duration_minutes * 60;
+  const RESULT_URL = "{% url 'result' %}";
+  const $ = id => document.getElementById(id);
 
-    function selectOption(qId, ansId) {
-      if (savedAnswers[qId] === ansId) {
-        delete savedAnswers[qId]; // allow deselecting to skip (0 points)
-      } else {
-        savedAnswers[qId] = ansId;
-      }
-      localStorage.setItem(STORAGE_KEYS.TEST_ANSWERS, JSON.stringify(savedAnswers));
-      renderSampleQuestion();
-    }
+  /* ---------- Состояние попытки (sessionStorage: переживает перезагрузку, но не новую вкладку) ---------- */
+  function freshState() { return { answers: {}, flags: [], current: 0, endsAt: Date.now() + DURATION * 1000, startedAt: Date.now() }; }
+  function loadState() {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.EXAM_STATE) || 'null');
+      if (s && s.endsAt > Date.now() && s.current < TOTAL) return s;
+    } catch (e) { /* битый JSON — начинаем заново */ }
+    return null;
+  }
+  let st = loadState() || freshState();
+  let leaving = false;     // true, когда выход подтверждён: не показываем системное предупреждение
+  let pending = null;      // что делать после подтверждения в окне: {mode, href}
+  const save = () => sessionStorage.setItem(STORAGE_KEYS.EXAM_STATE, JSON.stringify(st));
+  const isFlagged = i => st.flags.includes(Q[i].id);
+  const answered = () => Q.filter(q => st.answers[q.id]).length;
 
-    function goToQuestion(idx) {
-      currentQIdx = idx;
-      localStorage.setItem(STORAGE_KEYS.TEST_CURR_IDX, String(idx));
-      renderSampleQuestion();
-    }
+  const pick = o => o[getLang()] || o.uz;
+  const secondsLeft = () => Math.max(0, Math.ceil((st.endsAt - Date.now()) / 1000));
+  const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 
-    function renderSampleQuestion() {
-      const lang = getLang();
-      const questions = SQL_DB.sampleTest.questions;
-      const q = questions[currentQIdx];
-      const total = questions.length;
+  /* ---------- Отрисовка ---------- */
+  const DIAGRAM = `
+    <div class="xm-fig"><svg width="230" height="156" viewBox="0 0 240 160" fill="none" role="img" aria-label="sin x = 0.6">
+      <line x1="20" y1="130" x2="210" y2="130" stroke="currentColor" stroke-width="2"/>
+      <line x1="50" y1="150" x2="50" y2="15" stroke="currentColor" stroke-width="2"/>
+      <polygon points="210,126 218,130 210,134" fill="currentColor"/>
+      <polygon points="46,15 50,7 54,15" fill="currentColor"/>
+      <path d="M 160 130 A 110 110 0 0 0 50 20" stroke="#94A3B8" stroke-width="1.5" fill="none"/>
+      <line x1="50" y1="130" x2="138" y2="64" stroke="currentColor" stroke-width="2.2"/>
+      <line x1="138" y1="64" x2="138" y2="130" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <circle cx="138" cy="64" r="4.5" fill="#14B8A6" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M 78 130 A 28 28 0 0 0 72 113" stroke="#14B8A6" stroke-width="2"/>
+      <text x="84" y="122" fill="currentColor" font-size="13" font-weight="700">x</text>
+      <text x="36" y="22" fill="currentColor" font-size="13" font-weight="700">y</text>
+      <text x="205" y="146" fill="currentColor" font-size="13" font-weight="700">x</text>
+      <text x="36" y="144" fill="currentColor" font-size="13" font-weight="700">0</text>
+    </svg></div>`;
 
-      document.getElementById('examDescText').textContent = SQL_DB.entranceExam.desc[lang] || SQL_DB.entranceExam.desc.uz;
-      document.getElementById('examWarnText').textContent = SQL_DB.entranceExam.warning[lang] || SQL_DB.entranceExam.warning.uz;
-      document.getElementById('sampleDesc').textContent = SQL_DB.sampleTest.desc[lang] || SQL_DB.sampleTest.desc.uz;
-      document.getElementById('questionCounter').textContent = `${currentQIdx + 1} / ${total}`;
-      document.getElementById('sampleProgressBar').style.width = `${((currentQIdx + 1) / total) * 100}%`;
+  function render() {
+    const q = Q[st.current];
+    const chosen = st.answers[q.id];
 
-      // Pills
-      document.getElementById('questionPills').innerHTML = questions.map((item, idx) => {
-        const answered = Boolean(savedAnswers[item.id]);
-        const isCurrent = idx === currentQIdx;
-        return `
-          <button type="button" onclick="goToQuestion(${idx})" style="height:36px; padding:0 14px; border-radius:9px; font-weight:700; font-size:13.5px; border:1.5px solid ${isCurrent ? 'var(--primary)' : (answered ? 'var(--accent)' : 'var(--border)')}; background:${isCurrent ? 'var(--primary)' : (answered ? 'var(--accent-light)' : '#fff')}; color:${isCurrent ? '#fff' : 'var(--primary)'}; transition:all 150ms ease;">
-            #${idx + 1} ${answered ? '✓' : ''}
-          </button>
-        `;
-      }).join('');
+    $('xmPill').textContent = t('ex_question', { n: st.current + 1 });
+    $('xmTag').textContent = pick(q.subject_tag);
+    $('xmText').textContent = pick(q.text);
+    $('xmFig').innerHTML = q.has_diagram ? DIAGRAM : '';
+    $('xmOpts').innerHTML = q.answers.map(a => `
+      <button type="button" class="xm-opt ${chosen === a.id ? 'is-on' : ''}" data-id="${escapeHTML(a.id)}" aria-pressed="${chosen === a.id}">
+        <span class="xm-radio"></span><span class="xm-letter">${escapeHTML(a.letter)})</span><span>${escapeHTML(a.text)}</span>
+      </button>`).join('');
 
-      // SVG Unit Circle Diagram for Question 2 (sin x = 0.6)
-      const diagramHtml = q.has_diagram ? `
-        <div style="margin-top:16px; background:#FAFBFD; border:1px solid var(--border); border-radius:14px; padding:18px 22px; display:inline-flex; align-items:center; gap:20px;">
-          <svg width="230" height="156" viewBox="0 0 240 160" fill="none">
-            <line x1="20" y1="130" x2="210" y2="130" stroke="#0F2A5C" stroke-width="2"/>
-            <line x1="50" y1="150" x2="50" y2="15" stroke="#0F2A5C" stroke-width="2"/>
-            <polygon points="210,126 218,130 210,134" fill="#0F2A5C"/>
-            <polygon points="46,15 50,7 54,15" fill="#0F2A5C"/>
-            <path d="M 160 130 A 110 110 0 0 0 50 20" stroke="#94A3B8" stroke-width="1.5" fill="none"/>
-            <line x1="50" y1="130" x2="138" y2="64" stroke="#0F2A5C" stroke-width="2.2"/>
-            <line x1="138" y1="64" x2="138" y2="130" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <circle cx="138" cy="64" r="4.5" fill="#14B8A6" stroke="#0F2A5C" stroke-width="1.5"/>
-            <path d="M 78 130 A 28 28 0 0 0 72 113" stroke="#14B8A6" stroke-width="2"/>
-            <text x="84" y="122" fill="#0F2A5C" font-size="13" font-weight="700">x</text>
-            <text x="36" y="22" fill="#0F2A5C" font-size="13" font-weight="700">y</text>
-            <text x="205" y="146" fill="#0F2A5C" font-size="13" font-weight="700">x</text>
-            <text x="36" y="144" fill="#0F2A5C" font-size="13" font-weight="700">0</text>
-          </svg>
-        </div>
-      ` : '';
+    const flagged = isFlagged(st.current);
+    $('xmFlag').classList.toggle('is-on', flagged);
+    $('xmFlag').setAttribute('aria-pressed', flagged);
+    $('xmFlagText').textContent = t(flagged ? 'ex_flag_on' : 'ex_flag');
 
-      document.getElementById('questionContentArea').innerHTML = `
-        <div style="margin-bottom:10px;">
-          <span class="badge badge-teal">${escapeHTML(q.subject_tag[lang] || q.subject_tag.uz)}</span>
-        </div>
-        <div style="font-size:20px; font-weight:700; color:var(--primary); line-height:1.45;">
-          ${currentQIdx + 1}. ${escapeHTML(q.text[lang] || q.text.uz)}
-        </div>
-        ${diagramHtml}
-      `;
+    $('xmOf').textContent = t('ex_q_of', { n: st.current + 1, total: TOTAL });
+    $('xmProgress').style.width = (100 * (st.current + 1) / TOTAL) + '%';
+    $('xmCells').innerHTML = Q.map((item, i) => {
+      const cls = ['xm-cell', st.answers[item.id] ? 'is-done' : '', i === st.current ? 'is-cur' : '', isFlagged(i) ? 'is-flag' : ''].join(' ');
+      return `<button type="button" class="${cls}" data-i="${i}" aria-label="${escapeHTML(t('ex_question', { n: i + 1 }))}"${i === st.current ? ' aria-current="true"' : ''}>${i + 1}</button>`;
+    }).join('');
 
-      // Options
-      const selectedAns = savedAnswers[q.id];
-      document.getElementById('answerOptionsArea').innerHTML = q.answers.map(ans => `
-        <button type="button" class="option-card ${selectedAns === ans.id ? 'selected' : ''}" onclick="selectOption(${q.id}, '${ans.id}')">
-          <span class="option-letter">${escapeHTML(ans.letter)}</span>
-          <span>${escapeHTML(ans.text)}</span>
-        </button>
-      `).join('');
+    $('xmPrev').disabled = st.current === 0;
+    $('xmNext').disabled = st.current === TOTAL - 1;
+  }
 
-      document.getElementById('prevQBtn').disabled = (currentQIdx === 0);
-      document.getElementById('nextQBtn').disabled = (currentQIdx === total - 1);
-      document.getElementById('submitTestBtn').disabled = (Object.keys(savedAnswers).length === 0);
-    }
+  function tick() {
+    const left = secondsLeft();
+    $('xmClock').textContent = mmss(left);
+    $('xmTimerBox').classList.toggle('is-low', left <= 60);
+    if (left <= 0) finish();
+  }
 
-    document.getElementById('prevQBtn').addEventListener('click', () => {
-      if (currentQIdx > 0) goToQuestion(currentQIdx - 1);
-    });
-    document.getElementById('nextQBtn').addEventListener('click', () => {
-      if (currentQIdx < SQL_DB.sampleTest.questions.length - 1) goToQuestion(currentQIdx + 1);
-    });
+  /* ---------- Действия ---------- */
+  function go(i) { st.current = Math.max(0, Math.min(TOTAL - 1, i)); save(); render(); }
 
-    document.getElementById('submitTestBtn').addEventListener('click', () => {
-      const total = SQL_DB.sampleTest.questions.length;
-      const answeredCount = Object.keys(savedAnswers).length;
-      if (answeredCount < total) {
-        const skipped = total - answeredCount;
-        const skipText = document.getElementById('skipModalText');
-        skipText.setAttribute('data-i18n', 'p6_skip_count');
-        skipText.setAttribute('data-i18n-args', JSON.stringify({ n: skipped }));
-        skipText.textContent = t('p6_skip_count', { n: skipped });
-        document.getElementById('skipModal').classList.add('open');
-      } else {
-        window.location.href = 'result.html';
-      }
-    });
+  $('xmOpts').addEventListener('click', e => {
+    const b = e.target.closest('.xm-opt');
+    if (!b) return;
+    const q = Q[st.current];
+    if (st.answers[q.id] === b.dataset.id) delete st.answers[q.id]; else st.answers[q.id] = b.dataset.id;
+    save(); render();
+  });
+  $('xmCells').addEventListener('click', e => { const b = e.target.closest('.xm-cell'); if (b) go(+b.dataset.i); });
+  $('xmPrev').onclick = () => go(st.current - 1);
+  $('xmNext').onclick = () => go(st.current + 1);
+  $('xmFlag').onclick = () => {
+    const id = Q[st.current].id;
+    st.flags = st.flags.includes(id) ? st.flags.filter(x => x !== id) : st.flags.concat(id);
+    save(); render();
+  };
 
-    window.onLanguageChanged = renderSampleQuestion;
-    document.addEventListener('DOMContentLoaded', renderSampleQuestion);
-  </script>
+  function finish() {
+    if (leaving) return;
+    leaving = true;
+    clearInterval(timer);
+    const elapsed = Math.min(DURATION, Math.round((Date.now() - st.startedAt) / 1000));
+    localStorage.setItem(STORAGE_KEYS.EXAM_RESULT, JSON.stringify({ answers: st.answers, flags: st.flags, elapsed: elapsed, at: Date.now() }));
+    sessionStorage.removeItem(STORAGE_KEYS.EXAM_STATE);
+    location.href = RESULT_URL;
+  }
+
+  /* ---------- Окно подтверждения ---------- */
+  const modal = $('xmModal');
+  const ICO_EXIT = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>';
+  const ICO_SUBMIT = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="m10.3 3.9-8.5 14.7A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+
+  function openModal(mode, href) {
+    pending = { mode, href };
+    const submit = mode === 'submit';
+    modal.classList.toggle('is-submit', submit);
+    $('xmModalIco').innerHTML = submit ? ICO_SUBMIT : ICO_EXIT;
+    $('xmModalTitle').textContent = t(submit ? 'ex_sub_t' : 'ex_exit_t');
+    $('xmModalText').textContent = submit ? t('ex_sub_d', { n: TOTAL - answered() }) : t('ex_exit_d');
+    $('xmStAnswered').textContent = t('ex_st_answered', { n: answered(), total: TOTAL });
+    $('xmStFlag').textContent = t('ex_st_flag', { n: st.flags.length });
+    $('xmModalBack').textContent = t(submit ? 'ex_sub_back' : 'ex_exit_stay');
+    $('xmModalGo').textContent = t(submit ? 'ex_sub_go' : 'ex_exit_go');
+    $('xmModalGo').className = 'xm-btn ' + (submit ? 'xm-btn--dark' : 'xm-btn--danger');
+    $('xmModalBack').className = 'xm-btn ' + (submit ? '' : 'xm-btn--dark');
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    $('xmModalBack').focus();
+  }
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    pending = null;
+  }
+  $('xmModalBack').onclick = closeModal;
+  $('xmModalGo').onclick = () => {
+    if (!pending) return;
+    if (pending.mode === 'submit') { closeModal(); finish(); return; }
+    leaving = true;
+    sessionStorage.removeItem(STORAGE_KEYS.EXAM_STATE);
+    location.href = pending.href;
+  };
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+
+  $('xmSubmit').onclick = () => { if (answered() < TOTAL) openModal('submit'); else finish(); };
+
+  /* «Заблокированная» страница: шапка и подвал видны, но ссылки в них открывают окно выхода */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || !a.closest('header.qb-header, footer.qb-footer, .qb-cta-band')) return;
+    const href = a.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openModal('exit', a.href);
+  }, true);
+
+  window.addEventListener('beforeunload', e => { if (!leaving) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ---------- Старт ---------- */
+  save();
+  const timer = setInterval(tick, 1000);
+  window.onLanguageChanged = () => { render(); if (modal.classList.contains('is-open') && pending) openModal(pending.mode, pending.href); };
+  document.addEventListener('DOMContentLoaded', () => { render(); tick(); });
+})();
+</script>
 {% endblock %}

@@ -89,8 +89,39 @@
 
   html[data-theme="dark"] .path-node.f { background:#6B5316; color:#FDE68A; }
   html[data-theme="dark"] .path-node.b { background:#14504B; color:#99F6E4; }
+  /* ===== Общий оранжевый CTA-блок: 2 горизонтальные мини-карточки ===== */
+  .trk-cta {
+    position: relative; overflow: hidden; margin-top: 48px; padding: 22px;
+    display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #FFA928 0%, #FF8A00 55%, #F97316 100%);
+    box-shadow: 0 18px 40px -16px rgba(249, 115, 22, 0.55);
+  }
+  .trk-cta::before, .trk-cta::after {
+    content: ''; position: absolute; border-radius: 50%; pointer-events: none; background: rgba(255,255,255,0.14);
+  }
+  .trk-cta::before { width: 220px; height: 220px; right: -60px; top: -90px; }
+  .trk-cta::after { width: 140px; height: 140px; left: 32%; bottom: -80px; }
+  .trk-mini {
+    position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+    border-radius: 16px; color: #0F2A5C; box-shadow: 0 6px 16px rgba(120, 53, 15, 0.18);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .trk-mini:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(120, 53, 15, 0.28); }
+  .trk-mini--prep { background: #FFE27A; }
+  .trk-mini--try { background: #F1F3F8; }
+  .trk-mini__ico { width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center; background: rgba(15,42,92,0.1); }
+  .trk-mini__txt { flex: 1; min-width: 0; }
+  .trk-mini__txt b { display: block; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 17px; line-height: 1.25; }
+  .trk-mini__txt small { display: block; margin-top: 3px; font-size: 13px; color: #475569; }
+  .trk-mini__go { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: #0F2A5C; color: #fff; font-weight: 800; transition: transform .2s ease; }
+  .trk-mini:hover .trk-mini__go { transform: translateX(4px); }
+  @media (max-width: 860px) { .trk-cta { grid-template-columns: 1fr; padding: 16px; } }
 </style>
 {% endblock %}
+
+{% block footer_cta %}{% endblock %}
+
 
 {% block content %}
   <!-- Sticky Subbar that appears on scroll ("After scroll: title of univer/direction again") -->
@@ -102,8 +133,8 @@
         <span style="color:#5EEAD4; font-weight:600; font-size:14px;"><span data-track-dir>Muhandislik</span> · Italian track (<span data-track-years>1+3 yil</span>)</span>
       </div>
       <div style="display:flex; gap:10px;">
-        <a href="exam-format.html" class="btn btn-sm btn-secondary" style="height:34px; font-size:13px;" data-i18n="p4_cta_exam_t">Imtihon formati</a>
-        <a href="prep-course.html" class="btn btn-sm btn-cta" style="height:34px; font-size:13px;" data-i18n="nav_course">Tayyorlov kursi</a>
+        <a href="{% url 'exam_instructions' %}" class="btn btn-sm btn-secondary" style="height:34px; font-size:13px;" data-i18n="p4_cta_exam_t">Imtihon formati</a>
+        <a href="{% url 'prep_course' %}" class="btn btn-sm btn-cta" style="height:34px; font-size:13px;" data-i18n="nav_course">Tayyorlov kursi</a>
       </div>
     </div>
   </div>
@@ -214,40 +245,30 @@
         <div id="trackSubjectsList" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
 
-      <!-- 50/50 CTA Cards: Tayyorlov kursi & Imtihon formati -->
-      <div class="grid-2" style="margin-top:48px;">
-        <div class="card" style="background:linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%); border:none; display:flex; align-items:flex-start; gap:20px;">
-          <div style="width:56px; height:56px; border-radius:16px; background:rgba(15,42,92,0.12); color:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </div>
-          <div>
-            <h3 style="font-size:24px; margin-bottom:8px;" data-i18n="p4_cta_course_t">Tayyorlov kursi</h3>
-            <p style="font-size:15px; color:#1E293B; margin-bottom:20px;" data-i18n="p4_cta_course_d">
-              Turin Polytechnic dasturiga kirish uchun kerakli fanlar bo'yicha onlayn tayyorlov kurslarida qatnashing.
-            </p>
-            <a href="prep-course.html" class="btn btn-primary">
-              <span data-i18n="p4_cta_course_b">Kurslarni ko'rish</span>
-              <span class="arrow-icon">→</span>
-            </a>
-          </div>
-        </div>
+      <!-- Один общий оранжевый блок: подготовка (лендинг курса) и пробный экзамен -->
+      <section class="trk-cta" aria-label="UniGo">
+        <a class="trk-mini trk-mini--prep" href="{% url 'prep_course' %}">
+          <span class="trk-mini__ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </span>
+          <span class="trk-mini__txt">
+            <b data-i18n="ct_prep_t">{{ APP_NAME }} bilan tayyorgarlikni bepul boshlang</b>
+            <small data-i18n="ct_prep_d">3 kunlik bepul sinov</small>
+          </span>
+          <span class="trk-mini__go" aria-hidden="true">→</span>
+        </a>
 
-        <div class="card" style="border:2px solid var(--primary); display:flex; align-items:flex-start; gap:20px;">
-          <div style="width:56px; height:56px; border-radius:16px; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-          </div>
-          <div>
-            <h3 style="font-size:24px; margin-bottom:8px;" data-i18n="p4_cta_exam_t">Imtihon formati</h3>
-            <p style="font-size:15px; color:var(--muted); margin-bottom:20px;" data-i18n="p4_cta_exam_d">
-              Kirish imtihonlari, fanlar bo'yicha talablar va batafsil format bilan tanishing.
-            </p>
-            <a href="exam-format.html" class="btn btn-secondary">
-              <span data-i18n="p4_cta_exam_b">Batafsil ma'lumot</span>
-              <span class="arrow-icon">→</span>
-            </a>
-          </div>
-        </div>
-      </div>
+        <a class="trk-mini trk-mini--try" href="{% url 'exam_instructions' %}">
+          <span class="trk-mini__ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 14l2 2 4-4"/></svg>
+          </span>
+          <span class="trk-mini__txt">
+            <b data-i18n="ct_try_t">Bepul sinab ko'ring</b>
+            <small data-i18n="ct_try_d">Namunaviy imtihon</small>
+          </span>
+          <span class="trk-mini__go" aria-hidden="true">→</span>
+        </a>
+      </section>
     </div>
   </section>
   {% endblock %}
@@ -262,7 +283,7 @@
       container.innerHTML = SQL_DB.trackSubjects.map(ts => {
         const subj = SQL_DB.subjects.find(s => s.id === ts.subject_id);
         return `
-          <a href="subject-materials.html?subjectId=${subj.id}" class="subject-row">
+          <a href="{% url 'subject_language' %}?subjectId=${subj.id}" class="subject-row">
             <div style="display:flex; align-items:center; gap:14px;">
               ${UG_MEDIA.tile(subj.icon, subj.color, { size: 46 })}
               <span style="font-size:18px; font-weight:700; color:var(--primary);">${escapeHTML(subj.name[lang] || subj.name.uz)}</span>

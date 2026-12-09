@@ -52,6 +52,9 @@
     })();
   </script>
 
+  {# Логотипы вузов, которые реально лежат в static/images/universities/logos/ (slug → файл) #}
+  {{ UNI_LOGOS|json_script:"ug-logos" }}
+
   {# Переводы интерфейса: словарь текущего языка (static/i18n/<lang>.json) + движок I18n #}
   <style>html.i18n-pending [data-i18n]{visibility:hidden}</style>
   {{ I18N_SCRIPT }}
@@ -87,8 +90,8 @@
     <nav class="qb-nav" aria-label="Main navigation" data-i18n-attr="aria-label:a11y_main_nav">
       <a class="qb-link{% if page == 'home' %} is-active{% endif %}" href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
       <a class="qb-link{% if page == 'directions' or page == 'direction_detail' %} is-active{% endif %}" href="{% url 'directions' %}" data-i18n="nav_dirs">Yo'nalishlar</a>
-      <a class="qb-link{% if page == 'universities' or page == 'university_detail' or page == 'track_detail' or page == 'subject_materials' %} is-active{% endif %}" href="{% url 'universities' %}" data-i18n="nav_unis">Universitetlar</a>
-      <a class="qb-link{% if page == 'exam_format' or page == 'result' %} is-active{% endif %}" href="{% url 'exam_format' %}" data-i18n="nav_exams">Imtihonlar</a>
+      <a class="qb-link{% if page == 'universities' or page == 'university_detail' or page == 'track_detail' or page == 'subject_language' or page == 'subject_materials' %} is-active{% endif %}" href="{% url 'universities' %}" data-i18n="nav_unis">Universitetlar</a>
+      <a class="qb-link{% if page == 'exam_instructions' or page == 'exam_format' or page == 'result' %} is-active{% endif %}" href="{% url 'exam_instructions' %}" data-i18n="nav_exams">Imtihonlar</a>
     </nav>
 
     <div class="qb-actions">
@@ -122,8 +125,8 @@
   <div class="qb-mobile" id="qbMobile" aria-hidden="true">
     <a class="qb-link{% if page == 'home' %} is-active{% endif %}" href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
     <a class="qb-link{% if page == 'directions' or page == 'direction_detail' %} is-active{% endif %}" href="{% url 'directions' %}" data-i18n="nav_dirs">Yo'nalishlar</a>
-    <a class="qb-link{% if page == 'universities' or page == 'university_detail' or page == 'track_detail' or page == 'subject_materials' %} is-active{% endif %}" href="{% url 'universities' %}" data-i18n="nav_unis">Universitetlar</a>
-    <a class="qb-link{% if page == 'exam_format' or page == 'result' %} is-active{% endif %}" href="{% url 'exam_format' %}" data-i18n="nav_exams">Imtihonlar</a>
+    <a class="qb-link{% if page == 'universities' or page == 'university_detail' or page == 'track_detail' or page == 'subject_language' or page == 'subject_materials' %} is-active{% endif %}" href="{% url 'universities' %}" data-i18n="nav_unis">Universitetlar</a>
+    <a class="qb-link{% if page == 'exam_instructions' or page == 'exam_format' or page == 'result' %} is-active{% endif %}" href="{% url 'exam_instructions' %}" data-i18n="nav_exams">Imtihonlar</a>
 
     <div class="qb-mobile__bottom">
       <div class="qb-lang" role="group" aria-label="Language switcher" data-i18n-attr="aria-label:a11y_lang_switch">
@@ -196,7 +199,7 @@
           <li><a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a></li>
           <li><a href="{% url 'directions' %}" data-i18n="nav_dirs">Yo'nalishlar</a></li>
           <li><a href="{% url 'universities' %}" data-i18n="nav_unis">Universitetlar</a></li>
-          <li><a href="{% url 'exam_format' %}" data-i18n="nav_exams">Imtihonlar</a></li>
+          <li><a href="{% url 'exam_instructions' %}" data-i18n="nav_exams">Imtihonlar</a></li>
         </ul>
       </div>
 
@@ -204,9 +207,8 @@
         <div class="qb-footer__title" data-i18n="footer_study">O'qish</div>
         <ul class="qb-footer__list">
           <li><a href="{% url 'subject_materials' %}" data-i18n="p4_materials">Materiallar</a></li>
-          <li><a href="{% url 'exam_format' %}">Sample Try</a></li>
-          <li><a href="{% url 'result' %}" data-i18n="footer_results">Natijalar</a></li>
-          <li><a href="{% url 'prep_course' %}" data-i18n="nav_course">Tayyorlov kursi</a></li>
+          <li><a href="{% url 'exam_instructions' %}">Sample Try</a></li>
+                    <li><a href="{% url 'prep_course' %}" data-i18n="nav_course">Tayyorlov kursi</a></li>
         </ul>
       </div>
 

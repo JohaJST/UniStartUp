@@ -45,3 +45,33 @@ def I18N(request):
         "STATIC_VERSION": _static_version(),
         "I18N_SCRIPT": i18n.get_script(lang),
     }
+
+
+_LOGOS_DIR = _STATIC_DIR / "images" / "universities" / "logos"
+_LOGO_EXT = (".png", ".svg", ".webp", ".jpg", ".jpeg")
+_logo_cache = {"stamp": None, "files": {}}
+
+
+def uni_logos():
+    """{slug: имя файла} для логотипов из static/images/universities/logos/.
+
+    Файл `<slug>.png` (или .svg/.webp/.jpg) подхватывается сам, без правки кода.
+    Список встраивается в страницу (window.UG_LOGOS), поэтому браузер запрашивает
+    только существующие файлы и в консоли нет 404.
+    """
+    if not _LOGOS_DIR.is_dir():
+        return {}
+    files = sorted(f for f in _LOGOS_DIR.iterdir() if f.suffix.lower() in _LOGO_EXT)
+    stamp = tuple((f.name, f.stat().st_mtime_ns) for f in files)
+    if stamp != _logo_cache["stamp"]:
+        found = {}
+        for ext in _LOGO_EXT:  # при двух файлах с одним именем побеждает более ранний формат
+            for f in files:
+                if f.suffix.lower() == ext:
+                    found.setdefault(f.stem.lower(), f.name)
+        _logo_cache.update(stamp=stamp, files=found)
+    return _logo_cache["files"]
+
+
+def UNI_LOGOS(request):
+    return {"UNI_LOGOS": uni_logos()}

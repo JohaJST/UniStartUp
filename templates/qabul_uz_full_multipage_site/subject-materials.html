@@ -17,7 +17,7 @@
           <span id="matSubjCrumb" class="current" aria-current="page">Matematika</span>
         </nav>
 
-      <!-- Top Header + Segmented Language Tabs (O'zbekcha / Русский / English) -->
+      <!-- Top Header (язык материалов выбирается на предыдущей странице subject-language.html) -->
       <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:20px; margin-bottom:32px;">
         <div>
           <h1 id="matSubjTitle" style="font-size:clamp(2.4rem, 4.5vw, 3.75rem); margin-bottom:14px;">Matematika</h1>
@@ -28,13 +28,8 @@
               <span data-i18n="p5_avg">O'rtacha:</span>
               <span id="matAvgChip">3 oy</span>
             </span>
+            <a id="matLangLink" href="{% url 'subject_language' %}" class="badge" style="height:34px; padding:0 16px; font-size:14px; text-decoration:underline; text-underline-offset:3px;" data-i18n="lg_change">Tilni o'zgartirish</a>
           </div>
-        </div>
-
-        <div class="seg-tabs" id="matLangTabs" role="tablist" aria-label="Material tili" data-i18n-attr="aria-label:p5_mat_lang">
-          <button type="button" class="seg-tab active" data-matlang="uz">O'zbekcha</button>
-          <button type="button" class="seg-tab" data-matlang="ru">Русский</button>
-          <button type="button" class="seg-tab" data-matlang="en">English</button>
         </div>
       </div>
 
@@ -104,7 +99,8 @@
   {% block extra_js %}
     <script>
     /* Язык самого учебного материала (не интерфейса). По умолчанию = язык интерфейса */
-    let matLang = localStorage.getItem(STORAGE_KEYS.MAT_LANG) || getLang();
+    const savedMatLang = localStorage.getItem(STORAGE_KEYS.MAT_LANG);
+    const matLang = ['uz', 'ru', 'en'].includes(savedMatLang) ? savedMatLang : getLang();
     let completedSteps = JSON.parse(localStorage.getItem(STORAGE_KEYS.STEPS) || '[0,1,2,3,4]');
 
     function renderMaterialsPage() {
@@ -119,10 +115,7 @@
       document.getElementById('matTargetChip').textContent = ts.target_level[uiLang] || ts.target_level.uz;
       document.getElementById('matAvgChip').textContent = ts.avg_completion_time[uiLang] || ts.avg_completion_time.uz;
 
-      // Highlight active material tab
-      document.querySelectorAll('#matLangTabs .seg-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-matlang') === matLang);
-      });
+      document.getElementById('matLangLink').href = "{% url 'subject_language' %}?subjectId=" + subj.id;
 
       const matData = (SQL_DB.topicMaterials[1] && SQL_DB.topicMaterials[1][matLang]) || SQL_DB.topicMaterials[1].uz;
       document.getElementById('matVideoMeta').textContent = matData.video_meta;
@@ -147,14 +140,6 @@
         `;
       }).join('');
     }
-
-    document.querySelectorAll('#matLangTabs .seg-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        matLang = btn.getAttribute('data-matlang');
-        localStorage.setItem(STORAGE_KEYS.MAT_LANG, matLang);
-        renderMaterialsPage();
-      });
-    });
 
     window.onLanguageChanged = renderMaterialsPage;
     document.addEventListener('DOMContentLoaded', renderMaterialsPage);

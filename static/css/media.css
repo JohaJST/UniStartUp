@@ -73,30 +73,23 @@ html[data-theme="dark"] .ug-ico .ug-d { opacity: 0.22; }
   flex-shrink: 0;
   display: inline-grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 24%;
   overflow: hidden;
   color: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: calc(var(--ms) * 0.2);
+  letter-spacing: 0.03em;
+  text-align: center;
   background:
     radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
     linear-gradient(145deg, color-mix(in srgb, var(--mc) 80%, #fff) 0%, var(--mc) 70%);
-  border: 3px solid var(--border, #E2E8F0);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mc) 70%, transparent), 0 8px 18px -10px var(--mc);
+  box-shadow: 0 8px 18px -10px var(--mc);
 }
-.ug-mark__mono {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
-  font-size: calc(var(--ms) * 0.145);
-  line-height: 1.1;
-  letter-spacing: 0.03em;
-  text-align: center;
-  padding: 0 10%;
-  overflow-wrap: normal;
-}
-.ug-mark.is-long .ug-mark__mono { font-size: calc(var(--ms) * 0.115); }
-/* С логотипом: белая «монета», логотип с прозрачным фоном вписан целиком */
-.ug-mark.has-logo { background: #fff; }
-.ug-mark img { width: 78%; height: 78%; object-fit: contain; }
-html[data-theme="dark"] .ug-mark { border-color: var(--border); }
+.ug-mark.is-long { font-size: calc(var(--ms) * 0.15); }
+/* С логотипом: белая плашка, логотип с прозрачным фоном вписан целиком */
+.ug-mark.has-logo { background: #fff; border: 1px solid var(--border, #E2E8F0); box-shadow: none; }
+.ug-mark img { width: 80%; height: 80%; object-fit: contain; }
 
 /* Реальный логотип (прозрачный PNG/SVG) в существующих круглых слотах:
    белая «монета», логотип вписан целиком, без обрезки */
@@ -104,12 +97,12 @@ html[data-theme="dark"] .ug-mark { border-color: var(--border); }
 .prog-logo img, .trk-logo img { object-fit: contain !important; padding: 11%; background: #fff; }
 
 /* ---------- Hero-navy с фоном-рисунком ---------- */
-.hero-navy.ug-hero { background-size: cover, cover, cover; background-position: right center, center, center; background-repeat: no-repeat; }
+.hero-navy.ug-hero { background-size: cover; background-position: center; background-repeat: no-repeat; }
 .hero-navy.ug-hero::before { display: none; }
 .hero-navy.ug-hero > .container { position: relative; z-index: 1; }
 /* На телефоне текст идёт поверх рисунка: приглушаем фон вуалью */
 @media (max-width: 768px) {
-  .hero-navy.ug-hero { background-position: 70% center, center, center; }
+  .hero-navy.ug-hero { background-position: 70% center; }
   .hero-navy.ug-hero::before {
     display: block; inset: 0; width: auto; opacity: 1;
     background: linear-gradient(180deg, rgba(13, 34, 74, 0.55) 0%, rgba(13, 34, 74, 0.7) 100%);

@@ -154,18 +154,18 @@
 
   /* --------------------------------------------------------------------------
      2. УНИВЕРСИТЕТЫ: логотипы (прозрачный PNG/SVG) и фоны hero.
-        logo: null — реального логотипа пока нет, показывается монограмма.
-        Чтобы добавить логотип: положите файл в static/images/universities/logos/
-        и впишите имя файла сюда (например 'inha.svg').
+        Логотип не прописывается в коде: файл static/images/universities/logos/<ключ>.png
+        (ключ = ttpu, inha, ...) Django сам находит при загрузке страницы (<script id="ug-logos">,
+        см. src/context_processors.py). Нет файла — показывается монограмма.
      -------------------------------------------------------------------------- */
   var UNIS = {
-    ttpu:    { id: 1, short: 'TTPU',    color: '#0F2A5C', logo: null, bg: 'turin_bg.jpg' },
-    inha:    { id: 2, short: 'INHA',    color: '#1D4ED8', logo: null, bg: null },
-    tatu:    { id: 3, short: 'TATU',    color: '#334155', logo: null, bg: null },
-    wiut:    { id: 4, short: 'WIUT',    color: '#0F172A', logo: null, bg: null },
-    mdis:    { id: 5, short: 'MDIS',    color: '#B91C1C', logo: null, bg: null },
-    webster: { id: 6, short: 'WEBSTER', color: '#1E3A8A', logo: null, bg: null },
-    amity:   { id: 7, short: 'AMITY',   color: '#B45309', logo: null, bg: null }
+    ttpu:    { id: 1, short: 'TTPU',    color: '#0F2A5C', bg: 'turin_bg.jpg' },
+    inha:    { id: 2, short: 'INHA',    color: '#1D4ED8', bg: null },
+    tatu:    { id: 3, short: 'TATU',    color: '#334155', bg: null },
+    wiut:    { id: 4, short: 'WIUT',    color: '#0F172A', bg: null },
+    mdis:    { id: 5, short: 'MDIS',    color: '#B91C1C', bg: null },
+    webster: { id: 6, short: 'WEBSTER', color: '#1E3A8A', bg: null },
+    amity:   { id: 7, short: 'AMITY',   color: '#B45309', bg: null }
   };
   var UNI_BY_ID = {};
   Object.keys(UNIS).forEach(function (k) { UNI_BY_ID[UNIS[k].id] = k; });
@@ -183,66 +183,65 @@
     });
   }
 
-  /* URL логотипа или null */
-  function uniLogoUrl(keyOrId) {
-    var u = uni(keyOrId);
-    return u && u.logo ? imgBase() + 'universities/logos/' + u.logo : null;
+  /* Ключ вуза (slug): ttpu, inha, ... Принимает ключ, id или название */
+  function slug(keyOrId) {
+    var k = String(keyOrId == null ? '' : keyOrId).toLowerCase();
+    if (UNIS[k]) return k;
+    if (UNI_BY_ID[k]) return UNI_BY_ID[k];
+    return k.normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
 
-  /* Круглый знак вуза: логотип на белом круге, иначе монограмма цвета вуза.
-     fallbackText — что писать, если логотипа нет (по умолчанию short). */
+  var LOGO_FILES = null;
+  function logoFiles() {
+    if (!LOGO_FILES) {
+      var el = document.getElementById('ug-logos');
+      try { LOGO_FILES = el ? JSON.parse(el.textContent) : {}; } catch (e) { LOGO_FILES = {}; }
+    }
+    return LOGO_FILES;
+  }
+
+  /* URL логотипа static/images/universities/logos/<slug>.<png|svg|webp|jpg> или null.
+     Список реально существующих файлов отдаёт Django (<script id="ug-logos">), поэтому
+     лишних запросов и ошибок 404 в консоли нет. */
+  function uniLogoUrl(keyOrId) {
+    var f = logoFiles()[slug(keyOrId)];
+    return f ? imgBase() + 'universities/logos/' + f : null;
+  }
+
+  /* Знак вуза: логотип на белой плашке, иначе монограмма цвета вуза */
   function uniMark(keyOrId, opts) {
     opts = opts || {};
     var u = uni(keyOrId) || { short: opts.text || '?', color: opts.color || '#0F2A5C' };
     var size = opts.size || 76;
-    var text = opts.text || u.short;
+    var text = u.short || opts.text;
     var url = uniLogoUrl(keyOrId);
-    var inner = url
-      ? '<img src="' + esc(url) + '" alt="' + esc(text) + '" loading="lazy">'
-      : '<span class="ug-mark__mono">' + esc(text) + '</span>';
-    var long = !url && String(text).length > 9;
+    var long = !url && String(text).length > 6;
     return '<span class="ug-mark' + (url ? ' has-logo' : '') + (long ? ' is-long' : '') + '" style="--mc:' + esc(u.color) +
-      '; --ms:' + size + 'px;">' + inner + '</span>';
+      '; --ms:' + size + 'px;">' +
+      (url ? '<img src="' + esc(url) + '" alt="' + esc(text) + '" loading="lazy">' : esc(text)) + '</span>';
   }
 
   /* --------------------------------------------------------------------------
-     3. ФОНЫ hero-navy. art — креативный слой (SVG), photo — реальное фото.
-        Порядок слоёв: art → затемнение → photo.
+     3. ФОНЫ hero-navy: только фото (вуз, направление, программа) под затемнением.
      -------------------------------------------------------------------------- */
   /* Затемнение: над фото плотнее (как было в шаблонах), без фото чуть легче */
   var SHADE = 'linear-gradient(135deg, rgba(15,42,92,0.90) 0%, rgba(21,56,120,0.74) 55%, rgba(13,34,74,0.88) 100%)';
   var SHADE_PHOTO = 'linear-gradient(135deg, rgba(15,42,92,0.93) 0%, rgba(21,56,120,0.82) 55%, rgba(13,34,74,0.91) 100%)';
 
-  var DIR_ART = { engineering: 'dir-engineering.svg', architecture: 'dir-architecture.svg', it: 'dir-it.svg', finance: 'dir-finance.svg' };
-
-  function heroBg(art, photo) {
-    var base = imgBase();
-    var layers = [];
-    if (art) layers.push("url('" + base + 'heroes/' + art + "')");
-    layers.push(photo ? SHADE_PHOTO : SHADE);
-    if (photo) layers.push("url('" + base + photo + "')");
-    return layers.join(', ');
+  function heroBg(photo) {
+    return photo ? [SHADE_PHOTO, "url('" + imgBase() + photo + "')"].join(', ') : SHADE;
   }
 
-  /* Фон страницы направления по icon_type (cog/pen/code/chart или ключ) */
+  /* Фон страницы направления: фото направления, если есть (иначе только градиент) */
   var DIR_PHOTO = { it: 'it_direction_bg.jfif' };
 
   function directionBg(dir) {
-    var k = iconKey(dir && (dir.icon_type || dir.icon));
-    return heroBg(DIR_ART[k] || 'dir-it.svg', DIR_PHOTO[k] || null);
+    return heroBg(DIR_PHOTO[iconKey(dir && (dir.icon_type || dir.icon))] || null);
   }
 
-  /* Фон страницы вуза: фото вуза (если есть) + рисунок кампуса */
-  function universityBg(keyOrId) {
-    var u = uni(keyOrId);
-    return heroBg('uni-campus.svg', u && u.bg);
-  }
-
-  /* Фон страницы программы (track): путь обучения поверх фото вуза */
-  function trackBg(keyOrId) {
-    var u = uni(keyOrId);
-    return heroBg('track-path.svg', u && u.bg);
-  }
+  /* Фон страниц вуза и программы: фото вуза (если есть) */
+  function universityBg(keyOrId) { var u = uni(keyOrId); return heroBg(u && u.bg); }
+  function trackBg(keyOrId) { return universityBg(keyOrId); }
 
   function setBg(el, value) {
     if (typeof el === 'string') el = document.getElementById(el) || document.querySelector(el);
@@ -256,6 +255,7 @@
     icons: Object.keys(P),
     universities: UNIS,
     uni: uni,
+    slug: slug,
     uniLogoUrl: uniLogoUrl,
     uniMark: uniMark,
     heroBg: heroBg,

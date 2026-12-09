@@ -103,7 +103,8 @@ class LanguageSelectionTests(SimpleTestCase):
         pages = [
             "/", "/directions.html", "/direction-detail.html", "/universities.html",
             "/university-detail.html", "/track-detail.html", "/subject-materials.html",
-            "/exam-format.html", "/result.html", "/prep-course.html",
+            "/subject-language.html", "/exam-instructions.html", "/exam-format.html", "/result.html",
+            "/prep-course.html",
         ]
         for url in pages:
             for lang in LANGS:
@@ -151,3 +152,23 @@ class ModelTranslationTests(SimpleTestCase):
             call_command("makemigrations", "--check", "--dry-run", stdout=out, stderr=out)
         except SystemExit:
             self.fail("Есть незамигрированные изменения моделей:\n" + out.getvalue())
+
+
+class UniversityLogoTests(SimpleTestCase):
+    def test_logo_file_is_picked_up_by_name(self):
+        """Файл <slug>.png в static/images/universities/logos/ находится без правки кода."""
+        import tempfile
+        from unittest import mock
+
+        from src import context_processors as cp
+
+        with tempfile.TemporaryDirectory() as tmp:
+            logos = Path(tmp)
+            (logos / "inha.png").write_bytes(b"x")
+            (logos / "TTPU.svg").write_bytes(b"x")
+            (logos / "README.md").write_text("не логотип")
+            with mock.patch.object(cp, "_LOGOS_DIR", logos):
+                self.assertEqual(cp.uni_logos(), {"inha": "inha.png", "ttpu": "TTPU.svg"})
+
+    def test_logos_are_embedded_in_page(self):
+        self.assertContains(self.client.get("/universities.html"), 'id="ug-logos"')
