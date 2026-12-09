@@ -118,7 +118,10 @@
       btn.setAttribute('aria-checked', on ? 'true' : 'false');
     });
     if (tgLink) {
-      var text = 'Здравствуйте! Хочу 3 бесплатных дня в UniGo Prep. Трек: ' + name + '.';
+      // Текст сообщения — на языке страницы (ключ lp_tg_msg в static/i18n/<lang>.json)
+      var text = window.I18n
+        ? I18n.t('lp_tg_msg', { name: name })
+        : 'Здравствуйте! Хочу 3 бесплатных дня в UniGo Prep. Трек: ' + name + '.';
       tgLink.href = 'https://t.me/' + TG_USER + '?text=' + encodeURIComponent(text);
     }
   }
@@ -126,6 +129,7 @@
     btn.addEventListener('click', function () { setTrack(btn.getAttribute('data-track')); });
   });
   setTrack(selectedTrack);
+  if (window.I18n) I18n.onChange(function () { setTrack(selectedTrack); });
 
   /* ---------- 5. Модалка заявки ---------- */
   var modal = document.getElementById('lpApply');
