@@ -69,7 +69,7 @@ class Instruction(TimeStampedModel):
         related_name="instructions",
     )
     text = models.CharField(max_length=255)
-
+    num = models.SmallIntegerField(null=True, blank=True)
     class Meta:
         db_table = "instructions"
         verbose_name = "Инструкция"

@@ -67,3 +67,17 @@ class SampleAnswer(TimeStampedModel):
 
     def __str__(self) -> str:
         return f"Ответ #{self.id} к вопросу #{self.sample_question_id}"
+
+class Analiz_Steps(TimeStampedModel):
+    step_num = models.SmallIntegerField()
+    text = models.CharField(max_length=255)
+    img = models.ImageField(null=True, blank=True)
+    answer = models.ForeignKey(SampleAnswer, on_delete=models.CASCADE, related_name="analiz")
+
+    class Meta:
+        db_table = "sample_analiz_steps"
+        verbose_name = "Анализ Шаги Ответа"
+        verbose_name_plural = "Анализ Шаги Ответа"
+
+    def __str__(self) -> str:
+        return f"Analiz {self.text}"

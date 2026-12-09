@@ -1,18 +1,23 @@
+from turtle import mode
+
 from django.db import models
 from .base import TimeStampedModel
 
 
 class Direction(TimeStampedModel):
     name = models.CharField(max_length=255)
-    employment_rate = models.DecimalField(
-        max_digits=5,
-        decimal_places=2,
-        null=True,
-        blank=True,
-    )
-    general_achievements = models.TextField(null=True, blank=True)
-    logo = models.ImageField(upload_to="directions/logos/", max_length=255)
-
+    # employment_rate = models.DecimalField(
+    #     max_digits=5,
+    #     decimal_places=2,
+    #     null=True,
+    #     blank=True,
+    # )
+    # general_achievements = models.TextField(null=True, blank=True)
+    logo = models.ImageField(upload_to="directions/logos/", max_length=255, null=True, blank=True)
+    bg_img = models.ImageField(upload_to="directions/bg/", max_length=255, null=True, blank=True)
+    desc = models.CharField(max_length=255, null=True, blank=True)
+    jobs = models.CharField(max_length=255, null=True, blank=True)
+    
     class Meta:
         db_table = "direction"
         verbose_name = "Направление"
@@ -29,9 +34,10 @@ class University(TimeStampedModel):
     logo = models.ImageField(upload_to="universities/logos/", max_length=255)
     bg = models.ImageField(upload_to="universities/bg/", max_length=255)
     location = models.CharField(max_length=255)
-    kvota = models.IntegerField(default=0)
-    applications = models.IntegerField(default=0)
-        
+    # kvota = models.IntegerField(default=0)
+    # applications = models.IntegerField(default=0)
+    phone = models.CharField(max_length=255, null=True, blank=True)
+    
     class Meta:
         db_table = "university"
         verbose_name = "Университет"
