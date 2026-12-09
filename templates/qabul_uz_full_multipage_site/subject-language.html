@@ -9,15 +9,6 @@
 {% block content %}
   <main class="section lg-gate">
     <div class="container animate-fade-up">
-      <div class="lg-top">
-        <a class="lg-back" href="{% url 'track_detail' %}" data-i18n="lg_back">← Dasturga qaytish</a>
-        <ol class="lg-steps">
-          <li id="lgStep1"></li>
-          <li class="is-on" data-i18n="lg_step2">2. Tilni tanlash</li>
-          <li data-i18n="lg_step3">3. Materiallar</li>
-        </ol>
-      </div>
-
       <form class="lang-form" id="langForm">
         <span class="lang-form__tag" id="lgTag"></span>
         <h1 data-i18n="lg_title">Tilni tanlang</h1>
@@ -54,7 +45,6 @@
     var lang = getLang();
     var subj = SQL_DB.subjects.find(function (s) { return s.id === subjectId; }) || SQL_DB.subjects[0];
     var name = subj.name[lang] || subj.name.uz;
-    document.getElementById('lgStep1').textContent = t('lg_step1', { subject: name });
     document.getElementById('lgTag').textContent = t('lg_tag', { subject: name });
   }
 
