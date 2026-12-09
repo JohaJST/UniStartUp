@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}{{ APP_NAME }} — Kirish imtihoni: TIL + Sample Try{% endblock %}
+{% block title_key %}title_exam{% endblock %}
 
 {% block content %}
 
@@ -9,12 +10,12 @@
       <div class="exam-layout">
         <!-- Header & Breadcrumb -->
         <div class="exam-header">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
+            <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:a11y_breadcrumb">
               <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
               <span class="sep" aria-hidden="true">&gt;</span>
               <a href="{% url 'track_detail' %}">Italian track</a>
               <span class="sep" aria-hidden="true">&gt;</span>
-              <span class="current" aria-current="page">Imtihon formati (TIL)</span>
+              <span class="current" aria-current="page" data-i18n="p6_crumb">Imtihon formati (TIL)</span>
             </nav>
             
           <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:10px;">
@@ -23,7 +24,7 @@
             </h1>
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding-top:6px;">
               <span class="badge">Test in Laib</span>
-              <span class="badge badge-teal">30 savol • 75 daqiqa</span>
+              <span class="badge badge-teal"><span data-i18n="common_questions" data-i18n-args='{"n": 30}'>30 savol</span> • <span data-i18n="common_minutes" data-i18n-args='{"n": 75}'>75 daqiqa</span></span>
             </div>
           </div>
 
@@ -80,7 +81,7 @@
         <div class="card" style="padding:28px; margin-bottom:28px;">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
             <h3 style="font-size:20px; margin:0;" data-i18n="p6_table_title">Fanlar bo'yicha savollar soni</h3>
-            <span class="badge">Maksimal ball: 30.0</span>
+            <span class="badge" data-i18n="p6_max_score" data-i18n-args='{"n": "30.0"}'>Maksimal ball: 30.0</span>
           </div>
           <div style="border:1px solid var(--border); border-radius:12px; overflow:hidden;">
             <table class="dir-table" style="font-size:15px;">
@@ -95,8 +96,8 @@
               <tbody>
                 <tr>
                   <td style="height:58px; padding:10px 18px; color:var(--muted); font-weight:600;">1</td>
-                  <td style="height:58px; padding:10px 18px; font-weight:700; color:var(--primary);">Matematika</td>
-                  <td style="height:58px; padding:10px 18px;">18 savol</td>
+                  <td style="height:58px; padding:10px 18px; font-weight:700; color:var(--primary);" data-i18n="subj_math">Matematika</td>
+                  <td style="height:58px; padding:10px 18px;" data-i18n="common_questions" data-i18n-args='{"n": 18}'>18 savol</td>
                   <td style="height:58px; padding:10px 18px;">
                     <div style="display:flex; align-items:center; gap:12px;">
                       <div class="progress-track"><div class="progress-fill navy" style="width:60%;"></div></div>
@@ -106,8 +107,8 @@
                 </tr>
                 <tr>
                   <td style="height:58px; padding:10px 18px; color:var(--muted); font-weight:600;">2</td>
-                  <td style="height:58px; padding:10px 18px; font-weight:700; color:var(--primary);">Fizika</td>
-                  <td style="height:58px; padding:10px 18px;">12 savol</td>
+                  <td style="height:58px; padding:10px 18px; font-weight:700; color:var(--primary);" data-i18n="subj_phys">Fizika</td>
+                  <td style="height:58px; padding:10px 18px;" data-i18n="common_questions" data-i18n-args='{"n": 12}'>12 savol</td>
                   <td style="height:58px; padding:10px 18px;">
                     <div style="display:flex; align-items:center; gap:12px;">
                       <div class="progress-track"><div class="progress-fill" style="width:40%;"></div></div>
@@ -117,8 +118,8 @@
                 </tr>
                 <tr style="background:#F8FAFC; font-weight:800;">
                   <td style="height:58px; padding:10px 18px;"></td>
-                  <td style="height:58px; padding:10px 18px; color:var(--primary);">Jami</td>
-                  <td style="height:58px; padding:10px 18px; color:var(--primary);">30 savol</td>
+                  <td style="height:58px; padding:10px 18px; color:var(--primary);" data-i18n="common_total">Jami</td>
+                  <td style="height:58px; padding:10px 18px; color:var(--primary);" data-i18n="common_questions" data-i18n-args='{"n": 30}'>30 savol</td>
                   <td style="height:58px; padding:10px 18px;">
                     <div style="display:flex; align-items:center; gap:12px;">
                       <div class="progress-track"><div class="progress-fill navy" style="width:100%;"></div></div>
@@ -138,10 +139,10 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             </div>
             <div>
-              <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:17px; color:#fff; margin-bottom:2px;">
+              <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:17px; color:#fff; margin-bottom:2px;" data-i18n="p6_banner_t">
                 Maqsadingiz katta. Biz ham siz bilan!
               </div>
-              <div style="font-size:13.5px; color:rgba(255,255,255,0.78);">
+              <div style="font-size:13.5px; color:rgba(255,255,255,0.78);" data-i18n="p6_banner_d">
                 TIL imtihoniga 12 haftalik tizimli dastur asosida tayyorlaning.
               </div>
             </div>
@@ -158,7 +159,7 @@
             <div>
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
                 <h2 style="font-size:24px; margin:0;">Sample Try</h2>
-                <span class="badge badge-amber">Mini-simulyatsiya</span>
+                <span class="badge badge-amber" data-i18n="p6_mini_sim">Mini-simulyatsiya</span>
               </div>
               <p id="sampleDesc" style="font-size:14.5px; color:var(--muted);">Imtihon formatini amaliy ravishda sinab ko'ring.</p>
             </div>
@@ -203,11 +204,11 @@
   <!-- Modal for Unanswered Questions Confirmation -->
   <div class="modal-backdrop" id="skipModal">
     <div class="modal-box">
-      <h3 style="font-size:22px; margin-bottom:10px;">O'tkazib yuborilgan savollar bor</h3>
-      <p id="skipModalText" style="color:var(--muted); margin-bottom:24px;">Sizda javob belgilanmagan savollar bor (0 ball). Baribir natijani tekshirishni xohlaysizmi?</p>
+      <h3 style="font-size:22px; margin-bottom:10px;" data-i18n="p6_skip_title">O'tkazib yuborilgan savollar bor</h3>
+      <p id="skipModalText" style="color:var(--muted); margin-bottom:24px;" data-i18n="p6_skip_text">Sizda javob belgilanmagan savollar bor (0 ball). Baribir natijani tekshirishni xohlaysizmi?</p>
       <div style="display:flex; justify-content:flex-end; gap:12px;">
-        <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('skipModal').classList.remove('open')">Qaytish</button>
-        <a href="result.html" class="btn btn-sm btn-primary">Ha, natijani ko'rish →</a>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('skipModal').classList.remove('open')" data-i18n="p6_skip_back">Qaytish</button>
+        <a href="result.html" class="btn btn-sm btn-primary"><span data-i18n="p6_skip_go">Ha, natijani ko'rish</span> →</a>
       </div>
     </div>
   </div>
@@ -323,7 +324,10 @@
       const answeredCount = Object.keys(savedAnswers).length;
       if (answeredCount < total) {
         const skipped = total - answeredCount;
-        document.getElementById('skipModalText').textContent = `${skipped} ta savol javobsiz qoldi (0 ball). Davom etasizmi?`;
+        const skipText = document.getElementById('skipModalText');
+        skipText.setAttribute('data-i18n', 'p6_skip_count');
+        skipText.setAttribute('data-i18n-args', JSON.stringify({ n: skipped }));
+        skipText.textContent = t('p6_skip_count', { n: skipped });
         document.getElementById('skipModal').classList.add('open');
       } else {
         window.location.href = 'result.html';

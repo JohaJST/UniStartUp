@@ -17,520 +17,9 @@ function escapeHTML(str) {
     .replace(/'/g, '&#039;');
 }
 
-// 2. Complete Multilingual UI Dictionary (UZ / RU / EN) — Pages 1 to 8
-const I18N = {
-  uz: {
-    // Global Navigation
-    nav_home: "Bosh sahifa",
-    nav_dirs: "Yo'nalishlar",
-    nav_unis: "Universitetlar",
-    nav_exams: "Imtihonlar",
-    nav_course: "Tayyorlov kursi",
-    nav_courses_short: "Kurslar",
-    nav_about: "Biz haqimizda",
-    nav_alumni: "Bitiruvchilar",
-    nav_blog: "Blog",
-    nav_contact: "Aloqa",
-    nav_login: "Kirish",
-    nav_register: "Ro'yxatdan o'tish",
-    footer_pages: "Sahifalar",
-    footer_study: "O'qish",
-    footer_results: "Natijalar",
-
-    // Page 1: Start Choice
-    p1_title: "Sizga qaysi biri kerak?",
-    p1_sub: "Oliy ta'lim sari ilk qadam — to'g'ri tanlovdan boshlanadi.",
-    p1_dir_title: "Yo'nalish",
-    p1_dir_sub: "Muhandislik, IT, Iqtisodiyot...",
-    p1_uni_title: "Universitet",
-    p1_uni_sub: "Turin, INHA, TATU, Westminster",
-    p1_footer: "{brand} — sizning imkoniyatlaringiz sari.",
-
-    // Page 2a: Directions List
-    p2a_title: "Yo'nalishlar",
-    p2a_sub: "O'z kelajagingiz sari ilk qadamni biz bilan boshlang",
-    p2a_search: "Yo'nalish nomi bo'yicha qidirish...",
-    p2a_col_dir: "Yo'nalish",
-    p2a_col_uni: "Universitetlar",
-    p2a_col_emp: "Ishga kirish",
-    p2a_total: "Jami",
-    p2a_empty: "Hech narsa topilmadi",
-
-    // Page 2b: Universities List
-    p2b_title: "Universitetlar",
-    p2b_sub: "Dunyodagi yetakchi universitetlar haqida ma'lumot oling va o'zingiz uchun eng yaxshi imkoniyatni tanlang.",
-    p2b_search: "Universitet nomi yoki mamlakatni kiriting...",
-    p2b_filter: "Filtrlar",
-    btn_more: "Batafsil",
-
-    // Page 3a & 3b: Direction / University Detail
-    p3_emp: "ishga kirish",
-    p3_unis: "universitet",
-    p3_tracks: "dastur",
-    p3_ach_title: "Bitiruvchilar yutuqlari",
-    p3_ach_sub: "Bizning bitiruvchilarimiz dunyo bo'ylab yetakchi kompaniyalarda muvaffaqiyatli faoliyat olib bormoqda.",
-    p3_where_title: "Qaysi universitetlarda bor",
-    p3_where_sub: "Tanlangan yo'nalish quyidagi nufuzli universitetlarda mavjud. O'zingizga mos dasturni tanlab, kelajagingiz sari qadam tashlang.",
-    p3b_tracks_title: "Universitet yo'nalishlari va dasturlari",
-
-    // Page 4: Track Detail
-    p4_about: "Dastur haqida",
-    p4_stat: "Qabul statistikasi",
-    p4_apps: "ariza",
-    p4_seats: "joy",
-    p4_uni_ach: "Universitet yutuqlari",
-    p4_subjects: "Kerakli fanlar",
-    p4_subjects_sub: "Dasturga muvaffaqiyatli kirish uchun quyidagi fanlar bo'yicha tayyorgarlik tavsiya etiladi.",
-    p4_goal: "Maqsad:",
-    p4_materials: "Materiallar",
-    p4_cta_course_t: "Tayyorlov kursi",
-    p4_cta_course_d: "Ushbu dasturga kirish uchun kerakli fanlar bo'yicha tizimli tayyorlov kurslarida qatnashing.",
-    p4_cta_course_b: "Kurslarni ko'rish",
-    p4_cta_exam_t: "Imtihon formati",
-    p4_cta_exam_d: "Kirish imtihonlari, fanlar bo'yicha talablar, jarima ballari va namunaviy test bilan tanishing.",
-    p4_cta_exam_b: "Batafsil ma'lumot",
-
-    // Page 5: Subject Materials
-    p5_avg: "O'rtacha:",
-    p5_video_over: "VIDEO MATERIALLAR",
-    p5_video_title: "Video darslar playlist",
-    p5_open: "Ochish",
-    p5_pdf_over: "DARSLIK",
-    p5_pdf_title: "Kitob PDF",
-    p5_download: "Yuklab olish",
-    p5_guide_title: "Yo'riqnoma",
-    p5_guide_sub: "Mavzuni samarali o'zlashtirish uchun quyidagi bosqichlar ketma-ketligida harakat qiling.",
-
-    // Page 6: Exam Format & Sample Try
-    p6_title_prefix: "Kirish imtihoni:",
-    p6_correct: "To'g'ri javob",
-    p6_correct_d: "Har bir to'g'ri javob uchun 1.0 ball beriladi.",
-    p6_wrong: "Noto'g'ri javob",
-    p6_wrong_d: "Har bir noto'g'ri javob uchun 0.25 ball ayiriladi.",
-    p6_skip: "O'tkazib yuborilgan",
-    p6_skip_d: "Javob belgilanmagan savol uchun ball berilmaydi.",
-    p6_table_title: "Fanlar bo'yicha savollar soni",
-    p6_col_subj: "Fan",
-    p6_col_cnt: "Savollar soni",
-    p6_col_share: "Ulushi",
-    p6_cta_banner: "Tayyorlov kursiga yozilish",
-    p6_check_btn: "Natijani tekshirish",
-    p6_prev: "Oldingi",
-    p6_next: "Keyingi",
-
-    // Page 7: Result Page
-    p7_badge: "Test yakunlandi",
-    p7_good: "Yaxshi natija!",
-    p7_excellent: "A'lo natija!",
-    p7_start: "Boshlanishi yaxshi!",
-    p7_sub: "Siz Turin imtihoniga yaqinsiz",
-    p7_analysis: "Savollarning tahlili",
-    p7_your_ans: "Sizning javobingiz",
-    p7_right_ans: "To'g'ri javob",
-    p7_retry: "Qayta urinish",
-
-    // Page 8: Prep Course (Exact 08_prep_course.jpg copy)
-    p8_overline: "TAYYORLOV KURSI",
-    p8_hero_title: "Turin'ga 3 oyda tayyorlaning",
-    p8_h1_pre: "Turin'ga",
-    p8_h1_hl: "3 oyda",
-    p8_h1_post: "tayyorlaning",
-    p8_hero_sub: "Turin Politexnika Universiteti va boshqa Italiya oliygohlari uchun muvaffaqiyatli qabul sari ishonchli yo'l.",
-    p8_enroll: "Hoziroq yozilish",
-    p8_stat1_lbl: "o'quvchilar qabul qilindi",
-    p8_stat2_lbl: "bitiruvchi",
-    p8_stat3_lbl: "reyting (5 dan)",
-    p8_why_over: "NEGA BIZ?",
-    p8_why_title: "Sizning muvaffaqiyatingiz — bizning maqsadimiz",
-    p8_why1_t: "Tajribali ustozlar",
-    p8_why1_d: "Italiyada tahsil olgan va ko'p yillik tajribaga ega mutaxassislar.",
-    p8_why2_t: "Haqiqiy imtihon formati",
-    p8_why2_d: "Turin imtihonlariga mos dastur va real savollar asosida tayyorgarlik.",
-    p8_why3_t: "Haftalik mock testlar",
-    p8_why3_d: "Bilimingizni muntazam tekshirib, natijangizni kuzatib boramiz.",
-    p8_why4_t: "Shaxsiy kurator",
-    p8_why4_d: "Har bir o'quvchiga individual yondashuv va doimiy qo'llab-quvvatlash.",
-    p8_prog_over: "DASTUR",
-    p8_prog_title: "12 haftalik tayyorlov dasturi",
-    p8_prog_sub: "Maqsadli va tizimli yondashuv — natijaga olib boradi.",
-    p8_w1: "1–3 hafta",
-    p8_w1_t: "Matematika",
-    p8_w1_d: "Asosiy mavzular va masalalar yechimi",
-    p8_w2: "4–6 hafta",
-    p8_w2_t: "Fizika",
-    p8_w2_d: "Nazariya + amaliy mashqlar",
-    p8_w3: "7–9 hafta",
-    p8_w3_t: "Ingliz tili",
-    p8_w3_d: "Akademik ingliz tili va imtihon strategiyalari",
-    p8_w4: "10–12 hafta",
-    p8_w4_t: "Mock testlar",
-    p8_w4_d: "To'liq imtihon simulyatsiyasi va tahlil",
-    p8_rev_over: "BITIRUVCHILAR FIKRI",
-    p8_rev_title: "Ular allaqachon orzulariga yaqinlashdi",
-    p8_rev1_q: "«{brand} yordamida imtihonga ishonch bilan kirdim va qabul qilindim. Ustozlar va kuratorim har doim yonimda bo'ldi!»",
-    p8_rev2_q: "«Darslar juda tizimli va tushunarli. Mock testlar haqiqiy imtihondagi muhitni his qilishga yordam berdi.»",
-    p8_rev3_q: "«{brand} — bu shunchaki kurs emas, bu maqsadingiz sari ishonchli hamroh. Barchaga tavsiya qilaman!»",
-    p8_price_over: "NARX",
-    p8_price_title: "Investitsiya qilinadigan eng yaxshi kelajak",
-    p8_price_sub: "Sifatli ta'lim — katta imkoniyatlar eshigi.",
-    p8_popular: "ENG OMMABOP",
-    p8_per_month: "so'm / oy",
-    p8_chk1: "12 haftalik to'liq dastur",
-    p8_chk2: "Barcha o'quv materiallari",
-    p8_chk3: "Haftalik mock testlar",
-    p8_chk4: "Shaxsiy kurator qo'llab-quvvatlovi",
-    p8_btn_signup: "Yozilish",
-    p8_cont_over: "BOG'LANISH",
-    p8_cont_title: "Savollaringiz bormi? Biz bilan bog'laning!",
-    p8_hours: "Har kuni 09:00 – 21:00",
-    p8_tg_sub: "Telegram'da yozing",
-    p8_addr1: "Toshkent, Uzbekiston",
-    p8_addr2: "Kichik Xalqa Yoli, 17",
-    p8_footer_tag: "Ta'lim orqali katta imkoniyatlar.",
-    p8_rights: "Barcha huquqlar himoyalangan.",
-    modal_title: "Tayyorlov kursiga yozilish",
-    modal_desc: "Ma'lumotlaringizni qoldiring — kuratorimiz 15 daqiqa ichida siz bilan bog'lanadi.",
-    modal_name: "Ismingiz",
-    modal_phone: "Telefon raqamingiz",
-    modal_cancel: "Bekor qilish",
-    modal_submit: "Yuborish",
-    toast_sent: "Arizangiz muvaffaqiyatli qabul qilindi! Tez orada bog'lanamiz."
-  },
-  ru: {
-    nav_home: "Главная",
-    nav_dirs: "Направления",
-    nav_unis: "Университеты",
-    nav_exams: "Экзамены",
-    nav_course: "Подготовительный курс",
-    nav_courses_short: "Курсы",
-    nav_about: "О нас",
-    nav_alumni: "Выпускники",
-    nav_blog: "Блог",
-    nav_contact: "Контакты",
-    nav_login: "Войти",
-    nav_register: "Регистрация",
-    footer_pages: "Страницы",
-    footer_study: "Обучение",
-    footer_results: "Результаты",
-
-    p1_title: "Что вам нужно для старта?",
-    p1_sub: "Первый шаг к высшему образованию начинается с правильного выбора.",
-    p1_dir_title: "Направление",
-    p1_dir_sub: "Инженерия, IT, Архитектура, Экономика...",
-    p1_uni_title: "Университет",
-    p1_uni_sub: "Turin, INHA, TATU, Westminster",
-    p1_footer: "{brand} — навстречу вашим возможностям.",
-
-    p2a_title: "Направления",
-    p2a_sub: "Начните первый шаг к своему будущему вместе с нами",
-    p2a_search: "Поиск по названию направления...",
-    p2a_col_dir: "Направление",
-    p2a_col_uni: "Университеты",
-    p2a_col_emp: "Трудоустройство",
-    p2a_total: "Всего направлений:",
-    p2a_empty: "Ничего не найдено",
-
-    p2b_title: "Университеты",
-    p2b_sub: "Узнайте о ведущих университетах и выберите лучшую программу для поступления.",
-    p2b_search: "Введите название вуза или страну...",
-    p2b_filter: "Фильтры",
-    btn_more: "Подробнее",
-
-    p3_emp: "трудоустройство",
-    p3_unis: "университетов",
-    p3_tracks: "программ",
-    p3_ach_title: "Достижения выпускников",
-    p3_ach_sub: "Наши выпускники успешно работают в ведущих технологических компаниях мира.",
-    p3_where_title: "В каких университетах есть",
-    p3_where_sub: "Данное направление представлено в следующих престижных вузах.",
-    p3b_tracks_title: "Факультеты и программы университета",
-
-    p4_about: "О программе",
-    p4_stat: "Статистика приёма",
-    p4_apps: "заявок",
-    p4_seats: "мест",
-    p4_uni_ach: "Достижения программы",
-    p4_subjects: "Необходимые предметы",
-    p4_subjects_sub: "Для успешного поступления рекомендуется подготовка по следующим дисциплинам.",
-    p4_goal: "Цель:",
-    p4_materials: "Материалы",
-    p4_cta_course_t: "Подготовительный курс",
-    p4_cta_course_d: "Проходите системную подготовку по всем профильным предметам трека.",
-    p4_cta_course_b: "Смотреть курс",
-    p4_cta_exam_t: "Формат экзамена",
-    p4_cta_exam_d: "Ознакомьтесь с правилами начисления баллов, штрафами и решите пробный тест.",
-    p4_cta_exam_b: "Подробнее об экзамене",
-
-    p5_avg: "В среднем:",
-    p5_video_over: "ВИДЕОМАТЕРИАЛЫ",
-    p5_video_title: "Плейлист видеоуроков",
-    p5_open: "Открыть",
-    p5_pdf_over: "УЧЕБНИК",
-    p5_pdf_title: "Книга PDF",
-    p5_download: "Скачать PDF",
-    p5_guide_title: "Пошаговая инструкция",
-    p5_guide_sub: "Двигайтесь по шагам для максимально эффективного освоения тем.",
-
-    p6_title_prefix: "Вступительный экзамен:",
-    p6_correct: "Правильный ответ",
-    p6_correct_d: "За каждый верный ответ начисляется 1.0 балл.",
-    p6_wrong: "Неправильный ответ",
-    p6_wrong_d: "За каждую ошибку вычитается 0.25 штрафных балла.",
-    p6_skip: "Пропущенный вопрос",
-    p6_skip_d: "За вопрос без ответа баллы не начисляются и не снимаются.",
-    p6_table_title: "Количество вопросов по предметам",
-    p6_col_subj: "Предмет",
-    p6_col_cnt: "Вопросов",
-    p6_col_share: "Доля",
-    p6_cta_banner: "Записаться на подготовительный курс",
-    p6_check_btn: "Проверить результат",
-    p6_prev: "Назад",
-    p6_next: "Далее",
-
-    p7_badge: "Тест завершён",
-    p7_good: "Хороший результат!",
-    p7_excellent: "Отличный результат!",
-    p7_start: "Хорошее начало!",
-    p7_sub: "Вы близки к проходному баллу в Turin Polytechnic",
-    p7_analysis: "Разбор вопросов",
-    p7_your_ans: "Ваш ответ",
-    p7_right_ans: "Правильный ответ",
-    p7_retry: "Пройти заново",
-
-    p8_overline: "ПОДГОТОВИТЕЛЬНЫЙ КУРС",
-    p8_hero_title: "Подготовьтесь в Turin за 3 месяца",
-    p8_h1_pre: "Подготовьтесь в Turin за",
-    p8_h1_hl: "3 месяца",
-    p8_h1_post: "",
-    p8_hero_sub: "Надёжный путь к поступлению в Туринский политехнический университет и ведущие вузы Италии.",
-    p8_enroll: "Записаться сейчас",
-    p8_stat1_lbl: "учеников поступили",
-    p8_stat2_lbl: "выпускников",
-    p8_stat3_lbl: "рейтинг (из 5)",
-    p8_why_over: "ПОЧЕМУ МЫ?",
-    p8_why_title: "Ваш успех — наша главная цель",
-    p8_why1_t: "Опытные преподаватели",
-    p8_why1_d: "Специалисты, обучавшиеся в Италии, с многолетним опытом подготовки к TIL.",
-    p8_why2_t: "Реальный формат экзамена",
-    p8_why2_d: "Программа, адаптированная под экзамены Turin, и разбор реальных задач.",
-    p8_why3_t: "Еженедельные mock-тесты",
-    p8_why3_d: "Регулярная проверка знаний и отслеживание прогресса по баллам.",
-    p8_why4_t: "Личный куратор",
-    p8_why4_d: "Индивидуальный подход к каждому ученику и постоянная поддержка.",
-    p8_prog_over: "ПРОГРАММА",
-    p8_prog_title: "12-недельная программа подготовки",
-    p8_prog_sub: "Целенаправленный и системный подход ведёт к результату.",
-    p8_w1: "1–3 недели",
-    p8_w1_t: "Математика",
-    p8_w1_d: "Ключевые темы и решение задач",
-    p8_w2: "4–6 недели",
-    p8_w2_t: "Физика",
-    p8_w2_d: "Теория + практические задания",
-    p8_w3: "7–9 недели",
-    p8_w3_t: "Английский язык",
-    p8_w3_d: "Академический английский и стратегии теста",
-    p8_w4: "10–12 недели",
-    p8_w4_t: "Mock-тесты",
-    p8_w4_d: "Полная симуляция экзамена и разбор",
-    p8_rev_over: "ОТЗЫВЫ ВЫПУСКНИКОВ",
-    p8_rev_title: "Они уже приблизились к своей мечте",
-    p8_rev1_q: "«Благодаря {brand} я уверенно зашла на экзамен и поступила. Преподаватели и куратор всегда были рядом!»",
-    p8_rev2_q: "«Занятия очень системные и понятные. Mock-тесты помогли почувствовать атмосферу настоящего экзамена.»",
-    p8_rev3_q: "«{brand} — это не просто курс, а надёжный спутник на пути к вашей цели. Рекомендую всем!»",
-    p8_price_over: "СТОИМОСТЬ",
-    p8_price_title: "Лучшая инвестиция в ваше будущее",
-    p8_price_sub: "Качественное образование — дверь к большим возможностям.",
-    p8_popular: "САМЫЙ ПОПУЛЯРНЫЙ",
-    p8_per_month: "сум / мес",
-    p8_chk1: "Полная 12-недельная программа",
-    p8_chk2: "Все учебные материалы",
-    p8_chk3: "Еженедельные mock-тесты",
-    p8_chk4: "Поддержка личного куратора",
-    p8_btn_signup: "Записаться",
-    p8_cont_over: "КОНТАКТЫ",
-    p8_cont_title: "Есть вопросы? Свяжитесь с нами!",
-    p8_hours: "Ежедневно 09:00 – 21:00",
-    p8_tg_sub: "Напишите в Telegram",
-    p8_addr1: "Ташкент, Узбекистан",
-    p8_addr2: "Малая Кольцевая Дорога, 17",
-    p8_footer_tag: "Большие возможности через образование.",
-    p8_rights: "Все права защищены.",
-    modal_title: "Запись на подготовительный курс",
-    modal_desc: "Оставьте контакты — наш куратор свяжется с вами в течение 15 минут.",
-    modal_name: "Ваше имя",
-    modal_phone: "Номер телефона",
-    modal_cancel: "Отмена",
-    modal_submit: "Отправить",
-    toast_sent: "Заявка успешно отправлена! Скоро с вами свяжемся."
-  },
-  en: {
-    nav_home: "Home",
-    nav_dirs: "Directions",
-    nav_unis: "Universities",
-    nav_exams: "Exams",
-    nav_course: "Prep Course",
-    nav_courses_short: "Courses",
-    nav_about: "About Us",
-    nav_alumni: "Alumni",
-    nav_blog: "Blog",
-    nav_contact: "Contact",
-    nav_login: "Sign In",
-    nav_register: "Get Started",
-    footer_pages: "Pages",
-    footer_study: "Study",
-    footer_results: "Results",
-
-    p1_title: "Which path do you need?",
-    p1_sub: "The first step toward higher education starts with the right choice.",
-    p1_dir_title: "Direction",
-    p1_dir_sub: "Engineering, IT, Architecture, Economics...",
-    p1_uni_title: "University",
-    p1_uni_sub: "Turin, INHA, TATU, Westminster",
-    p1_footer: "{brand} — towards your academic opportunities.",
-
-    p2a_title: "Study Directions",
-    p2a_sub: "Take the first step toward your future career with us",
-    p2a_search: "Search by direction name...",
-    p2a_col_dir: "Direction",
-    p2a_col_uni: "Universities",
-    p2a_col_emp: "Employment Rate",
-    p2a_total: "Total directions:",
-    p2a_empty: "No matching directions found",
-
-    p2b_title: "Universities",
-    p2b_sub: "Explore top international and local universities and choose the best track for you.",
-    p2b_search: "Enter university name or country...",
-    p2b_filter: "Filters",
-    btn_more: "Details",
-
-    p3_emp: "employment",
-    p3_unis: "universities",
-    p3_tracks: "programs",
-    p3_ach_title: "Alumni Achievements",
-    p3_ach_sub: "Our graduates build thriving careers at leading global technology companies.",
-    p3_where_title: "Available at Universities",
-    p3_where_sub: "This direction is offered at the following prestigious universities.",
-    p3b_tracks_title: "University Programs & Tracks",
-
-    p4_about: "About the Track",
-    p4_stat: "Admission Statistics",
-    p4_apps: "applicants",
-    p4_seats: "seats",
-    p4_uni_ach: "Program Achievements",
-    p4_subjects: "Required Subjects",
-    p4_subjects_sub: "Recommended subject roadmaps for admission to this university track.",
-    p4_goal: "Target:",
-    p4_materials: "Materials",
-    p4_cta_course_t: "Preparatory Course",
-    p4_cta_course_d: "Join structured online & offline prep courses tailored to this track.",
-    p4_cta_course_b: "Explore Course",
-    p4_cta_exam_t: "Entrance Exam Format",
-    p4_cta_exam_d: "Review scoring rules, penalty points, subject weights, and take a Sample Try.",
-    p4_cta_exam_b: "Exam Details",
-
-    p5_avg: "Average:",
-    p5_video_over: "VIDEO MATERIALS",
-    p5_video_title: "Video Lectures Playlist",
-    p5_open: "Open Playlist",
-    p5_pdf_over: "TEXTBOOK",
-    p5_pdf_title: "PDF Study Book",
-    p5_download: "Download PDF",
-    p5_guide_title: "Study Roadmap",
-    p5_guide_sub: "Follow these sequential steps to master the subject effectively.",
-
-    p6_title_prefix: "Entrance Exam:",
-    p6_correct: "Correct Answer",
-    p6_correct_d: "1.0 point is awarded for every correct answer.",
-    p6_wrong: "Incorrect Answer",
-    p6_wrong_d: "0.25 penalty points are deducted for wrong answers.",
-    p6_skip: "Skipped Question",
-    p6_skip_d: "0 points for unanswered questions (no penalty).",
-    p6_table_title: "Questions Breakdown by Subject",
-    p6_col_subj: "Subject",
-    p6_col_cnt: "Questions",
-    p6_col_share: "Weight",
-    p6_cta_banner: "Enroll in the Preparatory Course",
-    p6_check_btn: "Check Result",
-    p6_prev: "Previous",
-    p6_next: "Next",
-
-    p7_badge: "Test Completed",
-    p7_good: "Good Result!",
-    p7_excellent: "Excellent Score!",
-    p7_start: "Good Start!",
-    p7_sub: "You are close to the Turin Polytechnic threshold",
-    p7_analysis: "Question Breakdown",
-    p7_your_ans: "Your Answer",
-    p7_right_ans: "Correct Answer",
-    p7_retry: "Try Again",
-
-    p8_overline: "PREPARATORY COURSE",
-    p8_hero_title: "Prepare for Turin in 3 Months",
-    p8_h1_pre: "Prepare for Turin in",
-    p8_h1_hl: "3 months",
-    p8_h1_post: "",
-    p8_hero_sub: "A proven pathway to admission at Politecnico di Torino and leading Italian technical universities.",
-    p8_enroll: "Enroll Now",
-    p8_stat1_lbl: "students admitted",
-    p8_stat2_lbl: "graduates",
-    p8_stat3_lbl: "rating (out of 5)",
-    p8_why_over: "WHY US?",
-    p8_why_title: "Your success is our mission",
-    p8_why1_t: "Experienced Mentors",
-    p8_why1_d: "Specialists educated in Italy with years of TIL exam coaching experience.",
-    p8_why2_t: "Authentic Exam Format",
-    p8_why2_d: "Curriculum aligned with Turin entrance exams and real practice sets.",
-    p8_why3_t: "Weekly Mock Tests",
-    p8_why3_d: "Track your readiness every week under real penalty-scoring rules.",
-    p8_why4_t: "Personal Curator",
-    p8_why4_d: "Individual study roadmap and ongoing mentoring for every applicant.",
-    p8_prog_over: "CURRICULUM",
-    p8_prog_title: "12-Week Preparatory Roadmap",
-    p8_prog_sub: "A focused, structured approach that delivers results.",
-    p8_w1: "Weeks 1–3",
-    p8_w1_t: "Mathematics",
-    p8_w1_d: "Core algebra, trigonometry & problem solving",
-    p8_w2: "Weeks 4–6",
-    p8_w2_t: "Physics",
-    p8_w2_d: "Theory fundamentals + timed practice drills",
-    p8_w3: "Weeks 7–9",
-    p8_w3_t: "English",
-    p8_w3_d: "Academic reading & test-taking strategies",
-    p8_w4: "Weeks 10–12",
-    p8_w4_t: "Mock Exams",
-    p8_w4_d: "Full TIL exam simulations & error analysis",
-    p8_rev_over: "ALUMNI REVIEWS",
-    p8_rev_title: "They already reached their dream university",
-    p8_rev1_q: "“With {brand} I entered the exam confident and got admitted. My mentors and curator supported me every step!”",
-    p8_rev2_q: "“Very structured and clear lessons. Weekly mock tests prepared me for the exact real exam atmosphere.”",
-    p8_rev3_q: "“{brand} is not just a course — it is a reliable partner toward your academic goal. Highly recommended!”",
-    p8_price_over: "PRICING",
-    p8_price_title: "The best investment in your future",
-    p8_price_sub: "Quality education opens doors to global opportunities.",
-    p8_popular: "MOST POPULAR",
-    p8_per_month: "UZS / mo",
-    p8_chk1: "Complete 12-week program",
-    p8_chk2: "All PDF & video materials",
-    p8_chk3: "Weekly mock exams",
-    p8_chk4: "Dedicated personal curator",
-    p8_btn_signup: "Enroll Now",
-    p8_cont_over: "CONTACT US",
-    p8_cont_title: "Have questions? Get in touch with us!",
-    p8_hours: "Daily 09:00 – 21:00",
-    p8_tg_sub: "Message on Telegram",
-    p8_addr1: "Tashkent, Uzbekistan",
-    p8_addr2: "Little Ring Road 17",
-    p8_footer_tag: "Bigger opportunities through education.",
-    p8_rights: "All rights reserved.",
-    modal_title: "Enroll in the Prep Course",
-    modal_desc: "Leave your details and our curator will reach out within 15 minutes.",
-    modal_name: "Your Name",
-    modal_phone: "Phone Number",
-    modal_cancel: "Cancel",
-    modal_submit: "Submit",
-    toast_sent: "Application received! Our team will contact you shortly."
-  }
-};
+// 2. Тексты интерфейса (UZ / RU / EN) живут в static/i18n/<lang>.json,
+//    движок — static/js/i18n.js (window.I18n). Ниже только тонкие обёртки
+//    getLang / setLang / t / applyTranslations для скриптов страниц.
 
 // 3. SQL Relational Models Mock Database (Preserved for ALL Pages 1–7)
 const SQL_DB = {
@@ -804,10 +293,10 @@ const SQL_DB = {
   ],
 
   trackSubjects: [
-    { id: 1, university_track_id: 1, subject_id: 1, target_level: "Natural → Trigonometriya", goal_chip: "Trigonometriya", avg_completion_time: { uz: "~ 3 oy", ru: "~ 3 мес.", en: "~ 3 months" } },
-    { id: 2, university_track_id: 1, subject_id: 2, target_level: "Mexanika → Termodinamika", goal_chip: "Termodinamika", avg_completion_time: { uz: "~ 2 oy", ru: "~ 2 мес.", en: "~ 2 months" } },
-    { id: 3, university_track_id: 1, subject_id: 3, target_level: "A1 → B2", goal_chip: "B2 Reading", avg_completion_time: { uz: "~ 6 oy", ru: "~ 6 мес.", en: "~ 6 months" } },
-    { id: 4, university_track_id: 1, subject_id: 4, target_level: "Bazaviy → Analitik mantiq", goal_chip: "Asosiy ko'nikmalar", avg_completion_time: { uz: "~ 1 oy", ru: "~ 1 мес.", en: "~ 1 month" } }
+    { id: 1, university_track_id: 1, subject_id: 1, target_level: { uz: "Natural → Trigonometriya", ru: "Натуральные числа → Тригонометрия", en: "Natural numbers → Trigonometry" }, goal_chip: { uz: "Trigonometriya", ru: "Тригонометрия", en: "Trigonometry" }, avg_completion_time: { uz: "~ 3 oy", ru: "~ 3 мес.", en: "~ 3 months" } },
+    { id: 2, university_track_id: 1, subject_id: 2, target_level: { uz: "Mexanika → Termodinamika", ru: "Механика → Термодинамика", en: "Mechanics → Thermodynamics" }, goal_chip: { uz: "Termodinamika", ru: "Термодинамика", en: "Thermodynamics" }, avg_completion_time: { uz: "~ 2 oy", ru: "~ 2 мес.", en: "~ 2 months" } },
+    { id: 3, university_track_id: 1, subject_id: 3, target_level: { uz: "A1 → B2", ru: "A1 → B2", en: "A1 → B2" }, goal_chip: { uz: "B2 Reading", ru: "B2 Reading", en: "B2 Reading" }, avg_completion_time: { uz: "~ 6 oy", ru: "~ 6 мес.", en: "~ 6 months" } },
+    { id: 4, university_track_id: 1, subject_id: 4, target_level: { uz: "Bazaviy → Analitik mantiq", ru: "Базовый уровень → Аналитическая логика", en: "Basic → Analytical logic" }, goal_chip: { uz: "Asosiy ko'nikmalar", ru: "Базовые навыки", en: "Core skills" }, avg_completion_time: { uz: "~ 1 oy", ru: "~ 1 мес.", en: "~ 1 month" } }
   ],
 
   topicMaterials: {
@@ -871,7 +360,7 @@ const SQL_DB = {
     },
     warning: {
       uz: "Javoblarni tasodifiy belgilamang — noto'g'ri javob uchun 0.25 jarima balli ayiriladi!",
-      ru: "Не отмечайте ответы наугад (random bo'masin) — за каждый неверный ответ снимается 0.25 штрафных балла!",
+      ru: "Не отмечайте ответы наугад — за каждый неверный ответ снимается 0.25 штрафных балла!",
       en: "Do not guess randomly — each incorrect answer incurs a 0.25 point penalty!"
     },
     correct_points: 1.0,
@@ -984,7 +473,6 @@ const SQL_DB = {
 
 // 4. Unified LocalStorage Keys (All Pages + Prep Lead Form)
 const STORAGE_KEYS = {
-  LANG: 'qabul_lang',
   MAT_LANG: 'qabul_mat_lang',
   STEPS: 'qabul_completed_steps_v1',
   TEST_ANSWERS: 'qabul_sample_answers_v1',
@@ -993,49 +481,26 @@ const STORAGE_KEYS = {
 };
 
 function getLang() {
-  const saved = (window.QB && QB.getCookie('qb_lang')) || '';
-  return (saved && I18N[saved]) ? saved : 'uz';
+  return window.I18n ? I18n.getLang() : 'uz';
 }
 
 function setLang(lang) {
-  if (!I18N[lang]) return;
-  if (window.QB) QB.setCookie('qb_lang', lang);
-  applyTranslations();
-  
-  if (typeof window.onLanguageChanged === 'function') {
-    window.onLanguageChanged(lang);
-  }
+  return window.I18n ? I18n.setLang(lang) : Promise.resolve(lang);
 }
 
-function getBrand() {
-  return (document.body && document.body.dataset && document.body.dataset.brand) || '';
+function t(key, params) {
+  return window.I18n ? I18n.t(key, params) : key;
 }
 
-function t(key) {
-  const lang = getLang();
-  const raw = (I18N[lang] && I18N[lang][key] !== undefined)
-    ? I18N[lang][key]
-    : (I18N.uz[key] !== undefined ? I18N.uz[key] : key);
-  return String(raw).split('{brand}').join(getBrand());
+function applyTranslations(scope) {
+  if (window.I18n) I18n.apply(scope || document);
 }
 
-function applyTranslations() {
-  const lang = getLang();
-  document.documentElement.lang = lang;
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    el.textContent = t(key);
-  });
-
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    el.setAttribute('placeholder', t(key));
-  });
-
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-  });
+// «1+3 yil» / «1+3 года» / «4 years»: foundation + bachelor
+function yearsLabel(foundation, bachelor) {
+  return foundation
+    ? t('common_years_fb', { f: foundation, b: bachelor, n: bachelor })
+    : t('common_years', { n: bachelor });
 }
 
 // 5. Modal & Toast Helpers (Prep Course & Global Use)
@@ -1096,11 +561,8 @@ function initAnimations() {
 }
 
 // 7. Bootstrap on DOMContentLoaded
+// Переключатель языка обслуживает static/js/i18n.js (один обработчик на всю страницу)
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
-  });
-
   const modal = document.getElementById('enrollModal');
   if (modal) {
     modal.addEventListener('click', e => {
@@ -1132,6 +594,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  applyTranslations();
   initAnimations();
 });

@@ -2,6 +2,7 @@
 {% load static %}
 
 {% block title %}{{ APP_NAME }} — Sizga qaysi biri kerak?{% endblock %}
+{% block title_key %}title_home{% endblock %}
 {% block header_theme %}qb-header--dark{% endblock %}
 {% block page_css %}<link rel="stylesheet" href="{% static 'css/page1.css' %}" />{% endblock %}
 {% block extra_head %}
@@ -19,18 +20,18 @@
     <section class="hero-section" aria-labelledby="hero-title">
       <div class="hero-pill">
         <span class="pill-sparkle" aria-hidden="true">✨</span>
-        <span data-i18n="hero_pill">Платформа поступления в топ-вузы</span>
+        <span data-i18n="home_pill">Платформа поступления в топ-вузы</span>
       </div>
 
-      <h1 id="hero-title" class="hero-title" data-i18n="hero_title">Sizga qaysi biri kerak?</h1>
+      <h1 id="hero-title" class="hero-title" data-i18n="home_title">Sizga qaysi biri kerak?</h1>
 
-      <p class="hero-description" data-i18n="hero_desc">
+      <p class="hero-description" data-i18n="home_desc">
         Начните поиск с интересующей профессии и статистики трудоустройства или сразу выберите конкретный университет
       </p>
     </section>
 
     <!-- Two Clean Interactive Choice Cards -->
-    <section class="choice-grid" aria-label="Выбор точки старта">
+    <section class="choice-grid" aria-label="Выбор точки старта" data-i18n-attr="aria-label:home_aria_choice">
       <!-- CARD 1: Yo'nalish -->
       <article
         class="choice-card card-direction"
@@ -38,6 +39,7 @@
         tabindex="0"
         role="button"
         aria-label="Выбрать направление Yo'nalish"
+        data-i18n-attr="aria-label:home_aria_dir"
         data-target="directions.html?mode=direction&id=muhandislik"
       >
         <div class="card-spotlight" aria-hidden="true"></div>
@@ -50,17 +52,17 @@
             </svg>
           </div>
 
-          <h2 class="card-heading" data-i18n="dir_title">Yo'nalish</h2>
+          <h2 class="card-heading" data-i18n="home_dir_title">Yo'nalish</h2>
 
-          <p class="card-text" data-i18n="dir_desc">
+          <p class="card-text" data-i18n="home_dir_desc">
             Изучите направления (Muhandislik, AD, IT), сравните процент трудоустройства выпускников и узнайте, в каких вузах они есть.
           </p>
         </div>
 
         <div class="card-footer">
-          <span class="card-meta mono" data-i18n="dir_meta">12 направлений • Статистика Ishga kirish</span>
+          <span class="card-meta mono" data-i18n="home_dir_meta">12 направлений • Статистика Ishga kirish</span>
           <span class="card-action indigo-action">
-            <span data-i18n="cta_select">Выбрать</span>
+            <span data-i18n="home_cta_select">Выбрать</span>
             <span class="action-arrow" aria-hidden="true">→</span>
           </span>
         </div>
@@ -73,6 +75,7 @@
         tabindex="0"
         role="button"
         aria-label="Выбрать университет Universitet"
+        data-i18n-attr="aria-label:home_aria_uni"
         data-target="universities.html?mode=university&id=turin"
       >
         <div class="card-spotlight" aria-hidden="true"></div>
@@ -85,17 +88,17 @@
             </svg>
           </div>
 
-          <h2 class="card-heading" data-i18n="uni_title">Universitet</h2>
+          <h2 class="card-heading" data-i18n="home_uni_title">Universitet</h2>
 
-          <p class="card-text" data-i18n="uni_desc">
+          <p class="card-text" data-i18n="home_uni_desc">
             Перейдите напрямую к вузам (Turin, INHA, TATU, Westminster), изучите факультеты, формат экзамена TIL и Prep-курсы.
           </p>
         </div>
 
         <div class="card-footer">
-          <span class="card-meta mono" data-i18n="uni_meta">10 университетов • 2 эксклюзивных Prep</span>
+          <span class="card-meta mono" data-i18n="home_uni_meta">10 университетов • 2 эксклюзивных Prep</span>
           <span class="card-action cyan-action">
-            <span data-i18n="cta_select">Выбрать</span>
+            <span data-i18n="home_cta_select">Выбрать</span>
             <span class="action-arrow" aria-hidden="true">→</span>
           </span>
         </div>

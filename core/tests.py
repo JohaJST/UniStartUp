@@ -1,3 +1,126 @@
-from django.test import TestCase
+"""
+Проверки системы переводов.  Запуск:  python manage.py test core
+"""
 
-# Create your tests here.
+import json
+import re
+from pathlib import Path
+
+from django.conf import settings
+from django.test import SimpleTestCase
+
+LANGS = [code for code, _ in settings.LANGUAGES]
+I18N_DIR = Path(settings.BASE_DIR) / "static" / "i18n"
+PLURAL_FORMS = {"zero", "one", "two", "few", "many", "other"}
+
+SCAN_FILES = [
+    Path(settings.BASE_DIR) / "templates" / "base.html",
+    *sorted((Path(settings.BASE_DIR) / "templates" / "qabul_uz_full_multipage_site").glob("*.html")),
+    *sorted(p for p in (Path(settings.BASE_DIR) / "static" / "js").glob("*.js") if p.name != "i18n.js"),
+]
+KEY_PATTERNS = [
+    r'data-i18n="([a-z0-9_]+)"',
+    r'data-i18n-placeholder="([a-z0-9_]+)"',
+    r"\bt\('([a-z0-9_]+)'",
+    r"{% block title_key %}([a-z0-9_]+){% endblock %}",
+    r"setAttribute\('data-i18n', '([a-z0-9_]+)'",
+]
+
+
+def load(lang):
+    data = json.loads((I18N_DIR / f"{lang}.json").read_text(encoding="utf-8"))
+    data.pop("_meta", None)
+    return data
+
+
+def placeholders(value):
+    texts = value.values() if isinstance(value, dict) else [value]
+    return {name for text in texts for name in re.findall(r"\{(\w+)\}", text)}
+
+
+class StaticTranslationsTests(SimpleTestCase):
+    def test_all_languages_have_same_keys(self):
+        base = set(load(settings.LANGUAGE_CODE))
+        for lang in LANGS:
+            keys = set(load(lang))
+            self.assertEqual(keys - base, set(), f"{lang}.json: лишние ключи")
+            self.assertEqual(base - keys, set(), f"{lang}.json: не хватает ключей")
+
+    def test_values_and_placeholders(self):
+        base = load(settings.LANGUAGE_CODE)
+        for lang in LANGS:
+            for key, value in load(lang).items():
+                if isinstance(value, dict):
+                    self.assertIn("other", value, f"{lang}:{key} — нет формы other")
+                    self.assertLessEqual(set(value), PLURAL_FORMS, f"{lang}:{key}")
+                    if lang == "ru":
+                        self.assertLessEqual({"one", "few", "many"}, set(value), f"ru:{key}")
+                else:
+                    self.assertIsInstance(value, str, f"{lang}:{key}")
+                self.assertEqual(
+                    placeholders(value) - {"brand"},
+                    placeholders(base[key]) - {"brand"},
+                    f"{lang}:{key} — параметры {{…}} отличаются от {settings.LANGUAGE_CODE}",
+                )
+
+    def test_every_used_key_exists(self):
+        keys = set(load(settings.LANGUAGE_CODE)) | {"theme_to_dark", "theme_to_light"}
+        missing = {}
+        for path in SCAN_FILES:
+            text = path.read_text(encoding="utf-8")
+            found = {m for pattern in KEY_PATTERNS for m in re.findall(pattern, text)}
+            for attr in re.findall(r'data-i18n-attr="([^"]+)"', text):
+                found |= {pair.split(":", 1)[1].strip() for pair in attr.split(";") if ":" in pair}
+            if found - keys:
+                missing[path.name] = sorted(found - keys)
+        self.assertEqual(missing, {}, "ключи есть в разметке/JS, но нет в static/i18n/*.json")
+
+
+class LanguageSelectionTests(SimpleTestCase):
+    def test_cookie_sets_page_language(self):
+        for lang in LANGS:
+            self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
+            html = self.client.get("/").content.decode()
+            self.assertIn(f'<html lang="{lang}">', html)
+            self.assertIn('id="qb-i18n"', html)
+            self.assertTrue(f'"nav_home":"{load(lang)["nav_home"]}"' in html, f"{lang}: словарь не встроен")
+
+    def test_unknown_cookie_falls_back_to_default(self):
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "de"
+        html = self.client.get("/", HTTP_ACCEPT_LANGUAGE="").content.decode()
+        self.assertIn(f'<html lang="{settings.LANGUAGE_CODE}">', html)
+
+    def test_browser_language_used_without_cookie(self):
+        html = self.client.get("/", HTTP_ACCEPT_LANGUAGE="ru-RU,ru;q=0.9").content.decode()
+        self.assertIn('<html lang="ru">', html)
+
+    def test_admin_is_always_russian(self):
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
+        response = self.client.get("/admin/login/")
+        self.assertEqual(response.headers.get("Content-Language"), "ru")
+
+    def test_all_pages_render(self):
+        pages = [
+            "/", "/directions.html", "/direction-detail.html", "/universities.html",
+            "/university-detail.html", "/track-detail.html", "/subject-materials.html",
+            "/exam-format.html", "/result.html", "/prep-course.html",
+        ]
+        for url in pages:
+            for lang in LANGS:
+                self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 200, f"{url} [{lang}]")
+                self.assertContains(response, f'<html lang="{lang}">')
+
+
+class ModelTranslationTests(SimpleTestCase):
+    def test_translated_fields_registered(self):
+        from modeltranslation.translator import translator
+
+        from core.models import Direction, University
+
+        for model, field in [(Direction, "name"), (University, "desc")]:
+            options = translator.get_options_for_model(model)
+            self.assertIn(field, options.fields)
+            for lang in LANGS:
+                model._meta.get_field(f"{field}_{lang}")

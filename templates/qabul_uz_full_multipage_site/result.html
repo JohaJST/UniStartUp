@@ -1,19 +1,20 @@
 {% extends "base.html" %}
 
 {% block title %}{{ APP_NAME }} — Test Natijasi (Result){% endblock %}
+{% block title_key %}title_result{% endblock %}
 
 {% block content %}
 
   <main class="section">
     <div class="container animate-fade-up">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="{% url 'home' %}" aria-label="Bosh sahifa">⌂</a>
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:a11y_breadcrumb">
+          <a href="{% url 'home' %}" aria-label="Bosh sahifa" data-i18n-attr="aria-label:nav_home">⌂</a>
           <span class="sep" aria-hidden="true">&gt;</span>
-          <a href="{% url 'exam_format' %}">Testlar</a>
+          <a href="{% url 'exam_format' %}" data-i18n="p7_crumb_tests">Testlar</a>
           <span class="sep" aria-hidden="true">&gt;</span>
-          <a href="{% url 'exam_format' %}">Namunaviy test</a>
+          <a href="{% url 'exam_format' %}" data-i18n="p7_crumb_sample">Namunaviy test</a>
           <span class="sep" aria-hidden="true">&gt;</span>
-          <span class="current" aria-current="page">Natija</span>
+          <span class="current" aria-current="page" data-i18n="p7_crumb_result">Natija</span>
         </nav>
 
       <!-- 8 / 4 Columns Grid (Exact match to 07_result.jpg) -->
@@ -38,7 +39,7 @@
                 <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:38px; color:var(--primary); line-height:1.1;">
                   <span id="scoreValText">2.75</span><span style="font-size:24px; color:var(--muted);"> / 4</span>
                 </div>
-                <div style="font-size:15px; font-weight:600; color:var(--muted);">ball</div>
+                <div style="font-size:15px; font-weight:600; color:var(--muted);" data-i18n="p7_points">ball</div>
               </div>
             </div>
 
@@ -54,7 +55,7 @@
                 <span id="verdictPct" style="color:var(--accent);">69%</span>
               </h1>
               <div style="font-size:18px; font-weight:700; color:var(--primary); margin-bottom:8px;" data-i18n="p7_sub">Siz Turin imtihoniga yaqinsiz</div>
-              <p style="font-size:14.5px; color:var(--muted); margin-bottom:22px;">
+              <p style="font-size:14.5px; color:var(--muted); margin-bottom:22px;" data-i18n="p7_desc">
                 Bu natija sizning bilim darajangiz yaxshi ekanini ko'rsatadi. Biroz yana mashq qilsangiz, 100% natijaga erishishingiz mumkin!
               </p>
 
@@ -64,7 +65,7 @@
                   <span style="width:26px; height:26px; border-radius:50%; background:#10B981; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;">✓</span>
                   <div>
                     <div id="cntCorrect" style="font-weight:800; font-size:18px; color:#065F46; line-height:1;">3</div>
-                    <div style="font-size:12px; color:#047857;">to'g'ri</div>
+                    <div style="font-size:12px; color:#047857;" data-i18n="p7_cnt_correct">to'g'ri</div>
                   </div>
                 </div>
 
@@ -72,7 +73,7 @@
                   <span style="width:26px; height:26px; border-radius:50%; background:#EF4444; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;">✕</span>
                   <div>
                     <div id="cntWrong" style="font-weight:800; font-size:18px; color:#991B1B; line-height:1;">1</div>
-                    <div style="font-size:12px; color:#B91C1C;">noto'g'ri (-0.25)</div>
+                    <div style="font-size:12px; color:#B91C1C;" data-i18n="p7_cnt_wrong">noto'g'ri (-0.25)</div>
                   </div>
                 </div>
 
@@ -80,7 +81,7 @@
                   <span style="width:26px; height:26px; border-radius:50%; background:#64748B; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;">−</span>
                   <div>
                     <div id="cntSkip" style="font-weight:800; font-size:18px; color:#334155; line-height:1;">0</div>
-                    <div style="font-size:12px; color:var(--muted);">o'tkazilgan</div>
+                    <div style="font-size:12px; color:var(--muted);" data-i18n="p7_cnt_skip">o'tkazilgan</div>
                   </div>
                 </div>
               </div>
@@ -92,9 +93,9 @@
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:22px;">
               <h2 style="font-size:22px;" data-i18n="p7_analysis">Savollarning tahlili</h2>
               <div class="chip-group" id="analysisFilterTabs">
-                <button type="button" class="chip active" data-filter="all" style="height:34px; font-size:13px;">Barchasi (4)</button>
-                <button type="button" class="chip" data-filter="correct" style="height:34px; font-size:13px;">To'g'ri</button>
-                <button type="button" class="chip" data-filter="wrong" style="height:34px; font-size:13px;">Noto'g'ri</button>
+                <button type="button" class="chip active" data-filter="all" style="height:34px; font-size:13px;" data-i18n="p7_filter_all" data-i18n-args='{"n": 4}'>Barchasi (4)</button>
+                <button type="button" class="chip" data-filter="correct" style="height:34px; font-size:13px;" data-i18n="p7_filter_correct">To'g'ri</button>
+                <button type="button" class="chip" data-filter="wrong" style="height:34px; font-size:13px;" data-i18n="p7_filter_wrong">Noto'g'ri</button>
               </div>
             </div>
 
@@ -109,12 +110,12 @@
             <div style="width:48px; height:48px; border-radius:14px; background:rgba(255,255,255,0.45); color:var(--primary); display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             </div>
-            <h2 style="font-size:26px; margin-bottom:10px; line-height:1.2;">100% natijaga tayyorlaning — Tayyorlov kursi</h2>
-            <p style="font-size:14.5px; color:#1E293B; margin-bottom:22px;">
+            <h2 style="font-size:26px; margin-bottom:10px; line-height:1.2;" data-i18n="p7_promo_t">100% natijaga tayyorlaning — Tayyorlov kursi</h2>
+            <p style="font-size:14.5px; color:#1E293B; margin-bottom:22px;" data-i18n="p7_promo_d">
               Asosiy mavzular, test strategiyalari va repetitorlar bilan yanada yuqori natijalarga erishing.
             </p>
             <a href="prep-course.html" class="btn btn-primary" style="width:100%; margin-bottom:10px;">
-              <span>Kursga yozilish</span>
+              <span data-i18n="p7_promo_btn">Kursga yozilish</span>
               <span class="arrow-icon">→</span>
             </a>
             <button type="button" id="retryTestBtn" class="btn" style="width:100%; background:rgba(255,255,255,0.35); color:var(--primary);">
@@ -125,27 +126,27 @@
 
           <!-- Keyingi qadamlar -->
           <div class="card">
-            <h3 style="font-size:18px; margin-bottom:16px;">Keyingi qadamlar</h3>
+            <h3 style="font-size:18px; margin-bottom:16px;" data-i18n="p7_next_title">Keyingi qadamlar</h3>
             <div style="display:flex; flex-direction:column; gap:16px;">
               <a href="subject-materials.html" style="display:flex; align-items:flex-start; gap:12px;">
                 <div style="width:36px; height:36px; border-radius:10px; background:#DBEAFE; color:#1D4ED8; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
                 <div>
-                  <div style="font-weight:700; font-size:15px; color:var(--primary);">Mavzularni takrorlang</div>
-                  <div style="font-size:13px; color:var(--muted);">Noto'g'ri javob bergan mavzularni yana bir bor ko'rib chiqing.</div>
+                  <div style="font-weight:700; font-size:15px; color:var(--primary);" data-i18n="p7_step1_t">Mavzularni takrorlang</div>
+                  <div style="font-size:13px; color:var(--muted);" data-i18n="p7_step1_d">Noto'g'ri javob bergan mavzularni yana bir bor ko'rib chiqing.</div>
                 </div>
               </a>
               <a href="prep-course.html" style="display:flex; align-items:flex-start; gap:12px;">
                 <div style="width:36px; height:36px; border-radius:10px; background:#DBEAFE; color:#1D4ED8; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
                 <div>
-                  <div style="font-weight:700; font-size:15px; color:var(--primary);">Tayyorlov kursida o'qing</div>
-                  <div style="font-size:13px; color:var(--muted);">Tizimli darslar va ko'proq testlar bilan bilimingizni mustahkamlang.</div>
+                  <div style="font-weight:700; font-size:15px; color:var(--primary);" data-i18n="p7_step2_t">Tayyorlov kursida o'qing</div>
+                  <div style="font-size:13px; color:var(--muted);" data-i18n="p7_step2_d">Tizimli darslar va ko'proq testlar bilan bilimingizni mustahkamlang.</div>
                 </div>
               </a>
               <a href="exam-format.html" style="display:flex; align-items:flex-start; gap:12px;">
                 <div style="width:36px; height:36px; border-radius:10px; background:#F3E8FF; color:#7E22CE; display:flex; align-items:center; justify-content:center; flex-shrink:0;">3</div>
                 <div>
-                  <div style="font-weight:700; font-size:15px; color:var(--primary);">Yana bir bor urinib ko'ring</div>
-                  <div style="font-size:13px; color:var(--muted);">Natijangizni yaxshilash uchun testni qayta topshiring.</div>
+                  <div style="font-weight:700; font-size:15px; color:var(--primary);" data-i18n="p7_step3_t">Yana bir bor urinib ko'ring</div>
+                  <div style="font-size:13px; color:var(--muted);" data-i18n="p7_step3_d">Natijangizni yaxshilash uchun testni qayta topshiring.</div>
                 </div>
               </a>
             </div>
@@ -154,8 +155,8 @@
           <!-- Motivational Quote Card -->
           <div class="card" style="background:var(--accent-light); border-color:#99F6E4; padding:20px;">
             <div style="font-size:28px; line-height:1; color:var(--accent); font-weight:800; margin-bottom:4px;">“</div>
-            <p style="font-weight:700; font-size:15px; color:var(--primary); margin-bottom:6px;">Kichik qadamlar ham katta natijalarga olib keladi!</p>
-            <div style="font-size:13px; color:#0F766E;">{{ APP_NAME }} jamoasi</div>
+            <p style="font-weight:700; font-size:15px; color:var(--primary); margin-bottom:6px;" data-i18n="p7_quote">Kichik qadamlar ham katta natijalarga olib keladi!</p>
+            <div style="font-size:13px; color:#0F766E;" data-i18n="p7_quote_by">{{ APP_NAME }} jamoasi</div>
           </div>
         </div>
       </div>
@@ -207,6 +208,9 @@
       document.getElementById('cntCorrect').textContent = rightCount;
       document.getElementById('cntWrong').textContent = wrongCount;
       document.getElementById('cntSkip').textContent = skipCount;
+      const allChip = document.querySelector('#analysisFilterTabs [data-filter="all"]');
+      allChip.setAttribute('data-i18n-args', JSON.stringify({ n: questions.length }));
+      allChip.textContent = t('p7_filter_all', { n: questions.length });
 
       const verdictEl = document.getElementById('verdictTitle');
       if (pct >= 80) verdictEl.textContent = t('p7_excellent');
@@ -258,7 +262,7 @@
               <span style="color:var(--muted); font-size:14px;">⌄</span>
             </summary>
             <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); font-size:14px; color:#334155;">
-              <strong>Yechim / Izoh:</strong> ${escapeHTML(item.q.explanation[lang] || item.q.explanation.uz)}
+              <strong>${escapeHTML(t('p7_solution'))}</strong> ${escapeHTML(item.q.explanation[lang] || item.q.explanation.uz)}
             </div>
           </details>
         `;

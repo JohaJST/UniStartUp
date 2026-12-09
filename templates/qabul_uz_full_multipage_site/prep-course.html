@@ -2,6 +2,7 @@
 {% load static %}
 
 {% block title %}{{ APP_NAME }} — Turin'ga 3 oyda tayyorlaning (Tayyorlov kursi){% endblock %}
+{% block title_key %}title_prep{% endblock %}
 {% block body_class %}has-mobile-cta{% endblock %}
 {% block header_theme %}qb-header--navy{% endblock %}
 {% block footer_cta %}{% endblock %}
@@ -82,6 +83,7 @@
           <img
                           src="{% static 'images/smiling-male-student-with-books-and-backpack-isolated-on-a-transparent-background-symbolizing-education-and-learning-free-png.webp' %}"
             alt="Politecnico di Torino talabasi — {{ APP_NAME }} tayyorlov kursi"
+            data-i18n-attr="alt:p8_img_alt"
             class="prep-student-img"
             width="400"
             height="410"
@@ -91,13 +93,13 @@
 
         <!-- Italy Flag + Torino Callout bottom-right -->
         <div class="prep-torino-tag">
-          <div class="italy-flag-circle" aria-label="Italy flag">
+          <div class="italy-flag-circle" aria-label="Italy flag" data-i18n-attr="aria-label:p8_flag_aria">
             <span style="background:#009246;"></span>
             <span style="background:#FFFFFF;"></span>
             <span style="background:#CE2B37;"></span>
           </div>
           <div class="prep-torino-text">
-            TORINO<br>ITALIA<br>SENI KUTMOQDA
+            TORINO<br>ITALIA<br><span data-i18n="p8_torino_wait">SENI KUTMOQDA</span>
           </div>
         </div>
       </div>
@@ -221,7 +223,7 @@
             <div>
               <div class="review-name">Sevinch Abduqodirova</div>
               <div class="review-meta">Politecnico di Torino, 2024</div>
-              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <div class="review-stars" aria-label="5 out of 5 stars" data-i18n-attr="aria-label:p8_stars_aria">★★★★★</div>
             </div>
           </div>
           <p class="review-quote" data-i18n="p8_rev1_q">
@@ -238,7 +240,7 @@
             <div>
               <div class="review-name">Behzod Karimov</div>
               <div class="review-meta">Politecnico di Torino, 2024</div>
-              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <div class="review-stars" aria-label="5 out of 5 stars" data-i18n-attr="aria-label:p8_stars_aria">★★★★★</div>
             </div>
           </div>
           <p class="review-quote" data-i18n="p8_rev2_q">
@@ -255,7 +257,7 @@
             <div>
               <div class="review-name">Mohira Tursunova</div>
               <div class="review-meta">Università di Torino, 2024</div>
-              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <div class="review-stars" aria-label="5 out of 5 stars" data-i18n-attr="aria-label:p8_stars_aria">★★★★★</div>
             </div>
           </div>
           <p class="review-quote" data-i18n="p8_rev3_q">

@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
+from modeltranslation.admin import TabbedTranslationAdmin
 
 
 class BaseModelAdmin(admin.ModelAdmin):
@@ -21,3 +22,6 @@ class BaseModelAdmin(admin.ModelAdmin):
         if not url:
             return "—"
         return format_html('<a href="{}" target="_blank" rel="noopener">{} ↗</a>', url, label)
+
+class TranslatedModelAdmin(BaseModelAdmin, TabbedTranslationAdmin):
+    """Админка для моделей из core/translation.py: поля uz / ru / en во вкладках."""

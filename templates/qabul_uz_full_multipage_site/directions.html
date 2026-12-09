@@ -1,12 +1,13 @@
 {% extends "base.html" %}
 
 {% block title %}{{ APP_NAME }} — Yo'nalishlar{% endblock %}
+{% block title_key %}title_directions{% endblock %}
 
 {% block content %}
 
   <main class="section">
     <div class="container animate-fade-up">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:a11y_breadcrumb">
           <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
           <span class="sep" aria-hidden="true">/</span>
           <span class="current" aria-current="page" data-i18n="p2a_title">Yo'nalishlar</span>
@@ -23,11 +24,11 @@
         </div>
 
         <div class="chip-group" id="dirChips">
-          <button type="button" class="chip active" data-cat="all">Barchasi</button>
-          <button type="button" class="chip" data-cat="texnik">Texnik</button>
-          <button type="button" class="chip" data-cat="aniq">Aniq fanlar (IT)</button>
-          <button type="button" class="chip" data-cat="sanat">San'at va Arxitektura</button>
-          <button type="button" class="chip" data-cat="gumanitar">Iqtisodiyot</button>
+          <button type="button" class="chip active" data-cat="all" data-i18n="common_all">Barchasi</button>
+          <button type="button" class="chip" data-cat="texnik" data-i18n="p2a_cat_texnik">Texnik</button>
+          <button type="button" class="chip" data-cat="aniq" data-i18n="p2a_cat_aniq">Aniq fanlar (IT)</button>
+          <button type="button" class="chip" data-cat="sanat" data-i18n="p2a_cat_sanat">San'at va Arxitektura</button>
+          <button type="button" class="chip" data-cat="gumanitar" data-i18n="p2a_cat_gumanitar">Iqtisodiyot</button>
         </div>
       </div>
 
@@ -87,7 +88,7 @@
               </div>
             </td>
             <td style="font-size:16px; font-weight:600; color:var(--text);">
-              ${d.uni_count} universitet
+              ${escapeHTML(t('common_unis_count', { n: d.uni_count }))}
             </td>
             <td>
               <div style="display:flex; align-items:center; gap:16px; max-width:340px;">
@@ -105,7 +106,7 @@
           </tr>
         `).join('');
       }
-      document.getElementById('dirTotalText').textContent = `${t('p2a_total')} ${filtered.length} ta yo'nalish`;
+      document.getElementById('dirTotalText').textContent = t('p2a_total', { n: filtered.length });
     }
 
     document.getElementById('dirSearch').addEventListener('input', e => {

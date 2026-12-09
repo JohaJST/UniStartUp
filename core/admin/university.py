@@ -1,19 +1,20 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationTabularInline
 from django.db.models import Count
 
 from core.models import Direction, EntranceExam, TrackSubject, University, UniversityTrack
 
-from .base import BaseModelAdmin
+from .base import TranslatedModelAdmin
 
 
-class TrackSubjectInline(admin.TabularInline):
+class TrackSubjectInline(TranslationTabularInline):
     model = TrackSubject
     extra = 1
     autocomplete_fields = ("subject",)
     fields = ("subject", "target_level", "avg_completion_time")
 
 
-class EntranceExamInline(admin.TabularInline):
+class EntranceExamInline(TranslationTabularInline):
     model = EntranceExam
     extra = 0
     fields = ("name", "correct_points", "penalty_points", "skip_points")
@@ -21,7 +22,7 @@ class EntranceExamInline(admin.TabularInline):
 
 
 @admin.register(Direction)
-class DirectionAdmin(BaseModelAdmin):
+class DirectionAdmin(TranslatedModelAdmin):
     list_display = ("logo_thumb", "name", "employment_rate", "tracks_count", "updated_at")
     list_display_links = ("logo_thumb", "name")
     search_fields = ("name",)
@@ -66,7 +67,7 @@ class DirectionAdmin(BaseModelAdmin):
 
 
 @admin.register(University)
-class UniversityAdmin(BaseModelAdmin):
+class UniversityAdmin(TranslatedModelAdmin):
     list_display = ("logo_thumb", "name", "website_link", "tracks_count", "updated_at")
     list_display_links = ("logo_thumb", "name")
     search_fields = ("name",)
@@ -76,7 +77,7 @@ class UniversityAdmin(BaseModelAdmin):
         (
             "Основная информация",
             {
-                "fields": ("name", "website_url", "description"),
+                "fields": ("name", "location", "website_url", "desc"),
             },
         ),
         (
@@ -115,7 +116,7 @@ class UniversityAdmin(BaseModelAdmin):
 
 
 @admin.register(UniversityTrack)
-class UniversityTrackAdmin(BaseModelAdmin):
+class UniversityTrackAdmin(TranslatedModelAdmin):
     list_display = (
         "bg_thumb",
         "track_name",
@@ -148,7 +149,7 @@ class UniversityTrackAdmin(BaseModelAdmin):
         (
             "Описание и показатели",
             {
-                "fields": ("description", "statistics", "achievements"),
+                "fields": ("desc", "statistics", "achievements"),
             },
         ),
         (
