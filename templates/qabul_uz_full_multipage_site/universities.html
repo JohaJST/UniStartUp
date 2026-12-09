@@ -56,9 +56,7 @@
           </a>
 
           <div style="display:flex; align-items:center; gap:16px; margin-bottom:18px;">
-            <div style="width:76px; height:76px; border-radius:50%; background:${u.badge_bg}; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Manrope',sans-serif; font-weight:800; font-size:11px; text-align:center; padding:8px; line-height:1.2; flex-shrink:0; border:3px solid #E2E8F0;">
-              ${escapeHTML(u.badge_text)}
-            </div>
+            ${UG_MEDIA.uniMark(u.id, { size: 76, text: u.badge_text })}
             <div>
               <h3 style="font-size:22px; margin-bottom:4px;">${escapeHTML(u.name)}</h3>
               <div style="font-size:15px; color:var(--muted);">${escapeHTML(u.country[lang] || u.country.uz)}</div>
