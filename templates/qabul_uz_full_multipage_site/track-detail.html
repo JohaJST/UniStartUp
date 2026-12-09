@@ -92,7 +92,7 @@
   /* ===== Общий оранжевый CTA-блок: 2 горизонтальные мини-карточки ===== */
   .trk-cta {
     position: relative; overflow: hidden; margin-top: 48px; padding: 22px;
-    display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px;
+    display: grid; grid-template-columns: 1fr; gap: 14px;
     border-radius: 24px;
     background: linear-gradient(135deg, #FFA928 0%, #FF8A00 55%, #F97316 100%);
     box-shadow: 0 18px 40px -16px rgba(249, 115, 22, 0.55);
@@ -116,7 +116,7 @@
   .trk-mini__txt small { display: block; margin-top: 3px; font-size: 13px; color: #475569; }
   .trk-mini__go { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: #0F2A5C; color: #fff; font-weight: 800; transition: transform .2s ease; }
   .trk-mini:hover .trk-mini__go { transform: translateX(4px); }
-  @media (max-width: 860px) { .trk-cta { grid-template-columns: 1fr; padding: 16px; } }
+  @media (max-width: 860px) { .trk-cta { padding: 16px; } }
 </style>
 {% endblock %}
 

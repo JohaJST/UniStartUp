@@ -564,5 +564,6 @@
   "rs_st_skip": "Unanswered",
   "rs_mark_right": "Correct",
   "rs_mark_yours": "Your answer",
-  "rs_right_is": "Correct answer: {letter}"
+  "rs_right_is": "Correct answer: {letter}",
+  "rs_promo_p": "Real exam questions, worked solutions and timed mocks."
 }
