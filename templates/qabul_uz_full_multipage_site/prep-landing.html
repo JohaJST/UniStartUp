@@ -3,7 +3,7 @@
 
 {% block title %}{{ APP_NAME }} Prep — подготовка к вступительным в иностранные университеты Ташкента{% endblock %}
 {% block body_class %}lp-body{% endblock %}
-{% block page_css %}<link rel="stylesheet" href="{% static 'css/prep-landing.css' %}">{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/prep-landing.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
 {% block footer_cta %}{% endblock %}
 
 {% block content %}
@@ -486,4 +486,4 @@
 </main>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/prep-landing.js' %}" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/prep-landing.js' %}?v={{ STATIC_VERSION }}" defer></script>{% endblock %}

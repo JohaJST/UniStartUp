@@ -4,7 +4,7 @@
 {% block title %}{{ APP_NAME }} — Sizga qaysi biri kerak?{% endblock %}
 {% block title_key %}title_home{% endblock %}
 {% block header_theme %}qb-header--dark{% endblock %}
-{% block page_css %}<link rel="stylesheet" href="{% static 'css/page1.css' %}" />{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/page1.css' %}?v={{ STATIC_VERSION }}" />{% endblock %}
 {% block extra_head %}
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 {% endblock %}
@@ -109,4 +109,4 @@
 
   {% endblock %}
   
-  {% block page_js %}<script src="{% static 'js/page1.js' %}" defer></script>{% endblock %}
+  {% block page_js %}<script src="{% static 'js/page1.js' %}?v={{ STATIC_VERSION }}" defer></script>{% endblock %}
