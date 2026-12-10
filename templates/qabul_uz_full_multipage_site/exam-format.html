@@ -4,16 +4,18 @@
 {% block title %}{{ APP_NAME }} — Sample exam{% endblock %}
 {% block title_key %}title_exam{% endblock %}
 
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/unigo-screens.css' %}?v={{ STATIC_VERSION }}">
+{% block extra_head %}<link rel="stylesheet" href="{% static 'vendor/katex/katex.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/unigo-screens.css' %}?v={{ STATIC_VERSION }}">
 <link rel="stylesheet" href="{% static 'css/flow.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
 {% block footer_cta %}{% endblock %}
 
 {% block content %}
+{# Экран экзамена 1 в 1 из unigo (3).html. Убран Settings, флажок красный, выход только через окно подтверждения #}
 <main class="screen-wrap" id="screenWrap">
   <div class="screen exam-screen" id="examScreen">
     <div class="xhead">
-      <a href="{% url 'home' %}" aria-label="{{ APP_NAME }}"><img class="logo-img" src="{% static 'images/exam/exam-logo.jpg' %}" alt="UniGo"></a>
-      <div class="xtitle"><span data-i18n="ex_title">University admission mock exam</span></div>
+      <a href="{% url 'home' %}" aria-label="{{ APP_NAME }}"><img class="logo-img" src="{% static 'images/exam/exam-logo.jpg' %}" alt="{{ APP_NAME }}"></a>
+      <div class="xtitle"><span><span data-i18n="ex_title_1">University</span><br><span data-i18n="ex_title_2">Admission Mock Exam</span></span></div>
       <img class="deco" style="left:600px" src="{% static 'images/exam/exam-deco.jpg' %}" alt="">
       <div class="xclock"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6h4"/></svg><div><small data-i18n="ex_time_left">Time Left</small><b id="clock" role="timer"></b></div></div>
       <div class="xright"><small id="q-of"></small><span class="track"><i id="q-progress"></i></span></div>
@@ -26,12 +28,12 @@
         <li><i style="background:#0f1f4b"></i><span data-i18n="ex_lg_cur">Current</span></li><li><i style="border:2px solid #c3c9e0"></i><span data-i18n="ex_lg_none">Not answered</span></li>
         <li><i style="background:#5cab47"></i><span data-i18n="ex_lg_done">Answered</span></li><li><i style="color:#e8404a;font-size:25px;line-height:20px">⚑</i><span data-i18n="ex_lg_flag">Flagged</span></li>
       </ul>
-      <button class="xbtn" id="q-flag" style="left:17px;top:482px;width:277px;height:51px;gap:12px">⚑ <span id="q-flag-text"></span></button>
+      <button class="xbtn" id="q-flag" style="left:17px;top:482px;width:277px;height:51px;gap:12px" aria-pressed="false">⚑ <span id="q-flag-text"></span></button>
       <img class="side-img" src="{% static 'images/exam/exam-side.jpg' %}" alt="">
     </aside>
     <div class="box qbox">
       <span class="pill" id="q-title"></span>
-      <button class="iconbtn" id="q-flag2" aria-label="Flag" data-i18n-attr="aria-label:ex_flag"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4c5-3 9 3 14 0v11c-5 3-9-3-14 0"/></svg></button>
+      <button class="iconbtn" id="q-flag2" aria-label="Flag question" data-i18n-attr="aria-label:ex_flag"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4c5-3 9 3 14 0v11c-5 3-9-3-14 0"/></svg></button>
       <div id="q-body"></div>
       <div class="rule"></div>
       <button class="xbtn" id="q-prev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="ex_prev">Previous</span></button>
@@ -39,8 +41,6 @@
       <button class="xbtn dark" id="finish"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg><span data-i18n="ex_submit">Submit Exam</span></button>
     </div>
   </div>
-
-
 </main>
 
 <div class="xm-modal" id="xmModal" role="dialog" aria-modal="true" aria-labelledby="xmModalTitle" aria-hidden="true">
@@ -58,76 +58,71 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="{% static 'vendor/katex/katex.min.js' %}"></script>
+<script src="{% static 'js/sample-exam.js' %}?v={{ STATIC_VERSION }}" data-url="{% static 'data/sample-exam.json' %}?v={{ STATIC_VERSION }}" data-static="{% static '' %}"></script>
 <script>
 (function () {
-  const TEST = SQL_DB.sampleTest, Q = TEST.questions, TOTAL = Q.length, DURATION = TEST.duration_minutes * 60;
   const RESULT_URL = "{% url 'result' %}";
-  const $ = id => document.getElementById(id);
-  const pick = o => o[getLang()] || o.uz;
-  const time = s => [s / 60 % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
+  const X = SampleExam, $ = id => document.getElementById(id);
+  let QUESTIONS = [], TOTAL = 0, DURATION = 0, st = null, leaving = false, pending = null, timer = null;
 
-  function freshState() { return { answers: {}, flags: [], current: 0, endsAt: Date.now() + DURATION * 1000, startedAt: Date.now() }; }
+  function freshState() { return { answers: Array(TOTAL).fill(null), flags: [], current: 0, endsAt: Date.now() + DURATION * 1000, startedAt: Date.now() }; }
   function loadState() {
-    try { const s = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.EXAM_STATE) || 'null'); if (s && s.endsAt > Date.now() && s.current < TOTAL) return s; } catch (e) {}
+    try {
+      const s = JSON.parse(sessionStorage.getItem(X.KEYS.STATE) || 'null');
+      if (s && s.endsAt > Date.now() && Array.isArray(s.answers) && s.answers.length === TOTAL && s.current < TOTAL) return s;
+    } catch (e) {}
     return null;
   }
-  let st = loadState() || freshState(), leaving = false, pending = null, timer = null;
-  const save = () => sessionStorage.setItem(STORAGE_KEYS.EXAM_STATE, JSON.stringify(st));
-  const flagged = i => st.flags.includes(Q[i].id);
-  const answered = () => Q.filter(q => st.answers[q.id]).length;
+  const save = () => sessionStorage.setItem(X.KEYS.STATE, JSON.stringify(st));
+  const flagged = i => st.flags.includes(i);
+  const answered = () => st.answers.filter(a => a !== null).length;
 
-  const FIG = `<svg viewBox="0 0 240 160" fill="none" role="img" aria-label="sin x = 0.6" style="color:#0d1c45">
-    <line x1="20" y1="130" x2="210" y2="130" stroke="currentColor" stroke-width="2"/><line x1="50" y1="150" x2="50" y2="15" stroke="currentColor" stroke-width="2"/>
-    <polygon points="210,126 218,130 210,134" fill="currentColor"/><polygon points="46,15 50,7 54,15" fill="currentColor"/>
-    <path d="M 160 130 A 110 110 0 0 0 50 20" stroke="#94A3B8" stroke-width="1.5"/><line x1="50" y1="130" x2="138" y2="64" stroke="currentColor" stroke-width="2.2"/>
-    <line x1="138" y1="64" x2="138" y2="130" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="138" cy="64" r="4.5" fill="#14B8A6" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M 78 130 A 28 28 0 0 0 72 113" stroke="#14B8A6" stroke-width="2"/>
-    <text x="84" y="122" fill="currentColor" font-size="13" font-weight="700">x</text><text x="36" y="22" fill="currentColor" font-size="13" font-weight="700">y</text>
-    <text x="205" y="146" fill="currentColor" font-size="13" font-weight="700">x</text></svg>`;
-
-  function draw() {
-    const q = Q[st.current], cur = st.current;
-    $('q-title').textContent = t('ex_question', { n: cur + 1 });
-    $('q-of').textContent = t('ex_q_of', { n: cur + 1, total: TOTAL });
-    $('q-progress').style.width = Math.max(100 * (cur + 1) / TOTAL, 21) + '%';
-    const opts = '<div class="opts">' + q.answers.map(a =>
-      `<button class="xopt${st.answers[q.id] === a.id ? ' on' : ''}" data-id="${escapeHTML(a.id)}" aria-pressed="${st.answers[q.id] === a.id}"><span class="radio"></span><span>(${escapeHTML(a.letter.toLowerCase())})</span><span>${escapeHTML(a.text)}</span></button>`).join('') + '</div>';
-    $('q-body').innerHTML = `<div class="qtext">${escapeHTML(pick(q.text))}</div>` + (q.has_diagram ? `<div class="withfig">${FIG}${opts}</div>` : `<div class="plain">${opts}</div>`);
+  /* ===== Вопрос (как drawQuestion в оригинале) ===== */
+  function drawQuestion() {
+    const current = st.current;
+    $('q-title').textContent = t('ex_question', { n: current + 1 });
+    $('q-of').textContent = t('ex_q_of', { n: current + 1, total: TOTAL });
+    $('q-progress').style.width = Math.max(100 * (current + 1) / TOTAL, 21) + '%';
+    $('q-body').innerHTML = X.body(QUESTIONS[current], st.answers[current], i => `(${'abcde'[i]})`);
     $('q-body').querySelectorAll('.xopt').forEach(b => b.onclick = () => {
-      st.answers[q.id] === b.dataset.id ? delete st.answers[q.id] : st.answers[q.id] = b.dataset.id; save(); draw();
+      const i = +b.dataset.i; st.answers[current] = st.answers[current] === i ? null : i; save(); drawQuestion();
     });
-    const first = Math.floor(cur / 15) * 15;
-    $('matrix').replaceChildren(...Q.slice(first, first + 15).map((item, k) => {
+    const first = Math.floor(current / 15) * 15;
+    $('matrix').replaceChildren(...QUESTIONS.slice(first, first + 15).map((_, k) => {
       const i = first + k, b = document.createElement('button');
       b.textContent = i + 1;
-      b.className = [st.answers[item.id] ? 'done' : '', i === cur ? 'cur' : '', flagged(i) ? 'flag' : ''].join(' ');
+      b.className = [st.answers[i] !== null ? 'done' : '', i === current ? 'cur' : '', flagged(i) ? 'flag' : ''].join(' ');
       b.onclick = () => go(i);
       return b;
     }));
-    $('dots').innerHTML = (first ? `<button data-to="${first - 15}">‹</button>` : '') + (first + 15 < TOTAL ? `<button data-to="${first + 15}">…</button>` : '');
+    $('dots').innerHTML = (first ? '<button data-to="' + (first - 15) + '" aria-label="‹">‹</button>' : '') +
+      (first + 15 < TOTAL ? '<button data-to="' + (first + 15) + '" aria-label="…">…</button>' : '');
     $('dots').querySelectorAll('button').forEach(b => b.onclick = () => go(+b.dataset.to));
-    const f = flagged(cur);
-    $('q-flag').classList.toggle('flagged', f); $('q-flag2').classList.toggle('flagged', f);
-    $('q-flag').setAttribute('aria-pressed', f);
+    const f = flagged(current);
     $('q-flag-text').textContent = t(f ? 'ex_flag_on' : 'ex_flag');
-    $('q-prev').disabled = cur === 0; $('q-next').disabled = cur === TOTAL - 1;
+    $('q-flag').classList.toggle('flagged', f); $('q-flag').setAttribute('aria-pressed', f);
+    $('q-flag2').classList.toggle('flagged', f); $('q-flag2').setAttribute('aria-pressed', f);
+    $('q-prev').disabled = current === 0;
+    $('q-next').disabled = current === TOTAL - 1;
   }
-  function go(i) { st.current = Math.max(0, Math.min(TOTAL - 1, i)); save(); draw(); }
-  function toggleFlag() { const id = Q[st.current].id; st.flags = flagged(st.current) ? st.flags.filter(x => x !== id) : st.flags.concat(id); save(); draw(); }
+  function go(i) { st.current = Math.max(0, Math.min(TOTAL - 1, i)); save(); drawQuestion(); }
+  function toggleFlag() { const i = st.current; st.flags = flagged(i) ? st.flags.filter(x => x !== i) : st.flags.concat(i); save(); drawQuestion(); }
   $('q-flag').onclick = $('q-flag2').onclick = toggleFlag;
   $('q-prev').onclick = () => go(st.current - 1);
   $('q-next').onclick = () => go(st.current + 1);
 
-  function tick() { const left = Math.max(0, Math.ceil((st.endsAt - Date.now()) / 1000)); $('clock').textContent = time(left); if (left <= 0) finish(); }
+  /* ===== Таймер и завершение ===== */
+  function tick() { const left = Math.max(0, Math.ceil((st.endsAt - Date.now()) / 1000)); $('clock').textContent = X.time(left); if (left <= 0) finish(); }
   function finish() {
     if (leaving) return; leaving = true; clearInterval(timer);
     const elapsed = Math.min(DURATION, Math.round((Date.now() - st.startedAt) / 1000));
-    localStorage.setItem(STORAGE_KEYS.EXAM_RESULT, JSON.stringify({ answers: st.answers, flags: st.flags, elapsed: elapsed, at: Date.now() }));
-    sessionStorage.removeItem(STORAGE_KEYS.EXAM_STATE);
+    localStorage.setItem(X.KEYS.RESULT, JSON.stringify({ answers: st.answers, flags: st.flags, elapsed: elapsed, total: TOTAL, at: Date.now() }));
+    sessionStorage.removeItem(X.KEYS.STATE);
     location.href = RESULT_URL;
   }
 
-  /* Окно подтверждения: выход или завершение с пропущенными вопросами */
+  /* ===== Окно подтверждения: выход из экзамена или Submit с пропущенными вопросами ===== */
   const modal = $('xmModal');
   const ICO_EXIT = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>';
   const ICO_SUB = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="m10.3 3.9-8.5 14.7A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
@@ -150,7 +145,7 @@
   $('xmModalGo').onclick = () => {
     if (!pending) return;
     if (pending.mode === 'submit') { closeModal(); finish(); return; }
-    leaving = true; sessionStorage.removeItem(STORAGE_KEYS.EXAM_STATE); location.href = pending.href;
+    leaving = true; sessionStorage.removeItem(X.KEYS.STATE); location.href = pending.href;
   };
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
@@ -162,22 +157,21 @@
     if (!a || !a.closest('header.qb-header, footer.qb-footer, .xhead')) return;
     const href = a.getAttribute('href');
     if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
-    e.preventDefault(); e.stopPropagation(); openModal('exit', a.href);
+    e.preventDefault(); e.stopPropagation(); if (st) openModal('exit', a.href);
   }, true);
-  addEventListener('beforeunload', e => { if (!leaving) { e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('beforeunload', e => { if (!leaving && st) { e.preventDefault(); e.returnValue = ''; } });
 
-  /* Масштаб экрана 1536×1024 под ширину окна (как в оригинале) */
-  function fit() {
-    const wrap = $('screenWrap'), s = $('examScreen'), wide = innerWidth >= 900;
-    const k = wide ? wrap.clientWidth / 1536 : 1;
-    s.style.zoom = k; s.style.width = wide ? wrap.clientWidth / k + 'px' : ''; s.style.height = wide ? '1024px' : '';
-  }
-  addEventListener('resize', fit);
+  /* Масштаб экрана 1536×1024 под ширину окна (как fit() в оригинале) */
+  function fit() { X.fit($('screenWrap'), $('examScreen')); }
+  addEventListener('resize', fit); fit();
 
-  save(); fit();
-  timer = setInterval(tick, 1000);
-  window.onLanguageChanged = () => { draw(); if (modal.classList.contains('is-open') && pending) openModal(pending.mode, pending.href); };
-  document.addEventListener('DOMContentLoaded', () => { fit(); draw(); tick(); });
+  X.load().then(d => {
+    QUESTIONS = d.list; TOTAL = QUESTIONS.length; DURATION = d.config.duration_minutes * 60;
+    st = loadState() || freshState(); save();
+    fit(); drawQuestion(); tick();
+    timer = setInterval(tick, 1000);
+    window.onLanguageChanged = () => { drawQuestion(); if (modal.classList.contains('is-open') && pending) openModal(pending.mode, pending.href); };
+  });
 })();
 </script>
 {% endblock %}

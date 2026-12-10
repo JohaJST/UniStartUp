@@ -73,16 +73,19 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="{% static 'js/sample-exam.js' %}?v={{ STATIC_VERSION }}" data-url="{% static 'data/sample-exam.json' %}?v={{ STATIC_VERSION }}" data-static="{% static '' %}"></script>
 <script>
-  /* Числа берём из данных теста и правил экзамена, а не пишем руками */
+  /* Число вопросов, время и баллы берём из static/data/sample-exam.json, предупреждение из правил экзамена */
   function renderIntro() {
-    const test = SQL_DB.sampleTest, exam = SQL_DB.entranceExam;
-    document.getElementById('eiCount').textContent = test.questions.length;
-    document.getElementById('eiMinutes').textContent = test.duration_minutes;
-    document.getElementById('eiPlus').textContent = '+' + exam.correct_points;
-    document.getElementById('eiMinus').textContent = '−' + exam.penalty_points;
-    const lang = getLang();
-    document.getElementById('eiWarn').textContent = exam.warning[lang] || exam.warning.uz;
+    SampleExam.load().then(function (d) {
+      var c = d.config, exam = SQL_DB.entranceExam;
+      document.getElementById('eiCount').textContent = d.list.length;
+      document.getElementById('eiMinutes').textContent = c.duration_minutes;
+      document.getElementById('eiPlus').textContent = '+' + c.points_correct;
+      document.getElementById('eiMinus').textContent = '−' + c.points_wrong;
+      var lang = getLang();
+      document.getElementById('eiWarn').textContent = exam.warning[lang] || exam.warning.uz;
+    });
   }
   window.onLanguageChanged = renderIntro;
   document.addEventListener('DOMContentLoaded', renderIntro);

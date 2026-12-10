@@ -4,100 +4,89 @@
 {% block title %}{{ APP_NAME }} — Test result{% endblock %}
 {% block title_key %}title_result{% endblock %}
 
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/unigo-screens.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'vendor/katex/katex.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/unigo-screens.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
 {% block footer_cta %}{% endblock %}
 
 {% block content %}
+{# Экран разбора 1 в 1 из unigo (3).html. Убрана закладка (r-mark), промо и последний вопрос ведут на курс #}
 <main class="screen-wrap" id="screenWrap" hidden>
-
   <div class="screen review-screen" id="reviewScreen">
     <div class="xhead">
-      <a href="{% url 'home' %}" aria-label="{{ APP_NAME }}"><img class="logo-img" src="{% static 'images/exam/review-logo.jpg' %}" alt=""></a><span class="brand">{{ APP_NAME }}</span>
-      <div class="xtitle"><span data-i18n="ex_title">University admission mock exam</span></div>
+      <a href="{% url 'home' %}" aria-label="{{ APP_NAME }}"><img class="logo-img" src="{% static 'images/exam/review-logo.jpg' %}" alt=""></a><span class="brand">Unigo</span>
+      <div class="xtitle"><span><span data-i18n="ex_title_1">University</span><br><span data-i18n="ex_title_2">Admission Mock Exam</span></span></div>
       <img class="deco" style="left:645px" src="{% static 'images/exam/review-deco.jpg' %}" alt="">
       <div class="xclock"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6h4"/></svg><div><small data-i18n="rs_time">Time Taken</small><b id="r-time"></b></div></div>
       <div class="xright"><small data-i18n="rs_score">Score</small><b id="r-score"></b></div>
     </div>
     <div class="box prog"><h3 data-i18n="rs_progress">Overall Progress</h3><div class="donut" id="donut"><b id="pct"></b></div><ul class="counts" id="counts"></ul></div>
     <div class="box topics-box"><h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20V8"/></svg><span data-i18n="rs_topics">By Topics</span></h3><ul id="topics"></ul></div>
-    <div class="promo"><img src="{% static 'images/exam/review-promo.jpg' %}" alt=""><strong>{{ APP_NAME }} Prep</strong><p data-i18n="rs_promo_p">Real exam questions, worked solutions and timed mocks.</p><a href="{% url 'prep_course' %}" data-i18n="rs_promo_btn">Start 3 days free</a></div>
-    <div class="box rq"><span class="pill" id="r-pill"></span><div id="r-question"></div></div>
-    <div class="box sol" id="sol"><span class="pill" data-i18n="rs_solution">Solution</span><button class="iconbtn" id="r-toggle" aria-label="Toggle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>
+    <div class="promo"><img src="{% static 'images/exam/review-promo.jpg' %}" alt=""><strong>Unigo</strong><p id="promo-p"></p><a href="{% url 'prep_course' %}" data-i18n="rs_promo_btn">Start 3 days free →</a></div>
+    <div class="box rq"><span class="pill" data-i18n="rs_question">Question</span><div id="r-question"></div></div>
+    <div class="box sol" id="sol"><span class="pill" data-i18n="rs_solution">Solution</span><button class="iconbtn" id="r-toggle" aria-label="Collapse solution"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>
       <div class="solbody"><div id="solution" tabindex="0"></div><div class="whycol" id="why"></div></div></div>
-    <div class="box pagebar"><button class="xbtn" id="r-prev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span data-i18n="ex_prev">Previous</span></button><span id="r-count"></span><button class="xbtn dark" id="r-next"><span data-i18n="ex_next">Next</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><a class="xbtn dark" id="r-exit" href="{% url 'prep_course' %}" hidden><span data-i18n="rs_exit">Start your preparation</span><i aria-hidden="true">→</i></a></div>
+    <div class="box pagebar"><button class="xbtn" id="r-prev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span data-i18n="ex_prev">Previous</span></button><span id="r-count"></span><button class="xbtn dark" id="r-next"><span data-i18n="ex_next">Next</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><a class="xbtn dark" id="r-exit" href="{% url 'prep_course' %}" hidden><span data-i18n="rs_exit">Start your preparation</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
   </div>
-
 </main>
 {% endblock %}
 
 {% block extra_js %}
+<script src="{% static 'vendor/katex/katex.min.js' %}"></script>
+<script src="{% static 'js/sample-exam.js' %}?v={{ STATIC_VERSION }}" data-url="{% static 'data/sample-exam.json' %}?v={{ STATIC_VERSION }}" data-static="{% static '' %}"></script>
 <script>
 (function () {
-  const $ = id => document.getElementById(id);
-  const EXAM = SQL_DB.entranceExam, Q = SQL_DB.sampleTest.questions, TOTAL = Q.length;
-  const pick = o => o[getLang()] || o.uz;
-  const time = s => [s / 60 % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
+  const X = SampleExam, $ = id => document.getElementById(id);
   let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXAM_RESULT) || 'null'); } catch (e) {}
-  if (!saved) { location.replace("{% url 'exam_instructions' %}"); return; }
+  try { saved = JSON.parse(localStorage.getItem(X.KEYS.RESULT) || 'null'); } catch (e) {}
+  if (!saved || !Array.isArray(saved.answers)) { location.replace("{% url 'exam_instructions' %}"); return; }
   $('screenWrap').hidden = false;
-
-  const rows = Q.map(q => {
-    const mine = q.answers.find(a => a.id === saved.answers[q.id]) || null;
-    return { q, mine, right: q.answers.find(a => a.is_correct) };
-  });
-  const right = rows.filter(r => r.mine && r.mine.is_correct).length;
-  const skipped = rows.filter(r => !r.mine).length, wrong = TOTAL - right - skipped;
-  const pts = Math.max(0, right * EXAM.correct_points - wrong * EXAM.penalty_points), max = TOTAL * EXAM.correct_points;
-  const pct = Math.round(100 * pts / max), fmt = n => String(Math.round(n * 100) / 100);
-  let current = 0;
-
-  const FIG = `<svg viewBox="0 0 240 160" fill="none" aria-hidden="true" style="color:#0d1c45"><line x1="20" y1="130" x2="210" y2="130" stroke="currentColor" stroke-width="2"/><line x1="50" y1="150" x2="50" y2="15" stroke="currentColor" stroke-width="2"/><path d="M 160 130 A 110 110 0 0 0 50 20" stroke="#94A3B8" stroke-width="1.5"/><line x1="50" y1="130" x2="138" y2="64" stroke="currentColor" stroke-width="2.2"/><line x1="138" y1="64" x2="138" y2="130" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="138" cy="64" r="4.5" fill="#14B8A6"/></svg>`;
-
-  function drawSummary() {
-    $('r-time').textContent = time(saved.elapsed || 0);
-    $('r-score').textContent = fmt(pts) + ' / ' + fmt(max);
-    $('pct').textContent = pct + '%'; $('donut').style.setProperty('--p', pct + '%');
-    $('counts').innerHTML = `<li><i class="y">✓</i>${escapeHTML(t('rs_n_correct', { n: right }))}</li><li><i style="background:#d8453c">✕</i>${escapeHTML(t('rs_n_wrong', { n: wrong }))}</li><li><i style="border:2px solid #c3c9e6"></i>${escapeHTML(t('rs_n_skipped', { n: skipped }))}</li>`;
-    const groups = {};
-    rows.forEach(r => { const g = groups[r.q.subject_tag.en] = groups[r.q.subject_tag.en] || { tag: r.q.subject_tag, n: 0, ok: 0 }; g.n++; if (r.mine && r.mine.is_correct) g.ok++; });
-    const icons = { Mathematics: 'π', Trigonometry: '△', Physics: 'F', Logic: '?', Geometry: '⬡' };
-    $('topics').innerHTML = Object.keys(groups).map(k => {
-      const g = groups[k], p = Math.round(100 * g.ok / g.n);
-      return `<li><span>${icons[k] || '+'}</span><span><span class="tname">${escapeHTML(pick(g.tag))}<b>${g.ok} / ${g.n}</b></span><span class="bar2"><i style="width:${p}%"></i></span></span><b>${p}%</b></li>`;
-    }).join('');
-  }
-  function drawReview() {
-    const r = rows[current], q = r.q;
-    $('r-pill').textContent = t('ex_question', { n: current + 1 });
-    const opts = '<div class="opts">' + q.answers.map(a => {
-      const on = r.mine && r.mine.id === a.id;
-      return `<div class="xopt${on ? ' on' : ''}"><span class="radio"></span><span>${escapeHTML(a.letter)})</span><span>${escapeHTML(a.text)}</span></div>`;
-    }).join('') + '</div>';
-    $('r-question').innerHTML = `<div class="qtext">${escapeHTML(pick(q.text))}</div>` + (q.has_diagram ? `<div class="withfig">${FIG}${opts}</div>` : `<div class="plain">${opts}</div>`);
-    $('r-question').scrollTop = 0;
-    $('solution').innerHTML = q.steps.map((s, i) => `<div class="step"><b>${i + 1}.</b>${escapeHTML(pick(s))}</div>`).join('');
-    $('solution').scrollTop = 0; $('why').scrollTop = 0;
-    $('why').innerHTML = `<div class="okbar"><i>✓</i>${escapeHTML(t('rs_right_is', { letter: r.right.letter }))}</div><h4>${escapeHTML(t('rs_why'))}</h4>` +
-      q.answers.filter(a => !a.is_correct).map(a => `<div class="why${r.mine && r.mine.id === a.id ? ' mine' : ''}"><b>${escapeHTML(a.letter)}</b><span>${escapeHTML(a.text)}</span><i>✕</i><span>${escapeHTML(pick(a.analiz))}</span></div>`).join('');
-    $('r-count').textContent = `${current + 1} / ${TOTAL}`;
-    $('r-prev').disabled = current === 0;
-    const last = current === TOTAL - 1;
-    $('r-next').hidden = last; $('r-exit').hidden = !last;
-  }
-  const draw = () => { drawSummary(); drawReview(); };
-  $('r-prev').onclick = () => { current--; drawReview(); };
-  $('r-next').onclick = () => { current++; drawReview(); };
-  $('r-toggle').onclick = () => $('sol').classList.toggle('closed');
-
-  function fit() {
-    const wrap = $('screenWrap'), s = $('reviewScreen'), wide = innerWidth >= 900;
-    const k = wide ? wrap.clientWidth / 1536 : 1;
-    s.style.zoom = k; s.style.width = wide ? wrap.clientWidth / k + 'px' : ''; s.style.height = wide ? '1024px' : '';
-  }
+  function fit() { X.fit($('screenWrap'), $('reviewScreen')); }
   addEventListener('resize', fit); fit();
-  window.onLanguageChanged = draw;
-  document.addEventListener('DOMContentLoaded', () => { fit(); draw(); });
+
+  X.load().then(d => {
+    const QUESTIONS = d.list, TOTAL = QUESTIONS.length, C = d.config;
+    const answers = QUESTIONS.map((_, i) => saved.answers[i] ?? null);
+    let current = 0;
+
+    /* ===== Итог (как finishTest() в оригинале) ===== */
+    function drawSummary() {
+      const right = QUESTIONS.filter((q, i) => answers[i] === q.correct).length;
+      const skipped = answers.filter(a => a === null).length, wrong = TOTAL - right - skipped;
+      const pct = Math.round(100 * right / TOTAL);
+      $('r-time').textContent = X.time(saved.elapsed || 0);
+      $('r-score').textContent = `${Math.max(0, Math.round(100 * (right * C.points_correct - wrong * C.points_wrong) / (TOTAL * C.points_correct)))} / 100`;
+      $('pct').textContent = pct + '%'; $('donut').style.setProperty('--p', pct + '%');
+      $('counts').innerHTML = `<li><i class="y">✓</i>${escapeHTML(t('rs_n_correct', { n: right }))}</li><li><i style="background:#d8453c">✕</i>${escapeHTML(t('rs_n_wrong', { n: wrong }))}</li><li><i style="border:2px solid #c3c9e6"></i>${escapeHTML(t('rs_n_skipped', { n: skipped }))}</li>`;
+      $('topics').innerHTML = Object.keys(d.topics).map(key => {
+        const tp = d.topics[key];
+        const ids = QUESTIONS.map((q, i) => q.topic === key ? i : -1).filter(i => i >= 0);
+        const ok = ids.filter(i => answers[i] === QUESTIONS[i].correct).length, p = ids.length ? Math.round(100 * ok / ids.length) : 0;
+        return `<li><span>${tp.icon}</span><span><span class="tname">${escapeHTML(X.pick(tp.name))}<b>${ok} / ${ids.length}</b></span><span class="bar2"><i style="width:${p}%"></i></span></span><b>${ids.length ? p + '%' : '—'}</b></li>`;
+      }).join('');
+      $('promo-p').innerHTML = t('rs_promo_p');
+    }
+
+    /* ===== Разбор вопроса (как drawReview() в оригинале) ===== */
+    function drawReview() {
+      const q = QUESTIONS[current], mine = answers[current], L = 'ABCDE';
+      $('r-question').innerHTML = X.body(q, mine, i => L[i] + ')');
+      $('r-question').scrollTop = 0;
+      $('solution').innerHTML = q.steps.map((s, i) => `<div class="step"><b>${escapeHTML(t('rs_step', { n: i + 1 }))}</b>${X.rich(s.text)}${s.math ? `<div class="m">${X.tex(s.math)}</div>` : ''}</div>`).join('');
+      $('solution').scrollTop = 0; $('why').scrollTop = 0;
+      $('why').innerHTML = `<div class="okbar"><i>✓</i>${escapeHTML(t('rs_right_is', { letter: L[q.correct] }))}</div><h4>${escapeHTML(t('rs_why'))}</h4>` +
+        q.options.map((o, i) => i === q.correct ? '' : `<div class="why${mine === i ? ' mine' : ''}"><b>${L[i]}</b><span>${X.rich(o)}</span><i>✕</i><span>${X.rich(q.why[i])}</span></div>`).join('');
+      $('r-count').textContent = `${current + 1} / ${TOTAL}`;
+      $('r-prev').disabled = current === 0;
+      const last = current === TOTAL - 1;
+      $('r-next').hidden = last; $('r-exit').hidden = !last;
+    }
+    const draw = () => { drawSummary(); drawReview(); };
+    $('r-prev').onclick = () => { current--; drawReview(); };
+    $('r-next').onclick = () => { current++; drawReview(); };
+    $('r-toggle').onclick = () => $('sol').classList.toggle('closed');
+    window.onLanguageChanged = draw;
+    fit(); draw();
+  });
 })();
 </script>
 {% endblock %}
