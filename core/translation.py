@@ -16,6 +16,7 @@ from core.models import (
     Analiz_Steps,
     Direction,
     EntranceExam,
+    Faculty,
     Instruction,
     SampleAnswer,
     SampleQuestion,
@@ -35,6 +36,11 @@ class DirectionTranslationOptions(TranslationOptions):
 @register(University)
 class UniversityTranslationOptions(TranslationOptions):
     fields = ("name", "desc", "location")
+
+
+@register(Faculty)
+class FacultyTranslationOptions(TranslationOptions):
+    fields = ("name", "desc")
 
 
 @register(UniversityTrack)

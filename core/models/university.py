@@ -46,11 +46,46 @@ class University(TimeStampedModel):
         return self.name
 
 
+class Faculty(TimeStampedModel):
+    university = models.ForeignKey(
+        University,
+        on_delete=models.CASCADE,
+        related_name="faculties",
+        verbose_name="Университет",
+    )
+    name = models.CharField("Название", max_length=255)
+    desc = models.TextField("Описание", null=True, blank=True)
+    order = models.PositiveSmallIntegerField("Порядок", default=0)
+
+    class Meta:
+        db_table = "faculty"
+        verbose_name = "Факультет"
+        verbose_name_plural = "Факультеты"
+        ordering = ("university", "order", "name")
+        constraints = [
+            models.UniqueConstraint(
+                fields=("university", "name"),
+                name="uniq_faculty_name_per_university",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.university.name} — {self.name}"
+
+
 class UniversityTrack(TimeStampedModel):
     university = models.ForeignKey(
         University,
         on_delete=models.CASCADE,
         related_name="tracks",
+    )
+    faculty = models.ForeignKey(
+        Faculty,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="tracks",
+        verbose_name="Факультет",
     )
     direction = models.ForeignKey(
         Direction,
