@@ -1,0 +1,4514 @@
+{
+ "_readme": {
+  "about": "Данные из notion_unigo.txt, разложенные по Django-моделям core. fields = точные поля модели (для переводимых — колонки <поле>_uz/_ru/_en). ref = натуральный ключ для связей внутри файла (в БД будет обычный id).",
+  "load_order": [
+   "Direction",
+   "University",
+   "Faculty",
+   "UniversityTrack"
+  ],
+  "fk": "Faculty.university -> University.ref; UniversityTrack.university -> University.ref; UniversityTrack.faculty -> Faculty.ref (или null); UniversityTrack.direction -> Direction.ref",
+  "null_means": "В Notion этих данных нет. null у поля, которое в модели обязательно (см. required_but_missing), нужно заполнить до загрузки в БД.",
+  "names": "Названия программ/факультетов в Notion только на английском (имена собственные): uz/ru/en одинаковые; для NUU есть uz-названия факультетов.",
+  "required_but_missing": {
+   "University": [
+    "logo и bg необязательны (null=True); location заполнен, см. _confidence"
+   ],
+   "UniversityTrack": [
+    "bg_img"
+   ],
+   "Direction": [],
+   "Faculty": []
+  },
+  "enrichment_2026_12_12": "University: location_*, country_*, website_url, phone, short_name, students_count найдены в интернете (источники в _sources, уверенность в _confidence); UniversityTrack: bachelor_years=4, foundation_years=0 по решению Amina. Остальные правки из docs/NOTION-SEED-CHECK.md (DirectionJob, statistics/achievements, category/icon) ещё не внесены."
+ },
+ "Direction": [
+  {
+   "ref": 1,
+   "fields": {
+    "name_uz": "Dasturiy ta'minot va kompyuter fanlari",
+    "name_ru": "Программная инженерия и компьютерные науки",
+    "name_en": "Computer Science & Software Engineering",
+    "desc_uz": "Dasturlash tillari, algoritmlar, veb va mobil ilovalar yaratish, tizimlar arxitekturasi o'rgatiladi.",
+    "desc_ru": "Изучаются языки программирования, алгоритмы, создание веб- и мобильных приложений, архитектура систем.",
+    "desc_en": "Programming languages, algorithms, building web and mobile applications and systems architecture.",
+    "jobs_uz": "Software Engineer (Dasturchi), Backend/Frontend Developer, Mobile Developer, System Architect",
+    "jobs_ru": "Software Engineer (разработчик), Backend/Frontend Developer, Mobile Developer, System Architect",
+    "jobs_en": "Software Engineer, Backend/Frontend Developer, Mobile Developer, System Architect",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "it",
+    "icon": "it"
+   }
+  },
+  {
+   "ref": 2,
+   "fields": {
+    "name_uz": "Sun'iy intellekt va ma'lumotlar ilmi",
+    "name_ru": "Искусственный интеллект и наука о данных",
+    "name_en": "AI & Data Science",
+    "desc_uz": "Mashinaviy o'rganish (Machine Learning), katta ma'lumotlar tahlili va robototexnika tizimlarini yaratish.",
+    "desc_ru": "Машинное обучение (Machine Learning), анализ больших данных и создание робототехнических систем.",
+    "desc_en": "Machine learning, big data analysis and building robotic systems.",
+    "jobs_uz": "AI Engineer, Data Scientist, Data Engineer, ML mutaxassisi",
+    "jobs_ru": "AI Engineer, Data Scientist, Data Engineer, специалист по ML",
+    "jobs_en": "AI Engineer, Data Scientist, Data Engineer, ML specialist",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "it",
+    "icon": "it"
+   }
+  },
+  {
+   "ref": 3,
+   "fields": {
+    "name_uz": "Kiberxavfsizlik",
+    "name_ru": "Кибербезопасность",
+    "name_en": "Cybersecurity",
+    "desc_uz": "Axborot tizimlari, tarmoqlar va ma'lumotlarni kiberhujumlardan himoya qilish hamda blokcheyn texnologiyalari.",
+    "desc_ru": "Защита информационных систем, сетей и данных от кибератак, а также блокчейн-технологии.",
+    "desc_en": "Protecting information systems, networks and data from cyberattacks, plus blockchain technologies.",
+    "jobs_uz": "Cybersecurity Analyst, Information Security Engineer, Pentester",
+    "jobs_ru": "Cybersecurity Analyst, Information Security Engineer, Pentester",
+    "jobs_en": "Cybersecurity Analyst, Information Security Engineer, Pentester",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "it",
+    "icon": "it"
+   }
+  },
+  {
+   "ref": 4,
+   "fields": {
+    "name_uz": "Kompyuter muhandisligi va Axborot texnologiyalari",
+    "name_ru": "Компьютерная инженерия и информационные технологии",
+    "name_en": "IT & Hardware (Computer Engineering & IT)",
+    "desc_uz": "Kompyuterning texnik qurilmalari, mikroprotsessorlar, telekommunikatsiya va axborot tizimlari infratuzilmasi.",
+    "desc_ru": "Технические устройства компьютеров, микропроцессоры, телекоммуникации и инфраструктура информационных систем.",
+    "desc_en": "Computer hardware, microprocessors, telecommunications and information systems infrastructure.",
+    "jobs_uz": "Network Engineer, Hardware/Embedded Systems Engineer, IT Specialist",
+    "jobs_ru": "Network Engineer, Hardware/Embedded Systems Engineer, IT Specialist",
+    "jobs_en": "Network Engineer, Hardware/Embedded Systems Engineer, IT Specialist",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "it",
+    "icon": "it"
+   }
+  },
+  {
+   "ref": 5,
+   "fields": {
+    "name_uz": "Biznes va IT uyg'unligi",
+    "name_ru": "Бизнес и информационные системы управления",
+    "name_en": "Business & Management Information Systems",
+    "desc_uz": "Biznes jarayonlarini avtomatlashtirish, IT loyihalarni boshqarish va korporativ dasturlar tahlili.",
+    "desc_ru": "Автоматизация бизнес-процессов, управление IT-проектами и анализ корпоративных программ.",
+    "desc_en": "Business process automation, IT project management and analysis of enterprise software.",
+    "jobs_uz": "IT Business Analyst, Product Manager, ERP/CRM tizimlar mutaxassisi",
+    "jobs_ru": "IT Business Analyst, Product Manager, специалист по ERP/CRM-системам",
+    "jobs_en": "IT Business Analyst, Product Manager, ERP/CRM systems specialist",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "business",
+    "icon": "business"
+   }
+  },
+  {
+   "ref": 6,
+   "fields": {
+    "name_uz": "Biznes boshqaruvi va menejment",
+    "name_ru": "Управление бизнесом и менеджмент",
+    "name_en": "Business Administration & Management",
+    "desc_uz": "Kompaniyalarni strategik boshqarish, operatsion jarayonlar, loyihalar va inson resurslarini tashkil etish.",
+    "desc_ru": "Стратегическое управление компаниями, операционные процессы, проекты и организация человеческих ресурсов.",
+    "desc_en": "Strategic company management, operational processes, projects and human resources organisation.",
+    "jobs_uz": "Business Manager, Project Manager, HR Manager, Tadbirkor",
+    "jobs_ru": "Business Manager, Project Manager, HR Manager, предприниматель",
+    "jobs_en": "Business Manager, Project Manager, HR Manager, Entrepreneur",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "business",
+    "icon": "business"
+   }
+  },
+  {
+   "ref": 7,
+   "fields": {
+    "name_uz": "Iqtisodiyot",
+    "name_ru": "Экономика",
+    "name_en": "Economics",
+    "desc_uz": "Makro va mikroiqtisodiyot, bozor tahlili, xalqaro iqtisodiy aloqalar va barqaror rivojlanish.",
+    "desc_ru": "Макро- и микроэкономика, анализ рынка, международные экономические отношения и устойчивое развитие.",
+    "desc_en": "Macro- and microeconomics, market analysis, international economic relations and sustainable development.",
+    "jobs_uz": "Iqtisodchi, Bozor tahlilchisi, Davlat va xalqaro tashkilotlar eksperti",
+    "jobs_ru": "Экономист, аналитик рынка, эксперт государственных и международных организаций",
+    "jobs_en": "Economist, Market Analyst, Expert at government and international organisations",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "business",
+    "icon": "finance"
+   }
+  },
+  {
+   "ref": 8,
+   "fields": {
+    "name_uz": "Moliya, bank ishi va buxgalteriya",
+    "name_ru": "Финансы, банковское дело и бухгалтерия",
+    "name_en": "Finance, Banking & Accounting",
+    "desc_uz": "Korporativ moliya, investitsiyalar, bank operatsiyalari, audit va xalqaro buxgalteriya hisobi.",
+    "desc_ru": "Корпоративные финансы, инвестиции, банковские операции, аудит и международный бухгалтерский учёт.",
+    "desc_en": "Corporate finance, investments, banking operations, auditing and international accounting.",
+    "jobs_uz": "Moliyaviy tahlilchi, Auditor, Buxgalter, Bankir, Investitsiya menejeri",
+    "jobs_ru": "Финансовый аналитик, аудитор, бухгалтер, банкир, инвестиционный менеджер",
+    "jobs_en": "Financial Analyst, Auditor, Accountant, Banker, Investment Manager",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "business",
+    "icon": "finance"
+   }
+  },
+  {
+   "ref": 9,
+   "fields": {
+    "name_uz": "Marketing va PR",
+    "name_ru": "Маркетинг и PR",
+    "name_en": "Marketing & Communications",
+    "desc_uz": "Brend yaratish, raqamli marketing, bozorni o'rganish va jamoatchilik bilan aloqalar.",
+    "desc_ru": "Создание бренда, цифровой маркетинг, исследование рынка и связи с общественностью.",
+    "desc_en": "Brand building, digital marketing, market research and public relations.",
+    "jobs_uz": "Marketolog, Digital Marketer, Brand Manager, PR mutaxassisi",
+    "jobs_ru": "Маркетолог, Digital Marketer, Brand Manager, PR-специалист",
+    "jobs_en": "Marketer, Digital Marketer, Brand Manager, PR Specialist",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "business",
+    "icon": "business"
+   }
+  },
+  {
+   "ref": 10,
+   "fields": {
+    "name_uz": "Logistika va ta'minot zanjiri",
+    "name_ru": "Логистика и цепочки поставок",
+    "name_en": "Logistics & Supply Chain",
+    "desc_uz": "Xalqaro yuk tashish, omborxona logistikasi, eksport-import va savdo operatsiyalarini boshqarish.",
+    "desc_ru": "Международные грузоперевозки, складская логистика, экспорт-импорт и управление торговыми операциями.",
+    "desc_en": "International freight, warehouse logistics, export-import and trade operations management.",
+    "jobs_uz": "Logistika menejeri, Supply Chain Analyst",
+    "jobs_ru": "Менеджер по логистике, Supply Chain Analyst",
+    "jobs_en": "Logistics Manager, Supply Chain Analyst",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "business",
+    "icon": "business"
+   }
+  },
+  {
+   "ref": 11,
+   "fields": {
+    "name_uz": "Mashinasozlik muhandisligi",
+    "name_ru": "Машиностроение",
+    "name_en": "Mechanical Engineering",
+    "desc_uz": "Mexanik tizimlar, dvigatellar, ishlab chiqarish uskunalari va robototexnikani loyihalash.",
+    "desc_ru": "Проектирование механических систем, двигателей, производственного оборудования и робототехники.",
+    "desc_en": "Design of mechanical systems, engines, production equipment and robotics.",
+    "jobs_uz": "Muhandis-mexanik, Konstruktor",
+    "jobs_ru": "Инженер-механик, конструктор",
+    "jobs_en": "Mechanical Engineer, Design Engineer",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "engineering",
+    "icon": "engineering"
+   }
+  },
+  {
+   "ref": 12,
+   "fields": {
+    "name_uz": "Sanoat muhandisligi va ishlab chiqarish",
+    "name_ru": "Промышленная инженерия и производство",
+    "name_en": "Industrial & Manufacturing Engineering",
+    "desc_uz": "Zavod va korxonalarda ishlab chiqarish jarayonlarini optimallashtirish va sifat nazorati.",
+    "desc_ru": "Оптимизация производственных процессов и контроль качества на заводах и предприятиях.",
+    "desc_en": "Optimising production processes and quality control in factories and enterprises.",
+    "jobs_uz": "Sanoat muhandisi, Ishlab chiqarish menejeri",
+    "jobs_ru": "Промышленный инженер, менеджер производства",
+    "jobs_en": "Industrial Engineer, Production Manager",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "engineering",
+    "icon": "engineering"
+   }
+  },
+  {
+   "ref": 13,
+   "fields": {
+    "name_uz": "Aviatsiya va kosmos muhandisligi",
+    "name_ru": "Авиационная и космическая инженерия",
+    "name_en": "Aerospace & Aviation Engineering",
+    "desc_uz": "Uchuvchi apparatlar, sun'iy yo'ldoshlar va aerokosmik tizimlarni loyihalash hamda ekspluatatsiya qilish.",
+    "desc_ru": "Проектирование и эксплуатация летательных аппаратов, спутников и аэрокосмических систем.",
+    "desc_en": "Design and operation of aircraft, satellites and aerospace systems.",
+    "jobs_uz": "Aviamuhandis, Aerokosmik tizimlar mutaxassisi",
+    "jobs_ru": "Авиационный инженер, специалист по аэрокосмическим системам",
+    "jobs_en": "Aviation Engineer, Aerospace Systems Specialist",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "engineering",
+    "icon": "engineering"
+   }
+  },
+  {
+   "ref": 14,
+   "fields": {
+    "name_uz": "Qurilish va transport muhandisligi",
+    "name_ru": "Строительная и транспортная инженерия",
+    "name_en": "Civil & Transport Engineering",
+    "desc_uz": "Bino-inshootlar, yo'llar qurilishi hamda zamonaviy transport oqimlarini boshqarish.",
+    "desc_ru": "Строительство зданий и сооружений, дорог, а также управление современными транспортными потоками.",
+    "desc_en": "Construction of buildings, structures and roads, and management of modern traffic flows.",
+    "jobs_uz": "Qurilish muhandisi, Transport logistikasi va harakat xavfsizligi muhandisi",
+    "jobs_ru": "Инженер-строитель, инженер по транспортной логистике и безопасности движения",
+    "jobs_en": "Civil Engineer, Transport Logistics and Traffic Safety Engineer",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "engineering",
+    "icon": "engineering"
+   }
+  },
+  {
+   "ref": 15,
+   "fields": {
+    "name_uz": "Arxitektura va dizayn",
+    "name_ru": "Архитектура и дизайн",
+    "name_en": "Architecture & Design",
+    "desc_uz": "Binolar loyihasi, shaharsozlik, interyer va liboslar dizayni.",
+    "desc_ru": "Проектирование зданий, градостроительство, дизайн интерьера и одежды.",
+    "desc_en": "Building design, urban planning, interior and fashion design.",
+    "jobs_uz": "Arxitektor, Interyer dizayneri, Shaharsoz",
+    "jobs_ru": "Архитектор, дизайнер интерьера, градостроитель",
+    "jobs_en": "Architect, Interior Designer, Urban Planner",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "arts",
+    "icon": "architecture"
+   }
+  },
+  {
+   "ref": 16,
+   "fields": {
+    "name_uz": "Umumiy tibbiyot",
+    "name_ru": "Лечебное дело",
+    "name_en": "General Medicine",
+    "desc_uz": "Kasalliklarni diagnostika qilish, davolash va profilaktika.",
+    "desc_ru": "Диагностика, лечение и профилактика заболеваний.",
+    "desc_en": "Diagnosis, treatment and prevention of diseases.",
+    "jobs_uz": "Umumiy amaliyot shifokori, Pediatr, Tor soha vrachi",
+    "jobs_ru": "Врач общей практики, педиатр, узкопрофильный врач",
+    "jobs_en": "General Practitioner, Paediatrician, Medical Specialist",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "medicine",
+    "icon": "medicine"
+   }
+  },
+  {
+   "ref": 17,
+   "fields": {
+    "name_uz": "Stomatologiya",
+    "name_ru": "Стоматология",
+    "name_en": "Dentistry",
+    "desc_uz": "Og'iz bo'shlig'i va tish kasalliklarini davolash, ortodontiya va jarrohlik.",
+    "desc_ru": "Лечение заболеваний полости рта и зубов, ортодонтия и хирургия.",
+    "desc_en": "Treatment of oral and dental diseases, orthodontics and surgery.",
+    "jobs_uz": "Stomatolog",
+    "jobs_ru": "Стоматолог",
+    "jobs_en": "Dentist",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "medicine",
+    "icon": "medicine"
+   }
+  },
+  {
+   "ref": 18,
+   "fields": {
+    "name_uz": "Oliy hamshiralik ishi",
+    "name_ru": "Высшее сестринское дело",
+    "name_en": "Nursing",
+    "desc_uz": "Bemorlarni parvarish qilish, tibbiy muolajalarni bajarish va klinik yordam.",
+    "desc_ru": "Уход за больными, выполнение медицинских процедур и клиническая помощь.",
+    "desc_en": "Patient care, medical procedures and clinical support.",
+    "jobs_uz": "Oliy ma'lumotli hamshira, Tibbiyot menejeri",
+    "jobs_ru": "Медсестра с высшим образованием, медицинский менеджер",
+    "jobs_en": "Registered Nurse (degree-level), Healthcare Manager",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "medicine",
+    "icon": "medicine"
+   }
+  },
+  {
+   "ref": 19,
+   "fields": {
+    "name_uz": "Xalqaro munosabatlar va Huquq",
+    "name_ru": "Международные отношения и право",
+    "name_en": "International Relations & Law",
+    "desc_uz": "Diplomatiya, xalqaro siyosat, tijorat va xalqaro huquq normalari.",
+    "desc_ru": "Дипломатия, международная политика, нормы коммерческого и международного права.",
+    "desc_en": "Diplomacy, international politics, commercial and international law.",
+    "jobs_uz": "Diplomat, Korporativ yurist, Xalqaro huquq eksperti",
+    "jobs_ru": "Дипломат, корпоративный юрист, эксперт по международному праву",
+    "jobs_en": "Diplomat, Corporate Lawyer, International Law Expert",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "humanities",
+    "icon": "law"
+   }
+  },
+  {
+   "ref": 20,
+   "fields": {
+    "name_uz": "Turizm va mehmonxona xo'jaligi",
+    "name_ru": "Туризм и гостеприимство",
+    "name_en": "Tourism & Hospitality",
+    "desc_uz": "Turistik marshrutlar, mehmonxonalar va aviakompaniyalar boshqaruvi.",
+    "desc_ru": "Управление туристическими маршрутами, гостиницами и авиакомпаниями.",
+    "desc_en": "Management of tourist routes, hotels and airlines.",
+    "jobs_uz": "Turizm menejeri, Mehmonxona direktori",
+    "jobs_ru": "Менеджер по туризму, директор гостиницы",
+    "jobs_en": "Tourism Manager, Hotel Director",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "business",
+    "icon": "geography"
+   }
+  },
+  {
+   "ref": 21,
+   "fields": {
+    "name_uz": "Pedagogika va Psixologiya",
+    "name_ru": "Педагогика и психология",
+    "name_en": "Education & Psychology",
+    "desc_uz": "Ta'lim metodikasi, maktabgacha va maktab ta'limi, inson psixologiyasi.",
+    "desc_ru": "Методика обучения, дошкольное и школьное образование, психология человека.",
+    "desc_en": "Teaching methodology, preschool and school education, human psychology.",
+    "jobs_uz": "O'qituvchi, Psixolog, Ta'lim metodisti",
+    "jobs_ru": "Учитель, психолог, методист",
+    "jobs_en": "Teacher, Psychologist, Education Methodologist",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "humanities",
+    "icon": "english"
+   }
+  },
+  {
+   "ref": 22,
+   "fields": {
+    "name_uz": "Amaliy matematika",
+    "name_ru": "Прикладная математика",
+    "name_en": "Applied Mathematics",
+    "desc_uz": "Matematik modellashtirish, statistika va murakkab hisob-kitob algoritmlari.",
+    "desc_ru": "Математическое моделирование, статистика и алгоритмы сложных вычислений.",
+    "desc_en": "Mathematical modelling, statistics and complex computation algorithms.",
+    "jobs_uz": "Matematik-tahlilchi, Aktuariy, Data Analyst",
+    "jobs_ru": "Математик-аналитик, актуарий, Data Analyst",
+    "jobs_en": "Mathematical Analyst, Actuary, Data Analyst",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "science",
+    "icon": "math"
+   }
+  },
+  {
+   "ref": 23,
+   "fields": {
+    "name_uz": "Kimyo va kimyoviy muhandislik",
+    "name_ru": "Химия и химическая инженерия",
+    "name_en": "Chemistry & Chemical Engineering",
+    "desc_uz": "Kimyoviy jarayonlar, yangi materiallar yaratish va laboratoriya tadqiqotlari.",
+    "desc_ru": "Химические процессы, создание новых материалов и лабораторные исследования.",
+    "desc_en": "Chemical processes, creating new materials and laboratory research.",
+    "jobs_uz": "Kimyogar-muhandis, Laboratoriya tadqiqotchisi",
+    "jobs_ru": "Инженер-химик, лабораторный исследователь",
+    "jobs_en": "Chemical Engineer, Laboratory Researcher",
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "science",
+    "icon": "chemistry"
+   }
+  },
+  {
+   "ref": 24,
+   "fields": {
+    "name_uz": "Filologiya va tarjimashunoslik",
+    "name_ru": "Филология и переводоведение",
+    "name_en": "Philology & Translation Studies",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "jobs_uz": null,
+    "jobs_ru": null,
+    "jobs_en": null,
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "humanities",
+    "icon": "languages"
+   }
+  },
+  {
+   "ref": 25,
+   "fields": {
+    "name_uz": "Biotibbiyot muhandisligi",
+    "name_ru": "Биомедицинская инженерия",
+    "name_en": "Biomedical Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "jobs_uz": null,
+    "jobs_ru": null,
+    "jobs_en": null,
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "engineering",
+    "icon": "medicine"
+   }
+  },
+  {
+   "ref": 26,
+   "fields": {
+    "name_uz": "Energetika va Elektrotexnika",
+    "name_ru": "Энергетика и электротехника",
+    "name_en": "Energy & Electrical Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "jobs_uz": null,
+    "jobs_ru": null,
+    "jobs_en": null,
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "engineering",
+    "icon": "engineering"
+   }
+  },
+  {
+   "ref": 27,
+   "fields": {
+    "name_uz": "Biotexnologiya",
+    "name_ru": "Биотехнологии",
+    "name_en": "Biotechnology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "jobs_uz": null,
+    "jobs_ru": null,
+    "jobs_en": null,
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "science",
+    "icon": "biology"
+   }
+  },
+  {
+   "ref": 28,
+   "fields": {
+    "name_uz": "Kosmetologiya",
+    "name_ru": "Косметология",
+    "name_en": "Cosmetology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "jobs_uz": null,
+    "jobs_ru": null,
+    "jobs_en": null,
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "medicine",
+    "icon": "medicine"
+   }
+  },
+  {
+   "ref": 29,
+   "fields": {
+    "name_uz": "Media va jurnalistika",
+    "name_ru": "Медиа и журналистика",
+    "name_en": "Media & Journalism",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "jobs_uz": null,
+    "jobs_ru": null,
+    "jobs_en": null,
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "humanities",
+    "icon": "languages"
+   }
+  },
+  {
+   "ref": 30,
+   "fields": {
+    "name_uz": "Moda sanoati",
+    "name_ru": "Индустрия моды",
+    "name_en": "Fashion Industry",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "jobs_uz": null,
+    "jobs_ru": null,
+    "jobs_en": null,
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "arts",
+    "icon": "architecture"
+   }
+  },
+  {
+   "ref": 31,
+   "fields": {
+    "name_uz": "Tarix va Jismoniy madaniyat",
+    "name_ru": "История и физическая культура",
+    "name_en": "History & Physical Culture",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "jobs_uz": null,
+    "jobs_ru": null,
+    "jobs_en": null,
+    "logo": null,
+    "bg_img": null
+   },
+   "frontend_hint": {
+    "category": "humanities",
+    "icon": "history"
+   }
+  }
+ ],
+ "University": [
+  {
+   "ref": "WESTMINSTER",
+   "fields": {
+    "name_uz": "Westminster",
+    "name_ru": "Westminster",
+    "name_en": "Westminster",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "logo": null,
+    "bg": null,
+    "location_uz": "Toshkent, Istiqbol ko'chasi, 12",
+    "location_ru": "Ташкент, ул. Истиклол, 12",
+    "location_en": "12 Istiqbol Street, Tashkent",
+    "website_url": "https://www.wiut.uz",
+    "phone": "+998 71 238 74 00",
+    "country_uz": "O'zbekiston",
+    "country_ru": "Узбекистан",
+    "country_en": "Uzbekistan",
+    "short_name": "WIUT",
+    "students_count": 5000
+   },
+   "_full_name_suggestion": "Westminster International University in Tashkent",
+   "_sources": [
+    "https://www.wiut.uz/about-us",
+    "https://en.wikipedia.org/wiki/Westminster_International_University_in_Tashkent"
+   ],
+   "_confidence": "высокая: адрес, сайт, телефон; студенты — «более 5000», год не указан"
+  },
+  {
+   "ref": "INHA",
+   "fields": {
+    "name_uz": "INHA University in Tashkent",
+    "name_ru": "INHA University in Tashkent",
+    "name_en": "INHA University in Tashkent",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "logo": null,
+    "bg": null,
+    "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Ziyolilar ko'chasi, 9",
+    "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Зиёлилар, 9",
+    "location_en": "9 Ziyolilar Street, Mirzo Ulugbek district, Tashkent",
+    "website_url": "https://inha.uz",
+    "phone": "+998 71 289 99 99",
+    "country_uz": "O'zbekiston",
+    "country_ru": "Узбекистан",
+    "country_en": "Uzbekistan",
+    "short_name": "INHA",
+    "students_count": null
+   },
+   "_full_name_suggestion": "Inha University in Tashkent",
+   "_sources": [
+    "https://inha.uz/general/statistics-of-inha-university-in-tashkent/",
+    "https://gov.uz/en/digital/news/view/45014"
+   ],
+   "_confidence": "высокая: адрес, телефон, сайт; students_count не найден (Wikipedia: 370 бакалавров в 2016 — устарело; квота приёма 2025/26 — 700 по gov.uz)"
+  },
+  {
+   "ref": "WEBSTER",
+   "fields": {
+    "name_uz": "Webster",
+    "name_ru": "Webster",
+    "name_en": "Webster",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "logo": null,
+    "bg": null,
+    "location_uz": "Toshkent, Navoiy shoh ko'chasi, 13",
+    "location_ru": "Ташкент, пр. Навои, 13",
+    "location_en": "13 Navoi Avenue, Tashkent",
+    "website_url": "https://webster.uz",
+    "phone": "+998 55 503 00 66",
+    "country_uz": "O'zbekiston",
+    "country_ru": "Узбекистан",
+    "country_en": "Uzbekistan",
+    "short_name": "Webster",
+    "students_count": null
+   },
+   "_full_name_suggestion": "Webster University in Tashkent",
+   "_sources": [
+    "https://www.webster.uz/"
+   ],
+   "_confidence": "средняя: адрес и телефон со страницы webster.uz; students_count не найден (7606 — это весь Webster, не Ташкент)"
+  },
+  {
+   "ref": "MDIST",
+   "fields": {
+    "name_uz": "MDIST",
+    "name_ru": "MDIST",
+    "name_en": "MDIST",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "logo": null,
+    "bg": null,
+    "location_uz": "Toshkent, Chilonzor tumani, Bunyodkor shoh ko'chasi, 28",
+    "location_ru": "Ташкент, Чиланзарский район, пр. Бунёдкор, 28",
+    "location_en": "28 Bunyodkor Avenue, Chilanzar district, Tashkent",
+    "website_url": "https://www.mdis.uz",
+    "phone": "+998 71 271 77 00",
+    "country_uz": "O'zbekiston",
+    "country_ru": "Узбекистан",
+    "country_en": "Uzbekistan",
+    "short_name": "MDIST",
+    "students_count": null
+   },
+   "_full_name_suggestion": "Management Development Institute of Singapore in Tashkent",
+   "_sources": [
+    "https://en.wikipedia.org/wiki/Management_Development_Institute_of_Singapore_in_Tashkent",
+    "https://www.unirank.org/uz/uni/management-development-institute-of-singapore-in-tashkent/"
+   ],
+   "_confidence": "средняя: телефон из unirank (может быть устаревшим); students_count — источники расходятся (Wikipedia «5000+», unirank 1000–1999), оставлено null"
+  },
+  {
+   "ref": "AMITY",
+   "fields": {
+    "name_uz": "Amity",
+    "name_ru": "Amity",
+    "name_en": "Amity",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "logo": null,
+    "bg": null,
+    "location_uz": "Toshkent, Shayxontohur tumani, Labzak ko'chasi, 70",
+    "location_ru": "Ташкент, Шайхантахурский район, ул. Лабзак, 70",
+    "location_en": "70 Labzak Street, Shaykhontohur district, Tashkent",
+    "website_url": "https://amity.uz",
+    "phone": "+998 71 207 90 06",
+    "country_uz": "O'zbekiston",
+    "country_ru": "Узбекистан",
+    "country_en": "Uzbekistan",
+    "short_name": "Amity",
+    "students_count": 1000
+   },
+   "_full_name_suggestion": "Amity University Tashkent",
+   "_sources": [
+    "https://amity.uz/en/pages/view/about_us",
+    "https://www.goldenpages.uz/en/company/?Id=90780"
+   ],
+   "_confidence": "высокая: адрес, телефон, сайт; студенты — «более 1000»"
+  },
+  {
+   "ref": "BMU",
+   "fields": {
+    "name_uz": "BMU",
+    "name_ru": "BMU",
+    "name_en": "BMU",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "logo": null,
+    "bg": null,
+    "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Mirzo Bobur ko'chasi, 35",
+    "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Мирзо Бабур, 35",
+    "location_en": "35 Mirzo Babur Street, Mirzo Ulugbek district, Tashkent",
+    "website_url": "https://bmu-edu.uz",
+    "phone": "+998 78 555 33 33",
+    "country_uz": "O'zbekiston",
+    "country_ru": "Узбекистан",
+    "country_en": "Uzbekistan",
+    "short_name": "BMU",
+    "students_count": null
+   },
+   "_full_name_suggestion": "British Management University in Tashkent",
+   "_sources": [
+    "https://www.goldenpages.uz/en/company/?Id=99404",
+    "https://www.bmu-edu.uz/",
+    "https://daryo.uz/en/2023/11/13/british-management-university-opened-its-new-brand-campus-in-tashkent"
+   ],
+   "_confidence": "низкая: адрес из справочника goldenpages, но в 2023 открылся новый кампус — проверить; students_count не найден. Название «BMU» = British Management University (диплом QMU), не Berlin"
+  },
+  {
+   "ref": "NUU",
+   "fields": {
+    "name_uz": "New Uzbekistan University",
+    "name_ru": "New Uzbekistan University",
+    "name_en": "New Uzbekistan University",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "logo": null,
+    "bg": null,
+    "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Movarounnahr ko'chasi, 1",
+    "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Мовароуннахр, 1",
+    "location_en": "1 Movarounnahr Street, Mirzo Ulugbek district, Tashkent",
+    "website_url": "https://newuu.uz",
+    "phone": "+998 71 202 41 11",
+    "country_uz": "O'zbekiston",
+    "country_ru": "Узбекистан",
+    "country_en": "Uzbekistan",
+    "short_name": "NewUU",
+    "students_count": 1000
+   },
+   "_full_name_suggestion": "New Uzbekistan University",
+   "_sources": [
+    "https://newuu.uz/ru/about",
+    "https://en.wikipedia.org/wiki/New_Uzbekistan_University"
+   ],
+   "_confidence": "высокая: адрес, телефон, сайт; students_count «1000+» из Wikipedia без года — вероятно устарело"
+  },
+  {
+   "ref": "CAU",
+   "fields": {
+    "name_uz": "CAU",
+    "name_ru": "CAU",
+    "name_en": "CAU",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "logo": null,
+    "bg": null,
+    "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Milliy Bog' ko'chasi, 264",
+    "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Миллий Бог, 264",
+    "location_en": "264 Milliy Bog Street, Mirzo Ulugbek district, Tashkent",
+    "website_url": "https://centralasian.uz",
+    "phone": "+998 71 208 12 34",
+    "country_uz": "O'zbekiston",
+    "country_ru": "Узбекистан",
+    "country_en": "Uzbekistan",
+    "short_name": "CAU",
+    "students_count": 2200
+   },
+   "_full_name_suggestion": "Central Asian University",
+   "_sources": [
+    "https://centralasian.uz/internationalstudents",
+    "https://www.goldenpages.uz/en/company/?Id=90870",
+    "https://en.wikipedia.org/wiki/Central_Asian_University"
+   ],
+   "_confidence": "высокая; студенты «более 2200» (2025, Wikipedia)"
+  },
+  {
+   "ref": "KIUT",
+   "fields": {
+    "name_uz": "KIUT",
+    "name_ru": "KIUT",
+    "name_en": "KIUT",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "logo": null,
+    "bg": null,
+    "location_uz": "Toshkent, Yakkasaroy tumani, Shota Rustaveli ko'chasi, 156",
+    "location_ru": "Ташкент, Яккасарайский район, ул. Шота Руставели, 156",
+    "location_en": "156 Shota Rustaveli Street, Yakkasaray district, Tashkent",
+    "website_url": "https://kiut.uz",
+    "phone": "+998 78 129 40 40",
+    "country_uz": "O'zbekiston",
+    "country_ru": "Узбекистан",
+    "country_en": "Uzbekistan",
+    "short_name": "KIUT",
+    "students_count": null
+   },
+   "_full_name_suggestion": "Kimyo International University in Tashkent",
+   "_sources": [
+    "https://kiut.uz/en/institute/about-us/",
+    "https://www.goldenpages.uz/en/company/?Id=95577"
+   ],
+   "_confidence": "высокая: адрес, телефон, сайт. Сайт пишет «40 000+ студентов» — похоже на общее число с филиалами/заочным, для карточки не подходит, оставлено null; уточнить"
+  },
+  {
+   "ref": "TURIN",
+   "fields": {
+    "name_uz": "Turin",
+    "name_ru": "Turin",
+    "name_en": "Turin",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "logo": null,
+    "bg": null,
+    "location_uz": "Toshkent, Kichik halqa yo'li ko'chasi, 17",
+    "location_ru": "Ташкент, ул. Кичик халка йули, 17",
+    "location_en": "17 Kichik Khalqa Yo'li Street, Tashkent",
+    "website_url": "https://turin.uz",
+    "phone": "+998 71 246 70 82",
+    "country_uz": "O'zbekiston",
+    "country_ru": "Узбекистан",
+    "country_en": "Uzbekistan",
+    "short_name": "TTPU",
+    "students_count": 1525
+   },
+   "_full_name_suggestion": "Turin Polytechnic University in Tashkent",
+   "_sources": [
+    "https://en.wikipedia.org/wiki/Turin_Polytechnic_University_in_Tashkent",
+    "https://www.unirank.org/uz/uni/toshkent-shahridagi-turin-politexnika-universiteti/"
+   ],
+   "_confidence": "средняя: students_count 1525 — данные 2020 года; телефон из unirank (старый)"
+  }
+ ],
+ "Faculty": [
+  {
+   "ref": "INHA::School of Computer and Information Engineering (SOCIE)",
+   "fields": {
+    "university": "INHA",
+    "name_uz": "School of Computer and Information Engineering (SOCIE)",
+    "name_ru": "School of Computer and Information Engineering (SOCIE)",
+    "name_en": "School of Computer and Information Engineering (SOCIE)",
+    "desc_uz": "Koreys dasturi. Talabalar keyinchalik 2 ta mutaxassislikdan birini tanlaydi (CSE yoki ICE).",
+    "desc_ru": "Корейская программа. Позже студенты выбирают одну из 2 специализаций (CSE или ICE).",
+    "desc_en": "Korean programme. Students later choose one of 2 majors (CSE or ICE).",
+    "order": 0
+   }
+  },
+  {
+   "ref": "INHA::School of Business and Logistics (SBL)",
+   "fields": {
+    "university": "INHA",
+    "name_uz": "School of Business and Logistics (SBL)",
+    "name_ru": "School of Business and Logistics (SBL)",
+    "name_en": "School of Business and Logistics (SBL)",
+    "desc_uz": "Koreys dasturi. Keyinchalik 2 ta mutaxassislikdan birini tanlash mumkin (Business Administration yoki Logistics).",
+    "desc_ru": "Корейская программа. Позже можно выбрать одну из 2 специализаций (Business Administration или Logistics).",
+    "desc_en": "Korean programme. Students can later choose one of 2 majors (Business Administration or Logistics).",
+    "order": 1
+   }
+  },
+  {
+   "ref": "INHA::UK Program — Information Technology",
+   "fields": {
+    "university": "INHA",
+    "name_uz": "UK Program — Information Technology",
+    "name_ru": "UK Program — Information Technology",
+    "name_en": "UK Program — Information Technology",
+    "desc_uz": "Britaniya dasturi. Keyinchalik 3 ta mutaxassislikdan birini tanlash mumkin (Artificial Intelligence, Cyber Security, Data Engineering).",
+    "desc_ru": "Британская программа. Позже можно выбрать одну из 3 специализаций (Artificial Intelligence, Cyber Security, Data Engineering).",
+    "desc_en": "UK programme. Students can later choose one of 3 majors (Artificial Intelligence, Cyber Security, Data Engineering).",
+    "order": 2
+   }
+  },
+  {
+   "ref": "INHA::UK Program — Business Management",
+   "fields": {
+    "university": "INHA",
+    "name_uz": "UK Program — Business Management",
+    "name_ru": "UK Program — Business Management",
+    "name_en": "UK Program — Business Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 3
+   }
+  },
+  {
+   "ref": "INHA::Italy Program",
+   "fields": {
+    "university": "INHA",
+    "name_uz": "Italy Program",
+    "name_ru": "Italy Program",
+    "name_en": "Italy Program",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 4
+   }
+  },
+  {
+   "ref": "WEBSTER::Bachelor of Science",
+   "fields": {
+    "university": "WEBSTER",
+    "name_uz": "Bachelor of Science",
+    "name_ru": "Bachelor of Science",
+    "name_en": "Bachelor of Science",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 0
+   }
+  },
+  {
+   "ref": "WEBSTER::Bachelor of Arts",
+   "fields": {
+    "university": "WEBSTER",
+    "name_uz": "Bachelor of Arts",
+    "name_ru": "Bachelor of Arts",
+    "name_en": "Bachelor of Arts",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 1
+   }
+  },
+  {
+   "ref": "WEBSTER::Bachelor of Education",
+   "fields": {
+    "university": "WEBSTER",
+    "name_uz": "Bachelor of Education",
+    "name_ru": "Bachelor of Education",
+    "name_en": "Bachelor of Education",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 2
+   }
+  },
+  {
+   "ref": "WEBSTER::Bachelor of Laws",
+   "fields": {
+    "university": "WEBSTER",
+    "name_uz": "Bachelor of Laws",
+    "name_ru": "Bachelor of Laws",
+    "name_en": "Bachelor of Laws",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 3
+   }
+  },
+  {
+   "ref": "MDIST::University of Sunderland (UK)",
+   "fields": {
+    "university": "MDIST",
+    "name_uz": "University of Sunderland (UK)",
+    "name_ru": "University of Sunderland (UK)",
+    "name_en": "University of Sunderland (UK)",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 0
+   }
+  },
+  {
+   "ref": "MDIST::Teesside University (UK)",
+   "fields": {
+    "university": "MDIST",
+    "name_uz": "Teesside University (UK)",
+    "name_ru": "Teesside University (UK)",
+    "name_en": "Teesside University (UK)",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 1
+   }
+  },
+  {
+   "ref": "NUU::School of Management",
+   "fields": {
+    "university": "NUU",
+    "name_uz": "Menejment va boshqaruv maktabi",
+    "name_ru": "School of Management",
+    "name_en": "School of Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 0
+   }
+  },
+  {
+   "ref": "NUU::School of Computing",
+   "fields": {
+    "university": "NUU",
+    "name_uz": "Kompyuter fanlari maktabi",
+    "name_ru": "School of Computing",
+    "name_en": "School of Computing",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 1
+   }
+  },
+  {
+   "ref": "NUU::School of Engineering",
+   "fields": {
+    "university": "NUU",
+    "name_uz": "Muhandislik maktabi",
+    "name_ru": "School of Engineering",
+    "name_en": "School of Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 2
+   }
+  },
+  {
+   "ref": "NUU::School of Humanities, Natural and Social Sciences",
+   "fields": {
+    "university": "NUU",
+    "name_uz": "School of Humanities, Natural and Social Sciences",
+    "name_ru": "School of Humanities, Natural and Social Sciences",
+    "name_en": "School of Humanities, Natural and Social Sciences",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 3
+   }
+  },
+  {
+   "ref": "NUU::School of Medicine",
+   "fields": {
+    "university": "NUU",
+    "name_uz": "School of Medicine",
+    "name_ru": "School of Medicine",
+    "name_en": "School of Medicine",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 4
+   }
+  },
+  {
+   "ref": "CAU::Engineering School",
+   "fields": {
+    "university": "CAU",
+    "name_uz": "Engineering School",
+    "name_ru": "Engineering School",
+    "name_en": "Engineering School",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 0
+   }
+  },
+  {
+   "ref": "CAU::Medical School",
+   "fields": {
+    "university": "CAU",
+    "name_uz": "Medical School",
+    "name_ru": "Medical School",
+    "name_en": "Medical School",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 1
+   }
+  },
+  {
+   "ref": "CAU::Business School",
+   "fields": {
+    "university": "CAU",
+    "name_uz": "Business School",
+    "name_ru": "Business School",
+    "name_en": "Business School",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 2
+   }
+  },
+  {
+   "ref": "CAU::Dental School",
+   "fields": {
+    "university": "CAU",
+    "name_uz": "Dental School",
+    "name_ru": "Dental School",
+    "name_en": "Dental School",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 3
+   }
+  },
+  {
+   "ref": "CAU::Architecture and Design School",
+   "fields": {
+    "university": "CAU",
+    "name_uz": "Architecture and Design School",
+    "name_ru": "Architecture and Design School",
+    "name_en": "Architecture and Design School",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 4
+   }
+  },
+  {
+   "ref": "CAU::Hospitality Management and Tourism School",
+   "fields": {
+    "university": "CAU",
+    "name_uz": "Hospitality Management and Tourism School",
+    "name_ru": "Hospitality Management and Tourism School",
+    "name_en": "Hospitality Management and Tourism School",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 5
+   }
+  },
+  {
+   "ref": "KIUT::Faculty of Engineering",
+   "fields": {
+    "university": "KIUT",
+    "name_uz": "Faculty of Engineering",
+    "name_ru": "Faculty of Engineering",
+    "name_en": "Faculty of Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 0
+   }
+  },
+  {
+   "ref": "KIUT::Faculty of Economics",
+   "fields": {
+    "university": "KIUT",
+    "name_uz": "Faculty of Economics",
+    "name_ru": "Faculty of Economics",
+    "name_en": "Faculty of Economics",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 1
+   }
+  },
+  {
+   "ref": "KIUT::Faculty of Education",
+   "fields": {
+    "university": "KIUT",
+    "name_uz": "Faculty of Education",
+    "name_ru": "Faculty of Education",
+    "name_en": "Faculty of Education",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 2
+   }
+  },
+  {
+   "ref": "KIUT::Faculty of Architecture, Construction and Arts",
+   "fields": {
+    "university": "KIUT",
+    "name_uz": "Faculty of Architecture, Construction and Arts",
+    "name_ru": "Faculty of Architecture, Construction and Arts",
+    "name_en": "Faculty of Architecture, Construction and Arts",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 3
+   }
+  },
+  {
+   "ref": "KIUT::Faculty of Philology",
+   "fields": {
+    "university": "KIUT",
+    "name_uz": "Faculty of Philology",
+    "name_ru": "Faculty of Philology",
+    "name_en": "Faculty of Philology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 4
+   }
+  },
+  {
+   "ref": "KIUT::Faculty of Digital Technologies",
+   "fields": {
+    "university": "KIUT",
+    "name_uz": "Faculty of Digital Technologies",
+    "name_ru": "Faculty of Digital Technologies",
+    "name_en": "Faculty of Digital Technologies",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 5
+   }
+  },
+  {
+   "ref": "KIUT::Faculty of General Medicine and Pediatrics",
+   "fields": {
+    "university": "KIUT",
+    "name_uz": "Faculty of General Medicine and Pediatrics",
+    "name_ru": "Faculty of General Medicine and Pediatrics",
+    "name_en": "Faculty of General Medicine and Pediatrics",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 6
+   }
+  },
+  {
+   "ref": "KIUT::Faculty of Dentistry and Cosmetology",
+   "fields": {
+    "university": "KIUT",
+    "name_uz": "Faculty of Dentistry and Cosmetology",
+    "name_ru": "Faculty of Dentistry and Cosmetology",
+    "name_en": "Faculty of Dentistry and Cosmetology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 7
+   }
+  },
+  {
+   "ref": "TURIN::Italian track",
+   "fields": {
+    "university": "TURIN",
+    "name_uz": "Italian track",
+    "name_ru": "Italian track",
+    "name_en": "Italian track",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 0
+   }
+  },
+  {
+   "ref": "TURIN::Uzbek track",
+   "fields": {
+    "university": "TURIN",
+    "name_uz": "Uzbek track",
+    "name_ru": "Uzbek track",
+    "name_en": "Uzbek track",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "order": 1
+   }
+  }
+ ],
+ "UniversityTrack": [
+  {
+   "ref": "WESTMINSTER::Business Management",
+   "fields": {
+    "university": "WESTMINSTER",
+    "faculty": null,
+    "direction": 6,
+    "track_name_uz": "Business Management",
+    "track_name_ru": "Business Management",
+    "track_name_en": "Business Management",
+    "desc_uz": "Umumiy biznes boshqaruvi",
+    "desc_ru": "Общее управление бизнесом",
+    "desc_en": "General business management",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WESTMINSTER::Economics with Finance",
+   "fields": {
+    "university": "WESTMINSTER",
+    "faculty": null,
+    "direction": 7,
+    "track_name_uz": "Economics with Finance",
+    "track_name_ru": "Economics with Finance",
+    "track_name_en": "Economics with Finance",
+    "desc_uz": "Iqtisodiyot va moliya",
+    "desc_ru": "Экономика и финансы",
+    "desc_en": "Economics and finance",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WESTMINSTER::Finance",
+   "fields": {
+    "university": "WESTMINSTER",
+    "faculty": null,
+    "direction": 8,
+    "track_name_uz": "Finance",
+    "track_name_ru": "Finance",
+    "track_name_en": "Finance",
+    "desc_uz": "Moliya va bank ishi",
+    "desc_ru": "Финансы и банковское дело",
+    "desc_en": "Finance and banking",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WESTMINSTER::International Relations and Law",
+   "fields": {
+    "university": "WESTMINSTER",
+    "faculty": null,
+    "direction": 19,
+    "track_name_uz": "International Relations and Law",
+    "track_name_ru": "International Relations and Law",
+    "track_name_en": "International Relations and Law",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WESTMINSTER::Commercial Law",
+   "fields": {
+    "university": "WESTMINSTER",
+    "faculty": null,
+    "direction": 19,
+    "track_name_uz": "Commercial Law",
+    "track_name_ru": "Commercial Law",
+    "track_name_en": "Commercial Law",
+    "desc_uz": "Tijorat huquqi",
+    "desc_ru": "Коммерческое право",
+    "desc_en": "Commercial law",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WESTMINSTER::Business Information Systems (BIS)",
+   "fields": {
+    "university": "WESTMINSTER",
+    "faculty": null,
+    "direction": 5,
+    "track_name_uz": "Business Information Systems (BIS)",
+    "track_name_ru": "Business Information Systems (BIS)",
+    "track_name_en": "Business Information Systems (BIS)",
+    "desc_uz": "Biznes axborot tizimlari (IT va biznes uyg'unligi)",
+    "desc_ru": "Бизнес-информационные системы (сочетание IT и бизнеса)",
+    "desc_en": "Business information systems (a blend of IT and business)",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WESTMINSTER::Computer Science",
+   "fields": {
+    "university": "WESTMINSTER",
+    "faculty": null,
+    "direction": 1,
+    "track_name_uz": "Computer Science",
+    "track_name_ru": "Computer Science",
+    "track_name_en": "Computer Science",
+    "desc_uz": "Kompyuter fanlari va dasturlash.",
+    "desc_ru": "Компьютерные науки и программирование.",
+    "desc_en": "Computer science and programming.",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "INHA::CSE (Computer Science and Engineering)",
+   "fields": {
+    "university": "INHA",
+    "faculty": "INHA::School of Computer and Information Engineering (SOCIE)",
+    "direction": 1,
+    "track_name_uz": "CSE (Computer Science and Engineering)",
+    "track_name_ru": "CSE (Computer Science and Engineering)",
+    "track_name_en": "CSE (Computer Science and Engineering)",
+    "desc_uz": "Software (dasturiy ta'minot) yo'nalishi. Bu yerda ko'proq dasturlash tillari, algoritmlar, veb/mobil ilovalar yaratish, ma'lumotlar bazasi va sun'iy intellekt (AI) o'qitiladi.",
+    "desc_ru": "Направление Software (программное обеспечение): языки программирования, алгоритмы, создание веб- и мобильных приложений, базы данных и искусственный интеллект (AI).",
+    "desc_en": "The software track: programming languages, algorithms, building web and mobile applications, databases and artificial intelligence (AI).",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "INHA::ICE (Information and Communication Engineering)",
+   "fields": {
+    "university": "INHA",
+    "faculty": "INHA::School of Computer and Information Engineering (SOCIE)",
+    "direction": 4,
+    "track_name_uz": "ICE (Information and Communication Engineering)",
+    "track_name_ru": "ICE (Information and Communication Engineering)",
+    "track_name_en": "ICE (Information and Communication Engineering)",
+    "desc_uz": "Hardware va tarmoqlar yo'nalishi. Bu yerda kompyuterning ichki qurilmalari (mikroprotsessorlar, sxemalar, elektronika), telekommunikatsiya, tarmoq xavfsizligi va qurilmalarni dasturlash (Embedded systems) chuqurroq o'rgatiladi.",
+    "desc_ru": "Направление hardware и сетей: устройство компьютера (микропроцессоры, схемы, электроника), телекоммуникации, сетевая безопасность и программирование устройств (Embedded systems) в углублённом формате.",
+    "desc_en": "The hardware and networking track: computer internals (microprocessors, circuits, electronics), telecommunications, network security and device programming (embedded systems) in more depth.",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "INHA::Business Administration (BA)",
+   "fields": {
+    "university": "INHA",
+    "faculty": "INHA::School of Business and Logistics (SBL)",
+    "direction": 6,
+    "track_name_uz": "Business Administration (BA)",
+    "track_name_ru": "Business Administration (BA)",
+    "track_name_en": "Business Administration (BA)",
+    "desc_uz": "Biznes boshqaruvi (menejment, marketing, moliya va tadbirkorlikni o'z ichiga oladi).",
+    "desc_ru": "Управление бизнесом (включает менеджмент, маркетинг, финансы и предпринимательство).",
+    "desc_en": "Business administration (covers management, marketing, finance and entrepreneurship).",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "INHA::Logistics",
+   "fields": {
+    "university": "INHA",
+    "faculty": "INHA::School of Business and Logistics (SBL)",
+    "direction": 10,
+    "track_name_uz": "Logistics",
+    "track_name_ru": "Logistics",
+    "track_name_en": "Logistics",
+    "desc_uz": "Logistika va ta'minot zanjiri boshqaruvi (xalqaro yuk tashish, omborxona logistikasi va savdo operatsiyalari).",
+    "desc_ru": "Управление логистикой и цепочками поставок (международные грузоперевозки, складская логистика и торговые операции).",
+    "desc_en": "Logistics and supply chain management (international freight, warehouse logistics and trade operations).",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "INHA::Artificial Intelligence",
+   "fields": {
+    "university": "INHA",
+    "faculty": "INHA::UK Program — Information Technology",
+    "direction": 2,
+    "track_name_uz": "Artificial Intelligence",
+    "track_name_ru": "Artificial Intelligence",
+    "track_name_en": "Artificial Intelligence",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "INHA::Data Engineering",
+   "fields": {
+    "university": "INHA",
+    "faculty": "INHA::UK Program — Information Technology",
+    "direction": 2,
+    "track_name_uz": "Data Engineering",
+    "track_name_ru": "Data Engineering",
+    "track_name_en": "Data Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "INHA::Cyber Security",
+   "fields": {
+    "university": "INHA",
+    "faculty": "INHA::UK Program — Information Technology",
+    "direction": 3,
+    "track_name_uz": "Cyber Security",
+    "track_name_ru": "Cyber Security",
+    "track_name_en": "Cyber Security",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "INHA::Information Technology (general)",
+   "fields": {
+    "university": "INHA",
+    "faculty": "INHA::UK Program — Information Technology",
+    "direction": 4,
+    "track_name_uz": "Information Technology (general)",
+    "track_name_ru": "Information Technology (general)",
+    "track_name_en": "Information Technology (general)",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   },
+   "note": "В заметках нет в списке факультетов, но раздел «Yo'nalishlar» (№4) явно указывает «UK Program — Information Technology». Общий трек до выбора специализации."
+  },
+  {
+   "ref": "INHA::Business Management",
+   "fields": {
+    "university": "INHA",
+    "faculty": "INHA::UK Program — Business Management",
+    "direction": 6,
+    "track_name_uz": "Business Management",
+    "track_name_ru": "Business Management",
+    "track_name_en": "Business Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "INHA::Computer Engineering (Data Science)",
+   "fields": {
+    "university": "INHA",
+    "faculty": "INHA::Italy Program",
+    "direction": 2,
+    "track_name_uz": "Computer Engineering (Data Science)",
+    "track_name_ru": "Computer Engineering (Data Science)",
+    "track_name_en": "Computer Engineering (Data Science)",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::Business Administration",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Science",
+    "direction": 6,
+    "track_name_uz": "Business Administration",
+    "track_name_ru": "Business Administration",
+    "track_name_en": "Business Administration",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::Chemistry",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Science",
+    "direction": 23,
+    "track_name_uz": "Chemistry",
+    "track_name_ru": "Chemistry",
+    "track_name_en": "Chemistry",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::Computer Science",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Science",
+    "direction": 1,
+    "track_name_uz": "Computer Science",
+    "track_name_ru": "Computer Science",
+    "track_name_en": "Computer Science",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::Management Information Systems",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Science",
+    "direction": 5,
+    "track_name_uz": "Management Information Systems",
+    "track_name_ru": "Management Information Systems",
+    "track_name_en": "Management Information Systems",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::Nursing",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Science",
+    "direction": 18,
+    "track_name_uz": "Nursing",
+    "track_name_ru": "Nursing",
+    "track_name_en": "Nursing",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::Economics",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Arts",
+    "direction": 7,
+    "track_name_uz": "Economics",
+    "track_name_ru": "Economics",
+    "track_name_en": "Economics",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::International Relations",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Arts",
+    "direction": 19,
+    "track_name_uz": "International Relations",
+    "track_name_ru": "International Relations",
+    "track_name_en": "International Relations",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::Media Studies",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Arts",
+    "direction": 29,
+    "track_name_uz": "Media Studies",
+    "track_name_ru": "Media Studies",
+    "track_name_en": "Media Studies",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::Psychology",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Arts",
+    "direction": 21,
+    "track_name_uz": "Psychology",
+    "track_name_ru": "Psychology",
+    "track_name_en": "Psychology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::Education Studies",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Education",
+    "direction": 21,
+    "track_name_uz": "Education Studies",
+    "track_name_ru": "Education Studies",
+    "track_name_en": "Education Studies",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "WEBSTER::International Law",
+   "fields": {
+    "university": "WEBSTER",
+    "faculty": "WEBSTER::Bachelor of Laws",
+    "direction": 19,
+    "track_name_uz": "International Law",
+    "track_name_ru": "International Law",
+    "track_name_en": "International Law",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Accounting and Finance",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::University of Sunderland (UK)",
+    "direction": 8,
+    "track_name_uz": "Accounting and Finance",
+    "track_name_ru": "Accounting and Finance",
+    "track_name_en": "Accounting and Finance",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Business and Financial Management",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::University of Sunderland (UK)",
+    "direction": 8,
+    "track_name_uz": "Business and Financial Management",
+    "track_name_ru": "Business and Financial Management",
+    "track_name_en": "Business and Financial Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Business and Management",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::University of Sunderland (UK)",
+    "direction": 6,
+    "track_name_uz": "Business and Management",
+    "track_name_ru": "Business and Management",
+    "track_name_en": "Business and Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Business and Marketing Management",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::University of Sunderland (UK)",
+    "direction": 9,
+    "track_name_uz": "Business and Marketing Management",
+    "track_name_ru": "Business and Marketing Management",
+    "track_name_en": "Business and Marketing Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Fashion Product and Promotion",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::University of Sunderland (UK)",
+    "direction": 30,
+    "track_name_uz": "Fashion Product and Promotion",
+    "track_name_ru": "Fashion Product and Promotion",
+    "track_name_en": "Fashion Product and Promotion",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::International Tourism and Hospitality Management",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::University of Sunderland (UK)",
+    "direction": 20,
+    "track_name_uz": "International Tourism and Hospitality Management",
+    "track_name_ru": "International Tourism and Hospitality Management",
+    "track_name_en": "International Tourism and Hospitality Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Human Resource Management",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::Teesside University (UK)",
+    "direction": 6,
+    "track_name_uz": "Human Resource Management",
+    "track_name_ru": "Human Resource Management",
+    "track_name_en": "Human Resource Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Project Management",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::Teesside University (UK)",
+    "direction": 6,
+    "track_name_uz": "Project Management",
+    "track_name_ru": "Project Management",
+    "track_name_en": "Project Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::International Business",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::Teesside University (UK)",
+    "direction": 6,
+    "track_name_uz": "International Business",
+    "track_name_ru": "International Business",
+    "track_name_en": "International Business",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Graphic Design & International Marketing",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::Teesside University (UK)",
+    "direction": 9,
+    "track_name_uz": "Graphic Design & International Marketing",
+    "track_name_ru": "Graphic Design & International Marketing",
+    "track_name_en": "Graphic Design & International Marketing",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Airline and Airport Management (Top-up)",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::Teesside University (UK)",
+    "direction": 20,
+    "track_name_uz": "Airline and Airport Management (Top-up)",
+    "track_name_ru": "Airline and Airport Management (Top-up)",
+    "track_name_en": "Airline and Airport Management (Top-up)",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Finance, Investment and Banking",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::Teesside University (UK)",
+    "direction": 8,
+    "track_name_uz": "Finance, Investment and Banking",
+    "track_name_ru": "Finance, Investment and Banking",
+    "track_name_en": "Finance, Investment and Banking",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "MDIST::Business Economics",
+   "fields": {
+    "university": "MDIST",
+    "faculty": "MDIST::Teesside University (UK)",
+    "direction": 7,
+    "track_name_uz": "Business Economics",
+    "track_name_ru": "Business Economics",
+    "track_name_en": "Business Economics",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "AMITY::Information Technology",
+   "fields": {
+    "university": "AMITY",
+    "faculty": null,
+    "direction": 4,
+    "track_name_uz": "Information Technology",
+    "track_name_ru": "Information Technology",
+    "track_name_en": "Information Technology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "AMITY::Cybersecurity and Blockchain",
+   "fields": {
+    "university": "AMITY",
+    "faculty": null,
+    "direction": 3,
+    "track_name_uz": "Cybersecurity and Blockchain",
+    "track_name_ru": "Cybersecurity and Blockchain",
+    "track_name_en": "Cybersecurity and Blockchain",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "AMITY::Artificial Intelligence and Data Science",
+   "fields": {
+    "university": "AMITY",
+    "faculty": null,
+    "direction": 2,
+    "track_name_uz": "Artificial Intelligence and Data Science",
+    "track_name_ru": "Artificial Intelligence and Data Science",
+    "track_name_en": "Artificial Intelligence and Data Science",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "AMITY::Economics",
+   "fields": {
+    "university": "AMITY",
+    "faculty": null,
+    "direction": 7,
+    "track_name_uz": "Economics",
+    "track_name_ru": "Economics",
+    "track_name_en": "Economics",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "AMITY::Tourism Management",
+   "fields": {
+    "university": "AMITY",
+    "faculty": null,
+    "direction": 20,
+    "track_name_uz": "Tourism Management",
+    "track_name_ru": "Tourism Management",
+    "track_name_en": "Tourism Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "AMITY::Business Administration",
+   "fields": {
+    "university": "AMITY",
+    "faculty": null,
+    "direction": 6,
+    "track_name_uz": "Business Administration",
+    "track_name_ru": "Business Administration",
+    "track_name_en": "Business Administration",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "BMU::Accounting and Finance",
+   "fields": {
+    "university": "BMU",
+    "faculty": null,
+    "direction": 8,
+    "track_name_uz": "Accounting and Finance",
+    "track_name_ru": "Accounting and Finance",
+    "track_name_en": "Accounting and Finance",
+    "desc_uz": "Buxgalteriya hisobi va moliya (ACCA xalqaro sertifikatlaridan imtiyozlar beruvchi dastur).",
+    "desc_ru": "Бухгалтерский учёт и финансы (программа, дающая льготы при получении международных сертификатов ACCA).",
+    "desc_en": "Accounting and finance (a programme that gives exemptions from ACCA international certifications).",
+    "achievements_uz": "Bitirgach Queen Margaret University (QMU) diplomi qo'shib beriladi.",
+    "achievements_ru": "По окончании дополнительно выдаётся диплом Queen Margaret University (QMU).",
+    "achievements_en": "Graduates additionally receive a Queen Margaret University (QMU) diploma.",
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "BMU::Banking and Finance",
+   "fields": {
+    "university": "BMU",
+    "faculty": null,
+    "direction": 8,
+    "track_name_uz": "Banking and Finance",
+    "track_name_ru": "Banking and Finance",
+    "track_name_en": "Banking and Finance",
+    "desc_uz": "Bank ishi va moliya.",
+    "desc_ru": "Банковское дело и финансы.",
+    "desc_en": "Banking and finance.",
+    "achievements_uz": "Bitirgach Queen Margaret University (QMU) diplomi qo'shib beriladi.",
+    "achievements_ru": "По окончании дополнительно выдаётся диплом Queen Margaret University (QMU).",
+    "achievements_en": "Graduates additionally receive a Queen Margaret University (QMU) diploma.",
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "BMU::Business Administration with a Specialization in Project Management",
+   "fields": {
+    "university": "BMU",
+    "faculty": null,
+    "direction": 6,
+    "track_name_uz": "Business Administration with a Specialization in Project Management",
+    "track_name_ru": "Business Administration with a Specialization in Project Management",
+    "track_name_en": "Business Administration with a Specialization in Project Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "BMU::Management Information Systems",
+   "fields": {
+    "university": "BMU",
+    "faculty": null,
+    "direction": 5,
+    "track_name_uz": "Management Information Systems",
+    "track_name_ru": "Management Information Systems",
+    "track_name_en": "Management Information Systems",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "BMU::Business Administration with a concentration in Digital Marketing and E-Business",
+   "fields": {
+    "university": "BMU",
+    "faculty": null,
+    "direction": 9,
+    "track_name_uz": "Business Administration with a concentration in Digital Marketing and E-Business",
+    "track_name_ru": "Business Administration with a concentration in Digital Marketing and E-Business",
+    "track_name_en": "Business Administration with a concentration in Digital Marketing and E-Business",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "BMU::Logistics and Supply Chain Management",
+   "fields": {
+    "university": "BMU",
+    "faculty": null,
+    "direction": 10,
+    "track_name_uz": "Logistics and Supply Chain Management",
+    "track_name_ru": "Logistics and Supply Chain Management",
+    "track_name_en": "Logistics and Supply Chain Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "BMU::Economics and Sustainable Development",
+   "fields": {
+    "university": "BMU",
+    "faculty": null,
+    "direction": 7,
+    "track_name_uz": "Economics and Sustainable Development",
+    "track_name_ru": "Economics and Sustainable Development",
+    "track_name_en": "Economics and Sustainable Development",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "BMU::Communications and Public Relations",
+   "fields": {
+    "university": "BMU",
+    "faculty": null,
+    "direction": 9,
+    "track_name_uz": "Communications and Public Relations",
+    "track_name_ru": "Communications and Public Relations",
+    "track_name_en": "Communications and Public Relations",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::Industrial Management — Innovation and Entrepreneurship",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Management",
+    "direction": 12,
+    "track_name_uz": "Industrial Management — Innovation and Entrepreneurship",
+    "track_name_ru": "Industrial Management — Innovation and Entrepreneurship",
+    "track_name_en": "Industrial Management — Innovation and Entrepreneurship",
+    "desc_uz": "Sanoat menejmenti — innovatsiyalar va tadbirkorlik",
+    "desc_ru": "Промышленный менеджмент — инновации и предпринимательство",
+    "desc_en": "Industrial management — innovation and entrepreneurship",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::Software Engineering",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Computing",
+    "direction": 1,
+    "track_name_uz": "Software Engineering",
+    "track_name_ru": "Software Engineering",
+    "track_name_en": "Software Engineering",
+    "desc_uz": "Dasturiy injiniring (dasturlash va tizimlar arxitekturasi).",
+    "desc_ru": "Программная инженерия (программирование и архитектура систем).",
+    "desc_en": "Software engineering (programming and systems architecture).",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::Cybersecurity",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Computing",
+    "direction": 3,
+    "track_name_uz": "Cybersecurity",
+    "track_name_ru": "Cybersecurity",
+    "track_name_en": "Cybersecurity",
+    "desc_uz": "Kiberxavfsizlik.",
+    "desc_ru": "Кибербезопасность.",
+    "desc_en": "Cybersecurity.",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::Artificial Intelligence and Robotics",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Computing",
+    "direction": 2,
+    "track_name_uz": "Artificial Intelligence and Robotics",
+    "track_name_ru": "Artificial Intelligence and Robotics",
+    "track_name_en": "Artificial Intelligence and Robotics",
+    "desc_uz": "Sun'iy intellekt va robototexnika.",
+    "desc_ru": "Искусственный интеллект и робототехника.",
+    "desc_en": "Artificial intelligence and robotics.",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::Mechanical Engineering",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Engineering",
+    "direction": 11,
+    "track_name_uz": "Mechanical Engineering",
+    "track_name_ru": "Mechanical Engineering",
+    "track_name_en": "Mechanical Engineering",
+    "desc_uz": "Mashinasozlik muhandisligi (Germaniyaning TUM — Myunxen texnika universiteti dasturi asosida).",
+    "desc_ru": "Машиностроение (на основе программы Мюнхенского технического университета TUM, Германия).",
+    "desc_en": "Mechanical engineering (based on the programme of the Technical University of Munich, TUM, Germany).",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::Chemical and Materials Engineering",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Engineering",
+    "direction": 23,
+    "track_name_uz": "Chemical and Materials Engineering",
+    "track_name_ru": "Chemical and Materials Engineering",
+    "track_name_en": "Chemical and Materials Engineering",
+    "desc_uz": "Kimyo va materiallar muhandisligi.",
+    "desc_ru": "Химическая инженерия и материаловедение.",
+    "desc_en": "Chemical and materials engineering.",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::Aerospace Engineering",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Engineering",
+    "direction": 13,
+    "track_name_uz": "Aerospace Engineering",
+    "track_name_ru": "Aerospace Engineering",
+    "track_name_en": "Aerospace Engineering",
+    "desc_uz": "Aerokosmik muhandislik.",
+    "desc_ru": "Аэрокосмическая инженерия.",
+    "desc_en": "Aerospace engineering.",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::Applied Mathematics",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Humanities, Natural and Social Sciences",
+    "direction": 22,
+    "track_name_uz": "Applied Mathematics",
+    "track_name_ru": "Applied Mathematics",
+    "track_name_en": "Applied Mathematics",
+    "desc_uz": "Amaliy matematika.",
+    "desc_ru": "Прикладная математика.",
+    "desc_en": "Applied mathematics.",
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::Economics and Data Science",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Humanities, Natural and Social Sciences",
+    "direction": 7,
+    "track_name_uz": "Economics and Data Science",
+    "track_name_ru": "Economics and Data Science",
+    "track_name_en": "Economics and Data Science",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::STEM Education",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Humanities, Natural and Social Sciences",
+    "direction": 21,
+    "track_name_uz": "STEM Education",
+    "track_name_ru": "STEM Education",
+    "track_name_en": "STEM Education",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "NUU::Doctor of Medicine",
+   "fields": {
+    "university": "NUU",
+    "faculty": "NUU::School of Medicine",
+    "direction": 16,
+    "track_name_uz": "Doctor of Medicine",
+    "track_name_ru": "Doctor of Medicine",
+    "track_name_en": "Doctor of Medicine",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Computer Science",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Engineering School",
+    "direction": 1,
+    "track_name_uz": "Computer Science",
+    "track_name_ru": "Computer Science",
+    "track_name_en": "Computer Science",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Biomedical Engineering",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Engineering School",
+    "direction": 25,
+    "track_name_uz": "Biomedical Engineering",
+    "track_name_ru": "Biomedical Engineering",
+    "track_name_en": "Biomedical Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Industrial Engineering",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Engineering School",
+    "direction": 12,
+    "track_name_uz": "Industrial Engineering",
+    "track_name_ru": "Industrial Engineering",
+    "track_name_en": "Industrial Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Doctor of Medicine",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Medical School",
+    "direction": 16,
+    "track_name_uz": "Doctor of Medicine",
+    "track_name_ru": "Doctor of Medicine",
+    "track_name_en": "Doctor of Medicine",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Accounting and Finance",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Business School",
+    "direction": 8,
+    "track_name_uz": "Accounting and Finance",
+    "track_name_ru": "Accounting and Finance",
+    "track_name_en": "Accounting and Finance",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Management",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Business School",
+    "direction": 6,
+    "track_name_uz": "Management",
+    "track_name_ru": "Management",
+    "track_name_en": "Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Economics",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Business School",
+    "direction": 7,
+    "track_name_uz": "Economics",
+    "track_name_ru": "Economics",
+    "track_name_en": "Economics",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::International Business (Dual Diploma Program)",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Business School",
+    "direction": 6,
+    "track_name_uz": "International Business (Dual Diploma Program)",
+    "track_name_ru": "International Business (Dual Diploma Program)",
+    "track_name_en": "International Business (Dual Diploma Program)",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Marketing",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Business School",
+    "direction": 9,
+    "track_name_uz": "Marketing",
+    "track_name_ru": "Marketing",
+    "track_name_en": "Marketing",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Doctor of Dental Surgery",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Dental School",
+    "direction": 17,
+    "track_name_uz": "Doctor of Dental Surgery",
+    "track_name_ru": "Doctor of Dental Surgery",
+    "track_name_en": "Doctor of Dental Surgery",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Architecture and Design",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Architecture and Design School",
+    "direction": 15,
+    "track_name_uz": "Architecture and Design",
+    "track_name_ru": "Architecture and Design",
+    "track_name_en": "Architecture and Design",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "CAU::Hospitality Management and Tourism",
+   "fields": {
+    "university": "CAU",
+    "faculty": "CAU::Hospitality Management and Tourism School",
+    "direction": 20,
+    "track_name_uz": "Hospitality Management and Tourism",
+    "track_name_ru": "Hospitality Management and Tourism",
+    "track_name_en": "Hospitality Management and Tourism",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Alternative Energy",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Engineering",
+    "direction": 26,
+    "track_name_uz": "Alternative Energy",
+    "track_name_ru": "Alternative Energy",
+    "track_name_en": "Alternative Energy",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Space technologies",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Engineering",
+    "direction": 13,
+    "track_name_uz": "Space technologies",
+    "track_name_ru": "Space technologies",
+    "track_name_en": "Space technologies",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Mechatronics",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Engineering",
+    "direction": 11,
+    "track_name_uz": "Mechatronics",
+    "track_name_ru": "Mechatronics",
+    "track_name_en": "Mechatronics",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Mechanical engineering Technology",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Engineering",
+    "direction": 11,
+    "track_name_uz": "Mechanical engineering Technology",
+    "track_name_ru": "Mechanical engineering Technology",
+    "track_name_en": "Mechanical engineering Technology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Sustainable Transport",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Engineering",
+    "direction": 14,
+    "track_name_uz": "Sustainable Transport",
+    "track_name_ru": "Sustainable Transport",
+    "track_name_en": "Sustainable Transport",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Biotechnology",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Engineering",
+    "direction": 27,
+    "track_name_uz": "Biotechnology",
+    "track_name_ru": "Biotechnology",
+    "track_name_en": "Biotechnology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Elevator engineering",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Engineering",
+    "direction": 26,
+    "track_name_uz": "Elevator engineering",
+    "track_name_ru": "Elevator engineering",
+    "track_name_en": "Elevator engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Industrial Engineering and Management",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Engineering",
+    "direction": 12,
+    "track_name_uz": "Industrial Engineering and Management",
+    "track_name_ru": "Industrial Engineering and Management",
+    "track_name_en": "Industrial Engineering and Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Traffic Management",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Engineering",
+    "direction": 14,
+    "track_name_uz": "Traffic Management",
+    "track_name_ru": "Traffic Management",
+    "track_name_en": "Traffic Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Electrical Engineering",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Engineering",
+    "direction": 26,
+    "track_name_uz": "Electrical Engineering",
+    "track_name_ru": "Electrical Engineering",
+    "track_name_en": "Electrical Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Banking",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Economics",
+    "direction": 8,
+    "track_name_uz": "Banking",
+    "track_name_ru": "Banking",
+    "track_name_en": "Banking",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::International Relations",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Economics",
+    "direction": 19,
+    "track_name_uz": "International Relations",
+    "track_name_ru": "International Relations",
+    "track_name_en": "International Relations",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::International Marketing",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Economics",
+    "direction": 9,
+    "track_name_uz": "International Marketing",
+    "track_name_ru": "International Marketing",
+    "track_name_en": "International Marketing",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Business Management",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Economics",
+    "direction": 6,
+    "track_name_uz": "Business Management",
+    "track_name_ru": "Business Management",
+    "track_name_en": "Business Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Accounting",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Economics",
+    "direction": 8,
+    "track_name_uz": "Accounting",
+    "track_name_ru": "Accounting",
+    "track_name_en": "Accounting",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::International Economic Relations",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Economics",
+    "direction": 7,
+    "track_name_uz": "International Economic Relations",
+    "track_name_ru": "International Economic Relations",
+    "track_name_en": "International Economic Relations",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Tourism",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Economics",
+    "direction": 20,
+    "track_name_uz": "Tourism",
+    "track_name_ru": "Tourism",
+    "track_name_en": "Tourism",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Finance",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Economics",
+    "direction": 8,
+    "track_name_uz": "Finance",
+    "track_name_ru": "Finance",
+    "track_name_en": "Finance",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Preschool education",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Education",
+    "direction": 21,
+    "track_name_uz": "Preschool education",
+    "track_name_ru": "Preschool education",
+    "track_name_en": "Preschool education",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Primary education",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Education",
+    "direction": 21,
+    "track_name_uz": "Primary education",
+    "track_name_ru": "Primary education",
+    "track_name_en": "Primary education",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Special education",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Education",
+    "direction": 21,
+    "track_name_uz": "Special education",
+    "track_name_ru": "Special education",
+    "track_name_en": "Special education",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::History",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Education",
+    "direction": 31,
+    "track_name_uz": "History",
+    "track_name_ru": "History",
+    "track_name_en": "History",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   },
+   "note": "В заметках «Story» — опечатка; в разделе II написано «History, Physical Culture»."
+  },
+  {
+   "ref": "KIUT::Psychology",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Education",
+    "direction": 21,
+    "track_name_uz": "Psychology",
+    "track_name_ru": "Psychology",
+    "track_name_en": "Psychology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Physical culture",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Education",
+    "direction": 31,
+    "track_name_uz": "Physical culture",
+    "track_name_ru": "Physical culture",
+    "track_name_en": "Physical culture",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Architecture and urban planning",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Architecture, Construction and Arts",
+    "direction": 15,
+    "track_name_uz": "Architecture and urban planning",
+    "track_name_ru": "Architecture and urban planning",
+    "track_name_en": "Architecture and urban planning",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Painting",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Architecture, Construction and Arts",
+    "direction": 15,
+    "track_name_uz": "Painting",
+    "track_name_ru": "Painting",
+    "track_name_en": "Painting",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Construction",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Architecture, Construction and Arts",
+    "direction": 14,
+    "track_name_uz": "Construction",
+    "track_name_ru": "Construction",
+    "track_name_en": "Construction",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Clothing design",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Architecture, Construction and Arts",
+    "direction": 15,
+    "track_name_uz": "Clothing design",
+    "track_name_ru": "Clothing design",
+    "track_name_en": "Clothing design",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Interior design",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Architecture, Construction and Arts",
+    "direction": 15,
+    "track_name_uz": "Interior design",
+    "track_name_ru": "Interior design",
+    "track_name_en": "Interior design",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Construction and installation of utility lines",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Architecture, Construction and Arts",
+    "direction": 14,
+    "track_name_uz": "Construction and installation of utility lines",
+    "track_name_ru": "Construction and installation of utility lines",
+    "track_name_en": "Construction and installation of utility lines",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   },
+   "note": "Нет ни в одном списке направлений в заметках. Направление 14 назначено по смыслу — подтвердить."
+  },
+  {
+   "ref": "KIUT::English Education",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Philology",
+    "direction": 24,
+    "track_name_uz": "English Education",
+    "track_name_ru": "English Education",
+    "track_name_en": "English Education",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Translation Studies (Chinese, English)",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Philology",
+    "direction": 24,
+    "track_name_uz": "Translation Studies (Chinese, English)",
+    "track_name_ru": "Translation Studies (Chinese, English)",
+    "track_name_en": "Translation Studies (Chinese, English)",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Philology and Language teaching (Russian language)",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Philology",
+    "direction": 24,
+    "track_name_uz": "Philology and Language teaching (Russian language)",
+    "track_name_ru": "Philology and Language teaching (Russian language)",
+    "track_name_en": "Philology and Language teaching (Russian language)",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Korean philology",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Philology",
+    "direction": 24,
+    "track_name_uz": "Korean philology",
+    "track_name_ru": "Korean philology",
+    "track_name_en": "Korean philology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Uzbek language and literature",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Philology",
+    "direction": 24,
+    "track_name_uz": "Uzbek language and literature",
+    "track_name_ru": "Uzbek language and literature",
+    "track_name_en": "Uzbek language and literature",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Philology and language teaching (Japanese)",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Philology",
+    "direction": 24,
+    "track_name_uz": "Philology and language teaching (Japanese)",
+    "track_name_ru": "Philology and language teaching (Japanese)",
+    "track_name_en": "Philology and language teaching (Japanese)",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Information systems and technologies",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Digital Technologies",
+    "direction": 4,
+    "track_name_uz": "Information systems and technologies",
+    "track_name_ru": "Information systems and technologies",
+    "track_name_en": "Information systems and technologies",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Computer Engineering",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Digital Technologies",
+    "direction": 4,
+    "track_name_uz": "Computer Engineering",
+    "track_name_ru": "Computer Engineering",
+    "track_name_en": "Computer Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Software engineering",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Digital Technologies",
+    "direction": 1,
+    "track_name_uz": "Software engineering",
+    "track_name_ru": "Software engineering",
+    "track_name_en": "Software engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Artificial intelligence",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Digital Technologies",
+    "direction": 2,
+    "track_name_uz": "Artificial intelligence",
+    "track_name_ru": "Artificial intelligence",
+    "track_name_en": "Artificial intelligence",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Applied Mathematics",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Digital Technologies",
+    "direction": 22,
+    "track_name_uz": "Applied Mathematics",
+    "track_name_ru": "Applied Mathematics",
+    "track_name_en": "Applied Mathematics",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Design of information systems",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Digital Technologies",
+    "direction": 4,
+    "track_name_uz": "Design of information systems",
+    "track_name_ru": "Design of information systems",
+    "track_name_en": "Design of information systems",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Higher nursing",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of General Medicine and Pediatrics",
+    "direction": 18,
+    "track_name_uz": "Higher nursing",
+    "track_name_ru": "Higher nursing",
+    "track_name_en": "Higher nursing",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Pediatrics",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of General Medicine and Pediatrics",
+    "direction": 16,
+    "track_name_uz": "Pediatrics",
+    "track_name_ru": "Pediatrics",
+    "track_name_en": "Pediatrics",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Medical practice",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of General Medicine and Pediatrics",
+    "direction": 16,
+    "track_name_uz": "Medical practice",
+    "track_name_ru": "Medical practice",
+    "track_name_en": "Medical practice",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Cosmetology",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Dentistry and Cosmetology",
+    "direction": 28,
+    "track_name_uz": "Cosmetology",
+    "track_name_ru": "Cosmetology",
+    "track_name_en": "Cosmetology",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "KIUT::Dentistry",
+   "fields": {
+    "university": "KIUT",
+    "faculty": "KIUT::Faculty of Dentistry and Cosmetology",
+    "direction": 17,
+    "track_name_uz": "Dentistry",
+    "track_name_ru": "Dentistry",
+    "track_name_en": "Dentistry",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Civil Engineering",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Italian track",
+    "direction": 14,
+    "track_name_uz": "Civil Engineering",
+    "track_name_ru": "Civil Engineering",
+    "track_name_en": "Civil Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Mechanical Engineering",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Italian track",
+    "direction": 11,
+    "track_name_uz": "Mechanical Engineering",
+    "track_name_ru": "Mechanical Engineering",
+    "track_name_en": "Mechanical Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Computer Engineering",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Italian track",
+    "direction": 4,
+    "track_name_uz": "Computer Engineering",
+    "track_name_ru": "Computer Engineering",
+    "track_name_en": "Computer Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Architecture and Design",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Uzbek track",
+    "direction": 15,
+    "track_name_uz": "Architecture and Design",
+    "track_name_ru": "Architecture and Design",
+    "track_name_en": "Architecture and Design",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Artificial Intelligence",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Uzbek track",
+    "direction": 2,
+    "track_name_uz": "Artificial Intelligence",
+    "track_name_ru": "Artificial Intelligence",
+    "track_name_en": "Artificial Intelligence",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Aviation Engineering",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Uzbek track",
+    "direction": 13,
+    "track_name_uz": "Aviation Engineering",
+    "track_name_ru": "Aviation Engineering",
+    "track_name_en": "Aviation Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Business Administration and Management",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Uzbek track",
+    "direction": 6,
+    "track_name_uz": "Business Administration and Management",
+    "track_name_ru": "Business Administration and Management",
+    "track_name_en": "Business Administration and Management",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Cybersecurity Engineering",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Uzbek track",
+    "direction": 3,
+    "track_name_uz": "Cybersecurity Engineering",
+    "track_name_ru": "Cybersecurity Engineering",
+    "track_name_en": "Cybersecurity Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Economics",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Uzbek track",
+    "direction": 7,
+    "track_name_uz": "Economics",
+    "track_name_ru": "Economics",
+    "track_name_en": "Economics",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Manufacturing Technologies",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Uzbek track",
+    "direction": 12,
+    "track_name_uz": "Manufacturing Technologies",
+    "track_name_ru": "Manufacturing Technologies",
+    "track_name_en": "Manufacturing Technologies",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Software Engineering",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Uzbek track",
+    "direction": 1,
+    "track_name_uz": "Software Engineering",
+    "track_name_ru": "Software Engineering",
+    "track_name_en": "Software Engineering",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  },
+  {
+   "ref": "TURIN::Sustainable Transport",
+   "fields": {
+    "university": "TURIN",
+    "faculty": "TURIN::Uzbek track",
+    "direction": 14,
+    "track_name_uz": "Sustainable Transport",
+    "track_name_ru": "Sustainable Transport",
+    "track_name_en": "Sustainable Transport",
+    "desc_uz": null,
+    "desc_ru": null,
+    "desc_en": null,
+    "achievements_uz": null,
+    "achievements_ru": null,
+    "achievements_en": null,
+    "statistics_uz": null,
+    "statistics_ru": null,
+    "statistics_en": null,
+    "foundation_years": 0,
+    "bachelor_years": 4,
+    "bg_img": null
+   }
+  }
+ ]
+}
