@@ -15,5 +15,6 @@ urlpatterns = [
     path("exam-instructions.html", views.exam_instructions, name="exam_instructions"),
     path("exam-format.html", views.exam_format, name="exam_format"),
     path("result.html", views.result, name="result"),
+    path("api/lead/", views.lead_create, name="lead_create"),
     path("prep-course.html", views.prep_course, name="prep_course"),
 ]

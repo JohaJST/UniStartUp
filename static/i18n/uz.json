@@ -251,6 +251,7 @@
   "modal_cancel": "Bekor qilish",
   "modal_submit": "Yuborish",
   "toast_sent": "Arizangiz muvaffaqiyatli qabul qilindi! Tez orada bog'lanamiz.",
+  "toast_error": "Yuborib bo'lmadi. Qayta urinib ko'ring.",
   "p1_title": "Sizga qaysi biri kerak?",
   "p1_sub": "Oliy ta'lim sari ilk qadam — to'g'ri tanlovdan boshlanadi.",
   "p1_dir_title": "Yo'nalish",

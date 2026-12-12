@@ -1,6 +1,6 @@
 # Структура Django models (приложение `core`)
 
-Источник: `core/models/*.py`, `core/translation.py`, миграции `0001`–`0004` (ветка `claude`).
+Источник: `core/models/*.py`, `core/translation.py`, миграции `0001`–`0005` (ветка `claude`).
 Все модели наследуют `TimeStampedModel` (абстрактная): `created_at` (`DateTimeField`, `auto_now_add`) и `updated_at` (`DateTimeField`, `auto_now`). Эти два поля есть у каждой модели и ниже не повторяются. PK везде — автоматический `id`.
 
 Обозначения: **обяз.** = `null=False, blank=False` без default; «необяз.» = `null=True, blank=True`. 🌐 = поле переводимое (django-modeltranslation, колонки `<поле>_uz/_ru/_en`; порядок fallback uz → ru → en, язык по умолчанию `uz`).
@@ -220,6 +220,17 @@ Meta: `ordering = ("university", "order", "name")`; `UniqueConstraint(university
 | `text` | TextField | да | 🌐 |
 | `math` | TextField, формула TeX | нет | нет |
 | `img` | ImageField(`tests/steps/`, 500) | нет | |
+
+## Заявки (`core/models/lead.py`)
+
+### Lead — `db_table="lead"`, «Заявка»
+| Поле | Тип | Обяз. | 🌐 |
+|---|---|---|---|
+| `name` | CharField(255) | да | |
+| `phone` | CharField(50) | да | |
+| `is_processed` | BooleanField, default `False` | нет (default) | |
+
+Создаётся через `POST /api/lead/` (JSON `{name, phone}`, CSRF-токен в заголовке `X-CSRFToken`) из формы `#enrollForm` на `prep-course.html`.
 
 ## Переводимые поля (`core/translation.py`)
 

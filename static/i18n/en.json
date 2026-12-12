@@ -293,6 +293,7 @@
   "modal_cancel": "Cancel",
   "modal_submit": "Submit",
   "toast_sent": "Application received! Our team will contact you shortly.",
+  "toast_error": "Could not send. Please try again.",
   "p1_title": "Which path do you need?",
   "p1_sub": "The first step toward higher education starts with the right choice.",
   "p1_dir_title": "Direction",

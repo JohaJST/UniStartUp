@@ -361,6 +361,13 @@ function yearsLabel(foundation, bachelor) {
     : t('common_years', { n: bachelor });
 }
 
+// Название программы (UniversityTrack.track_name) в элементах [data-track-name]
+document.addEventListener('DOMContentLoaded', () => {
+  const track = SQL_DB.universityTracks.find(tr => tr.id === 1);
+  if (!track) return;
+  document.querySelectorAll('[data-track-name]').forEach(el => { el.textContent = track.track_name; });
+});
+
 // 5. Modal & Toast Helpers (Prep Course & Global Use)
 function showToast(message) {
   const toast = document.getElementById('toastBox');
@@ -441,14 +448,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const phoneVal = escapeHTML(phoneInput ? phoneInput.value.trim() : '');
       if (!nameVal || !phoneVal) return;
 
-      localStorage.setItem(STORAGE_KEYS.LEAD_SAVED, JSON.stringify({
-        name: nameVal,
-        phone: phoneVal,
-        ts: new Date().toISOString()
-      }));
-      enrollForm.reset();
-      closeEnrollModal();
-      showToast(t('toast_sent'));
+      const csrf = enrollForm.querySelector('[name=csrfmiddlewaretoken]');
+      fetch(enrollForm.getAttribute('data-url') || '/api/lead/', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf ? csrf.value : '' },
+        body: JSON.stringify({ name: nameInput.value.trim(), phone: phoneInput.value.trim() })
+      }).then(r => {
+        if (!r.ok) throw new Error('lead: ' + r.status);
+        localStorage.setItem(STORAGE_KEYS.LEAD_SAVED, JSON.stringify({ name: nameVal, phone: phoneVal, ts: new Date().toISOString() }));
+        enrollForm.reset();
+        closeEnrollModal();
+        showToast(t('toast_sent'));
+      }).catch(() => showToast(t('toast_error')));
     });
   }
 

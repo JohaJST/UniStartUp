@@ -420,7 +420,8 @@
       <p style="font-size:14px; color:var(--muted); margin-bottom:20px;" data-i18n="modal_desc">
         Ma'lumotlaringizni qoldiring — kuratorimiz 15 daqiqa ichida siz bilan bog'lanadi.
       </p>
-      <form id="enrollForm">
+      <form id="enrollForm" data-url="{% url 'lead_create' %}">
+        {% csrf_token %}
         <div style="margin-bottom:14px;">
           <label for="leadName" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;" data-i18n="modal_name">Ismingiz</label>
           <input id="leadName" type="text" required class="form-input" placeholder="Javohir">

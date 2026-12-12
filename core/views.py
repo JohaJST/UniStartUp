@@ -1,4 +1,10 @@
+import json
+
+from django.http import JsonResponse
 from django.shortcuts import render
+from django.views.decorators.http import require_POST
+
+from core.models import Lead
 
 PAGES_DIR = "qabul_uz_full_multipage_site"
 
@@ -21,3 +27,17 @@ exam_instructions = _page("exam-instructions.html")
 exam_format = _page("exam-format.html")
 result = _page("result.html")
 prep_course = _page("prep-landing.html")
+
+@require_POST
+def lead_create(request):
+    """Сохраняет заявку с формы курса. Тело: JSON {name, phone}."""
+    try:
+        data = json.loads(request.body or b"{}")
+    except ValueError:
+        return JsonResponse({"ok": False}, status=400)
+    name = str(data.get("name", "")).strip()[:255]
+    phone = str(data.get("phone", "")).strip()[:50]
+    if not name or not phone:
+        return JsonResponse({"ok": False}, status=400)
+    Lead.objects.create(name=name, phone=phone)
+    return JsonResponse({"ok": True}, status=201)
