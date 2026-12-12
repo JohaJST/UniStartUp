@@ -52,3 +52,5 @@
 - **NUU → NewUU** (ключ `NEWUU`, `short_name` NewUU, имя New Uzbekistan University).
 - **Логотипы** 10 вузов: `static/images/universities/logos/<slug>.<ext>` (wiut, inha, webster, mdis, amity, bmu, newuu, cau, kiut, ttpu); в seed `University.logo = universities/logos/<файл>` (загрузчик копирует файл в media). WIUT, Webster и NewUU были светлыми под тёмный фон, для белой плашки перекрашены в синий; оригиналы в `logos/light/`.
 - Скрипты: `core/seed/enrich_seed.py`, затем `core/seed/apply_decisions.py` (оба идемпотентны).
+- **TIL:** название «TIL (Test in Laib)» верное (оставлено), TIL с его sample test привязан ко всем 12 программам TTPU.
+- **KIUT «Construction and installation of utility lines»:** направление 14 (Civil & Transport Engineering) по смыслу — решено, в seed пометка у записи.

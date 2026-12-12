@@ -3066,7 +3066,8 @@
     "bachelor_years": 4,
     "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    },
-   "note": "Нет ни в одном списке направлений в заметках. Направление 14 назначено по смыслу — подтвердить."
+   "note": "Нет ни в одном списке направлений в заметках. Направление 14 назначено по смыслу — подтвердить.",
+   "_note": "Направление 14 по смыслу — решено Amina 2026-12-12 (в заметках направление не указано)."
   },
   {
    "ref": "KIUT::English Education",
@@ -4300,7 +4301,7 @@
     "TURIN::Software Engineering",
     "TURIN::Sustainable Transport"
    ],
-   "_note": "EntranceExam.university_tracks — M2M (миграция 0007, решение Amina 2026-12-12). Привязка TIL ко всем 12 программам TTPU — предположение."
+   "_note": "EntranceExam.university_tracks — M2M (миграция 0007). Название «TIL (Test in Laib)» и привязка ко всем 12 программам TTPU подтверждены Amina 2026-12-12."
   }
  ],
  "SampleTest": [
