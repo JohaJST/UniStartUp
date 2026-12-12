@@ -566,5 +566,13 @@
   "ex_title_1": "University",
   "ex_title_2": "Admission Mock Exam",
   "rs_question": "Question",
-  "rs_step": "Step {n}."
+  "rs_step": "Step {n}.",
+  "lp_168": "Your name",
+  "lp_169": "Javohir",
+  "lp_170": "Phone",
+  "lp_171": "Send application",
+  "lp_172": "or contact us directly",
+  "lp_173": "Enter your name and phone number.",
+  "lp_174": "Application sent! We will contact you shortly.",
+  "lp_175": "Could not send. Please try again."
 }

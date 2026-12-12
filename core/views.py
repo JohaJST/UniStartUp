@@ -39,5 +39,6 @@ def lead_create(request):
     phone = str(data.get("phone", "")).strip()[:50]
     if not name or not phone:
         return JsonResponse({"ok": False}, status=400)
-    Lead.objects.create(name=name, phone=phone)
+    track = str(data.get("track", "")).strip()[:50] or None
+    Lead.objects.create(name=name, phone=phone, track=track)
     return JsonResponse({"ok": True}, status=201)

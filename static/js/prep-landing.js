@@ -160,6 +160,49 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
+  /* ---------- 5b. Форма заявки: POST /api/lead/ ---------- */
+  var form = document.getElementById('lpLeadForm');
+  if (form) {
+    var nameInput = document.getElementById('lpLeadName');
+    var phoneInput = document.getElementById('lpLeadPhone');
+    var submitBtn = document.getElementById('lpLeadSubmit');
+    var status = document.getElementById('lpLeadStatus');
+
+    function say(key, ok) {
+      status.hidden = false;
+      status.className = 'lp-form__status ' + (ok ? 'is-ok' : 'is-err');
+      status.textContent = window.I18n ? I18n.t(key) : key;
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nameInput.value.trim(), phone = phoneInput.value.trim();
+      nameInput.setAttribute('aria-invalid', name ? 'false' : 'true');
+      phoneInput.setAttribute('aria-invalid', phone.replace(/\D/g, '').length >= 9 ? 'false' : 'true');
+      if (!name || phone.replace(/\D/g, '').length < 9) { say('lp_173', false); return; }
+      var csrf = form.querySelector('[name=csrfmiddlewaretoken]');
+      submitBtn.disabled = true;
+      fetch(form.getAttribute('data-url'), {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf ? csrf.value : '' },
+        body: JSON.stringify({ name: name, phone: phone, track: selectedTrack })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('lead ' + r.status);
+        form.reset();
+        say('lp_174', true);
+      }).catch(function () {
+        say('lp_175', false);
+      }).then(function () { submitBtn.disabled = false; });
+    });
+    [nameInput, phoneInput].forEach(function (el) {
+      el.addEventListener('input', function () { el.setAttribute('aria-invalid', 'false'); });
+    });
+    /* при повторном открытии убираем старое сообщение */
+    document.querySelectorAll('[data-open-apply]').forEach(function (btn) {
+      btn.addEventListener('click', function () { status.hidden = true; });
+    });
+  }
+
   /* ---------- 6. Sticky CTA: после hero, прячется у блока цены ---------- */
   var sticky = document.getElementById('lpSticky');
   var hero = document.querySelector('.lp-hero');

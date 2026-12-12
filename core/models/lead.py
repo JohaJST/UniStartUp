@@ -8,6 +8,7 @@ class Lead(TimeStampedModel):
 
     name = models.CharField("Имя", max_length=255)
     phone = models.CharField("Телефон", max_length=50)
+    track = models.CharField("Трек", max_length=50, null=True, blank=True)
     is_processed = models.BooleanField("Обработана", default=False)
 
     class Meta:

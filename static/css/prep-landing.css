@@ -537,3 +537,17 @@ html[data-theme="dark"] .lp-tracks--modal .lp-track.is-active { background: var(
 }
 
 #lpPrice, #lpInside { scroll-margin-top: 72px; }
+
+/* ---------- Форма заявки в модалке ---------- */
+.lp-form { display: grid; gap: 12px; margin-top: 16px; }
+.lp-form__field { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--lp-text-2); }
+.lp-form__input { width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--lp-border); background: var(--lp-surface-2); color: var(--lp-text); font: inherit; font-size: 15px; font-weight: 500; }
+.lp-form__input:focus { outline: none; border-color: var(--lp-amber); box-shadow: 0 0 0 3px rgba(245, 158, 11, .2); }
+.lp-form__input[aria-invalid="true"] { border-color: #DC2626; }
+.lp-form__status { margin: 0 !important; font-size: 14px !important; font-weight: 600; text-align: center; }
+.lp-form__status[hidden] { display: none; }
+.lp-form__status.is-ok { color: #16A34A !important; }
+.lp-form__status.is-err { color: #DC2626 !important; }
+.lp-form button[disabled] { opacity: .65; cursor: progress; }
+.lp-modal__or { margin: 14px 0 -2px; }
+.lp-modal__box { max-height: calc(100vh - 40px); overflow-y: auto; }

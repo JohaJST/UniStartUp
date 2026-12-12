@@ -377,16 +377,6 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove('show'), 4000);
 }
 
-function openEnrollModal() {
-  const modal = document.getElementById('enrollModal');
-  if (modal) modal.classList.add('open');
-}
-
-function closeEnrollModal() {
-  const modal = document.getElementById('enrollModal');
-  if (modal) modal.classList.remove('open');
-}
-
 // 6. Common Animations (Sticky Navbar/Subbar, Progress Bars, Smart Count-up)
 function initAnimations() {
   const navbar = document.querySelector('.navbar, .navbar-dark');
@@ -428,41 +418,5 @@ function initAnimations() {
 // 7. Bootstrap on DOMContentLoaded
 // Переключатель языка обслуживает static/js/i18n.js (один обработчик на всю страницу)
 document.addEventListener('DOMContentLoaded', () => {
-  const modal = document.getElementById('enrollModal');
-  if (modal) {
-    modal.addEventListener('click', e => {
-      if (e.target === modal) closeEnrollModal();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeEnrollModal();
-    });
-  }
-
-  const enrollForm = document.getElementById('enrollForm');
-  if (enrollForm) {
-    enrollForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const nameInput = document.getElementById('leadName');
-      const phoneInput = document.getElementById('leadPhone');
-      const nameVal = escapeHTML(nameInput ? nameInput.value.trim() : '');
-      const phoneVal = escapeHTML(phoneInput ? phoneInput.value.trim() : '');
-      if (!nameVal || !phoneVal) return;
-
-      const csrf = enrollForm.querySelector('[name=csrfmiddlewaretoken]');
-      fetch(enrollForm.getAttribute('data-url') || '/api/lead/', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf ? csrf.value : '' },
-        body: JSON.stringify({ name: nameInput.value.trim(), phone: phoneInput.value.trim() })
-      }).then(r => {
-        if (!r.ok) throw new Error('lead: ' + r.status);
-        localStorage.setItem(STORAGE_KEYS.LEAD_SAVED, JSON.stringify({ name: nameVal, phone: phoneVal, ts: new Date().toISOString() }));
-        enrollForm.reset();
-        closeEnrollModal();
-        showToast(t('toast_sent'));
-      }).catch(() => showToast(t('toast_error')));
-    });
-  }
-
   initAnimations();
 });

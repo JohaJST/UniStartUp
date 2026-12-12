@@ -524,5 +524,13 @@
   "ex_title_1": "Universitetga kirish",
   "ex_title_2": "sinov imtihoni",
   "rs_question": "Savol",
-  "rs_step": "{n}-qadam."
+  "rs_step": "{n}-qadam.",
+  "lp_168": "Ismingiz",
+  "lp_169": "Javohir",
+  "lp_170": "Telefon",
+  "lp_171": "Ariza yuborish",
+  "lp_172": "yoki biz bilan to'g'ridan-to'g'ri bog'laning",
+  "lp_173": "Ism va telefon raqamini kiriting.",
+  "lp_174": "Ariza yuborildi! Tez orada bog'lanamiz.",
+  "lp_175": "Yuborib bo'lmadi. Qayta urinib ko'ring."
 }

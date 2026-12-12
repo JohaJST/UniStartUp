@@ -172,3 +172,19 @@ class UniversityLogoTests(SimpleTestCase):
 
     def test_logos_are_embedded_in_page(self):
         self.assertContains(self.client.get("/universities.html"), 'id="ug-logos"')
+
+
+class LeadTests(SimpleTestCase):
+    databases = {"default"}
+
+    def test_landing_has_lead_form_in_modal(self):
+        response = self.client.get("/prep-course.html")
+        self.assertContains(response, 'id="lpLeadForm"')
+        self.assertContains(response, 'data-url="/api/lead/"')
+        self.assertContains(response, "csrfmiddlewaretoken")
+
+    def test_old_prep_template_removed(self):
+        from django.template.loader import get_template
+        from django.template import TemplateDoesNotExist
+        with self.assertRaises(TemplateDoesNotExist):
+            get_template("qabul_uz_full_multipage_site/prep-course.html")

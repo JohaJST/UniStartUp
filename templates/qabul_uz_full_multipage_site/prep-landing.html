@@ -473,6 +473,22 @@
         <button type="button" class="lp-track" data-track="Turin" role="radio" aria-checked="false">Turin</button>
       </div>
 
+      <form class="lp-form" id="lpLeadForm" data-url="{% url 'lead_create' %}" novalidate>
+        {% csrf_token %}
+        <label class="lp-form__field">
+          <span data-i18n="lp_168">Ваше имя</span>
+          <input class="lp-form__input" id="lpLeadName" name="name" type="text" required maxlength="255" autocomplete="name" data-i18n-attr="placeholder:lp_169" placeholder="Жавохир">
+        </label>
+        <label class="lp-form__field">
+          <span data-i18n="lp_170">Телефон</span>
+          <input class="lp-form__input" id="lpLeadPhone" name="phone" type="tel" required maxlength="50" autocomplete="tel" inputmode="tel" placeholder="+998 90 123 45 67">
+        </label>
+        <button type="submit" class="lp-btn lp-btn--amber lp-btn--block" id="lpLeadSubmit" data-i18n="lp_171">Отправить заявку</button>
+        <p class="lp-form__status" id="lpLeadStatus" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <small class="lp-modal__hint lp-modal__or" data-i18n="lp_172">или свяжитесь с нами напрямую</small>
+
       <a class="lp-btn lp-btn--tg lp-btn--block" id="lpTgLink" href="https://t.me/Joha_JST" target="_blank" rel="noopener noreferrer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         <ug-t data-i18n="lp_165">Написать в Telegram</ug-t>
