@@ -1,10 +1,11 @@
 from .subjectMaterial import Instruction, Subject, TopicMaterial, TrackSubject
 from .exam import EntranceExam, ExamSubjectRule
-from .testing import SampleAnswer, SampleQuestion, SampleTest
-from .university import Direction, University, UniversityTrack
+from .testing import Analiz_Steps, SampleAnswer, SampleQuestion, SampleTest
+from .university import Direction, Faculty, University, UniversityTrack
 
 __all__ = [
     "Direction",
+    "Faculty",
     "University",
     "UniversityTrack",
     "Subject",
@@ -16,4 +17,5 @@ __all__ = [
     "SampleTest",
     "SampleQuestion",
     "SampleAnswer",
+    "Analiz_Steps",
 ]

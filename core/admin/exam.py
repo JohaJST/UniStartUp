@@ -1,9 +1,10 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationTabularInline
 from django.db.models import Sum
 
 from core.models import EntranceExam, ExamSubjectRule, SampleTest
 
-from .base import BaseModelAdmin
+from .base import BaseModelAdmin, TranslatedModelAdmin
 
 
 class ExamSubjectRuleInline(admin.TabularInline):
@@ -13,7 +14,7 @@ class ExamSubjectRuleInline(admin.TabularInline):
     fields = ("subject", "questions_count")
 
 
-class SampleTestInline(admin.TabularInline):
+class SampleTestInline(TranslationTabularInline):
     model = SampleTest
     extra = 0
     fields = ("title", "desc")
@@ -21,7 +22,7 @@ class SampleTestInline(admin.TabularInline):
 
 
 @admin.register(EntranceExam)
-class EntranceExamAdmin(BaseModelAdmin):
+class EntranceExamAdmin(TranslatedModelAdmin):
     list_display = (
         "name",
         "university_track",

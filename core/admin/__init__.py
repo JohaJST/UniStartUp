@@ -8,7 +8,7 @@ from .subjectMaterial import (
 )
 from .exam import EntranceExamAdmin, ExamSubjectRuleAdmin
 from .testing import AnalizStepsAdmin, SampleAnswerAdmin, SampleQuestionAdmin, SampleTestAdmin
-from .university import DirectionAdmin, UniversityAdmin, UniversityTrackAdmin
+from .university import DirectionAdmin, FacultyAdmin, UniversityAdmin, UniversityTrackAdmin
 
 admin.site.site_header = "Uni StartUp — Панель управления"
 admin.site.site_title = "Uni StartUp Admin"
@@ -16,6 +16,7 @@ admin.site.index_title = "Управление контентом и экзам�
 
 __all__ = [
     "DirectionAdmin",
+    "FacultyAdmin",
     "UniversityAdmin",
     "UniversityTrackAdmin",
     "SubjectAdmin",

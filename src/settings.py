@@ -32,6 +32,8 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    # modeltranslation должен стоять до django.contrib.admin
+    'modeltranslation',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -44,6 +46,9 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # Язык запроса: cookie qb_lang -> Accept-Language -> LANGUAGE_CODE
+    'django.middleware.locale.LocaleMiddleware',
+    'src.middleware.AdminLanguageMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -64,6 +69,8 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'src.context_processors.APP_NAME',
+                'src.context_processors.I18N',
+                'src.context_processors.UNI_LOGOS',
             ],
         },
     },
@@ -105,7 +112,30 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'ru-ru'
+# Язык по умолчанию (и запасной) — узбекский: на нём написана разметка шаблонов.
+LANGUAGE_CODE = 'uz'
+
+LANGUAGES = [
+    ('uz', "O'zbekcha"),
+    ('ru', 'Русский'),
+    ('en', 'English'),
+]
+
+# Одна cookie на всю платформу: её читают Django (LocaleMiddleware)
+# и JS (static/js/i18n.js), а пишет переключатель языка.
+LANGUAGE_COOKIE_NAME = 'qb_lang'
+LANGUAGE_COOKIE_AGE = 365 * 24 * 60 * 60
+LANGUAGE_COOKIE_SAMESITE = 'Lax'
+
+LOCALE_PATHS = [BASE_DIR / 'locale']
+
+# Интерфейс админки всегда на русском (см. src/middleware.py)
+ADMIN_LANGUAGE_CODE = 'ru'
+
+# django-modeltranslation: поля name_uz / name_ru / name_en и т. д.
+# Если перевода нет, показываем uz, затем ru, затем en.
+MODELTRANSLATION_DEFAULT_LANGUAGE = 'uz'
+MODELTRANSLATION_FALLBACK_LANGUAGES = ('uz', 'ru', 'en')
 
 TIME_ZONE = 'Asia/Tashkent'
 

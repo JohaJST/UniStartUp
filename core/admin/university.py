@@ -1,27 +1,58 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationTabularInline
 from django.db.models import Count
 
-from core.models import Direction, EntranceExam, TrackSubject, University, UniversityTrack
+from core.models import Direction, EntranceExam, Faculty, TrackSubject, University, UniversityTrack
 
-from .base import BaseModelAdmin
+from .base import TranslatedModelAdmin
 
 
-class TrackSubjectInline(admin.TabularInline):
+class TrackSubjectInline(TranslationTabularInline):
     model = TrackSubject
     extra = 1
     autocomplete_fields = ("subject",)
     fields = ("subject", "target_level", "avg_completion_time")
 
 
-class EntranceExamInline(admin.TabularInline):
+class EntranceExamInline(TranslationTabularInline):
     model = EntranceExam
     extra = 0
     fields = ("name", "correct_points", "penalty_points", "skip_points")
     show_change_link = True
 
 
+class FacultyInline(TranslationTabularInline):
+    model = Faculty
+    extra = 0
+    fields = ("name", "order")
+    show_change_link = True
+
+
+@admin.register(Faculty)
+class FacultyAdmin(TranslatedModelAdmin):
+    list_display = ("name", "university", "order", "tracks_count", "updated_at")
+    list_display_links = ("name",)
+    list_editable = ("order",)
+    list_filter = ("university",)
+    list_select_related = ("university",)
+    search_fields = ("name", "university__name")
+    autocomplete_fields = ("university",)
+    readonly_fields = ("created_at", "updated_at")
+    fieldsets = (
+        ("Основная информация", {"fields": ("university", "name", "desc", "order")}),
+        ("Служебная информация", {"classes": ("collapse",), "fields": ("created_at", "updated_at")}),
+    )
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(_tracks_count=Count("tracks"))
+
+    @admin.display(description="Программ", ordering="_tracks_count")
+    def tracks_count(self, obj: Faculty) -> int:
+        return obj._tracks_count
+
+
 @admin.register(Direction)
-class DirectionAdmin(BaseModelAdmin):
+class DirectionAdmin(TranslatedModelAdmin):
     list_display = ("logo_thumb", "name", "desc", "tracks_count", "updated_at")
     list_display_links = ("logo_thumb", "name")
     search_fields = ("name", "desc", "jobs")
@@ -70,7 +101,7 @@ class DirectionAdmin(BaseModelAdmin):
 
 
 @admin.register(University)
-class UniversityAdmin(BaseModelAdmin):
+class UniversityAdmin(TranslatedModelAdmin):
     list_display = (
         "logo_thumb",
         "name",
@@ -83,6 +114,7 @@ class UniversityAdmin(BaseModelAdmin):
     list_display_links = ("logo_thumb", "name")
     search_fields = ("name", "location")
     readonly_fields = ("logo_preview", "bg_preview", "created_at", "updated_at")
+    inlines = (FacultyInline,)
 
     fieldsets = (
         (
@@ -131,20 +163,21 @@ class UniversityAdmin(BaseModelAdmin):
 
 
 @admin.register(UniversityTrack)
-class UniversityTrackAdmin(BaseModelAdmin):
+class UniversityTrackAdmin(TranslatedModelAdmin):
     list_display = (
         "bg_thumb",
         "track_name",
         "university",
+        "faculty",
         "direction",
         "foundation_years",
         "bachelor_years",
     )
     list_display_links = ("bg_thumb", "track_name")
-    list_filter = ("university", "direction", "bachelor_years", "foundation_years")
-    list_select_related = ("university", "direction")
-    search_fields = ("track_name", "university__name", "direction__name")
-    autocomplete_fields = ("university", "direction")
+    list_filter = ("university", "faculty", "direction", "bachelor_years", "foundation_years")
+    list_select_related = ("university", "faculty", "direction")
+    search_fields = ("track_name", "university__name", "faculty__name", "direction__name")
+    autocomplete_fields = ("university", "faculty", "direction")
     readonly_fields = ("bg_preview", "created_at", "updated_at")
     inlines = (TrackSubjectInline, EntranceExamInline)
 
@@ -152,7 +185,7 @@ class UniversityTrackAdmin(BaseModelAdmin):
         (
             "Привязка и название",
             {
-                "fields": ("university", "direction", "track_name"),
+                "fields": ("university", "faculty", "direction", "track_name"),
             },
         ),
         (
