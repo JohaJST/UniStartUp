@@ -51,7 +51,7 @@ class EntranceExamAdmin(TranslatedModelAdmin):
         (
             "Система оценивания",
             {
-                "fields": (("correct_points", "penalty_points", "skip_points"),),
+                "fields": (("correct_points", "penalty_points", "skip_points"), ("duration_minutes", "total_questions")),
             },
         ),
         (

@@ -312,7 +312,9 @@
 
     /* Фон hero (путь обучения поверх фото вуза) и логотип из static/js/media.js */
     (function applyTrackMedia() {
-      UG_MEDIA.setBg('trkHero', UG_MEDIA.trackBg('ttpu'));
+      /* Фон программы (UniversityTrack.bg_img); пока в моке его нет, берём фон вуза */
+      const trk = SQL_DB.universityTracks.find(tr => tr.id === 1);
+      UG_MEDIA.setBg('trkHero', (trk && trk.bg_img) || UG_MEDIA.trackBg('ttpu'));
       const url = UG_MEDIA.uniLogoUrl('ttpu');
       const slot = document.querySelector('#trkHero .trk-logo');
       if (url && slot) {

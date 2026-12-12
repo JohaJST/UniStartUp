@@ -7,7 +7,7 @@ from .subjectMaterial import (
     TrackSubjectAdmin,
 )
 from .exam import EntranceExamAdmin, ExamSubjectRuleAdmin
-from .testing import AnalizStepsAdmin, SampleAnswerAdmin, SampleQuestionAdmin, SampleTestAdmin
+from .testing import AnalizStepsAdmin, QuestionTopicAdmin, SampleAnswerAdmin, SampleQuestionAdmin, SampleTestAdmin
 from .university import DirectionAdmin, FacultyAdmin, UniversityAdmin, UniversityTrackAdmin
 
 admin.site.site_header = "Uni StartUp — Панель управления"
@@ -29,4 +29,5 @@ __all__ = [
     "SampleQuestionAdmin",
     "SampleAnswerAdmin",
     "AnalizStepsAdmin",
+    "QuestionTopicAdmin",
 ]

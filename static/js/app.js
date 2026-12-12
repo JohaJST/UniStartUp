@@ -34,17 +34,12 @@ const SQL_DB = {
         ru: "Инженерное направление — сфера широких возможностей, направленная на создание технологий, робототехники и промышленных инноваций.",
         en: "Engineering is a high-impact field focused on designing modern technologies, industrial solutions, and hardware-software innovations."
       },
-      employment_rate: 58,
       uni_count: 5,
       program_count: 12,
       icon_bg: "#E0F2FE",
       icon_color: "#0284C7",
       icon_type: "cog",
-      general_achievements: [
-        { stat: "85%", title: "Xalqaro kompaniyalarda ishlamoqda", desc: "Bitiruvchilarimiz Google, Siemens, Samsung va BYD kabi yetakchi kompaniyalarda faoliyat yuritmoqda." },
-        { stat: "30+", title: "Xalqaro mukofotlar", desc: "Bitiruvchilarimiz nufuzli xalqaro muhandislik tanlovlari va olimpiadalarda g'olib bo'lishmoqda." },
-        { stat: "20+", title: "Startaplar asoschilari", desc: "Bitiruvchilarimiz tomonidan asos solingan texnologik startaplar investorlar e'tirofiga sazovor bo'lmoqda." }
-      ]
+      jobs: { uz: ["Mechanical Engineer", "Robotics Engineer", "Embedded Engineer"], ru: ["Инженер-механик", "Инженер-робототехник", "Embedded-инженер"], en: ["Mechanical Engineer", "Robotics Engineer", "Embedded Engineer"] }
     },
     {
       id: 2,
@@ -56,17 +51,12 @@ const SQL_DB = {
         ru: "Изучайте современное градостроительство, промышленный дизайн и 3D-проектирование по мировым стандартам.",
         en: "Master urban planning, industrial design, and architectural modeling under international standards."
       },
-      employment_rate: 45,
       uni_count: 3,
       program_count: 6,
       icon_bg: "#FFEDD5",
       icon_color: "#EA580C",
       icon_type: "pen",
-      general_achievements: [
-        { stat: "74%", title: "Arxitektura byurolarida", desc: "Bitiruvchilar Yevropa va Osiyoning yetakchi dizayn studiyalarida loyihalarni boshqarmoqda." },
-        { stat: "15+", title: "Urbanistik loyihalar", desc: "Toshkent va xorijiy shaharlarning zamonaviy binolari loyihalarida ishtirok." },
-        { stat: "10+", title: "Dizayn ko'rgazmalar", desc: "Milan va Dubay xalqaro dizayn haftaliklarida sovrindor." }
-      ]
+      jobs: { uz: ["Architect", "Industrial Designer", "3D Visualizer"], ru: ["Архитектор", "Промышленный дизайнер", "3D-визуализатор"], en: ["Architect", "Industrial Designer", "3D Visualizer"] }
     },
     {
       id: 3,
@@ -78,17 +68,12 @@ const SQL_DB = {
         ru: "Программная инженерия, искусственный интеллект, кибербезопасность и разработка высоконагруженных систем.",
         en: "Software engineering, artificial intelligence, cybersecurity, and full-stack distributed architectures."
       },
-      employment_rate: 72,
       uni_count: 6,
       program_count: 15,
       icon_bg: "#D1FAE5",
       icon_color: "#059669",
       icon_type: "code",
-      general_achievements: [
-        { stat: "91%", title: "IT-kompaniyalarda", desc: "EPAM, Uzum, BigTech va xalqaro remote kompaniyalarda Senior/Middle dasturchilar." },
-        { stat: "45+", title: "ICPC va Hackathon", desc: "Xalqaro dasturlash chempionatlari va AI xakatonlari g'oliblari." },
-        { stat: "$3M+", title: "Venture investitsiya", desc: "Talabalar yaratgan SaaS va AI loyihalari jalb qilgan investitsiyalar." }
-      ]
+      jobs: { uz: ["Software Engineer", "AI Engineer", "Cybersecurity Analyst", "Network Engineer"], ru: ["Software Engineer", "AI Engineer", "Cybersecurity Analyst", "Network Engineer"], en: ["Software Engineer", "AI Engineer", "Cybersecurity Analyst", "Network Engineer"] }
     },
     {
       id: 4,
@@ -100,17 +85,12 @@ const SQL_DB = {
         ru: "Международные финансы, инвестиционный анализ, банковское дело и корпоративное управление.",
         en: "International finance, quantitative investment analysis, banking, and corporate strategy."
       },
-      employment_rate: 51,
       uni_count: 4,
       program_count: 9,
       icon_bg: "#EDE9FE",
       icon_color: "#7C3AED",
       icon_type: "chart",
-      general_achievements: [
-        { stat: "78%", title: "Bank va FinTech", desc: "Big4 (PwC, Deloitte, EY, KPMG) hamda yirik investitsion banklarda faoliyat." },
-        { stat: "25+", title: "CFA sertifikatlari", desc: "Bitiruvchilar xalqaro moliyaviy tahlilchi darajasini muvaffaqiyatli olmoqda." },
-        { stat: "18+", title: "Boshqaruv lavozimlari", desc: "Yirik xolding va moliya institutlarida bo'lim rahbarlari." }
-      ]
+      jobs: { uz: ["Financial Analyst", "Banker", "Investment Analyst"], ru: ["Финансовый аналитик", "Банковский специалист", "Инвестиционный аналитик"], en: ["Financial Analyst", "Banker", "Investment Analyst"] }
     }
   ],
 
@@ -225,20 +205,13 @@ const SQL_DB = {
       university_id: 1,
       direction_id: 1,
       track_name: "Italian track (Computer & Mechanical Engineering)",
-      short_track: "Italian track",
       foundation_years: 1,
       bachelor_years: 3,
-      tags: ["Italian track", "Muhandislik"],
-      statistics: { applicants: 1200, seats: 300 },
+      bg_img: null,
       description: {
         uz: "Turin Polytechnic (Politecnico di Torino) — Italiyadagi yetakchi texnik universitetlardan biri bo'lib, muhandislik, arxitektura va texnologiyalar sohasida yuqori sifatli ta'lim beradi. Ushbu dastur Italian track yo'nalishida olib boriladi va xalqaro talabalar uchun maxsus tayyorlov yili (Foundation) hamda 3 yillik bakalavr bosqichini o'z ichiga oladi.",
         ru: "Politecnico di Torino — один из ведущих технических вузов Италии. Программа Italian track включает 1 год подготовительного курса (Foundation: итальянский/английский язык и профильная математика/физика) и 3 года основного бакалавриата с возможностью обучения в Турине.",
         en: "Politecnico di Torino is Italy's premier engineering school. The Italian Track includes 1 year of Foundation studies followed by a 3-year Bachelor's degree in Computer or Mechanical Engineering."
-      },
-      achievements: {
-        uz: "Yevropaning yetakchi texnik universitetlari qatorida, QS World University Rankings bo'yicha muhandislik TOP-50 taligida.",
-        ru: "Входит в ТОП-50 лучших инженерных вузов мира по версии QS World Rankings; диплом признаётся во всём ЕС.",
-        en: "Ranked among the Top 50 engineering universities globally by QS; direct dual-campus mobility to Turin, Italy."
       }
     },
     {
@@ -246,20 +219,12 @@ const SQL_DB = {
       university_id: 2,
       direction_id: 1,
       track_name: "Computer & Information Engineering (SOCIE)",
-      short_track: "Computer Engineering",
       foundation_years: 1,
       bachelor_years: 3,
-      tags: ["SOCIE", "Muhandislik"],
-      statistics: { applicants: 1450, seats: 350 },
       description: {
         uz: "INHA universitetining SOCIE fakulteti Janubiy Koreya o'quv dasturi asosida tizimli muhandislar va dasturchilarni tayyorlaydi.",
         ru: "Факультет SOCIE Университета ИНХА готовит инженеров по южнокорейской программе с углублённым изучением алгоритмов и электроники.",
         en: "INHA's SOCIE track trains hardware and software engineers following the exact curriculum of Inha University in South Korea."
-      },
-      achievements: {
-        uz: "Bitiruvchilarning 88% o'qishni bitirmasdan turib IT va muhandislik kompaniyalaridan ish taklifi oladi.",
-        ru: "88% выпускников получают офферы от ведущих IT и инжиниринговых компаний ещё на 4 курсе.",
-        en: "88% of graduates secure software and engineering job offers before graduation."
       }
     },
     {
@@ -267,20 +232,12 @@ const SQL_DB = {
       university_id: 3,
       direction_id: 1,
       track_name: "Telekommunikatsiya va Kompyuter Injiniringi",
-      short_track: "Telekommunikatsiya",
       foundation_years: null,
       bachelor_years: 4,
-      tags: ["Telekommunikatsiya", "Muhandislik"],
-      statistics: { applicants: 2400, seats: 500 },
       description: {
         uz: "TATU ning asosiy muhandislik dasturi tarmoq texnologiyalari, kiberxavfsizlik va mikroprotsessor tizimlarini qamrab oladi.",
         ru: "Флагманская программа ТАТУ охватывает сетевые технологии, телекоммуникации и микропроцессорные системы.",
         en: "TUIT's core engineering program covers network architecture, embedded systems, and telecommunications."
-      },
-      achievements: {
-        uz: "O'zbekistonning barcha telekom operatorlari va texnoparklari bilan to'g'ridan-to'g'ri amaliyot shartnomalari.",
-        ru: "Прямые договоры стажировки со всеми телеком-операторами и IT-парками Узбекистана.",
-        en: "Direct internship partnerships with major telecom operators and IT Park residents."
       }
     }
   ],

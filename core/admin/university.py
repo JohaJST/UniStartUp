@@ -2,7 +2,7 @@ from django.contrib import admin
 from modeltranslation.admin import TranslationTabularInline
 from django.db.models import Count
 
-from core.models import Direction, EntranceExam, Faculty, TrackSubject, University, UniversityTrack
+from core.models import Direction, DirectionJob, EntranceExam, Faculty, TrackSubject, University, UniversityTrack
 
 from .base import TranslatedModelAdmin
 
@@ -11,7 +11,7 @@ class TrackSubjectInline(TranslationTabularInline):
     model = TrackSubject
     extra = 1
     autocomplete_fields = ("subject",)
-    fields = ("subject", "target_level", "avg_completion_time")
+    fields = ("subject", "target_level", "goal_chip", "avg_completion_time", "order")
 
 
 class EntranceExamInline(TranslationTabularInline):
@@ -19,6 +19,12 @@ class EntranceExamInline(TranslationTabularInline):
     extra = 0
     fields = ("name", "correct_points", "penalty_points", "skip_points")
     show_change_link = True
+
+
+class DirectionJobInline(TranslationTabularInline):
+    model = DirectionJob
+    extra = 1
+    fields = ("name", "order")
 
 
 class FacultyInline(TranslationTabularInline):
@@ -53,16 +59,18 @@ class FacultyAdmin(TranslatedModelAdmin):
 
 @admin.register(Direction)
 class DirectionAdmin(TranslatedModelAdmin):
-    list_display = ("logo_thumb", "name", "desc", "tracks_count", "updated_at")
+    list_display = ("logo_thumb", "name", "category", "short_desc", "tracks_count", "updated_at")
     list_display_links = ("logo_thumb", "name")
-    search_fields = ("name", "desc", "jobs")
+    list_filter = ("category",)
+    search_fields = ("name", "short_desc", "desc", "jobs__name")
     readonly_fields = ("logo_preview", "bg_preview", "created_at", "updated_at")
+    inlines = (DirectionJobInline,)
 
     fieldsets = (
         (
             "Основная информация",
             {
-                "fields": ("name", "desc", "jobs"),
+                "fields": ("name", "short_desc", "desc", "category", "icon"),
             },
         ),
         (
@@ -105,6 +113,7 @@ class UniversityAdmin(TranslatedModelAdmin):
     list_display = (
         "logo_thumb",
         "name",
+        "short_name",
         "location",
         "phone",
         "website_link",
@@ -112,7 +121,7 @@ class UniversityAdmin(TranslatedModelAdmin):
         "updated_at",
     )
     list_display_links = ("logo_thumb", "name")
-    search_fields = ("name", "location")
+    search_fields = ("name", "short_name", "country", "location")
     readonly_fields = ("logo_preview", "bg_preview", "created_at", "updated_at")
     inlines = (FacultyInline,)
 
@@ -120,7 +129,7 @@ class UniversityAdmin(TranslatedModelAdmin):
         (
             "Основная информация",
             {
-                "fields": ("name", "location", "phone", "website_url", "desc"),
+                "fields": ("name", "short_name", "country", "location", "phone", "website_url", "students_count", "desc"),
             },
         ),
         (
@@ -195,9 +204,9 @@ class UniversityTrackAdmin(TranslatedModelAdmin):
             },
         ),
         (
-            "Описание и показатели",
+            "Описание",
             {
-                "fields": ("desc", "statistics", "achievements"),
+                "fields": ("desc",),
             },
         ),
         (

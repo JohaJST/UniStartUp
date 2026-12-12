@@ -2,7 +2,7 @@ from django.contrib import admin
 from modeltranslation.admin import TranslationStackedInline, TranslationTabularInline
 from django.db.models import Count, Q
 
-from core.models import Analiz_Steps, SampleAnswer, SampleQuestion, SampleTest
+from core.models import Analiz_Steps, QuestionTopic, SampleAnswer, SampleQuestion, SampleTest
 
 from .base import BaseModelAdmin, TranslatedModelAdmin
 
@@ -10,14 +10,14 @@ from .base import BaseModelAdmin, TranslatedModelAdmin
 class SampleQuestionInline(TranslationStackedInline):
     model = SampleQuestion
     extra = 1
-    fields = ("text", "img")
+    fields = ("topic", "text", "img")
     show_change_link = True  # Ссылка для быстрого перехода к редактированию ответов
 
 
 class SampleAnswerInline(TranslationTabularInline):
     model = SampleAnswer
     extra = 4
-    fields = ("text", "is_correct", "analiz", "img", "img_preview")
+    fields = ("order", "text", "is_correct", "why", "analiz", "img", "img_preview")
     readonly_fields = ("img_preview",)
 
     @admin.display(description="Превью")
@@ -28,7 +28,7 @@ class SampleAnswerInline(TranslationTabularInline):
 class AnalizStepsInline(TranslationTabularInline):
     model = Analiz_Steps
     extra = 1
-    fields = ("step_num", "text", "img", "img_preview")
+    fields = ("step_num", "text", "math", "img", "img_preview")
     readonly_fields = ("img_preview",)
     ordering = ("step_num",)
 
@@ -83,24 +83,25 @@ class SampleQuestionAdmin(TranslatedModelAdmin):
     list_display = (
         "id",
         "short_text",
+        "topic",
         "sample_test",
         "answers_count",
         "has_correct_answer",
         "img_thumb",
     )
     list_display_links = ("id", "short_text")
-    list_filter = ("sample_test", "sample_test__entrance_exam")
+    list_filter = ("topic", "sample_test", "sample_test__entrance_exam")
     list_select_related = ("sample_test", "sample_test__entrance_exam")
     search_fields = ("text", "sample_test__title")
     autocomplete_fields = ("sample_test",)
     readonly_fields = ("img_preview", "created_at", "updated_at")
-    inlines = (SampleAnswerInline,)
+    inlines = (SampleAnswerInline, AnalizStepsInline)
 
     fieldsets = (
         (
             "Вопрос",
             {
-                "fields": ("sample_test", "text"),
+                "fields": ("sample_test", "topic", "text"),
             },
         ),
         (
@@ -156,23 +157,22 @@ class SampleAnswerAdmin(TranslatedModelAdmin):
         "short_text",
         "sample_question",
         "is_correct",
-        "analiz",
+        "why",
         "img_thumb",
     )
     list_display_links = ("id", "short_text")
     list_editable = ("is_correct",)
     list_filter = ("is_correct", "sample_question__sample_test")
     list_select_related = ("sample_question", "sample_question__sample_test")
-    search_fields = ("text", "analiz", "sample_question__text")
+    search_fields = ("text", "why", "analiz", "sample_question__text")
     autocomplete_fields = ("sample_question",)
     readonly_fields = ("img_preview", "created_at", "updated_at")
-    inlines = (AnalizStepsInline,)
 
     fieldsets = (
         (
             "Вариант ответа",
             {
-                "fields": ("sample_question", "text", "is_correct", "analiz"),
+                "fields": ("sample_question", "order", "text", "is_correct", "why", "analiz"),
             },
         ),
         (
@@ -206,19 +206,19 @@ class SampleAnswerAdmin(TranslatedModelAdmin):
 
 @admin.register(Analiz_Steps)
 class AnalizStepsAdmin(TranslatedModelAdmin):
-    list_display = ("id", "answer", "step_num", "short_text", "img_thumb")
+    list_display = ("id", "question", "step_num", "short_text", "img_thumb")
     list_display_links = ("id", "short_text")
-    list_select_related = ("answer",)
+    list_select_related = ("question",)
     search_fields = ("text",)
-    autocomplete_fields = ("answer",)
-    ordering = ("answer_id", "step_num")
+    autocomplete_fields = ("question",)
+    ordering = ("question_id", "step_num")
     readonly_fields = ("img_preview", "created_at", "updated_at")
 
     fieldsets = (
         (
             "Шаг разбора",
             {
-                "fields": ("answer", "step_num", "text"),
+                "fields": ("question", "step_num", "text", "math"),
             },
         ),
         (
@@ -247,3 +247,9 @@ class AnalizStepsAdmin(TranslatedModelAdmin):
     @admin.display(description="Текущая картинка")
     def img_preview(self, obj: Analiz_Steps) -> str:
         return self.render_image(obj.img, height=130)
+
+
+@admin.register(QuestionTopic)
+class QuestionTopicAdmin(TranslatedModelAdmin):
+    list_display = ("name", "icon", "updated_at")
+    search_fields = ("name",)

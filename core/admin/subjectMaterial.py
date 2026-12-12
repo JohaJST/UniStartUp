@@ -10,14 +10,14 @@ from .base import BaseModelAdmin, TranslatedModelAdmin
 class TopicMaterialInline(admin.TabularInline):
     model = TopicMaterial
     extra = 1
-    fields = ("language", "youtube_url", "book_pdf")
+    fields = ("language", "youtube_url", "video_count", "book_pdf")
     show_change_link = True
 
 
-class InstructionInline(TranslationTabularInline):
+class InstructionInline(admin.TabularInline):
     model = Instruction
     extra = 2
-    fields = ("num", "text")
+    fields = ("num", "title", "desc")
     ordering = ("num", "id")
 
 
@@ -28,7 +28,7 @@ class SubjectAdmin(TranslatedModelAdmin):
     inlines = (TopicMaterialInline,)
 
     fieldsets = (
-        (None, {"fields": ("name",)}),
+        (None, {"fields": ("name", "icon")}),
         (
             "Служебная информация",
             {
@@ -73,7 +73,7 @@ class TrackSubjectAdmin(TranslatedModelAdmin):
         (
             "Связь программы и предмета",
             {
-                "fields": ("university_track", "subject", "avg_completion_time", "target_level"),
+                "fields": ("university_track", "subject", "target_level", "goal_chip", "avg_completion_time", "order"),
             },
         ),
         (
@@ -99,7 +99,7 @@ class TopicMaterialAdmin(BaseModelAdmin):
         (
             "Учебный материал",
             {
-                "fields": ("subject", "language", "youtube_url", "book_pdf"),
+                "fields": ("subject", "language", "youtube_url", "video_count", "video_desc", "book_pdf", "pdf_desc"),
             },
         ),
         (
@@ -132,15 +132,15 @@ class TopicMaterialAdmin(BaseModelAdmin):
 
 
 @admin.register(Instruction)
-class InstructionAdmin(TranslatedModelAdmin):
+class InstructionAdmin(BaseModelAdmin):
     list_display = ("short_text", "num", "topic_material", "created_at")
     list_filter = ("topic_material__subject", "topic_material__language")
     list_select_related = ("topic_material", "topic_material__subject")
-    search_fields = ("text", "topic_material__subject__name")
+    search_fields = ("title", "desc", "topic_material__subject__name")
     autocomplete_fields = ("topic_material",)
 
     fieldsets = (
-        (None, {"fields": ("topic_material", "num", "text")}),
+        (None, {"fields": ("topic_material", "num", "title", "desc")}),
         (
             "Служебная информация",
             {
@@ -152,4 +152,4 @@ class InstructionAdmin(TranslatedModelAdmin):
 
     @admin.display(description="Текст инструкции")
     def short_text(self, obj: Instruction) -> str:
-        return obj.text[:80] + ("..." if len(obj.text) > 80 else "")
+        return obj.title[:80] + ("..." if len(obj.title) > 80 else "")

@@ -20,6 +20,8 @@ class EntranceExam(TimeStampedModel):
         decimal_places=2,
         default=Decimal("0.00"),
     )
+    duration_minutes = models.PositiveSmallIntegerField("Длительность (мин)", null=True, blank=True)
+    total_questions = models.PositiveSmallIntegerField("Всего вопросов", null=True, blank=True)
 
     subjects = models.ManyToManyField(
         "core.Subject",

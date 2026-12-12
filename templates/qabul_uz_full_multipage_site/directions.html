@@ -39,7 +39,6 @@
             <tr>
               <th data-i18n="p2a_col_dir">Yo'nalish</th>
               <th data-i18n="p2a_col_uni">Universitetlar</th>
-              <th data-i18n="p2a_col_emp">Ishga kirish</th>
               <th style="width:60px;"></th>
             </tr>
           </thead>
@@ -74,7 +73,7 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:48px; color:var(--muted);">${escapeHTML(t('p2a_empty'))}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:48px; color:var(--muted);">${escapeHTML(t('p2a_empty'))}</td></tr>`;
       } else {
         tbody.innerHTML = filtered.map(d => `
           <tr class="dir-row" onclick="window.location.href='direction-detail.html?id=${d.id}'">
@@ -89,14 +88,6 @@
             </td>
             <td style="font-size:16px; font-weight:600; color:var(--text);">
               ${escapeHTML(t('common_unis_count', { n: d.uni_count }))}
-            </td>
-            <td>
-              <div style="display:flex; align-items:center; gap:16px; max-width:340px;">
-                <div class="progress-track">
-                  <div class="progress-fill" style="width:${d.employment_rate}%;"></div>
-                </div>
-                <span style="font-size:18px; font-weight:700; color:var(--primary); min-width:44px;">${d.employment_rate}%</span>
-              </div>
             </td>
             <td style="text-align:right;">
               <span class="row-chevron" style="display:inline-flex; color:var(--muted); transition:transform 150ms ease;">
