@@ -1,6 +1,5 @@
 from django.contrib import admin
 from modeltranslation.admin import TranslationTabularInline
-from django.db.models import Sum
 
 from core.models import EntranceExam, ExamSubjectRule, SampleTest
 
@@ -25,27 +24,26 @@ class SampleTestInline(TranslationTabularInline):
 class EntranceExamAdmin(TranslatedModelAdmin):
     list_display = (
         "name",
-        "university_track",
+        "tracks_list",
         "correct_points",
         "penalty_points",
         "skip_points",
         "total_questions",
     )
-    list_filter = ("university_track__university", "university_track__direction")
-    list_select_related = ("university_track", "university_track__university")
+    list_filter = ("university_tracks__university", "university_tracks__direction")
     search_fields = (
         "name",
-        "university_track__track_name",
-        "university_track__university__name",
+        "university_tracks__track_name",
+        "university_tracks__university__name",
     )
-    autocomplete_fields = ("university_track",)
+    autocomplete_fields = ("university_tracks",)
     inlines = (ExamSubjectRuleInline, SampleTestInline)
 
     fieldsets = (
         (
             "Основная информация",
             {
-                "fields": ("university_track", "name", "desc"),
+                "fields": ("university_tracks", "name", "desc"),
             },
         ),
         (
@@ -64,28 +62,27 @@ class EntranceExamAdmin(TranslatedModelAdmin):
     )
 
     def get_queryset(self, request):
-        return (
-            super()
-            .get_queryset(request)
-            .annotate(_total_questions=Sum("subject_rules__questions_count"))
-        )
+        return super().get_queryset(request).prefetch_related("subject_rules", "university_tracks__university")
 
-    @admin.display(description="Всего вопросов", ordering="_total_questions")
+    @admin.display(description="Всего вопросов")
     def total_questions(self, obj: EntranceExam) -> int:
-        return obj._total_questions or 0
+        return sum(r.questions_count for r in obj.subject_rules.all())
+
+    @admin.display(description="Программы")
+    def tracks_list(self, obj: EntranceExam) -> str:
+        tracks = list(obj.university_tracks.all())
+        if not tracks:
+            return "—"
+        shown = ", ".join(str(t) for t in tracks[:3])
+        return shown + (f" и ещё {len(tracks) - 3}" if len(tracks) > 3 else "")
 
 
 @admin.register(ExamSubjectRule)
 class ExamSubjectRuleAdmin(BaseModelAdmin):
     list_display = ("entrance_exam", "subject", "questions_count", "updated_at")
     list_editable = ("questions_count",)
-    list_filter = ("subject", "entrance_exam__university_track__university")
-    list_select_related = (
-        "entrance_exam",
-        "entrance_exam__university_track",
-        "entrance_exam__university_track__university",
-        "subject",
-    )
+    list_filter = ("subject", "entrance_exam__university_tracks__university")
+    list_select_related = ("entrance_exam", "subject")
     search_fields = ("entrance_exam__name", "subject__name")
     autocomplete_fields = ("entrance_exam", "subject")
 

@@ -18,7 +18,7 @@ erDiagram
     UniversityTrack ||--o{ TrackSubject : "track_subjects (CASCADE)"
     Subject ||--o{ TrackSubject : "track_subjects (PROTECT)"
 
-    UniversityTrack ||--o{ EntranceExam : "entrance_exams (CASCADE)"
+    UniversityTrack }o--o{ EntranceExam : "entrance_exams (M2M)"
     EntranceExam ||--o{ ExamSubjectRule : "subject_rules (CASCADE)"
     Subject ||--o{ ExamSubjectRule : "exam_rules (PROTECT)"
 
@@ -157,7 +157,7 @@ Meta: `ordering = ("university", "order", "name")`; `UniqueConstraint(university
 ### EntranceExam — `db_table="entrance_exam"`, «Вступительный экзамен»
 | Поле | Тип | Обяз. | 🌐 |
 |---|---|---|---|
-| `university_track` | FK → UniversityTrack, CASCADE, `related_name="entrance_exams"` | да | |
+| `university_tracks` | M2M → UniversityTrack, `related_name="entrance_exams"`, blank | нет | Один экзамен и его пробные тесты общие для нескольких программ (миграция 0007) |
 | `name` | CharField(255) | да | 🌐 |
 | `desc` | TextField | нет | 🌐 |
 | `correct_points` | DecimalField(5, 2) | да | |

@@ -32,7 +32,7 @@
 Вариант (а): оставить. Вариант (б): один факультет «UK Program» с 5 треками (Information Technology (general) → 4, AI → 2, Data Engineering → 2, Cyber Security → 3, Business Management → 6) и «Italy Program»; всего 31 факультет вместо 32, программ по-прежнему 137.
 **Рекомендация: (б).** Заметки называют «UK Program» группой, а IT и Business Management — её программами; названия «UK Program — …» придуманы при разборе, и дубль «факультет Business Management → трек Business Management» выглядит на сайте странно. Трек «Information Technology (general)» остаётся: заметки в разделе направлений №4 прямо называют «UK Program — Information Technology».
 
-### 4. В7: привязка EntranceExam
+### 4. В7: привязка EntranceExam — РЕШЕНО (M2M, миграция 0007)
 Сейчас: `EntranceExam.university_track` — обычный FK (один экзамен принадлежит одной программе), `SampleTest.entrance_exam` — FK (у экзамена несколько тестов), `ExamSubjectRule` — на экзамене. В моке JS цепочка та же: `entranceExam.university_track_id` → `sampleTest.entrance_exam_id`.
 Проблема: экзамен вроде TIL общий для многих программ (у TTPU 12), поэтому по текущей схеме нужно 12 копий экзамена и 12 копий пробного теста со всеми вопросами; правка вопроса — в 12 местах. А вы хотите, чтобы один sample test мог принадлежать нескольким программам.
 Варианты:

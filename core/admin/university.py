@@ -14,11 +14,14 @@ class TrackSubjectInline(TranslationTabularInline):
     fields = ("subject", "target_level", "goal_chip", "avg_completion_time", "order")
 
 
-class EntranceExamInline(TranslationTabularInline):
-    model = EntranceExam
+class EntranceExamInline(admin.TabularInline):
+    """Экзамены программы (M2M: один экзамен может быть общим для многих программ)."""
+
+    model = EntranceExam.university_tracks.through
     extra = 0
-    fields = ("name", "correct_points", "penalty_points", "skip_points")
-    show_change_link = True
+    autocomplete_fields = ("entranceexam",)
+    verbose_name = "Вступительный экзамен"
+    verbose_name_plural = "Вступительные экзамены"
 
 
 class DirectionJobInline(TranslationTabularInline):

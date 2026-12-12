@@ -65,8 +65,7 @@ exam = {"ref": "TIL", "fields": {
     "correct_points": ex["config"]["points_correct"], "penalty_points": ex["config"]["points_wrong"], "skip_points": 0,
     "duration_minutes": ex["config"]["duration_minutes"], "total_questions": ex["config"]["total_questions"]},
     "university_tracks": turin_tracks,
-    "_note": "В текущей модели EntranceExam.university_track — один FK, поэтому для 12 программ TTPU пришлось бы создавать 12 копий экзамена. "
-             "Список university_tracks — предложение для схемы M2M (см. docs/SEED-DECISIONS.md, В7); привязка TIL ко всем TTPU-программам — предположение."}
+    "_note": "EntranceExam.university_tracks — M2M (миграция 0007, решение Amina 2026-12-12). Привязка TIL ко всем 12 программам TTPU — предположение."}
 test = {"ref": "SAMPLE_TRY", "fields": {"entrance_exam": "TIL",
     **tr("Sample Try", "title"),
     **tr({"uz": "Imtihon formatini amaliy ravishda sinab ko'ring (savollar darajasi real imtihonga yaqinlashtirilgan).",

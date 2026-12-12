@@ -6,10 +6,12 @@ from .base import TimeStampedModel
 
 
 class EntranceExam(TimeStampedModel):
-    university_track = models.ForeignKey(
+    university_tracks = models.ManyToManyField(
         "core.UniversityTrack",
-        on_delete=models.CASCADE,
+        blank=True,
         related_name="entrance_exams",
+        verbose_name="Программы",
+        help_text="Один экзамен (и его пробные тесты) может быть общим для нескольких программ.",
     )
     name = models.CharField(max_length=255)
     desc = models.TextField(null=True, blank=True)
@@ -35,7 +37,7 @@ class EntranceExam(TimeStampedModel):
         verbose_name_plural = "Вступительные экзамены"
 
     def __str__(self) -> str:
-        return f"{self.name} ({self.university_track})"
+        return self.name
 
 
 class ExamSubjectRule(TimeStampedModel):

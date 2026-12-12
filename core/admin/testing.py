@@ -40,12 +40,8 @@ class AnalizStepsInline(TranslationTabularInline):
 @admin.register(SampleTest)
 class SampleTestAdmin(TranslatedModelAdmin):
     list_display = ("title", "entrance_exam", "questions_count", "updated_at")
-    list_filter = ("entrance_exam__university_track__university", "entrance_exam")
-    list_select_related = (
-        "entrance_exam",
-        "entrance_exam__university_track",
-        "entrance_exam__university_track__university",
-    )
+    list_filter = ("entrance_exam__university_tracks__university", "entrance_exam")
+    list_select_related = ("entrance_exam",)
     search_fields = ("title", "entrance_exam__name")
     autocomplete_fields = ("entrance_exam",)
     inlines = (SampleQuestionInline,)

@@ -45,10 +45,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "it",
-    "icon": "it"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 2,
@@ -62,10 +59,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "it",
-    "icon": "it"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 3,
@@ -79,10 +73,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "it",
-    "icon": "it"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 4,
@@ -96,10 +87,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "it",
-    "icon": "it"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 5,
@@ -113,10 +101,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "business",
-    "icon": "business"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 6,
@@ -130,10 +115,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "business",
-    "icon": "business"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 7,
@@ -147,10 +129,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "business",
-    "icon": "finance"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 8,
@@ -164,10 +143,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "business",
-    "icon": "finance"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 9,
@@ -181,10 +157,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "business",
-    "icon": "business"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 10,
@@ -198,10 +171,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "business",
-    "icon": "business"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 11,
@@ -215,10 +185,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "engineering",
-    "icon": "engineering"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 12,
@@ -232,10 +199,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "engineering",
-    "icon": "engineering"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 13,
@@ -249,10 +213,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "engineering",
-    "icon": "engineering"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 14,
@@ -266,10 +227,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "engineering",
-    "icon": "engineering"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 15,
@@ -283,10 +241,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "arts",
-    "icon": "architecture"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 16,
@@ -300,10 +255,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "medicine",
-    "icon": "medicine"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 17,
@@ -317,10 +269,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "medicine",
-    "icon": "medicine"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 18,
@@ -334,10 +283,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "medicine",
-    "icon": "medicine"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 19,
@@ -351,10 +297,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "humanities",
-    "icon": "law"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 20,
@@ -368,10 +311,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "business",
-    "icon": "geography"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 21,
@@ -385,10 +325,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "humanities",
-    "icon": "english"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 22,
@@ -402,10 +339,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "science",
-    "icon": "math"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 23,
@@ -419,10 +353,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "science",
-    "icon": "chemistry"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 24,
@@ -436,10 +367,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "humanities",
-    "icon": "languages"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 25,
@@ -453,10 +381,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "engineering",
-    "icon": "medicine"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 26,
@@ -470,10 +395,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "engineering",
-    "icon": "engineering"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 27,
@@ -487,10 +409,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "science",
-    "icon": "biology"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 28,
@@ -504,10 +423,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "medicine",
-    "icon": "medicine"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 29,
@@ -521,10 +437,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "humanities",
-    "icon": "languages"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 30,
@@ -538,10 +451,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "arts",
-    "icon": "architecture"
-   }
+   "_frontend_hint": null
   },
   {
    "ref": 31,
@@ -555,10 +465,7 @@
     "logo": null,
     "bg_img": null
    },
-   "_frontend_hint": {
-    "category": "humanities",
-    "icon": "history"
-   }
+   "_frontend_hint": null
   }
  ],
  "University": [
@@ -3616,658 +3523,7 @@
    }
   }
  ],
- "DirectionJob": [
-  {
-   "ref": "1#1",
-   "fields": {
-    "direction": 1,
-    "order": 0,
-    "name_uz": "Software Engineer (Dasturchi)",
-    "name_ru": "Software Engineer (разработчик)",
-    "name_en": "Software Engineer"
-   }
-  },
-  {
-   "ref": "1#2",
-   "fields": {
-    "direction": 1,
-    "order": 1,
-    "name_uz": "Backend/Frontend Developer",
-    "name_ru": "Backend/Frontend Developer",
-    "name_en": "Backend/Frontend Developer"
-   }
-  },
-  {
-   "ref": "1#3",
-   "fields": {
-    "direction": 1,
-    "order": 2,
-    "name_uz": "Mobile Developer",
-    "name_ru": "Mobile Developer",
-    "name_en": "Mobile Developer"
-   }
-  },
-  {
-   "ref": "1#4",
-   "fields": {
-    "direction": 1,
-    "order": 3,
-    "name_uz": "System Architect",
-    "name_ru": "System Architect",
-    "name_en": "System Architect"
-   }
-  },
-  {
-   "ref": "2#1",
-   "fields": {
-    "direction": 2,
-    "order": 0,
-    "name_uz": "AI Engineer",
-    "name_ru": "AI Engineer",
-    "name_en": "AI Engineer"
-   }
-  },
-  {
-   "ref": "2#2",
-   "fields": {
-    "direction": 2,
-    "order": 1,
-    "name_uz": "Data Scientist",
-    "name_ru": "Data Scientist",
-    "name_en": "Data Scientist"
-   }
-  },
-  {
-   "ref": "2#3",
-   "fields": {
-    "direction": 2,
-    "order": 2,
-    "name_uz": "Data Engineer",
-    "name_ru": "Data Engineer",
-    "name_en": "Data Engineer"
-   }
-  },
-  {
-   "ref": "2#4",
-   "fields": {
-    "direction": 2,
-    "order": 3,
-    "name_uz": "ML mutaxassisi",
-    "name_ru": "специалист по ML",
-    "name_en": "ML specialist"
-   }
-  },
-  {
-   "ref": "3#1",
-   "fields": {
-    "direction": 3,
-    "order": 0,
-    "name_uz": "Cybersecurity Analyst",
-    "name_ru": "Cybersecurity Analyst",
-    "name_en": "Cybersecurity Analyst"
-   }
-  },
-  {
-   "ref": "3#2",
-   "fields": {
-    "direction": 3,
-    "order": 1,
-    "name_uz": "Information Security Engineer",
-    "name_ru": "Information Security Engineer",
-    "name_en": "Information Security Engineer"
-   }
-  },
-  {
-   "ref": "3#3",
-   "fields": {
-    "direction": 3,
-    "order": 2,
-    "name_uz": "Pentester",
-    "name_ru": "Pentester",
-    "name_en": "Pentester"
-   }
-  },
-  {
-   "ref": "4#1",
-   "fields": {
-    "direction": 4,
-    "order": 0,
-    "name_uz": "Network Engineer",
-    "name_ru": "Network Engineer",
-    "name_en": "Network Engineer"
-   }
-  },
-  {
-   "ref": "4#2",
-   "fields": {
-    "direction": 4,
-    "order": 1,
-    "name_uz": "Hardware/Embedded Systems Engineer",
-    "name_ru": "Hardware/Embedded Systems Engineer",
-    "name_en": "Hardware/Embedded Systems Engineer"
-   }
-  },
-  {
-   "ref": "4#3",
-   "fields": {
-    "direction": 4,
-    "order": 2,
-    "name_uz": "IT Specialist",
-    "name_ru": "IT Specialist",
-    "name_en": "IT Specialist"
-   }
-  },
-  {
-   "ref": "5#1",
-   "fields": {
-    "direction": 5,
-    "order": 0,
-    "name_uz": "IT Business Analyst",
-    "name_ru": "IT Business Analyst",
-    "name_en": "IT Business Analyst"
-   }
-  },
-  {
-   "ref": "5#2",
-   "fields": {
-    "direction": 5,
-    "order": 1,
-    "name_uz": "Product Manager",
-    "name_ru": "Product Manager",
-    "name_en": "Product Manager"
-   }
-  },
-  {
-   "ref": "5#3",
-   "fields": {
-    "direction": 5,
-    "order": 2,
-    "name_uz": "ERP/CRM tizimlar mutaxassisi",
-    "name_ru": "специалист по ERP/CRM-системам",
-    "name_en": "ERP/CRM systems specialist"
-   }
-  },
-  {
-   "ref": "6#1",
-   "fields": {
-    "direction": 6,
-    "order": 0,
-    "name_uz": "Business Manager",
-    "name_ru": "Business Manager",
-    "name_en": "Business Manager"
-   }
-  },
-  {
-   "ref": "6#2",
-   "fields": {
-    "direction": 6,
-    "order": 1,
-    "name_uz": "Project Manager",
-    "name_ru": "Project Manager",
-    "name_en": "Project Manager"
-   }
-  },
-  {
-   "ref": "6#3",
-   "fields": {
-    "direction": 6,
-    "order": 2,
-    "name_uz": "HR Manager",
-    "name_ru": "HR Manager",
-    "name_en": "HR Manager"
-   }
-  },
-  {
-   "ref": "6#4",
-   "fields": {
-    "direction": 6,
-    "order": 3,
-    "name_uz": "Tadbirkor",
-    "name_ru": "предприниматель",
-    "name_en": "Entrepreneur"
-   }
-  },
-  {
-   "ref": "7#1",
-   "fields": {
-    "direction": 7,
-    "order": 0,
-    "name_uz": "Iqtisodchi",
-    "name_ru": "Экономист",
-    "name_en": "Economist"
-   }
-  },
-  {
-   "ref": "7#2",
-   "fields": {
-    "direction": 7,
-    "order": 1,
-    "name_uz": "Bozor tahlilchisi",
-    "name_ru": "аналитик рынка",
-    "name_en": "Market Analyst"
-   }
-  },
-  {
-   "ref": "7#3",
-   "fields": {
-    "direction": 7,
-    "order": 2,
-    "name_uz": "Davlat va xalqaro tashkilotlar eksperti",
-    "name_ru": "эксперт государственных и международных организаций",
-    "name_en": "Expert at government and international organisations"
-   }
-  },
-  {
-   "ref": "8#1",
-   "fields": {
-    "direction": 8,
-    "order": 0,
-    "name_uz": "Moliyaviy tahlilchi",
-    "name_ru": "Финансовый аналитик",
-    "name_en": "Financial Analyst"
-   }
-  },
-  {
-   "ref": "8#2",
-   "fields": {
-    "direction": 8,
-    "order": 1,
-    "name_uz": "Auditor",
-    "name_ru": "аудитор",
-    "name_en": "Auditor"
-   }
-  },
-  {
-   "ref": "8#3",
-   "fields": {
-    "direction": 8,
-    "order": 2,
-    "name_uz": "Buxgalter",
-    "name_ru": "бухгалтер",
-    "name_en": "Accountant"
-   }
-  },
-  {
-   "ref": "8#4",
-   "fields": {
-    "direction": 8,
-    "order": 3,
-    "name_uz": "Bankir",
-    "name_ru": "банкир",
-    "name_en": "Banker"
-   }
-  },
-  {
-   "ref": "8#5",
-   "fields": {
-    "direction": 8,
-    "order": 4,
-    "name_uz": "Investitsiya menejeri",
-    "name_ru": "инвестиционный менеджер",
-    "name_en": "Investment Manager"
-   }
-  },
-  {
-   "ref": "9#1",
-   "fields": {
-    "direction": 9,
-    "order": 0,
-    "name_uz": "Marketolog",
-    "name_ru": "Маркетолог",
-    "name_en": "Marketer"
-   }
-  },
-  {
-   "ref": "9#2",
-   "fields": {
-    "direction": 9,
-    "order": 1,
-    "name_uz": "Digital Marketer",
-    "name_ru": "Digital Marketer",
-    "name_en": "Digital Marketer"
-   }
-  },
-  {
-   "ref": "9#3",
-   "fields": {
-    "direction": 9,
-    "order": 2,
-    "name_uz": "Brand Manager",
-    "name_ru": "Brand Manager",
-    "name_en": "Brand Manager"
-   }
-  },
-  {
-   "ref": "9#4",
-   "fields": {
-    "direction": 9,
-    "order": 3,
-    "name_uz": "PR mutaxassisi",
-    "name_ru": "PR-специалист",
-    "name_en": "PR Specialist"
-   }
-  },
-  {
-   "ref": "10#1",
-   "fields": {
-    "direction": 10,
-    "order": 0,
-    "name_uz": "Logistika menejeri",
-    "name_ru": "Менеджер по логистике",
-    "name_en": "Logistics Manager"
-   }
-  },
-  {
-   "ref": "10#2",
-   "fields": {
-    "direction": 10,
-    "order": 1,
-    "name_uz": "Supply Chain Analyst",
-    "name_ru": "Supply Chain Analyst",
-    "name_en": "Supply Chain Analyst"
-   }
-  },
-  {
-   "ref": "11#1",
-   "fields": {
-    "direction": 11,
-    "order": 0,
-    "name_uz": "Muhandis-mexanik",
-    "name_ru": "Инженер-механик",
-    "name_en": "Mechanical Engineer"
-   }
-  },
-  {
-   "ref": "11#2",
-   "fields": {
-    "direction": 11,
-    "order": 1,
-    "name_uz": "Konstruktor",
-    "name_ru": "конструктор",
-    "name_en": "Design Engineer"
-   }
-  },
-  {
-   "ref": "12#1",
-   "fields": {
-    "direction": 12,
-    "order": 0,
-    "name_uz": "Sanoat muhandisi",
-    "name_ru": "Промышленный инженер",
-    "name_en": "Industrial Engineer"
-   }
-  },
-  {
-   "ref": "12#2",
-   "fields": {
-    "direction": 12,
-    "order": 1,
-    "name_uz": "Ishlab chiqarish menejeri",
-    "name_ru": "менеджер производства",
-    "name_en": "Production Manager"
-   }
-  },
-  {
-   "ref": "13#1",
-   "fields": {
-    "direction": 13,
-    "order": 0,
-    "name_uz": "Aviamuhandis",
-    "name_ru": "Авиационный инженер",
-    "name_en": "Aviation Engineer"
-   }
-  },
-  {
-   "ref": "13#2",
-   "fields": {
-    "direction": 13,
-    "order": 1,
-    "name_uz": "Aerokosmik tizimlar mutaxassisi",
-    "name_ru": "специалист по аэрокосмическим системам",
-    "name_en": "Aerospace Systems Specialist"
-   }
-  },
-  {
-   "ref": "14#1",
-   "fields": {
-    "direction": 14,
-    "order": 0,
-    "name_uz": "Qurilish muhandisi",
-    "name_ru": "Инженер-строитель",
-    "name_en": "Civil Engineer"
-   }
-  },
-  {
-   "ref": "14#2",
-   "fields": {
-    "direction": 14,
-    "order": 1,
-    "name_uz": "Transport logistikasi va harakat xavfsizligi muhandisi",
-    "name_ru": "инженер по транспортной логистике и безопасности движения",
-    "name_en": "Transport Logistics and Traffic Safety Engineer"
-   }
-  },
-  {
-   "ref": "15#1",
-   "fields": {
-    "direction": 15,
-    "order": 0,
-    "name_uz": "Arxitektor",
-    "name_ru": "Архитектор",
-    "name_en": "Architect"
-   }
-  },
-  {
-   "ref": "15#2",
-   "fields": {
-    "direction": 15,
-    "order": 1,
-    "name_uz": "Interyer dizayneri",
-    "name_ru": "дизайнер интерьера",
-    "name_en": "Interior Designer"
-   }
-  },
-  {
-   "ref": "15#3",
-   "fields": {
-    "direction": 15,
-    "order": 2,
-    "name_uz": "Shaharsoz",
-    "name_ru": "градостроитель",
-    "name_en": "Urban Planner"
-   }
-  },
-  {
-   "ref": "16#1",
-   "fields": {
-    "direction": 16,
-    "order": 0,
-    "name_uz": "Umumiy amaliyot shifokori",
-    "name_ru": "Врач общей практики",
-    "name_en": "General Practitioner"
-   }
-  },
-  {
-   "ref": "16#2",
-   "fields": {
-    "direction": 16,
-    "order": 1,
-    "name_uz": "Pediatr",
-    "name_ru": "педиатр",
-    "name_en": "Paediatrician"
-   }
-  },
-  {
-   "ref": "16#3",
-   "fields": {
-    "direction": 16,
-    "order": 2,
-    "name_uz": "Tor soha vrachi",
-    "name_ru": "узкопрофильный врач",
-    "name_en": "Medical Specialist"
-   }
-  },
-  {
-   "ref": "17#1",
-   "fields": {
-    "direction": 17,
-    "order": 0,
-    "name_uz": "Stomatolog",
-    "name_ru": "Стоматолог",
-    "name_en": "Dentist"
-   }
-  },
-  {
-   "ref": "18#1",
-   "fields": {
-    "direction": 18,
-    "order": 0,
-    "name_uz": "Oliy ma'lumotli hamshira",
-    "name_ru": "Медсестра с высшим образованием",
-    "name_en": "Registered Nurse (degree-level)"
-   }
-  },
-  {
-   "ref": "18#2",
-   "fields": {
-    "direction": 18,
-    "order": 1,
-    "name_uz": "Tibbiyot menejeri",
-    "name_ru": "медицинский менеджер",
-    "name_en": "Healthcare Manager"
-   }
-  },
-  {
-   "ref": "19#1",
-   "fields": {
-    "direction": 19,
-    "order": 0,
-    "name_uz": "Diplomat",
-    "name_ru": "Дипломат",
-    "name_en": "Diplomat"
-   }
-  },
-  {
-   "ref": "19#2",
-   "fields": {
-    "direction": 19,
-    "order": 1,
-    "name_uz": "Korporativ yurist",
-    "name_ru": "корпоративный юрист",
-    "name_en": "Corporate Lawyer"
-   }
-  },
-  {
-   "ref": "19#3",
-   "fields": {
-    "direction": 19,
-    "order": 2,
-    "name_uz": "Xalqaro huquq eksperti",
-    "name_ru": "эксперт по международному праву",
-    "name_en": "International Law Expert"
-   }
-  },
-  {
-   "ref": "20#1",
-   "fields": {
-    "direction": 20,
-    "order": 0,
-    "name_uz": "Turizm menejeri",
-    "name_ru": "Менеджер по туризму",
-    "name_en": "Tourism Manager"
-   }
-  },
-  {
-   "ref": "20#2",
-   "fields": {
-    "direction": 20,
-    "order": 1,
-    "name_uz": "Mehmonxona direktori",
-    "name_ru": "директор гостиницы",
-    "name_en": "Hotel Director"
-   }
-  },
-  {
-   "ref": "21#1",
-   "fields": {
-    "direction": 21,
-    "order": 0,
-    "name_uz": "O'qituvchi",
-    "name_ru": "Учитель",
-    "name_en": "Teacher"
-   }
-  },
-  {
-   "ref": "21#2",
-   "fields": {
-    "direction": 21,
-    "order": 1,
-    "name_uz": "Psixolog",
-    "name_ru": "психолог",
-    "name_en": "Psychologist"
-   }
-  },
-  {
-   "ref": "21#3",
-   "fields": {
-    "direction": 21,
-    "order": 2,
-    "name_uz": "Ta'lim metodisti",
-    "name_ru": "методист",
-    "name_en": "Education Methodologist"
-   }
-  },
-  {
-   "ref": "22#1",
-   "fields": {
-    "direction": 22,
-    "order": 0,
-    "name_uz": "Matematik-tahlilchi",
-    "name_ru": "Математик-аналитик",
-    "name_en": "Mathematical Analyst"
-   }
-  },
-  {
-   "ref": "22#2",
-   "fields": {
-    "direction": 22,
-    "order": 1,
-    "name_uz": "Aktuariy",
-    "name_ru": "актуарий",
-    "name_en": "Actuary"
-   }
-  },
-  {
-   "ref": "22#3",
-   "fields": {
-    "direction": 22,
-    "order": 2,
-    "name_uz": "Data Analyst",
-    "name_ru": "Data Analyst",
-    "name_en": "Data Analyst"
-   }
-  },
-  {
-   "ref": "23#1",
-   "fields": {
-    "direction": 23,
-    "order": 0,
-    "name_uz": "Kimyogar-muhandis",
-    "name_ru": "Инженер-химик",
-    "name_en": "Chemical Engineer"
-   }
-  },
-  {
-   "ref": "23#2",
-   "fields": {
-    "direction": 23,
-    "order": 1,
-    "name_uz": "Laboratoriya tadqiqotchisi",
-    "name_ru": "лабораторный исследователь",
-    "name_en": "Laboratory Researcher"
-   }
-  }
- ],
+ "DirectionJob": [],
  "QuestionTopic": [
   {
    "ref": "algebra",
@@ -4354,7 +3610,7 @@
     "TURIN::Software Engineering",
     "TURIN::Sustainable Transport"
    ],
-   "_note": "В текущей модели EntranceExam.university_track — один FK, поэтому для 12 программ TTPU пришлось бы создавать 12 копий экзамена. Список university_tracks — предложение для схемы M2M (см. docs/SEED-DECISIONS.md, В7); привязка TIL ко всем TTPU-программам — предположение."
+   "_note": "EntranceExam.university_tracks — M2M (миграция 0007, решение Amina 2026-12-12). Привязка TIL ко всем 12 программам TTPU — предположение."
   }
  ],
  "SampleTest": [
