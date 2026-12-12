@@ -15,7 +15,18 @@
 | WIUT | `wiut.png` |
 | MDIS | `mdis.png` |
 | Webster | `webster.png` |
-| Amity | `amity.png` |
+| Amity | `amity.webp` |
+| WIUT (Westminster) | `wiut.png` (перекрашен в тёмно-синий, оригинал белый — `light/wiut.png`) |
+| INHA | `inha.jpg` |
+| MDIS (MDIST) | `mdis.webp` |
+| Webster | `webster.svg` (перекрашен в синий, оригинал белый — `light/webster.svg`) |
+| BMU | `bmu.svg` |
+| NewUU | `newuu.svg` (текст перекрашен в тёмно-синий, оригинал светлый — `light/newuu.svg`) |
+| CAU | `cau.webp` |
+| KIUT | `kiut.webp` |
+| TTPU | `ttpu.webp` |
+
+Подпапка `light/` — светлые оригиналы для тёмного фона; сайтом не подхватывается (логотип лежит на белой плашке).
 
 ## Правила
 

@@ -11,5 +11,5 @@
 - `static/images/it_direction_bg.jfif`: фото для направления IT. Источник в репозитории не указан.
 
 ## Логотипы университетов
-Реальных логотипов в репозитории пока нет: положите `<slug>.png` в `static/images/universities/logos/` (имена в README рядом), код менять не нужно.
+Логотипы 10 вузов (WIUT, INHA, Webster, MDIS, Amity, BMU, NewUU, CAU, KIUT, TTPU) предоставила Amina (2026-12-12), права принадлежат вузам; белые версии WIUT, Webster и NewUU перекрашены в синий для белой плашки. Новые логотипы: положите `<slug>.png` в `static/images/universities/logos/` (имена в README рядом), код менять не нужно.
 Примечание: файл `static/images/turin_logo.png` на самом деле фото студента (JPEG), а не логотип, поэтому он не подставляется в слот логотипа.

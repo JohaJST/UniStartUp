@@ -165,7 +165,11 @@
     wiut:    { id: 4, short: 'WIUT',    color: '#0F172A', bg: null },
     mdis:    { id: 5, short: 'MDIS',    color: '#B91C1C', bg: null },
     webster: { id: 6, short: 'WEBSTER', color: '#1E3A8A', bg: null },
-    amity:   { id: 7, short: 'AMITY',   color: '#B45309', bg: null }
+    amity:   { id: 7, short: 'AMITY',   color: '#B45309', bg: null },
+    bmu:     { id: 8, short: 'BMU',     color: '#25356F', bg: null },
+    newuu:   { id: 9, short: 'NewUU',   color: '#0F2A5C', bg: null },
+    cau:     { id: 10, short: 'CAU',    color: '#1B2A55', bg: null },
+    kiut:    { id: 11, short: 'KIUT',   color: '#0033A0', bg: null }
   };
   var UNI_BY_ID = {};
   Object.keys(UNIS).forEach(function (k) { UNI_BY_ID[UNIS[k].id] = k; });

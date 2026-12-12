@@ -24,7 +24,7 @@ D = {
  uz="Toshkentdagi British Management University (BMU) bakalavr dasturlarini Shotlandiyadagi Queen Margaret University (QMU) bilan birga o'tkazadi; birinchi talabalar 2020-yil sentyabrida qabul qilingan, yangi kampus 2023-yilda ochilgan. 8 ta dastur: buxgalteriya va moliya (ACCA imtiyozlari), bank ishi, biznes boshqaruvi, logistika, iqtisodiyot, PR va boshqalar.",
  ru="British Management University (BMU) в Ташкенте проводит бакалаврские программы совместно с Queen Margaret University (QMU, Шотландия); первые студенты приняты в сентябре 2020 года, новый кампус открыт в 2023-м. 8 программ: бухгалтерский учёт и финансы (льготы ACCA), банковское дело, управление бизнесом, логистика, экономика, PR и другие.",
  en="British Management University (BMU) in Tashkent runs bachelor's programmes together with Queen Margaret University (QMU, Scotland); it admitted its first students in September 2020 and opened a new campus in 2023. 8 programmes: accounting and finance (ACCA exemptions), banking, business administration, logistics, economics, PR and more."),
-'NUU': dict(
+'NEWUU': dict(
  uz="Yangi O'zbekiston universiteti beshta maktabdan iborat: menejment, kompyuter fanlari, muhandislik, gumanitar-tabiiy-ijtimoiy fanlar va tibbiyot. 11 ta dastur — dasturiy injiniringdan sun'iy intellekt va aerokosmik muhandislikkacha; mashinasozlik dasturi Germaniyaning Myunxen texnika universiteti (TUM) dasturi asosida tuzilgan.",
  ru="Новый Узбекистанский университет состоит из пяти школ: менеджмента, компьютерных наук, инженерии, гуманитарных, естественных и социальных наук и медицины. 11 программ — от программной инженерии и ИИ до аэрокосмической инженерии; программа по машиностроению построена на основе программы Мюнхенского технического университета (TUM).",
  en="New Uzbekistan University has five schools: Management, Computing, Engineering, Humanities, Natural and Social Sciences, and Medicine. Its 11 programmes range from software engineering and AI to aerospace engineering; the mechanical engineering programme is based on that of the Technical University of Munich (TUM)."),
@@ -48,7 +48,7 @@ BASIS = {
  'MDIST': "партнёры Sunderland и Teesside — из заметок; название — Wikipedia",
  'AMITY': ">1000 студентов, группа Amity — amity.uz/en/pages/view/about_us; программы — из заметок",
  'BMU': "QMU и дата первого набора — bmu-edu.uz, qmu.ac.uk; новый кампус 2023 — daryo.uz 13.11.2023; ACCA — из заметок",
- 'NUU': "5 школ, TUM — из заметок",
+ 'NEWUU': "5 школ, TUM — из заметок",
  'CAU': "бывш. Akfa University, переименование 26.06.2023, >2200 студентов — Wikipedia (2025); школы — из заметок",
  'KIUT': "8 факультетов и 47 программ — из заметок (в описании не использованы спорные «40 000+ студентов»)",
  'TURIN': "кампус Politecnico di Torino — polito.it; треки и программы — из заметок",

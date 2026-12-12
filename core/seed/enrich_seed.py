@@ -47,7 +47,8 @@ for r in seed["Direction"]:
     for l in L:
         f.pop("jobs_" + l, None)
     r["_frontend_hint"] = r.pop("frontend_hint", None)
-seed["DirectionJob"] = jobs
+if jobs:  # идемпотентность: при повторном запуске jobs_* уже убраны
+    seed["DirectionJob"] = jobs
 
 # 4. Пробный экзамен из static/data/sample-exam.json
 ex = json.loads((ROOT / "static/data/sample-exam.json").read_text(encoding="utf-8"))

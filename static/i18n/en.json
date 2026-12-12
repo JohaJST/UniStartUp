@@ -98,7 +98,8 @@
   "p2a_cat_texnik": "Technical",
   "p2a_cat_aniq": "Exact sciences (IT)",
   "p2a_cat_sanat": "Art & Architecture",
-  "p2a_cat_gumanitar": "Economics",
+  "p2a_cat_gumanitar": "Economics & Humanities",
+  "p2a_cat_tibbiyot": "Medicine",
   "p2a_total": {
     "one": "Total: {n} direction",
     "other": "Total: {n} directions"

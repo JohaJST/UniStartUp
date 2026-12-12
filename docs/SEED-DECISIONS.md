@@ -25,7 +25,7 @@
 ### 2. Название направления 23
 В заметках: узбекское «Кимё ва биотехнология» (химия и биотехнологии), английское «Chemistry & Chemical Engineering». Описание и профессии — про химию и химическую инженерию, а биотехнология (KIUT) отдельно в разделе II как №27.
 Варианты: (а) оставить как в seed: uz «Kimyo va kimyoviy muhandislik», биотехнология отдельно (31 направление); (б) переименовать в «Kimyo va biotexnologiya» и слить 27 в 23 (30 направлений).
-**Рекомендация: (а).** Английское название и описание согласованы между собой, в 23 только Webster Chemistry и NUU Chemical and Materials Engineering; биотехнология в заметках отдельно перечислена как уникальное направление KIUT, значит узбекский заголовок скорее оговорка. Если хотите объединить, это правка двух записей и переноса одной программы.
+**Рекомендация: (а).** Английское название и описание согласованы между собой, в 23 только Webster Chemistry и NewUU Chemical and Materials Engineering; биотехнология в заметках отдельно перечислена как уникальное направление KIUT, значит узбекский заголовок скорее оговорка. Если хотите объединить, это правка двух записей и переноса одной программы.
 
 ### 3. INHA: склейка UK-факультетов
 В заметках у INHA: «Korean programs» → SOCIE, SBL; «UK Program Faculties» → «Information Technology» (потом 3 специализации: AI, Cyber, Data) и «Business Management»; «Italy Program Faculties» → Computer Engineering (Data Science). В seed: 5 «факультетов», из них «UK Program — Information Technology» и «UK Program — Business Management» (второй содержит один трек с тем же названием).
@@ -41,3 +41,14 @@
 - C. Привязка к University (M2M). Грубее: внутри вуза у программ бывают разные тесты.
 **Рекомендация: A.** Данных в БД ещё нет (таблиц нет в db.sqlite3), поэтому миграция безопасна. Что затрагивает: `related_name` `entrance_exams` у программы остаётся тем же; админка (`EntranceExamInline` у программы заменить на M2M-виджет, фильтры `entrance_exam__university_track__university` → `...university_tracks__university`), seed (поле `university_tracks` у TIL уже заготовлено). Модель не менял — жду подтверждения.
 Отдельно: привязку TIL ко всем 12 программам TTPU я взял как предположение, в заметках её нет. Также название «TIL (Test in Laib)» похоже на опечатку (обычно TIL = Test In Laboratorio) — проверьте.
+
+## Решения Amina от 2026-12-12 (внесено)
+- **Категория `tibbiyot`** добавлена (`Direction.Category`, миграция 0008), фильтр «Tibbiyot» на странице направлений, ключ `p2a_cat_tibbiyot` в uz/ru/en; подпись `gumanitar` теперь «Iqtisodiyot va gumanitar». В `Direction.Icon` добавлены business, math, chemistry, biology, history, geography, english. Заметка: в моке `SQL_DB.directions` (4 направления) медицины нет, поэтому фильтр «Tibbiyot» пока пустой; заработает, когда страница будет брать направления из БД.
+- **Направление 23** оставлено: «Химия и химическая инженерия».
+- **INHA:** один факультет «UK Program» (5 программ) + «Italy Program»; всего 31 факультет.
+- **В7:** M2M `EntranceExam.university_tracks` (миграция 0007).
+- **Вопросы:** остаются 6 уникальных (в JS пул повторяется до 40).
+- **Subject:** временно math (Matematika), english (Ingliz tili), fizika (Fizika), logika (Logika); без TrackSubject, материалов и Instruction. `ExamSubjectRule` не добавлялся: в JS правила дают 18+12+12 = 42 вопроса при 40.
+- **NUU → NewUU** (ключ `NEWUU`, `short_name` NewUU, имя New Uzbekistan University).
+- **Логотипы** 10 вузов: `static/images/universities/logos/<slug>.<ext>` (wiut, inha, webster, mdis, amity, bmu, newuu, cau, kiut, ttpu); в seed `University.logo = universities/logos/<файл>` (загрузчик копирует файл в media). WIUT, Webster и NewUU были светлыми под тёмный фон, для белой плашки перекрашены в синий; оригиналы в `logos/light/`.
+- Скрипты: `core/seed/enrich_seed.py`, затем `core/seed/apply_decisions.py` (оба идемпотентны).

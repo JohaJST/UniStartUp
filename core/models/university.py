@@ -10,6 +10,7 @@ class Direction(TimeStampedModel):
         EXACT = "aniq", "Точные науки (IT)"
         ART = "sanat", "Искусство и архитектура"
         HUMANITIES = "gumanitar", "Экономика и гуманитарные"
+        MEDICINE = "tibbiyot", "Медицина"
 
     class Icon(models.TextChoices):
         ENGINEERING = "engineering", "Инженерия"
@@ -19,6 +20,13 @@ class Direction(TimeStampedModel):
         MEDICINE = "medicine", "Медицина"
         LAW = "law", "Право"
         LANGUAGES = "languages", "Языки"
+        BUSINESS = "business", "Бизнес и менеджмент"
+        MATH = "math", "Математика"
+        CHEMISTRY = "chemistry", "Химия"
+        BIOLOGY = "biology", "Биология"
+        HISTORY = "history", "История"
+        GEOGRAPHY = "geography", "География и туризм"
+        ENGLISH = "english", "Педагогика и английский"
 
     logo = models.ImageField(upload_to="directions/logos/", max_length=255, null=True, blank=True)
     bg_img = models.ImageField(upload_to="directions/bg/", max_length=255, null=True, blank=True)

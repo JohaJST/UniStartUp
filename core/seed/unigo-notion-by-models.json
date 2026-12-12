@@ -16,7 +16,7 @@
   ],
   "fk": "Faculty.university -> University.ref; UniversityTrack.university -> University.ref; UniversityTrack.faculty -> Faculty.ref (или null); UniversityTrack.direction -> Direction.ref",
   "null_means": "В Notion этих данных нет. null у поля, которое в модели обязательно (см. required_but_missing), нужно заполнить до загрузки в БД.",
-  "names": "Названия программ/факультетов в Notion только на английском (имена собственные): uz/ru/en одинаковые; для NUU есть uz-названия факультетов.",
+  "names": "Названия программ/факультетов в Notion только на английском (имена собственные): uz/ru/en одинаковые; для NewUU есть uz-названия факультетов.",
   "required_but_missing": {
    "University": [
     "logo и bg необязательны (null=True); location заполнен, см. _confidence"
@@ -43,7 +43,9 @@
     "desc_ru": "Изучаются языки программирования, алгоритмы, создание веб- и мобильных приложений, архитектура систем.",
     "desc_en": "Programming languages, algorithms, building web and mobile applications and systems architecture.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "aniq",
+    "icon": "it"
    },
    "_frontend_hint": null
   },
@@ -57,7 +59,9 @@
     "desc_ru": "Машинное обучение (Machine Learning), анализ больших данных и создание робототехнических систем.",
     "desc_en": "Machine learning, big data analysis and building robotic systems.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "aniq",
+    "icon": "it"
    },
    "_frontend_hint": null
   },
@@ -71,7 +75,9 @@
     "desc_ru": "Защита информационных систем, сетей и данных от кибератак, а также блокчейн-технологии.",
     "desc_en": "Protecting information systems, networks and data from cyberattacks, plus blockchain technologies.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "aniq",
+    "icon": "it"
    },
    "_frontend_hint": null
   },
@@ -85,7 +91,9 @@
     "desc_ru": "Технические устройства компьютеров, микропроцессоры, телекоммуникации и инфраструктура информационных систем.",
     "desc_en": "Computer hardware, microprocessors, telecommunications and information systems infrastructure.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "aniq",
+    "icon": "it"
    },
    "_frontend_hint": null
   },
@@ -99,7 +107,9 @@
     "desc_ru": "Автоматизация бизнес-процессов, управление IT-проектами и анализ корпоративных программ.",
     "desc_en": "Business process automation, IT project management and analysis of enterprise software.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "business"
    },
    "_frontend_hint": null
   },
@@ -113,7 +123,9 @@
     "desc_ru": "Стратегическое управление компаниями, операционные процессы, проекты и организация человеческих ресурсов.",
     "desc_en": "Strategic company management, operational processes, projects and human resources organisation.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "business"
    },
    "_frontend_hint": null
   },
@@ -127,7 +139,9 @@
     "desc_ru": "Макро- и микроэкономика, анализ рынка, международные экономические отношения и устойчивое развитие.",
     "desc_en": "Macro- and microeconomics, market analysis, international economic relations and sustainable development.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "finance"
    },
    "_frontend_hint": null
   },
@@ -141,7 +155,9 @@
     "desc_ru": "Корпоративные финансы, инвестиции, банковские операции, аудит и международный бухгалтерский учёт.",
     "desc_en": "Corporate finance, investments, banking operations, auditing and international accounting.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "finance"
    },
    "_frontend_hint": null
   },
@@ -155,7 +171,9 @@
     "desc_ru": "Создание бренда, цифровой маркетинг, исследование рынка и связи с общественностью.",
     "desc_en": "Brand building, digital marketing, market research and public relations.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "business"
    },
    "_frontend_hint": null
   },
@@ -169,7 +187,9 @@
     "desc_ru": "Международные грузоперевозки, складская логистика, экспорт-импорт и управление торговыми операциями.",
     "desc_en": "International freight, warehouse logistics, export-import and trade operations management.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "business"
    },
    "_frontend_hint": null
   },
@@ -183,7 +203,9 @@
     "desc_ru": "Проектирование механических систем, двигателей, производственного оборудования и робототехники.",
     "desc_en": "Design of mechanical systems, engines, production equipment and robotics.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "texnik",
+    "icon": "engineering"
    },
    "_frontend_hint": null
   },
@@ -197,7 +219,9 @@
     "desc_ru": "Оптимизация производственных процессов и контроль качества на заводах и предприятиях.",
     "desc_en": "Optimising production processes and quality control in factories and enterprises.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "texnik",
+    "icon": "engineering"
    },
    "_frontend_hint": null
   },
@@ -211,7 +235,9 @@
     "desc_ru": "Проектирование и эксплуатация летательных аппаратов, спутников и аэрокосмических систем.",
     "desc_en": "Design and operation of aircraft, satellites and aerospace systems.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "texnik",
+    "icon": "engineering"
    },
    "_frontend_hint": null
   },
@@ -225,7 +251,9 @@
     "desc_ru": "Строительство зданий и сооружений, дорог, а также управление современными транспортными потоками.",
     "desc_en": "Construction of buildings, structures and roads, and management of modern traffic flows.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "texnik",
+    "icon": "engineering"
    },
    "_frontend_hint": null
   },
@@ -239,7 +267,9 @@
     "desc_ru": "Проектирование зданий, градостроительство, дизайн интерьера и одежды.",
     "desc_en": "Building design, urban planning, interior and fashion design.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "sanat",
+    "icon": "architecture"
    },
    "_frontend_hint": null
   },
@@ -253,7 +283,9 @@
     "desc_ru": "Диагностика, лечение и профилактика заболеваний.",
     "desc_en": "Diagnosis, treatment and prevention of diseases.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "tibbiyot",
+    "icon": "medicine"
    },
    "_frontend_hint": null
   },
@@ -267,7 +299,9 @@
     "desc_ru": "Лечение заболеваний полости рта и зубов, ортодонтия и хирургия.",
     "desc_en": "Treatment of oral and dental diseases, orthodontics and surgery.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "tibbiyot",
+    "icon": "medicine"
    },
    "_frontend_hint": null
   },
@@ -281,7 +315,9 @@
     "desc_ru": "Уход за больными, выполнение медицинских процедур и клиническая помощь.",
     "desc_en": "Patient care, medical procedures and clinical support.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "tibbiyot",
+    "icon": "medicine"
    },
    "_frontend_hint": null
   },
@@ -295,7 +331,9 @@
     "desc_ru": "Дипломатия, международная политика, нормы коммерческого и международного права.",
     "desc_en": "Diplomacy, international politics, commercial and international law.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "law"
    },
    "_frontend_hint": null
   },
@@ -309,7 +347,9 @@
     "desc_ru": "Управление туристическими маршрутами, гостиницами и авиакомпаниями.",
     "desc_en": "Management of tourist routes, hotels and airlines.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "geography"
    },
    "_frontend_hint": null
   },
@@ -323,7 +363,9 @@
     "desc_ru": "Методика обучения, дошкольное и школьное образование, психология человека.",
     "desc_en": "Teaching methodology, preschool and school education, human psychology.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "english"
    },
    "_frontend_hint": null
   },
@@ -337,7 +379,9 @@
     "desc_ru": "Математическое моделирование, статистика и алгоритмы сложных вычислений.",
     "desc_en": "Mathematical modelling, statistics and complex computation algorithms.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "aniq",
+    "icon": "math"
    },
    "_frontend_hint": null
   },
@@ -351,7 +395,9 @@
     "desc_ru": "Химические процессы, создание новых материалов и лабораторные исследования.",
     "desc_en": "Chemical processes, creating new materials and laboratory research.",
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "aniq",
+    "icon": "chemistry"
    },
    "_frontend_hint": null
   },
@@ -365,7 +411,9 @@
     "desc_ru": null,
     "desc_en": null,
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "languages"
    },
    "_frontend_hint": null
   },
@@ -379,7 +427,9 @@
     "desc_ru": null,
     "desc_en": null,
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "texnik",
+    "icon": "medicine"
    },
    "_frontend_hint": null
   },
@@ -393,7 +443,9 @@
     "desc_ru": null,
     "desc_en": null,
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "texnik",
+    "icon": "engineering"
    },
    "_frontend_hint": null
   },
@@ -407,7 +459,9 @@
     "desc_ru": null,
     "desc_en": null,
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "aniq",
+    "icon": "biology"
    },
    "_frontend_hint": null
   },
@@ -421,7 +475,9 @@
     "desc_ru": null,
     "desc_en": null,
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "tibbiyot",
+    "icon": "medicine"
    },
    "_frontend_hint": null
   },
@@ -435,7 +491,9 @@
     "desc_ru": null,
     "desc_en": null,
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "languages"
    },
    "_frontend_hint": null
   },
@@ -449,7 +507,9 @@
     "desc_ru": null,
     "desc_en": null,
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "sanat",
+    "icon": "architecture"
    },
    "_frontend_hint": null
   },
@@ -463,7 +523,9 @@
     "desc_ru": null,
     "desc_en": null,
     "logo": null,
-    "bg_img": null
+    "bg_img": null,
+    "category": "gumanitar",
+    "icon": "history"
    },
    "_frontend_hint": null
   }
@@ -478,7 +540,7 @@
     "desc_uz": "Toshkentdagi Xalqaro Vestminster universiteti (WIUT) Buyuk Britaniyadagi University of Westminster bilan hamkorlikda faoliyat yuritadi. Unda 5000 dan ortiq talaba o'qiydi. Bu yerda 7 ta dastur bor: biznes boshqaruvi, iqtisodiyot, moliya, huquq, biznes axborot tizimlari va kompyuter fanlari.",
     "desc_ru": "Вестминстерский международный университет в Ташкенте (WIUT) работает в партнёрстве с University of Westminster (Великобритания). Здесь учатся более 5000 студентов. В университете 7 программ: управление бизнесом, экономика, финансы, право, бизнес-информационные системы и компьютерные науки.",
     "desc_en": "Westminster International University in Tashkent (WIUT) works in partnership with the University of Westminster (UK) and has more than 5,000 students. It offers 7 programmes: business management, economics, finance, law, business information systems and computer science.",
-    "logo": null,
+    "logo": "universities/logos/wiut.png",
     "bg": null,
     "location_uz": "Toshkent, Istiqbol ko'chasi, 12",
     "location_ru": "Ташкент, ул. Истиклол, 12",
@@ -497,7 +559,9 @@
     "https://en.wikipedia.org/wiki/Westminster_International_University_in_Tashkent"
    ],
    "_confidence": "высокая: адрес, сайт, телефон; студенты — «более 5000», год не указан",
-   "_desc_basis": "партнёр University of Westminster (westminster.ac.uk, TNE partners); >5000 студентов (wiut.uz/about-us, Wikipedia); 7 программ — из заметок"
+   "_desc_basis": "партнёр University of Westminster (westminster.ac.uk, TNE partners); >5000 студентов (wiut.uz/about-us, Wikipedia); 7 программ — из заметок",
+   "_logo_source": "static/images/universities/logos/wiut.png",
+   "_front_slug": "wiut"
   },
   {
    "ref": "INHA",
@@ -508,7 +572,7 @@
     "desc_uz": "Toshkentdagi Inha universiteti — Janubiy Koreyadagi Inha universitetining filiali. Koreys dasturlari (kompyuter va axborot muhandisligi, biznes va logistika) bilan bir qatorda britaniyalik (IT, biznes menejmenti) va italiyalik (Computer Engineering) yo'nalishlar ham mavjud. Jami 10 ta dastur.",
     "desc_ru": "Университет Инха в Ташкенте — филиал южнокорейского Inha University. Помимо корейских программ (компьютерная и информационная инженерия, бизнес и логистика) здесь есть британские (IT, менеджмент) и итальянская (Computer Engineering) программы. Всего 10 программ.",
     "desc_en": "Inha University in Tashkent is a branch of Korea's Inha University. Besides the Korean programmes (computer and information engineering, business and logistics) it offers UK programmes (IT, business management) and an Italy programme (Computer Engineering). 10 programmes in total.",
-    "logo": null,
+    "logo": "universities/logos/inha.jpg",
     "bg": null,
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Ziyolilar ko'chasi, 9",
     "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Зиёлилар, 9",
@@ -527,7 +591,9 @@
     "https://gov.uz/en/digital/news/view/45014"
    ],
    "_confidence": "высокая: адрес, телефон, сайт; students_count не найден (Wikipedia: 370 бакалавров в 2016 — устарело; квота приёма 2025/26 — 700 по gov.uz)",
-   "_desc_basis": "филиал Inha University (Wikipedia); список программ — из заметок"
+   "_desc_basis": "филиал Inha University (Wikipedia); список программ — из заметок",
+   "_logo_source": "static/images/universities/logos/inha.jpg",
+   "_front_slug": "inha"
   },
   {
    "ref": "WEBSTER",
@@ -538,7 +604,7 @@
     "desc_uz": "Webster University Toshkent o'zini Markaziy Osiyodagi birinchi amerikalik universitet deb ataydi va 2019-yilda ochilgan. Dasturlar to'rt bakalavr darajasi bo'yicha guruhlangan: Science, Arts, Education va Laws. Jami 11 ta dastur: biznes, kimyo, informatika, hamshiralik ishi, iqtisodiyot, xalqaro munosabatlar, psixologiya va boshqalar.",
     "desc_ru": "Webster University в Ташкенте называет себя первым американским университетом Центральной Азии; открыт в 2019 году. Программы сгруппированы по четырём степеням бакалавра: Science, Arts, Education и Laws. Всего 11 программ: бизнес, химия, информатика, сестринское дело, экономика, международные отношения, психология и другие.",
     "desc_en": "Webster University Tashkent describes itself as Central Asia's first American university and opened in 2019. Its programmes are grouped under four bachelor's degrees: Science, Arts, Education and Laws. 11 programmes in total, from business, chemistry and computer science to nursing, economics, international relations and psychology.",
-    "logo": null,
+    "logo": "universities/logos/webster.svg",
     "bg": null,
     "location_uz": "Toshkent, Navoiy shoh ko'chasi, 13",
     "location_ru": "Ташкент, пр. Навои, 13",
@@ -556,7 +622,9 @@
     "https://www.webster.uz/"
    ],
    "_confidence": "средняя: адрес и телефон со страницы webster.uz; students_count не найден (7606 — это весь Webster, не Ташкент)",
-   "_desc_basis": "«Central Asia's first American university» — формулировка webster.edu/uzbekistan; 2019 — kun.uz 20.03.2019; программы — из заметок"
+   "_desc_basis": "«Central Asia's first American university» — формулировка webster.edu/uzbekistan; 2019 — kun.uz 20.03.2019; программы — из заметок",
+   "_logo_source": "static/images/universities/logos/webster.svg",
+   "_front_slug": "webster"
   },
   {
    "ref": "MDIST",
@@ -567,7 +635,7 @@
     "desc_uz": "Toshkentdagi Singapur menejmentni rivojlantirish instituti (MDIST) dasturlarni ikki britaniyalik hamkor universitet — Sunderland va Teesside bilan birga taklif qiladi. 13 ta dastur: biznes va moliya, marketing, kadrlar boshqaruvi, turizm va aviatsiya, moda sanoati.",
     "desc_ru": "Сингапурский институт развития менеджмента в Ташкенте (MDIST) реализует программы вместе с двумя британскими университетами-партнёрами: Sunderland и Teesside. 13 программ: бизнес и финансы, маркетинг, управление персоналом, туризм и авиация, индустрия моды.",
     "desc_en": "The Management Development Institute of Singapore in Tashkent (MDIST) delivers programmes together with two UK partner universities, Sunderland and Teesside. 13 programmes: business and finance, marketing, human resources, tourism and aviation, and the fashion industry.",
-    "logo": null,
+    "logo": "universities/logos/mdis.webp",
     "bg": null,
     "location_uz": "Toshkent, Chilonzor tumani, Bunyodkor shoh ko'chasi, 28",
     "location_ru": "Ташкент, Чиланзарский район, пр. Бунёдкор, 28",
@@ -586,7 +654,9 @@
     "https://www.unirank.org/uz/uni/management-development-institute-of-singapore-in-tashkent/"
    ],
    "_confidence": "средняя: телефон из unirank (может быть устаревшим); students_count — источники расходятся (Wikipedia «5000+», unirank 1000–1999), оставлено null",
-   "_desc_basis": "партнёры Sunderland и Teesside — из заметок; название — Wikipedia"
+   "_desc_basis": "партнёры Sunderland и Teesside — из заметок; название — Wikipedia",
+   "_logo_source": "static/images/universities/logos/mdis.webp",
+   "_front_slug": "mdis"
   },
   {
    "ref": "AMITY",
@@ -597,7 +667,7 @@
     "desc_uz": "Amity University Toshkent — Hindistondagi Amity ta'lim guruhining Toshkentdagi universiteti; unda 1000 dan ortiq talaba o'qiydi. 6 ta dastur zamonaviy yo'nalishlarga qaratilgan: axborot texnologiyalari, kiberxavfsizlik va blokcheyn, sun'iy intellekt va ma'lumotlar ilmi, iqtisodiyot, turizm va biznes boshqaruvi.",
     "desc_ru": "Amity University Tashkent — ташкентский университет индийской образовательной группы Amity, здесь учатся более 1000 студентов. 6 программ ориентированы на современные профессии: информационные технологии, кибербезопасность и блокчейн, искусственный интеллект и наука о данных, экономика, туризм и управление бизнесом.",
     "desc_en": "Amity University Tashkent belongs to India's Amity education group and has more than 1,000 students. Its 6 programmes focus on modern careers: information technology, cybersecurity and blockchain, AI and data science, economics, tourism and business administration.",
-    "logo": null,
+    "logo": "universities/logos/amity.webp",
     "bg": null,
     "location_uz": "Toshkent, Shayxontohur tumani, Labzak ko'chasi, 70",
     "location_ru": "Ташкент, Шайхантахурский район, ул. Лабзак, 70",
@@ -616,7 +686,9 @@
     "https://www.goldenpages.uz/en/company/?Id=90780"
    ],
    "_confidence": "высокая: адрес, телефон, сайт; студенты — «более 1000»",
-   "_desc_basis": ">1000 студентов, группа Amity — amity.uz/en/pages/view/about_us; программы — из заметок"
+   "_desc_basis": ">1000 студентов, группа Amity — amity.uz/en/pages/view/about_us; программы — из заметок",
+   "_logo_source": "static/images/universities/logos/amity.webp",
+   "_front_slug": "amity"
   },
   {
    "ref": "BMU",
@@ -627,7 +699,7 @@
     "desc_uz": "Toshkentdagi British Management University (BMU) bakalavr dasturlarini Shotlandiyadagi Queen Margaret University (QMU) bilan birga o'tkazadi; birinchi talabalar 2020-yil sentyabrida qabul qilingan, yangi kampus 2023-yilda ochilgan. 8 ta dastur: buxgalteriya va moliya (ACCA imtiyozlari), bank ishi, biznes boshqaruvi, logistika, iqtisodiyot, PR va boshqalar.",
     "desc_ru": "British Management University (BMU) в Ташкенте проводит бакалаврские программы совместно с Queen Margaret University (QMU, Шотландия); первые студенты приняты в сентябре 2020 года, новый кампус открыт в 2023-м. 8 программ: бухгалтерский учёт и финансы (льготы ACCA), банковское дело, управление бизнесом, логистика, экономика, PR и другие.",
     "desc_en": "British Management University (BMU) in Tashkent runs bachelor's programmes together with Queen Margaret University (QMU, Scotland); it admitted its first students in September 2020 and opened a new campus in 2023. 8 programmes: accounting and finance (ACCA exemptions), banking, business administration, logistics, economics, PR and more.",
-    "logo": null,
+    "logo": "universities/logos/bmu.svg",
     "bg": null,
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Mirzo Bobur ko'chasi, 35",
     "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Мирзо Бабур, 35",
@@ -647,10 +719,12 @@
     "https://daryo.uz/en/2023/11/13/british-management-university-opened-its-new-brand-campus-in-tashkent"
    ],
    "_confidence": "низкая: адрес из справочника goldenpages, но в 2023 открылся новый кампус — проверить; students_count не найден. Название «BMU» = British Management University (диплом QMU), не Berlin",
-   "_desc_basis": "QMU и дата первого набора — bmu-edu.uz, qmu.ac.uk; новый кампус 2023 — daryo.uz 13.11.2023; ACCA — из заметок"
+   "_desc_basis": "QMU и дата первого набора — bmu-edu.uz, qmu.ac.uk; новый кампус 2023 — daryo.uz 13.11.2023; ACCA — из заметок",
+   "_logo_source": "static/images/universities/logos/bmu.svg",
+   "_front_slug": "bmu"
   },
   {
-   "ref": "NUU",
+   "ref": "NEWUU",
    "fields": {
     "name_uz": "New Uzbekistan University",
     "name_ru": "New Uzbekistan University",
@@ -658,7 +732,7 @@
     "desc_uz": "Yangi O'zbekiston universiteti beshta maktabdan iborat: menejment, kompyuter fanlari, muhandislik, gumanitar-tabiiy-ijtimoiy fanlar va tibbiyot. 11 ta dastur — dasturiy injiniringdan sun'iy intellekt va aerokosmik muhandislikkacha; mashinasozlik dasturi Germaniyaning Myunxen texnika universiteti (TUM) dasturi asosida tuzilgan.",
     "desc_ru": "Новый Узбекистанский университет состоит из пяти школ: менеджмента, компьютерных наук, инженерии, гуманитарных, естественных и социальных наук и медицины. 11 программ — от программной инженерии и ИИ до аэрокосмической инженерии; программа по машиностроению построена на основе программы Мюнхенского технического университета (TUM).",
     "desc_en": "New Uzbekistan University has five schools: Management, Computing, Engineering, Humanities, Natural and Social Sciences, and Medicine. Its 11 programmes range from software engineering and AI to aerospace engineering; the mechanical engineering programme is based on that of the Technical University of Munich (TUM).",
-    "logo": null,
+    "logo": "universities/logos/newuu.svg",
     "bg": null,
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Movarounnahr ko'chasi, 1",
     "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Мовароуннахр, 1",
@@ -677,7 +751,9 @@
     "https://en.wikipedia.org/wiki/New_Uzbekistan_University"
    ],
    "_confidence": "высокая: адрес, телефон, сайт; students_count «1000+» из Wikipedia без года — вероятно устарело",
-   "_desc_basis": "5 школ, TUM — из заметок"
+   "_desc_basis": "5 школ, TUM — из заметок",
+   "_logo_source": "static/images/universities/logos/newuu.svg",
+   "_front_slug": "newuu"
   },
   {
    "ref": "CAU",
@@ -688,7 +764,7 @@
     "desc_uz": "Central Asian University (avval Akfa University, 2023-yil iyunida qayta nomlangan) — 2200 dan ortiq talabali universitet. Oltita maktab: muhandislik, tibbiyot, biznes, stomatologiya, arxitektura va dizayn, mehmondo'stlik va turizm. Jami 12 ta dastur.",
     "desc_ru": "Central Asian University (прежде Akfa University, переименован в июне 2023 года) — университет с более чем 2200 студентов. Шесть школ: инженерная, медицинская, бизнеса, стоматологии, архитектуры и дизайна, гостеприимства и туризма. Всего 12 программ.",
     "desc_en": "Central Asian University (formerly Akfa University, renamed in June 2023) has more than 2,200 students. It has six schools: Engineering, Medical, Business, Dental, Architecture and Design, and Hospitality Management and Tourism. 12 programmes in total.",
-    "logo": null,
+    "logo": "universities/logos/cau.webp",
     "bg": null,
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Milliy Bog' ko'chasi, 264",
     "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Миллий Бог, 264",
@@ -708,7 +784,9 @@
     "https://en.wikipedia.org/wiki/Central_Asian_University"
    ],
    "_confidence": "высокая; студенты «более 2200» (2025, Wikipedia)",
-   "_desc_basis": "бывш. Akfa University, переименование 26.06.2023, >2200 студентов — Wikipedia (2025); школы — из заметок"
+   "_desc_basis": "бывш. Akfa University, переименование 26.06.2023, >2200 студентов — Wikipedia (2025); школы — из заметок",
+   "_logo_source": "static/images/universities/logos/cau.webp",
+   "_front_slug": "cau"
   },
   {
    "ref": "KIUT",
@@ -719,7 +797,7 @@
     "desc_uz": "Toshkentdagi Kimyo xalqaro universiteti (KIUT) tanlov kengligi bilan ajralib turadi: sakkizta fakultetda 47 ta dastur — muhandislik, iqtisodiyot, pedagogika, arxitektura va san'at, filologiya, raqamli texnologiyalar, tibbiyot, stomatologiya va kosmetologiya.",
     "desc_ru": "Ташкентский международный университет Kimyo (KIUT) выделяется широтой выбора: 47 программ на восьми факультетах — инженерия, экономика, педагогика, архитектура и искусство, филология, цифровые технологии, медицина, стоматология и косметология.",
     "desc_en": "Kimyo International University in Tashkent (KIUT) stands out for the breadth of its choice: 47 programmes across eight faculties, covering engineering, economics, education, architecture and arts, philology, digital technologies, medicine, dentistry and cosmetology.",
-    "logo": null,
+    "logo": "universities/logos/kiut.webp",
     "bg": null,
     "location_uz": "Toshkent, Yakkasaroy tumani, Shota Rustaveli ko'chasi, 156",
     "location_ru": "Ташкент, Яккасарайский район, ул. Шота Руставели, 156",
@@ -738,7 +816,9 @@
     "https://www.goldenpages.uz/en/company/?Id=95577"
    ],
    "_confidence": "высокая: адрес, телефон, сайт. Сайт пишет «40 000+ студентов» — похоже на общее число с филиалами/заочным, для карточки не подходит, оставлено null; уточнить",
-   "_desc_basis": "8 факультетов и 47 программ — из заметок (в описании не использованы спорные «40 000+ студентов»)"
+   "_desc_basis": "8 факультетов и 47 программ — из заметок (в описании не использованы спорные «40 000+ студентов»)",
+   "_logo_source": "static/images/universities/logos/kiut.webp",
+   "_front_slug": "kiut"
   },
   {
    "ref": "TURIN",
@@ -749,7 +829,7 @@
     "desc_uz": "Toshkentdagi Turin politexnika universiteti (TTPU) — Italiyaning Politecnico di Torino universitetining Toshkentdagi kampusi. Ikki yo'nalish bor: Italian track (qurilish, mashinasozlik, kompyuter muhandisligi) va Uzbek track (arxitektura, sun'iy intellekt, aviatsiya, biznes, kiberxavfsizlik va boshqalar). Jami 12 ta dastur.",
     "desc_ru": "Туринский политехнический университет в Ташкенте (TTPU) — ташкентский кампус итальянского Politecnico di Torino. Два трека: Italian track (строительная, машиностроительная и компьютерная инженерия) и Uzbek track (архитектура, ИИ, авиация, бизнес, кибербезопасность и другие). Всего 12 программ.",
     "desc_en": "Turin Polytechnic University in Tashkent (TTPU) is the Tashkent campus of Italy's Politecnico di Torino. It has two tracks: the Italian track (civil, mechanical and computer engineering) and the Uzbek track (architecture, AI, aviation, business, cybersecurity and more). 12 programmes in total.",
-    "logo": null,
+    "logo": "universities/logos/ttpu.webp",
     "bg": null,
     "location_uz": "Toshkent, Kichik halqa yo'li ko'chasi, 17",
     "location_ru": "Ташкент, ул. Кичик халка йули, 17",
@@ -768,7 +848,9 @@
     "https://www.unirank.org/uz/uni/toshkent-shahridagi-turin-politexnika-universiteti/"
    ],
    "_confidence": "средняя: students_count 1525 — данные 2020 года; телефон из unirank (старый)",
-   "_desc_basis": "кампус Politecnico di Torino — polito.it; треки и программы — из заметок"
+   "_desc_basis": "кампус Politecnico di Torino — polito.it; треки и программы — из заметок",
+   "_logo_source": "static/images/universities/logos/ttpu.webp",
+   "_front_slug": "ttpu"
   }
  ],
  "Faculty": [
@@ -799,29 +881,16 @@
    }
   },
   {
-   "ref": "INHA::UK Program — Information Technology",
+   "ref": "INHA::UK Program",
    "fields": {
     "university": "INHA",
-    "name_uz": "UK Program — Information Technology",
-    "name_ru": "UK Program — Information Technology",
-    "name_en": "UK Program — Information Technology",
-    "desc_uz": "Britaniya dasturi. Keyinchalik 3 ta mutaxassislikdan birini tanlash mumkin (Artificial Intelligence, Cyber Security, Data Engineering).",
-    "desc_ru": "Британская программа. Позже можно выбрать одну из 3 специализаций (Artificial Intelligence, Cyber Security, Data Engineering).",
-    "desc_en": "UK programme. Students can later choose one of 3 majors (Artificial Intelligence, Cyber Security, Data Engineering).",
+    "name_uz": "UK Program",
+    "name_ru": "UK Program",
+    "name_en": "UK Program",
+    "desc_uz": "Britaniya dasturi. Information Technology bo'yicha keyinchalik 3 ta mutaxassislikdan birini tanlash mumkin (Artificial Intelligence, Cyber Security, Data Engineering); Business Management alohida dastur.",
+    "desc_ru": "Британская программа. По Information Technology позже можно выбрать одну из 3 специализаций (Artificial Intelligence, Cyber Security, Data Engineering); Business Management — отдельная программа.",
+    "desc_en": "UK programme. In Information Technology students can later choose one of 3 majors (Artificial Intelligence, Cyber Security, Data Engineering); Business Management is a separate programme.",
     "order": 2
-   }
-  },
-  {
-   "ref": "INHA::UK Program — Business Management",
-   "fields": {
-    "university": "INHA",
-    "name_uz": "UK Program — Business Management",
-    "name_ru": "UK Program — Business Management",
-    "name_en": "UK Program — Business Management",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
-    "order": 3
    }
   },
   {
@@ -834,7 +903,7 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "order": 4
+    "order": 3
    }
   },
   {
@@ -916,9 +985,9 @@
    }
   },
   {
-   "ref": "NUU::School of Management",
+   "ref": "NEWUU::School of Management",
    "fields": {
-    "university": "NUU",
+    "university": "NEWUU",
     "name_uz": "Menejment va boshqaruv maktabi",
     "name_ru": "School of Management",
     "name_en": "School of Management",
@@ -929,9 +998,9 @@
    }
   },
   {
-   "ref": "NUU::School of Computing",
+   "ref": "NEWUU::School of Computing",
    "fields": {
-    "university": "NUU",
+    "university": "NEWUU",
     "name_uz": "Kompyuter fanlari maktabi",
     "name_ru": "School of Computing",
     "name_en": "School of Computing",
@@ -942,9 +1011,9 @@
    }
   },
   {
-   "ref": "NUU::School of Engineering",
+   "ref": "NEWUU::School of Engineering",
    "fields": {
-    "university": "NUU",
+    "university": "NEWUU",
     "name_uz": "Muhandislik maktabi",
     "name_ru": "School of Engineering",
     "name_en": "School of Engineering",
@@ -955,9 +1024,9 @@
    }
   },
   {
-   "ref": "NUU::School of Humanities, Natural and Social Sciences",
+   "ref": "NEWUU::School of Humanities, Natural and Social Sciences",
    "fields": {
-    "university": "NUU",
+    "university": "NEWUU",
     "name_uz": "School of Humanities, Natural and Social Sciences",
     "name_ru": "School of Humanities, Natural and Social Sciences",
     "name_en": "School of Humanities, Natural and Social Sciences",
@@ -968,9 +1037,9 @@
    }
   },
   {
-   "ref": "NUU::School of Medicine",
+   "ref": "NEWUU::School of Medicine",
    "fields": {
-    "university": "NUU",
+    "university": "NEWUU",
     "name_uz": "School of Medicine",
     "name_ru": "School of Medicine",
     "name_en": "School of Medicine",
@@ -1381,7 +1450,7 @@
    "ref": "INHA::Artificial Intelligence",
    "fields": {
     "university": "INHA",
-    "faculty": "INHA::UK Program — Information Technology",
+    "faculty": "INHA::UK Program",
     "direction": 2,
     "track_name_uz": "Artificial Intelligence",
     "track_name_ru": "Artificial Intelligence",
@@ -1398,7 +1467,7 @@
    "ref": "INHA::Data Engineering",
    "fields": {
     "university": "INHA",
-    "faculty": "INHA::UK Program — Information Technology",
+    "faculty": "INHA::UK Program",
     "direction": 2,
     "track_name_uz": "Data Engineering",
     "track_name_ru": "Data Engineering",
@@ -1415,7 +1484,7 @@
    "ref": "INHA::Cyber Security",
    "fields": {
     "university": "INHA",
-    "faculty": "INHA::UK Program — Information Technology",
+    "faculty": "INHA::UK Program",
     "direction": 3,
     "track_name_uz": "Cyber Security",
     "track_name_ru": "Cyber Security",
@@ -1432,7 +1501,7 @@
    "ref": "INHA::Information Technology (general)",
    "fields": {
     "university": "INHA",
-    "faculty": "INHA::UK Program — Information Technology",
+    "faculty": "INHA::UK Program",
     "direction": 4,
     "track_name_uz": "Information Technology (general)",
     "track_name_ru": "Information Technology (general)",
@@ -1450,7 +1519,7 @@
    "ref": "INHA::Business Management",
    "fields": {
     "university": "INHA",
-    "faculty": "INHA::UK Program — Business Management",
+    "faculty": "INHA::UK Program",
     "direction": 6,
     "track_name_uz": "Business Management",
     "track_name_ru": "Business Management",
@@ -2127,10 +2196,10 @@
    }
   },
   {
-   "ref": "NUU::Industrial Management — Innovation and Entrepreneurship",
+   "ref": "NEWUU::Industrial Management — Innovation and Entrepreneurship",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Management",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Management",
     "direction": 12,
     "track_name_uz": "Industrial Management — Innovation and Entrepreneurship",
     "track_name_ru": "Industrial Management — Innovation and Entrepreneurship",
@@ -2144,10 +2213,10 @@
    }
   },
   {
-   "ref": "NUU::Software Engineering",
+   "ref": "NEWUU::Software Engineering",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Computing",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Computing",
     "direction": 1,
     "track_name_uz": "Software Engineering",
     "track_name_ru": "Software Engineering",
@@ -2161,10 +2230,10 @@
    }
   },
   {
-   "ref": "NUU::Cybersecurity",
+   "ref": "NEWUU::Cybersecurity",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Computing",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Computing",
     "direction": 3,
     "track_name_uz": "Cybersecurity",
     "track_name_ru": "Cybersecurity",
@@ -2178,10 +2247,10 @@
    }
   },
   {
-   "ref": "NUU::Artificial Intelligence and Robotics",
+   "ref": "NEWUU::Artificial Intelligence and Robotics",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Computing",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Computing",
     "direction": 2,
     "track_name_uz": "Artificial Intelligence and Robotics",
     "track_name_ru": "Artificial Intelligence and Robotics",
@@ -2195,10 +2264,10 @@
    }
   },
   {
-   "ref": "NUU::Mechanical Engineering",
+   "ref": "NEWUU::Mechanical Engineering",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Engineering",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Engineering",
     "direction": 11,
     "track_name_uz": "Mechanical Engineering",
     "track_name_ru": "Mechanical Engineering",
@@ -2212,10 +2281,10 @@
    }
   },
   {
-   "ref": "NUU::Chemical and Materials Engineering",
+   "ref": "NEWUU::Chemical and Materials Engineering",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Engineering",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Engineering",
     "direction": 23,
     "track_name_uz": "Chemical and Materials Engineering",
     "track_name_ru": "Chemical and Materials Engineering",
@@ -2229,10 +2298,10 @@
    }
   },
   {
-   "ref": "NUU::Aerospace Engineering",
+   "ref": "NEWUU::Aerospace Engineering",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Engineering",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Engineering",
     "direction": 13,
     "track_name_uz": "Aerospace Engineering",
     "track_name_ru": "Aerospace Engineering",
@@ -2246,10 +2315,10 @@
    }
   },
   {
-   "ref": "NUU::Applied Mathematics",
+   "ref": "NEWUU::Applied Mathematics",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Humanities, Natural and Social Sciences",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Humanities, Natural and Social Sciences",
     "direction": 22,
     "track_name_uz": "Applied Mathematics",
     "track_name_ru": "Applied Mathematics",
@@ -2263,10 +2332,10 @@
    }
   },
   {
-   "ref": "NUU::Economics and Data Science",
+   "ref": "NEWUU::Economics and Data Science",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Humanities, Natural and Social Sciences",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Humanities, Natural and Social Sciences",
     "direction": 7,
     "track_name_uz": "Economics and Data Science",
     "track_name_ru": "Economics and Data Science",
@@ -2280,10 +2349,10 @@
    }
   },
   {
-   "ref": "NUU::STEM Education",
+   "ref": "NEWUU::STEM Education",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Humanities, Natural and Social Sciences",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Humanities, Natural and Social Sciences",
     "direction": 21,
     "track_name_uz": "STEM Education",
     "track_name_ru": "STEM Education",
@@ -2297,10 +2366,10 @@
    }
   },
   {
-   "ref": "NUU::Doctor of Medicine",
+   "ref": "NEWUU::Doctor of Medicine",
    "fields": {
-    "university": "NUU",
-    "faculty": "NUU::School of Medicine",
+    "university": "NEWUU",
+    "faculty": "NEWUU::School of Medicine",
     "direction": 16,
     "track_name_uz": "Doctor of Medicine",
     "track_name_ru": "Doctor of Medicine",
@@ -3523,7 +3592,658 @@
    }
   }
  ],
- "DirectionJob": [],
+ "DirectionJob": [
+  {
+   "ref": "1#1",
+   "fields": {
+    "direction": 1,
+    "order": 0,
+    "name_uz": "Software Engineer (Dasturchi)",
+    "name_ru": "Software Engineer (разработчик)",
+    "name_en": "Software Engineer"
+   }
+  },
+  {
+   "ref": "1#2",
+   "fields": {
+    "direction": 1,
+    "order": 1,
+    "name_uz": "Backend/Frontend Developer",
+    "name_ru": "Backend/Frontend Developer",
+    "name_en": "Backend/Frontend Developer"
+   }
+  },
+  {
+   "ref": "1#3",
+   "fields": {
+    "direction": 1,
+    "order": 2,
+    "name_uz": "Mobile Developer",
+    "name_ru": "Mobile Developer",
+    "name_en": "Mobile Developer"
+   }
+  },
+  {
+   "ref": "1#4",
+   "fields": {
+    "direction": 1,
+    "order": 3,
+    "name_uz": "System Architect",
+    "name_ru": "System Architect",
+    "name_en": "System Architect"
+   }
+  },
+  {
+   "ref": "2#1",
+   "fields": {
+    "direction": 2,
+    "order": 0,
+    "name_uz": "AI Engineer",
+    "name_ru": "AI Engineer",
+    "name_en": "AI Engineer"
+   }
+  },
+  {
+   "ref": "2#2",
+   "fields": {
+    "direction": 2,
+    "order": 1,
+    "name_uz": "Data Scientist",
+    "name_ru": "Data Scientist",
+    "name_en": "Data Scientist"
+   }
+  },
+  {
+   "ref": "2#3",
+   "fields": {
+    "direction": 2,
+    "order": 2,
+    "name_uz": "Data Engineer",
+    "name_ru": "Data Engineer",
+    "name_en": "Data Engineer"
+   }
+  },
+  {
+   "ref": "2#4",
+   "fields": {
+    "direction": 2,
+    "order": 3,
+    "name_uz": "ML mutaxassisi",
+    "name_ru": "специалист по ML",
+    "name_en": "ML specialist"
+   }
+  },
+  {
+   "ref": "3#1",
+   "fields": {
+    "direction": 3,
+    "order": 0,
+    "name_uz": "Cybersecurity Analyst",
+    "name_ru": "Cybersecurity Analyst",
+    "name_en": "Cybersecurity Analyst"
+   }
+  },
+  {
+   "ref": "3#2",
+   "fields": {
+    "direction": 3,
+    "order": 1,
+    "name_uz": "Information Security Engineer",
+    "name_ru": "Information Security Engineer",
+    "name_en": "Information Security Engineer"
+   }
+  },
+  {
+   "ref": "3#3",
+   "fields": {
+    "direction": 3,
+    "order": 2,
+    "name_uz": "Pentester",
+    "name_ru": "Pentester",
+    "name_en": "Pentester"
+   }
+  },
+  {
+   "ref": "4#1",
+   "fields": {
+    "direction": 4,
+    "order": 0,
+    "name_uz": "Network Engineer",
+    "name_ru": "Network Engineer",
+    "name_en": "Network Engineer"
+   }
+  },
+  {
+   "ref": "4#2",
+   "fields": {
+    "direction": 4,
+    "order": 1,
+    "name_uz": "Hardware/Embedded Systems Engineer",
+    "name_ru": "Hardware/Embedded Systems Engineer",
+    "name_en": "Hardware/Embedded Systems Engineer"
+   }
+  },
+  {
+   "ref": "4#3",
+   "fields": {
+    "direction": 4,
+    "order": 2,
+    "name_uz": "IT Specialist",
+    "name_ru": "IT Specialist",
+    "name_en": "IT Specialist"
+   }
+  },
+  {
+   "ref": "5#1",
+   "fields": {
+    "direction": 5,
+    "order": 0,
+    "name_uz": "IT Business Analyst",
+    "name_ru": "IT Business Analyst",
+    "name_en": "IT Business Analyst"
+   }
+  },
+  {
+   "ref": "5#2",
+   "fields": {
+    "direction": 5,
+    "order": 1,
+    "name_uz": "Product Manager",
+    "name_ru": "Product Manager",
+    "name_en": "Product Manager"
+   }
+  },
+  {
+   "ref": "5#3",
+   "fields": {
+    "direction": 5,
+    "order": 2,
+    "name_uz": "ERP/CRM tizimlar mutaxassisi",
+    "name_ru": "специалист по ERP/CRM-системам",
+    "name_en": "ERP/CRM systems specialist"
+   }
+  },
+  {
+   "ref": "6#1",
+   "fields": {
+    "direction": 6,
+    "order": 0,
+    "name_uz": "Business Manager",
+    "name_ru": "Business Manager",
+    "name_en": "Business Manager"
+   }
+  },
+  {
+   "ref": "6#2",
+   "fields": {
+    "direction": 6,
+    "order": 1,
+    "name_uz": "Project Manager",
+    "name_ru": "Project Manager",
+    "name_en": "Project Manager"
+   }
+  },
+  {
+   "ref": "6#3",
+   "fields": {
+    "direction": 6,
+    "order": 2,
+    "name_uz": "HR Manager",
+    "name_ru": "HR Manager",
+    "name_en": "HR Manager"
+   }
+  },
+  {
+   "ref": "6#4",
+   "fields": {
+    "direction": 6,
+    "order": 3,
+    "name_uz": "Tadbirkor",
+    "name_ru": "предприниматель",
+    "name_en": "Entrepreneur"
+   }
+  },
+  {
+   "ref": "7#1",
+   "fields": {
+    "direction": 7,
+    "order": 0,
+    "name_uz": "Iqtisodchi",
+    "name_ru": "Экономист",
+    "name_en": "Economist"
+   }
+  },
+  {
+   "ref": "7#2",
+   "fields": {
+    "direction": 7,
+    "order": 1,
+    "name_uz": "Bozor tahlilchisi",
+    "name_ru": "аналитик рынка",
+    "name_en": "Market Analyst"
+   }
+  },
+  {
+   "ref": "7#3",
+   "fields": {
+    "direction": 7,
+    "order": 2,
+    "name_uz": "Davlat va xalqaro tashkilotlar eksperti",
+    "name_ru": "эксперт государственных и международных организаций",
+    "name_en": "Expert at government and international organisations"
+   }
+  },
+  {
+   "ref": "8#1",
+   "fields": {
+    "direction": 8,
+    "order": 0,
+    "name_uz": "Moliyaviy tahlilchi",
+    "name_ru": "Финансовый аналитик",
+    "name_en": "Financial Analyst"
+   }
+  },
+  {
+   "ref": "8#2",
+   "fields": {
+    "direction": 8,
+    "order": 1,
+    "name_uz": "Auditor",
+    "name_ru": "аудитор",
+    "name_en": "Auditor"
+   }
+  },
+  {
+   "ref": "8#3",
+   "fields": {
+    "direction": 8,
+    "order": 2,
+    "name_uz": "Buxgalter",
+    "name_ru": "бухгалтер",
+    "name_en": "Accountant"
+   }
+  },
+  {
+   "ref": "8#4",
+   "fields": {
+    "direction": 8,
+    "order": 3,
+    "name_uz": "Bankir",
+    "name_ru": "банкир",
+    "name_en": "Banker"
+   }
+  },
+  {
+   "ref": "8#5",
+   "fields": {
+    "direction": 8,
+    "order": 4,
+    "name_uz": "Investitsiya menejeri",
+    "name_ru": "инвестиционный менеджер",
+    "name_en": "Investment Manager"
+   }
+  },
+  {
+   "ref": "9#1",
+   "fields": {
+    "direction": 9,
+    "order": 0,
+    "name_uz": "Marketolog",
+    "name_ru": "Маркетолог",
+    "name_en": "Marketer"
+   }
+  },
+  {
+   "ref": "9#2",
+   "fields": {
+    "direction": 9,
+    "order": 1,
+    "name_uz": "Digital Marketer",
+    "name_ru": "Digital Marketer",
+    "name_en": "Digital Marketer"
+   }
+  },
+  {
+   "ref": "9#3",
+   "fields": {
+    "direction": 9,
+    "order": 2,
+    "name_uz": "Brand Manager",
+    "name_ru": "Brand Manager",
+    "name_en": "Brand Manager"
+   }
+  },
+  {
+   "ref": "9#4",
+   "fields": {
+    "direction": 9,
+    "order": 3,
+    "name_uz": "PR mutaxassisi",
+    "name_ru": "PR-специалист",
+    "name_en": "PR Specialist"
+   }
+  },
+  {
+   "ref": "10#1",
+   "fields": {
+    "direction": 10,
+    "order": 0,
+    "name_uz": "Logistika menejeri",
+    "name_ru": "Менеджер по логистике",
+    "name_en": "Logistics Manager"
+   }
+  },
+  {
+   "ref": "10#2",
+   "fields": {
+    "direction": 10,
+    "order": 1,
+    "name_uz": "Supply Chain Analyst",
+    "name_ru": "Supply Chain Analyst",
+    "name_en": "Supply Chain Analyst"
+   }
+  },
+  {
+   "ref": "11#1",
+   "fields": {
+    "direction": 11,
+    "order": 0,
+    "name_uz": "Muhandis-mexanik",
+    "name_ru": "Инженер-механик",
+    "name_en": "Mechanical Engineer"
+   }
+  },
+  {
+   "ref": "11#2",
+   "fields": {
+    "direction": 11,
+    "order": 1,
+    "name_uz": "Konstruktor",
+    "name_ru": "конструктор",
+    "name_en": "Design Engineer"
+   }
+  },
+  {
+   "ref": "12#1",
+   "fields": {
+    "direction": 12,
+    "order": 0,
+    "name_uz": "Sanoat muhandisi",
+    "name_ru": "Промышленный инженер",
+    "name_en": "Industrial Engineer"
+   }
+  },
+  {
+   "ref": "12#2",
+   "fields": {
+    "direction": 12,
+    "order": 1,
+    "name_uz": "Ishlab chiqarish menejeri",
+    "name_ru": "менеджер производства",
+    "name_en": "Production Manager"
+   }
+  },
+  {
+   "ref": "13#1",
+   "fields": {
+    "direction": 13,
+    "order": 0,
+    "name_uz": "Aviamuhandis",
+    "name_ru": "Авиационный инженер",
+    "name_en": "Aviation Engineer"
+   }
+  },
+  {
+   "ref": "13#2",
+   "fields": {
+    "direction": 13,
+    "order": 1,
+    "name_uz": "Aerokosmik tizimlar mutaxassisi",
+    "name_ru": "специалист по аэрокосмическим системам",
+    "name_en": "Aerospace Systems Specialist"
+   }
+  },
+  {
+   "ref": "14#1",
+   "fields": {
+    "direction": 14,
+    "order": 0,
+    "name_uz": "Qurilish muhandisi",
+    "name_ru": "Инженер-строитель",
+    "name_en": "Civil Engineer"
+   }
+  },
+  {
+   "ref": "14#2",
+   "fields": {
+    "direction": 14,
+    "order": 1,
+    "name_uz": "Transport logistikasi va harakat xavfsizligi muhandisi",
+    "name_ru": "инженер по транспортной логистике и безопасности движения",
+    "name_en": "Transport Logistics and Traffic Safety Engineer"
+   }
+  },
+  {
+   "ref": "15#1",
+   "fields": {
+    "direction": 15,
+    "order": 0,
+    "name_uz": "Arxitektor",
+    "name_ru": "Архитектор",
+    "name_en": "Architect"
+   }
+  },
+  {
+   "ref": "15#2",
+   "fields": {
+    "direction": 15,
+    "order": 1,
+    "name_uz": "Interyer dizayneri",
+    "name_ru": "дизайнер интерьера",
+    "name_en": "Interior Designer"
+   }
+  },
+  {
+   "ref": "15#3",
+   "fields": {
+    "direction": 15,
+    "order": 2,
+    "name_uz": "Shaharsoz",
+    "name_ru": "градостроитель",
+    "name_en": "Urban Planner"
+   }
+  },
+  {
+   "ref": "16#1",
+   "fields": {
+    "direction": 16,
+    "order": 0,
+    "name_uz": "Umumiy amaliyot shifokori",
+    "name_ru": "Врач общей практики",
+    "name_en": "General Practitioner"
+   }
+  },
+  {
+   "ref": "16#2",
+   "fields": {
+    "direction": 16,
+    "order": 1,
+    "name_uz": "Pediatr",
+    "name_ru": "педиатр",
+    "name_en": "Paediatrician"
+   }
+  },
+  {
+   "ref": "16#3",
+   "fields": {
+    "direction": 16,
+    "order": 2,
+    "name_uz": "Tor soha vrachi",
+    "name_ru": "узкопрофильный врач",
+    "name_en": "Medical Specialist"
+   }
+  },
+  {
+   "ref": "17#1",
+   "fields": {
+    "direction": 17,
+    "order": 0,
+    "name_uz": "Stomatolog",
+    "name_ru": "Стоматолог",
+    "name_en": "Dentist"
+   }
+  },
+  {
+   "ref": "18#1",
+   "fields": {
+    "direction": 18,
+    "order": 0,
+    "name_uz": "Oliy ma'lumotli hamshira",
+    "name_ru": "Медсестра с высшим образованием",
+    "name_en": "Registered Nurse (degree-level)"
+   }
+  },
+  {
+   "ref": "18#2",
+   "fields": {
+    "direction": 18,
+    "order": 1,
+    "name_uz": "Tibbiyot menejeri",
+    "name_ru": "медицинский менеджер",
+    "name_en": "Healthcare Manager"
+   }
+  },
+  {
+   "ref": "19#1",
+   "fields": {
+    "direction": 19,
+    "order": 0,
+    "name_uz": "Diplomat",
+    "name_ru": "Дипломат",
+    "name_en": "Diplomat"
+   }
+  },
+  {
+   "ref": "19#2",
+   "fields": {
+    "direction": 19,
+    "order": 1,
+    "name_uz": "Korporativ yurist",
+    "name_ru": "корпоративный юрист",
+    "name_en": "Corporate Lawyer"
+   }
+  },
+  {
+   "ref": "19#3",
+   "fields": {
+    "direction": 19,
+    "order": 2,
+    "name_uz": "Xalqaro huquq eksperti",
+    "name_ru": "эксперт по международному праву",
+    "name_en": "International Law Expert"
+   }
+  },
+  {
+   "ref": "20#1",
+   "fields": {
+    "direction": 20,
+    "order": 0,
+    "name_uz": "Turizm menejeri",
+    "name_ru": "Менеджер по туризму",
+    "name_en": "Tourism Manager"
+   }
+  },
+  {
+   "ref": "20#2",
+   "fields": {
+    "direction": 20,
+    "order": 1,
+    "name_uz": "Mehmonxona direktori",
+    "name_ru": "директор гостиницы",
+    "name_en": "Hotel Director"
+   }
+  },
+  {
+   "ref": "21#1",
+   "fields": {
+    "direction": 21,
+    "order": 0,
+    "name_uz": "O'qituvchi",
+    "name_ru": "Учитель",
+    "name_en": "Teacher"
+   }
+  },
+  {
+   "ref": "21#2",
+   "fields": {
+    "direction": 21,
+    "order": 1,
+    "name_uz": "Psixolog",
+    "name_ru": "психолог",
+    "name_en": "Psychologist"
+   }
+  },
+  {
+   "ref": "21#3",
+   "fields": {
+    "direction": 21,
+    "order": 2,
+    "name_uz": "Ta'lim metodisti",
+    "name_ru": "методист",
+    "name_en": "Education Methodologist"
+   }
+  },
+  {
+   "ref": "22#1",
+   "fields": {
+    "direction": 22,
+    "order": 0,
+    "name_uz": "Matematik-tahlilchi",
+    "name_ru": "Математик-аналитик",
+    "name_en": "Mathematical Analyst"
+   }
+  },
+  {
+   "ref": "22#2",
+   "fields": {
+    "direction": 22,
+    "order": 1,
+    "name_uz": "Aktuariy",
+    "name_ru": "актуарий",
+    "name_en": "Actuary"
+   }
+  },
+  {
+   "ref": "22#3",
+   "fields": {
+    "direction": 22,
+    "order": 2,
+    "name_uz": "Data Analyst",
+    "name_ru": "Data Analyst",
+    "name_en": "Data Analyst"
+   }
+  },
+  {
+   "ref": "23#1",
+   "fields": {
+    "direction": 23,
+    "order": 0,
+    "name_uz": "Kimyogar-muhandis",
+    "name_ru": "Инженер-химик",
+    "name_en": "Chemical Engineer"
+   }
+  },
+  {
+   "ref": "23#2",
+   "fields": {
+    "direction": 23,
+    "order": 1,
+    "name_uz": "Laboratoriya tadqiqotchisi",
+    "name_ru": "лабораторный исследователь",
+    "name_en": "Laboratory Researcher"
+   }
+  }
+ ],
  "QuestionTopic": [
   {
    "ref": "algebra",
@@ -4446,6 +5166,44 @@
     "text_en": "So $c=10$.",
     "math": null,
     "img": null
+   }
+  }
+ ],
+ "Subject": [
+  {
+   "ref": "math",
+   "fields": {
+    "name_uz": "Matematika",
+    "name_ru": "Математика",
+    "name_en": "Mathematics",
+    "icon": "calc"
+   }
+  },
+  {
+   "ref": "english",
+   "fields": {
+    "name_uz": "Ingliz tili",
+    "name_ru": "Английский язык",
+    "name_en": "English",
+    "icon": "lang"
+   }
+  },
+  {
+   "ref": "fizika",
+   "fields": {
+    "name_uz": "Fizika",
+    "name_ru": "Физика",
+    "name_en": "Physics",
+    "icon": "atom"
+   }
+  },
+  {
+   "ref": "logika",
+   "fields": {
+    "name_uz": "Logika",
+    "name_ru": "Логика",
+    "name_en": "Logic",
+    "icon": "brain"
    }
   }
  ]
