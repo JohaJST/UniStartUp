@@ -3,9 +3,16 @@
   "about": "Данные из notion_unigo.txt, разложенные по Django-моделям core. fields = точные поля модели (для переводимых — колонки <поле>_uz/_ru/_en). ref = натуральный ключ для связей внутри файла (в БД будет обычный id).",
   "load_order": [
    "Direction",
+   "DirectionJob",
    "University",
    "Faculty",
-   "UniversityTrack"
+   "UniversityTrack",
+   "QuestionTopic",
+   "EntranceExam",
+   "SampleTest",
+   "SampleQuestion",
+   "SampleAnswer",
+   "Analiz_Steps"
   ],
   "fk": "Faculty.university -> University.ref; UniversityTrack.university -> University.ref; UniversityTrack.faculty -> Faculty.ref (или null); UniversityTrack.direction -> Direction.ref",
   "null_means": "В Notion этих данных нет. null у поля, которое в модели обязательно (см. required_but_missing), нужно заполнить до загрузки в БД.",
@@ -20,7 +27,10 @@
    "Direction": [],
    "Faculty": []
   },
-  "enrichment_2026_12_12": "University: location_*, country_*, website_url, phone, short_name, students_count найдены в интернете (источники в _sources, уверенность в _confidence); UniversityTrack: bachelor_years=4, foundation_years=0 по решению Amina. Остальные правки из docs/NOTION-SEED-CHECK.md (DirectionJob, statistics/achievements, category/icon) ещё не внесены."
+  "enrichment_2026_12_12": "University: location_*, country_*, website_url, phone, short_name, students_count найдены в интернете (источники в _sources, уверенность в _confidence); UniversityTrack: bachelor_years=4, foundation_years=0 по решению Amina. Остальные правки из docs/NOTION-SEED-CHECK.md (DirectionJob, statistics/achievements, category/icon) ещё не внесены.",
+  "bg_img_temporary": "Всем программам временно один файл: загрузчик копирует static/images/turin_bg.jpg в media/tracks/backgrounds/default-track-bg.jpg. Потом заменить фонами программ/вузов.",
+  "not_included": "Subject, TrackSubject, TopicMaterial, Instruction, ExamSubjectRule (нужны Subject) — по решению Amina пока не трогаем.",
+  "sample_exam_source": "static/data/sample-exam.json: 6 уникальных вопросов; config.total_questions=40 — фронт повторяет пул до 40."
  },
  "Direction": [
   {
@@ -32,13 +42,10 @@
     "desc_uz": "Dasturlash tillari, algoritmlar, veb va mobil ilovalar yaratish, tizimlar arxitekturasi o'rgatiladi.",
     "desc_ru": "Изучаются языки программирования, алгоритмы, создание веб- и мобильных приложений, архитектура систем.",
     "desc_en": "Programming languages, algorithms, building web and mobile applications and systems architecture.",
-    "jobs_uz": "Software Engineer (Dasturchi), Backend/Frontend Developer, Mobile Developer, System Architect",
-    "jobs_ru": "Software Engineer (разработчик), Backend/Frontend Developer, Mobile Developer, System Architect",
-    "jobs_en": "Software Engineer, Backend/Frontend Developer, Mobile Developer, System Architect",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "it",
     "icon": "it"
    }
@@ -52,13 +59,10 @@
     "desc_uz": "Mashinaviy o'rganish (Machine Learning), katta ma'lumotlar tahlili va robototexnika tizimlarini yaratish.",
     "desc_ru": "Машинное обучение (Machine Learning), анализ больших данных и создание робототехнических систем.",
     "desc_en": "Machine learning, big data analysis and building robotic systems.",
-    "jobs_uz": "AI Engineer, Data Scientist, Data Engineer, ML mutaxassisi",
-    "jobs_ru": "AI Engineer, Data Scientist, Data Engineer, специалист по ML",
-    "jobs_en": "AI Engineer, Data Scientist, Data Engineer, ML specialist",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "it",
     "icon": "it"
    }
@@ -72,13 +76,10 @@
     "desc_uz": "Axborot tizimlari, tarmoqlar va ma'lumotlarni kiberhujumlardan himoya qilish hamda blokcheyn texnologiyalari.",
     "desc_ru": "Защита информационных систем, сетей и данных от кибератак, а также блокчейн-технологии.",
     "desc_en": "Protecting information systems, networks and data from cyberattacks, plus blockchain technologies.",
-    "jobs_uz": "Cybersecurity Analyst, Information Security Engineer, Pentester",
-    "jobs_ru": "Cybersecurity Analyst, Information Security Engineer, Pentester",
-    "jobs_en": "Cybersecurity Analyst, Information Security Engineer, Pentester",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "it",
     "icon": "it"
    }
@@ -92,13 +93,10 @@
     "desc_uz": "Kompyuterning texnik qurilmalari, mikroprotsessorlar, telekommunikatsiya va axborot tizimlari infratuzilmasi.",
     "desc_ru": "Технические устройства компьютеров, микропроцессоры, телекоммуникации и инфраструктура информационных систем.",
     "desc_en": "Computer hardware, microprocessors, telecommunications and information systems infrastructure.",
-    "jobs_uz": "Network Engineer, Hardware/Embedded Systems Engineer, IT Specialist",
-    "jobs_ru": "Network Engineer, Hardware/Embedded Systems Engineer, IT Specialist",
-    "jobs_en": "Network Engineer, Hardware/Embedded Systems Engineer, IT Specialist",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "it",
     "icon": "it"
    }
@@ -112,13 +110,10 @@
     "desc_uz": "Biznes jarayonlarini avtomatlashtirish, IT loyihalarni boshqarish va korporativ dasturlar tahlili.",
     "desc_ru": "Автоматизация бизнес-процессов, управление IT-проектами и анализ корпоративных программ.",
     "desc_en": "Business process automation, IT project management and analysis of enterprise software.",
-    "jobs_uz": "IT Business Analyst, Product Manager, ERP/CRM tizimlar mutaxassisi",
-    "jobs_ru": "IT Business Analyst, Product Manager, специалист по ERP/CRM-системам",
-    "jobs_en": "IT Business Analyst, Product Manager, ERP/CRM systems specialist",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "business",
     "icon": "business"
    }
@@ -132,13 +127,10 @@
     "desc_uz": "Kompaniyalarni strategik boshqarish, operatsion jarayonlar, loyihalar va inson resurslarini tashkil etish.",
     "desc_ru": "Стратегическое управление компаниями, операционные процессы, проекты и организация человеческих ресурсов.",
     "desc_en": "Strategic company management, operational processes, projects and human resources organisation.",
-    "jobs_uz": "Business Manager, Project Manager, HR Manager, Tadbirkor",
-    "jobs_ru": "Business Manager, Project Manager, HR Manager, предприниматель",
-    "jobs_en": "Business Manager, Project Manager, HR Manager, Entrepreneur",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "business",
     "icon": "business"
    }
@@ -152,13 +144,10 @@
     "desc_uz": "Makro va mikroiqtisodiyot, bozor tahlili, xalqaro iqtisodiy aloqalar va barqaror rivojlanish.",
     "desc_ru": "Макро- и микроэкономика, анализ рынка, международные экономические отношения и устойчивое развитие.",
     "desc_en": "Macro- and microeconomics, market analysis, international economic relations and sustainable development.",
-    "jobs_uz": "Iqtisodchi, Bozor tahlilchisi, Davlat va xalqaro tashkilotlar eksperti",
-    "jobs_ru": "Экономист, аналитик рынка, эксперт государственных и международных организаций",
-    "jobs_en": "Economist, Market Analyst, Expert at government and international organisations",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "business",
     "icon": "finance"
    }
@@ -172,13 +161,10 @@
     "desc_uz": "Korporativ moliya, investitsiyalar, bank operatsiyalari, audit va xalqaro buxgalteriya hisobi.",
     "desc_ru": "Корпоративные финансы, инвестиции, банковские операции, аудит и международный бухгалтерский учёт.",
     "desc_en": "Corporate finance, investments, banking operations, auditing and international accounting.",
-    "jobs_uz": "Moliyaviy tahlilchi, Auditor, Buxgalter, Bankir, Investitsiya menejeri",
-    "jobs_ru": "Финансовый аналитик, аудитор, бухгалтер, банкир, инвестиционный менеджер",
-    "jobs_en": "Financial Analyst, Auditor, Accountant, Banker, Investment Manager",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "business",
     "icon": "finance"
    }
@@ -192,13 +178,10 @@
     "desc_uz": "Brend yaratish, raqamli marketing, bozorni o'rganish va jamoatchilik bilan aloqalar.",
     "desc_ru": "Создание бренда, цифровой маркетинг, исследование рынка и связи с общественностью.",
     "desc_en": "Brand building, digital marketing, market research and public relations.",
-    "jobs_uz": "Marketolog, Digital Marketer, Brand Manager, PR mutaxassisi",
-    "jobs_ru": "Маркетолог, Digital Marketer, Brand Manager, PR-специалист",
-    "jobs_en": "Marketer, Digital Marketer, Brand Manager, PR Specialist",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "business",
     "icon": "business"
    }
@@ -212,13 +195,10 @@
     "desc_uz": "Xalqaro yuk tashish, omborxona logistikasi, eksport-import va savdo operatsiyalarini boshqarish.",
     "desc_ru": "Международные грузоперевозки, складская логистика, экспорт-импорт и управление торговыми операциями.",
     "desc_en": "International freight, warehouse logistics, export-import and trade operations management.",
-    "jobs_uz": "Logistika menejeri, Supply Chain Analyst",
-    "jobs_ru": "Менеджер по логистике, Supply Chain Analyst",
-    "jobs_en": "Logistics Manager, Supply Chain Analyst",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "business",
     "icon": "business"
    }
@@ -232,13 +212,10 @@
     "desc_uz": "Mexanik tizimlar, dvigatellar, ishlab chiqarish uskunalari va robototexnikani loyihalash.",
     "desc_ru": "Проектирование механических систем, двигателей, производственного оборудования и робототехники.",
     "desc_en": "Design of mechanical systems, engines, production equipment and robotics.",
-    "jobs_uz": "Muhandis-mexanik, Konstruktor",
-    "jobs_ru": "Инженер-механик, конструктор",
-    "jobs_en": "Mechanical Engineer, Design Engineer",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "engineering",
     "icon": "engineering"
    }
@@ -252,13 +229,10 @@
     "desc_uz": "Zavod va korxonalarda ishlab chiqarish jarayonlarini optimallashtirish va sifat nazorati.",
     "desc_ru": "Оптимизация производственных процессов и контроль качества на заводах и предприятиях.",
     "desc_en": "Optimising production processes and quality control in factories and enterprises.",
-    "jobs_uz": "Sanoat muhandisi, Ishlab chiqarish menejeri",
-    "jobs_ru": "Промышленный инженер, менеджер производства",
-    "jobs_en": "Industrial Engineer, Production Manager",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "engineering",
     "icon": "engineering"
    }
@@ -272,13 +246,10 @@
     "desc_uz": "Uchuvchi apparatlar, sun'iy yo'ldoshlar va aerokosmik tizimlarni loyihalash hamda ekspluatatsiya qilish.",
     "desc_ru": "Проектирование и эксплуатация летательных аппаратов, спутников и аэрокосмических систем.",
     "desc_en": "Design and operation of aircraft, satellites and aerospace systems.",
-    "jobs_uz": "Aviamuhandis, Aerokosmik tizimlar mutaxassisi",
-    "jobs_ru": "Авиационный инженер, специалист по аэрокосмическим системам",
-    "jobs_en": "Aviation Engineer, Aerospace Systems Specialist",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "engineering",
     "icon": "engineering"
    }
@@ -292,13 +263,10 @@
     "desc_uz": "Bino-inshootlar, yo'llar qurilishi hamda zamonaviy transport oqimlarini boshqarish.",
     "desc_ru": "Строительство зданий и сооружений, дорог, а также управление современными транспортными потоками.",
     "desc_en": "Construction of buildings, structures and roads, and management of modern traffic flows.",
-    "jobs_uz": "Qurilish muhandisi, Transport logistikasi va harakat xavfsizligi muhandisi",
-    "jobs_ru": "Инженер-строитель, инженер по транспортной логистике и безопасности движения",
-    "jobs_en": "Civil Engineer, Transport Logistics and Traffic Safety Engineer",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "engineering",
     "icon": "engineering"
    }
@@ -312,13 +280,10 @@
     "desc_uz": "Binolar loyihasi, shaharsozlik, interyer va liboslar dizayni.",
     "desc_ru": "Проектирование зданий, градостроительство, дизайн интерьера и одежды.",
     "desc_en": "Building design, urban planning, interior and fashion design.",
-    "jobs_uz": "Arxitektor, Interyer dizayneri, Shaharsoz",
-    "jobs_ru": "Архитектор, дизайнер интерьера, градостроитель",
-    "jobs_en": "Architect, Interior Designer, Urban Planner",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "arts",
     "icon": "architecture"
    }
@@ -332,13 +297,10 @@
     "desc_uz": "Kasalliklarni diagnostika qilish, davolash va profilaktika.",
     "desc_ru": "Диагностика, лечение и профилактика заболеваний.",
     "desc_en": "Diagnosis, treatment and prevention of diseases.",
-    "jobs_uz": "Umumiy amaliyot shifokori, Pediatr, Tor soha vrachi",
-    "jobs_ru": "Врач общей практики, педиатр, узкопрофильный врач",
-    "jobs_en": "General Practitioner, Paediatrician, Medical Specialist",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "medicine",
     "icon": "medicine"
    }
@@ -352,13 +314,10 @@
     "desc_uz": "Og'iz bo'shlig'i va tish kasalliklarini davolash, ortodontiya va jarrohlik.",
     "desc_ru": "Лечение заболеваний полости рта и зубов, ортодонтия и хирургия.",
     "desc_en": "Treatment of oral and dental diseases, orthodontics and surgery.",
-    "jobs_uz": "Stomatolog",
-    "jobs_ru": "Стоматолог",
-    "jobs_en": "Dentist",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "medicine",
     "icon": "medicine"
    }
@@ -372,13 +331,10 @@
     "desc_uz": "Bemorlarni parvarish qilish, tibbiy muolajalarni bajarish va klinik yordam.",
     "desc_ru": "Уход за больными, выполнение медицинских процедур и клиническая помощь.",
     "desc_en": "Patient care, medical procedures and clinical support.",
-    "jobs_uz": "Oliy ma'lumotli hamshira, Tibbiyot menejeri",
-    "jobs_ru": "Медсестра с высшим образованием, медицинский менеджер",
-    "jobs_en": "Registered Nurse (degree-level), Healthcare Manager",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "medicine",
     "icon": "medicine"
    }
@@ -392,13 +348,10 @@
     "desc_uz": "Diplomatiya, xalqaro siyosat, tijorat va xalqaro huquq normalari.",
     "desc_ru": "Дипломатия, международная политика, нормы коммерческого и международного права.",
     "desc_en": "Diplomacy, international politics, commercial and international law.",
-    "jobs_uz": "Diplomat, Korporativ yurist, Xalqaro huquq eksperti",
-    "jobs_ru": "Дипломат, корпоративный юрист, эксперт по международному праву",
-    "jobs_en": "Diplomat, Corporate Lawyer, International Law Expert",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "humanities",
     "icon": "law"
    }
@@ -412,13 +365,10 @@
     "desc_uz": "Turistik marshrutlar, mehmonxonalar va aviakompaniyalar boshqaruvi.",
     "desc_ru": "Управление туристическими маршрутами, гостиницами и авиакомпаниями.",
     "desc_en": "Management of tourist routes, hotels and airlines.",
-    "jobs_uz": "Turizm menejeri, Mehmonxona direktori",
-    "jobs_ru": "Менеджер по туризму, директор гостиницы",
-    "jobs_en": "Tourism Manager, Hotel Director",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "business",
     "icon": "geography"
    }
@@ -432,13 +382,10 @@
     "desc_uz": "Ta'lim metodikasi, maktabgacha va maktab ta'limi, inson psixologiyasi.",
     "desc_ru": "Методика обучения, дошкольное и школьное образование, психология человека.",
     "desc_en": "Teaching methodology, preschool and school education, human psychology.",
-    "jobs_uz": "O'qituvchi, Psixolog, Ta'lim metodisti",
-    "jobs_ru": "Учитель, психолог, методист",
-    "jobs_en": "Teacher, Psychologist, Education Methodologist",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "humanities",
     "icon": "english"
    }
@@ -452,13 +399,10 @@
     "desc_uz": "Matematik modellashtirish, statistika va murakkab hisob-kitob algoritmlari.",
     "desc_ru": "Математическое моделирование, статистика и алгоритмы сложных вычислений.",
     "desc_en": "Mathematical modelling, statistics and complex computation algorithms.",
-    "jobs_uz": "Matematik-tahlilchi, Aktuariy, Data Analyst",
-    "jobs_ru": "Математик-аналитик, актуарий, Data Analyst",
-    "jobs_en": "Mathematical Analyst, Actuary, Data Analyst",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "science",
     "icon": "math"
    }
@@ -472,13 +416,10 @@
     "desc_uz": "Kimyoviy jarayonlar, yangi materiallar yaratish va laboratoriya tadqiqotlari.",
     "desc_ru": "Химические процессы, создание новых материалов и лабораторные исследования.",
     "desc_en": "Chemical processes, creating new materials and laboratory research.",
-    "jobs_uz": "Kimyogar-muhandis, Laboratoriya tadqiqotchisi",
-    "jobs_ru": "Инженер-химик, лабораторный исследователь",
-    "jobs_en": "Chemical Engineer, Laboratory Researcher",
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "science",
     "icon": "chemistry"
    }
@@ -492,13 +433,10 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "jobs_uz": null,
-    "jobs_ru": null,
-    "jobs_en": null,
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "humanities",
     "icon": "languages"
    }
@@ -512,13 +450,10 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "jobs_uz": null,
-    "jobs_ru": null,
-    "jobs_en": null,
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "engineering",
     "icon": "medicine"
    }
@@ -532,13 +467,10 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "jobs_uz": null,
-    "jobs_ru": null,
-    "jobs_en": null,
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "engineering",
     "icon": "engineering"
    }
@@ -552,13 +484,10 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "jobs_uz": null,
-    "jobs_ru": null,
-    "jobs_en": null,
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "science",
     "icon": "biology"
    }
@@ -572,13 +501,10 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "jobs_uz": null,
-    "jobs_ru": null,
-    "jobs_en": null,
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "medicine",
     "icon": "medicine"
    }
@@ -592,13 +518,10 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "jobs_uz": null,
-    "jobs_ru": null,
-    "jobs_en": null,
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "humanities",
     "icon": "languages"
    }
@@ -612,13 +535,10 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "jobs_uz": null,
-    "jobs_ru": null,
-    "jobs_en": null,
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "arts",
     "icon": "architecture"
    }
@@ -632,13 +552,10 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "jobs_uz": null,
-    "jobs_ru": null,
-    "jobs_en": null,
     "logo": null,
     "bg_img": null
    },
-   "frontend_hint": {
+   "_frontend_hint": {
     "category": "humanities",
     "icon": "history"
    }
@@ -651,9 +568,9 @@
     "name_uz": "Westminster",
     "name_ru": "Westminster",
     "name_en": "Westminster",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
+    "desc_uz": "Toshkentdagi Xalqaro Vestminster universiteti (WIUT) Buyuk Britaniyadagi University of Westminster bilan hamkorlikda faoliyat yuritadi. Unda 5000 dan ortiq talaba o'qiydi. Bu yerda 7 ta dastur bor: biznes boshqaruvi, iqtisodiyot, moliya, huquq, biznes axborot tizimlari va kompyuter fanlari.",
+    "desc_ru": "Вестминстерский международный университет в Ташкенте (WIUT) работает в партнёрстве с University of Westminster (Великобритания). Здесь учатся более 5000 студентов. В университете 7 программ: управление бизнесом, экономика, финансы, право, бизнес-информационные системы и компьютерные науки.",
+    "desc_en": "Westminster International University in Tashkent (WIUT) works in partnership with the University of Westminster (UK) and has more than 5,000 students. It offers 7 programmes: business management, economics, finance, law, business information systems and computer science.",
     "logo": null,
     "bg": null,
     "location_uz": "Toshkent, Istiqbol ko'chasi, 12",
@@ -672,7 +589,8 @@
     "https://www.wiut.uz/about-us",
     "https://en.wikipedia.org/wiki/Westminster_International_University_in_Tashkent"
    ],
-   "_confidence": "высокая: адрес, сайт, телефон; студенты — «более 5000», год не указан"
+   "_confidence": "высокая: адрес, сайт, телефон; студенты — «более 5000», год не указан",
+   "_desc_basis": "партнёр University of Westminster (westminster.ac.uk, TNE partners); >5000 студентов (wiut.uz/about-us, Wikipedia); 7 программ — из заметок"
   },
   {
    "ref": "INHA",
@@ -680,9 +598,9 @@
     "name_uz": "INHA University in Tashkent",
     "name_ru": "INHA University in Tashkent",
     "name_en": "INHA University in Tashkent",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
+    "desc_uz": "Toshkentdagi Inha universiteti — Janubiy Koreyadagi Inha universitetining filiali. Koreys dasturlari (kompyuter va axborot muhandisligi, biznes va logistika) bilan bir qatorda britaniyalik (IT, biznes menejmenti) va italiyalik (Computer Engineering) yo'nalishlar ham mavjud. Jami 10 ta dastur.",
+    "desc_ru": "Университет Инха в Ташкенте — филиал южнокорейского Inha University. Помимо корейских программ (компьютерная и информационная инженерия, бизнес и логистика) здесь есть британские (IT, менеджмент) и итальянская (Computer Engineering) программы. Всего 10 программ.",
+    "desc_en": "Inha University in Tashkent is a branch of Korea's Inha University. Besides the Korean programmes (computer and information engineering, business and logistics) it offers UK programmes (IT, business management) and an Italy programme (Computer Engineering). 10 programmes in total.",
     "logo": null,
     "bg": null,
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Ziyolilar ko'chasi, 9",
@@ -701,7 +619,8 @@
     "https://inha.uz/general/statistics-of-inha-university-in-tashkent/",
     "https://gov.uz/en/digital/news/view/45014"
    ],
-   "_confidence": "высокая: адрес, телефон, сайт; students_count не найден (Wikipedia: 370 бакалавров в 2016 — устарело; квота приёма 2025/26 — 700 по gov.uz)"
+   "_confidence": "высокая: адрес, телефон, сайт; students_count не найден (Wikipedia: 370 бакалавров в 2016 — устарело; квота приёма 2025/26 — 700 по gov.uz)",
+   "_desc_basis": "филиал Inha University (Wikipedia); список программ — из заметок"
   },
   {
    "ref": "WEBSTER",
@@ -709,9 +628,9 @@
     "name_uz": "Webster",
     "name_ru": "Webster",
     "name_en": "Webster",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
+    "desc_uz": "Webster University Toshkent o'zini Markaziy Osiyodagi birinchi amerikalik universitet deb ataydi va 2019-yilda ochilgan. Dasturlar to'rt bakalavr darajasi bo'yicha guruhlangan: Science, Arts, Education va Laws. Jami 11 ta dastur: biznes, kimyo, informatika, hamshiralik ishi, iqtisodiyot, xalqaro munosabatlar, psixologiya va boshqalar.",
+    "desc_ru": "Webster University в Ташкенте называет себя первым американским университетом Центральной Азии; открыт в 2019 году. Программы сгруппированы по четырём степеням бакалавра: Science, Arts, Education и Laws. Всего 11 программ: бизнес, химия, информатика, сестринское дело, экономика, международные отношения, психология и другие.",
+    "desc_en": "Webster University Tashkent describes itself as Central Asia's first American university and opened in 2019. Its programmes are grouped under four bachelor's degrees: Science, Arts, Education and Laws. 11 programmes in total, from business, chemistry and computer science to nursing, economics, international relations and psychology.",
     "logo": null,
     "bg": null,
     "location_uz": "Toshkent, Navoiy shoh ko'chasi, 13",
@@ -729,7 +648,8 @@
    "_sources": [
     "https://www.webster.uz/"
    ],
-   "_confidence": "средняя: адрес и телефон со страницы webster.uz; students_count не найден (7606 — это весь Webster, не Ташкент)"
+   "_confidence": "средняя: адрес и телефон со страницы webster.uz; students_count не найден (7606 — это весь Webster, не Ташкент)",
+   "_desc_basis": "«Central Asia's first American university» — формулировка webster.edu/uzbekistan; 2019 — kun.uz 20.03.2019; программы — из заметок"
   },
   {
    "ref": "MDIST",
@@ -737,9 +657,9 @@
     "name_uz": "MDIST",
     "name_ru": "MDIST",
     "name_en": "MDIST",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
+    "desc_uz": "Toshkentdagi Singapur menejmentni rivojlantirish instituti (MDIST) dasturlarni ikki britaniyalik hamkor universitet — Sunderland va Teesside bilan birga taklif qiladi. 13 ta dastur: biznes va moliya, marketing, kadrlar boshqaruvi, turizm va aviatsiya, moda sanoati.",
+    "desc_ru": "Сингапурский институт развития менеджмента в Ташкенте (MDIST) реализует программы вместе с двумя британскими университетами-партнёрами: Sunderland и Teesside. 13 программ: бизнес и финансы, маркетинг, управление персоналом, туризм и авиация, индустрия моды.",
+    "desc_en": "The Management Development Institute of Singapore in Tashkent (MDIST) delivers programmes together with two UK partner universities, Sunderland and Teesside. 13 programmes: business and finance, marketing, human resources, tourism and aviation, and the fashion industry.",
     "logo": null,
     "bg": null,
     "location_uz": "Toshkent, Chilonzor tumani, Bunyodkor shoh ko'chasi, 28",
@@ -758,7 +678,8 @@
     "https://en.wikipedia.org/wiki/Management_Development_Institute_of_Singapore_in_Tashkent",
     "https://www.unirank.org/uz/uni/management-development-institute-of-singapore-in-tashkent/"
    ],
-   "_confidence": "средняя: телефон из unirank (может быть устаревшим); students_count — источники расходятся (Wikipedia «5000+», unirank 1000–1999), оставлено null"
+   "_confidence": "средняя: телефон из unirank (может быть устаревшим); students_count — источники расходятся (Wikipedia «5000+», unirank 1000–1999), оставлено null",
+   "_desc_basis": "партнёры Sunderland и Teesside — из заметок; название — Wikipedia"
   },
   {
    "ref": "AMITY",
@@ -766,9 +687,9 @@
     "name_uz": "Amity",
     "name_ru": "Amity",
     "name_en": "Amity",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
+    "desc_uz": "Amity University Toshkent — Hindistondagi Amity ta'lim guruhining Toshkentdagi universiteti; unda 1000 dan ortiq talaba o'qiydi. 6 ta dastur zamonaviy yo'nalishlarga qaratilgan: axborot texnologiyalari, kiberxavfsizlik va blokcheyn, sun'iy intellekt va ma'lumotlar ilmi, iqtisodiyot, turizm va biznes boshqaruvi.",
+    "desc_ru": "Amity University Tashkent — ташкентский университет индийской образовательной группы Amity, здесь учатся более 1000 студентов. 6 программ ориентированы на современные профессии: информационные технологии, кибербезопасность и блокчейн, искусственный интеллект и наука о данных, экономика, туризм и управление бизнесом.",
+    "desc_en": "Amity University Tashkent belongs to India's Amity education group and has more than 1,000 students. Its 6 programmes focus on modern careers: information technology, cybersecurity and blockchain, AI and data science, economics, tourism and business administration.",
     "logo": null,
     "bg": null,
     "location_uz": "Toshkent, Shayxontohur tumani, Labzak ko'chasi, 70",
@@ -787,7 +708,8 @@
     "https://amity.uz/en/pages/view/about_us",
     "https://www.goldenpages.uz/en/company/?Id=90780"
    ],
-   "_confidence": "высокая: адрес, телефон, сайт; студенты — «более 1000»"
+   "_confidence": "высокая: адрес, телефон, сайт; студенты — «более 1000»",
+   "_desc_basis": ">1000 студентов, группа Amity — amity.uz/en/pages/view/about_us; программы — из заметок"
   },
   {
    "ref": "BMU",
@@ -795,9 +717,9 @@
     "name_uz": "BMU",
     "name_ru": "BMU",
     "name_en": "BMU",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
+    "desc_uz": "Toshkentdagi British Management University (BMU) bakalavr dasturlarini Shotlandiyadagi Queen Margaret University (QMU) bilan birga o'tkazadi; birinchi talabalar 2020-yil sentyabrida qabul qilingan, yangi kampus 2023-yilda ochilgan. 8 ta dastur: buxgalteriya va moliya (ACCA imtiyozlari), bank ishi, biznes boshqaruvi, logistika, iqtisodiyot, PR va boshqalar.",
+    "desc_ru": "British Management University (BMU) в Ташкенте проводит бакалаврские программы совместно с Queen Margaret University (QMU, Шотландия); первые студенты приняты в сентябре 2020 года, новый кампус открыт в 2023-м. 8 программ: бухгалтерский учёт и финансы (льготы ACCA), банковское дело, управление бизнесом, логистика, экономика, PR и другие.",
+    "desc_en": "British Management University (BMU) in Tashkent runs bachelor's programmes together with Queen Margaret University (QMU, Scotland); it admitted its first students in September 2020 and opened a new campus in 2023. 8 programmes: accounting and finance (ACCA exemptions), banking, business administration, logistics, economics, PR and more.",
     "logo": null,
     "bg": null,
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Mirzo Bobur ko'chasi, 35",
@@ -817,7 +739,8 @@
     "https://www.bmu-edu.uz/",
     "https://daryo.uz/en/2023/11/13/british-management-university-opened-its-new-brand-campus-in-tashkent"
    ],
-   "_confidence": "низкая: адрес из справочника goldenpages, но в 2023 открылся новый кампус — проверить; students_count не найден. Название «BMU» = British Management University (диплом QMU), не Berlin"
+   "_confidence": "низкая: адрес из справочника goldenpages, но в 2023 открылся новый кампус — проверить; students_count не найден. Название «BMU» = British Management University (диплом QMU), не Berlin",
+   "_desc_basis": "QMU и дата первого набора — bmu-edu.uz, qmu.ac.uk; новый кампус 2023 — daryo.uz 13.11.2023; ACCA — из заметок"
   },
   {
    "ref": "NUU",
@@ -825,9 +748,9 @@
     "name_uz": "New Uzbekistan University",
     "name_ru": "New Uzbekistan University",
     "name_en": "New Uzbekistan University",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
+    "desc_uz": "Yangi O'zbekiston universiteti beshta maktabdan iborat: menejment, kompyuter fanlari, muhandislik, gumanitar-tabiiy-ijtimoiy fanlar va tibbiyot. 11 ta dastur — dasturiy injiniringdan sun'iy intellekt va aerokosmik muhandislikkacha; mashinasozlik dasturi Germaniyaning Myunxen texnika universiteti (TUM) dasturi asosida tuzilgan.",
+    "desc_ru": "Новый Узбекистанский университет состоит из пяти школ: менеджмента, компьютерных наук, инженерии, гуманитарных, естественных и социальных наук и медицины. 11 программ — от программной инженерии и ИИ до аэрокосмической инженерии; программа по машиностроению построена на основе программы Мюнхенского технического университета (TUM).",
+    "desc_en": "New Uzbekistan University has five schools: Management, Computing, Engineering, Humanities, Natural and Social Sciences, and Medicine. Its 11 programmes range from software engineering and AI to aerospace engineering; the mechanical engineering programme is based on that of the Technical University of Munich (TUM).",
     "logo": null,
     "bg": null,
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Movarounnahr ko'chasi, 1",
@@ -846,7 +769,8 @@
     "https://newuu.uz/ru/about",
     "https://en.wikipedia.org/wiki/New_Uzbekistan_University"
    ],
-   "_confidence": "высокая: адрес, телефон, сайт; students_count «1000+» из Wikipedia без года — вероятно устарело"
+   "_confidence": "высокая: адрес, телефон, сайт; students_count «1000+» из Wikipedia без года — вероятно устарело",
+   "_desc_basis": "5 школ, TUM — из заметок"
   },
   {
    "ref": "CAU",
@@ -854,9 +778,9 @@
     "name_uz": "CAU",
     "name_ru": "CAU",
     "name_en": "CAU",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
+    "desc_uz": "Central Asian University (avval Akfa University, 2023-yil iyunida qayta nomlangan) — 2200 dan ortiq talabali universitet. Oltita maktab: muhandislik, tibbiyot, biznes, stomatologiya, arxitektura va dizayn, mehmondo'stlik va turizm. Jami 12 ta dastur.",
+    "desc_ru": "Central Asian University (прежде Akfa University, переименован в июне 2023 года) — университет с более чем 2200 студентов. Шесть школ: инженерная, медицинская, бизнеса, стоматологии, архитектуры и дизайна, гостеприимства и туризма. Всего 12 программ.",
+    "desc_en": "Central Asian University (formerly Akfa University, renamed in June 2023) has more than 2,200 students. It has six schools: Engineering, Medical, Business, Dental, Architecture and Design, and Hospitality Management and Tourism. 12 programmes in total.",
     "logo": null,
     "bg": null,
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Milliy Bog' ko'chasi, 264",
@@ -876,7 +800,8 @@
     "https://www.goldenpages.uz/en/company/?Id=90870",
     "https://en.wikipedia.org/wiki/Central_Asian_University"
    ],
-   "_confidence": "высокая; студенты «более 2200» (2025, Wikipedia)"
+   "_confidence": "высокая; студенты «более 2200» (2025, Wikipedia)",
+   "_desc_basis": "бывш. Akfa University, переименование 26.06.2023, >2200 студентов — Wikipedia (2025); школы — из заметок"
   },
   {
    "ref": "KIUT",
@@ -884,9 +809,9 @@
     "name_uz": "KIUT",
     "name_ru": "KIUT",
     "name_en": "KIUT",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
+    "desc_uz": "Toshkentdagi Kimyo xalqaro universiteti (KIUT) tanlov kengligi bilan ajralib turadi: sakkizta fakultetda 47 ta dastur — muhandislik, iqtisodiyot, pedagogika, arxitektura va san'at, filologiya, raqamli texnologiyalar, tibbiyot, stomatologiya va kosmetologiya.",
+    "desc_ru": "Ташкентский международный университет Kimyo (KIUT) выделяется широтой выбора: 47 программ на восьми факультетах — инженерия, экономика, педагогика, архитектура и искусство, филология, цифровые технологии, медицина, стоматология и косметология.",
+    "desc_en": "Kimyo International University in Tashkent (KIUT) stands out for the breadth of its choice: 47 programmes across eight faculties, covering engineering, economics, education, architecture and arts, philology, digital technologies, medicine, dentistry and cosmetology.",
     "logo": null,
     "bg": null,
     "location_uz": "Toshkent, Yakkasaroy tumani, Shota Rustaveli ko'chasi, 156",
@@ -905,7 +830,8 @@
     "https://kiut.uz/en/institute/about-us/",
     "https://www.goldenpages.uz/en/company/?Id=95577"
    ],
-   "_confidence": "высокая: адрес, телефон, сайт. Сайт пишет «40 000+ студентов» — похоже на общее число с филиалами/заочным, для карточки не подходит, оставлено null; уточнить"
+   "_confidence": "высокая: адрес, телефон, сайт. Сайт пишет «40 000+ студентов» — похоже на общее число с филиалами/заочным, для карточки не подходит, оставлено null; уточнить",
+   "_desc_basis": "8 факультетов и 47 программ — из заметок (в описании не использованы спорные «40 000+ студентов»)"
   },
   {
    "ref": "TURIN",
@@ -913,9 +839,9 @@
     "name_uz": "Turin",
     "name_ru": "Turin",
     "name_en": "Turin",
-    "desc_uz": null,
-    "desc_ru": null,
-    "desc_en": null,
+    "desc_uz": "Toshkentdagi Turin politexnika universiteti (TTPU) — Italiyaning Politecnico di Torino universitetining Toshkentdagi kampusi. Ikki yo'nalish bor: Italian track (qurilish, mashinasozlik, kompyuter muhandisligi) va Uzbek track (arxitektura, sun'iy intellekt, aviatsiya, biznes, kiberxavfsizlik va boshqalar). Jami 12 ta dastur.",
+    "desc_ru": "Туринский политехнический университет в Ташкенте (TTPU) — ташкентский кампус итальянского Politecnico di Torino. Два трека: Italian track (строительная, машиностроительная и компьютерная инженерия) и Uzbek track (архитектура, ИИ, авиация, бизнес, кибербезопасность и другие). Всего 12 программ.",
+    "desc_en": "Turin Polytechnic University in Tashkent (TTPU) is the Tashkent campus of Italy's Politecnico di Torino. It has two tracks: the Italian track (civil, mechanical and computer engineering) and the Uzbek track (architecture, AI, aviation, business, cybersecurity and more). 12 programmes in total.",
     "logo": null,
     "bg": null,
     "location_uz": "Toshkent, Kichik halqa yo'li ko'chasi, 17",
@@ -934,7 +860,8 @@
     "https://en.wikipedia.org/wiki/Turin_Polytechnic_University_in_Tashkent",
     "https://www.unirank.org/uz/uni/toshkent-shahridagi-turin-politexnika-universiteti/"
    ],
-   "_confidence": "средняя: students_count 1525 — данные 2020 года; телефон из unirank (старый)"
+   "_confidence": "средняя: students_count 1525 — данные 2020 года; телефон из unirank (старый)",
+   "_desc_basis": "кампус Politecnico di Torino — polito.it; треки и программы — из заметок"
   }
  ],
  "Faculty": [
@@ -1368,15 +1295,9 @@
     "desc_uz": "Umumiy biznes boshqaruvi",
     "desc_ru": "Общее управление бизнесом",
     "desc_en": "General business management",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1391,15 +1312,9 @@
     "desc_uz": "Iqtisodiyot va moliya",
     "desc_ru": "Экономика и финансы",
     "desc_en": "Economics and finance",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1414,15 +1329,9 @@
     "desc_uz": "Moliya va bank ishi",
     "desc_ru": "Финансы и банковское дело",
     "desc_en": "Finance and banking",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1437,15 +1346,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1460,15 +1363,9 @@
     "desc_uz": "Tijorat huquqi",
     "desc_ru": "Коммерческое право",
     "desc_en": "Commercial law",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1483,15 +1380,9 @@
     "desc_uz": "Biznes axborot tizimlari (IT va biznes uyg'unligi)",
     "desc_ru": "Бизнес-информационные системы (сочетание IT и бизнеса)",
     "desc_en": "Business information systems (a blend of IT and business)",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1506,15 +1397,9 @@
     "desc_uz": "Kompyuter fanlari va dasturlash.",
     "desc_ru": "Компьютерные науки и программирование.",
     "desc_en": "Computer science and programming.",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1529,15 +1414,9 @@
     "desc_uz": "Software (dasturiy ta'minot) yo'nalishi. Bu yerda ko'proq dasturlash tillari, algoritmlar, veb/mobil ilovalar yaratish, ma'lumotlar bazasi va sun'iy intellekt (AI) o'qitiladi.",
     "desc_ru": "Направление Software (программное обеспечение): языки программирования, алгоритмы, создание веб- и мобильных приложений, базы данных и искусственный интеллект (AI).",
     "desc_en": "The software track: programming languages, algorithms, building web and mobile applications, databases and artificial intelligence (AI).",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1552,15 +1431,9 @@
     "desc_uz": "Hardware va tarmoqlar yo'nalishi. Bu yerda kompyuterning ichki qurilmalari (mikroprotsessorlar, sxemalar, elektronika), telekommunikatsiya, tarmoq xavfsizligi va qurilmalarni dasturlash (Embedded systems) chuqurroq o'rgatiladi.",
     "desc_ru": "Направление hardware и сетей: устройство компьютера (микропроцессоры, схемы, электроника), телекоммуникации, сетевая безопасность и программирование устройств (Embedded systems) в углублённом формате.",
     "desc_en": "The hardware and networking track: computer internals (microprocessors, circuits, electronics), telecommunications, network security and device programming (embedded systems) in more depth.",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1575,15 +1448,9 @@
     "desc_uz": "Biznes boshqaruvi (menejment, marketing, moliya va tadbirkorlikni o'z ichiga oladi).",
     "desc_ru": "Управление бизнесом (включает менеджмент, маркетинг, финансы и предпринимательство).",
     "desc_en": "Business administration (covers management, marketing, finance and entrepreneurship).",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1598,15 +1465,9 @@
     "desc_uz": "Logistika va ta'minot zanjiri boshqaruvi (xalqaro yuk tashish, omborxona logistikasi va savdo operatsiyalari).",
     "desc_ru": "Управление логистикой и цепочками поставок (международные грузоперевозки, складская логистика и торговые операции).",
     "desc_en": "Logistics and supply chain management (international freight, warehouse logistics and trade operations).",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1621,15 +1482,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1644,15 +1499,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1667,15 +1516,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1690,15 +1533,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    },
    "note": "В заметках нет в списке факультетов, но раздел «Yo'nalishlar» (№4) явно указывает «UK Program — Information Technology». Общий трек до выбора специализации."
   },
@@ -1714,15 +1551,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1737,15 +1568,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1760,15 +1585,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1783,15 +1602,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1806,15 +1619,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1829,15 +1636,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1852,15 +1653,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1875,15 +1670,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1898,15 +1687,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1921,15 +1704,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1944,15 +1721,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1967,15 +1738,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -1990,15 +1755,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2013,15 +1772,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2036,15 +1789,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2059,15 +1806,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2082,15 +1823,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2105,15 +1840,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2128,15 +1857,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2151,15 +1874,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2174,15 +1891,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2197,15 +1908,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2220,15 +1925,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2243,15 +1942,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2266,15 +1959,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2289,15 +1976,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2312,15 +1993,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2335,15 +2010,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2358,15 +2027,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2381,15 +2044,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2404,15 +2061,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2427,15 +2078,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2447,18 +2092,12 @@
     "track_name_uz": "Accounting and Finance",
     "track_name_ru": "Accounting and Finance",
     "track_name_en": "Accounting and Finance",
-    "desc_uz": "Buxgalteriya hisobi va moliya (ACCA xalqaro sertifikatlaridan imtiyozlar beruvchi dastur).",
-    "desc_ru": "Бухгалтерский учёт и финансы (программа, дающая льготы при получении международных сертификатов ACCA).",
-    "desc_en": "Accounting and finance (a programme that gives exemptions from ACCA international certifications).",
-    "achievements_uz": "Bitirgach Queen Margaret University (QMU) diplomi qo'shib beriladi.",
-    "achievements_ru": "По окончании дополнительно выдаётся диплом Queen Margaret University (QMU).",
-    "achievements_en": "Graduates additionally receive a Queen Margaret University (QMU) diploma.",
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
+    "desc_uz": "Buxgalteriya hisobi va moliya (ACCA xalqaro sertifikatlaridan imtiyozlar beruvchi dastur). Bitirgach Queen Margaret University (QMU) diplomi qo'shib beriladi.",
+    "desc_ru": "Бухгалтерский учёт и финансы (программа, дающая льготы при получении международных сертификатов ACCA). По окончании дополнительно выдаётся диплом Queen Margaret University (QMU).",
+    "desc_en": "Accounting and finance (a programme that gives exemptions from ACCA international certifications). Graduates additionally receive a Queen Margaret University (QMU) diploma.",
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2470,18 +2109,12 @@
     "track_name_uz": "Banking and Finance",
     "track_name_ru": "Banking and Finance",
     "track_name_en": "Banking and Finance",
-    "desc_uz": "Bank ishi va moliya.",
-    "desc_ru": "Банковское дело и финансы.",
-    "desc_en": "Banking and finance.",
-    "achievements_uz": "Bitirgach Queen Margaret University (QMU) diplomi qo'shib beriladi.",
-    "achievements_ru": "По окончании дополнительно выдаётся диплом Queen Margaret University (QMU).",
-    "achievements_en": "Graduates additionally receive a Queen Margaret University (QMU) diploma.",
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
+    "desc_uz": "Bank ishi va moliya. Bitirgach Queen Margaret University (QMU) diplomi qo'shib beriladi.",
+    "desc_ru": "Банковское дело и финансы. По окончании дополнительно выдаётся диплом Queen Margaret University (QMU).",
+    "desc_en": "Banking and finance. Graduates additionally receive a Queen Margaret University (QMU) diploma.",
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2496,15 +2129,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2519,15 +2146,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2542,15 +2163,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2565,15 +2180,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2588,15 +2197,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2611,15 +2214,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2634,15 +2231,9 @@
     "desc_uz": "Sanoat menejmenti — innovatsiyalar va tadbirkorlik",
     "desc_ru": "Промышленный менеджмент — инновации и предпринимательство",
     "desc_en": "Industrial management — innovation and entrepreneurship",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2657,15 +2248,9 @@
     "desc_uz": "Dasturiy injiniring (dasturlash va tizimlar arxitekturasi).",
     "desc_ru": "Программная инженерия (программирование и архитектура систем).",
     "desc_en": "Software engineering (programming and systems architecture).",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2680,15 +2265,9 @@
     "desc_uz": "Kiberxavfsizlik.",
     "desc_ru": "Кибербезопасность.",
     "desc_en": "Cybersecurity.",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2703,15 +2282,9 @@
     "desc_uz": "Sun'iy intellekt va robototexnika.",
     "desc_ru": "Искусственный интеллект и робототехника.",
     "desc_en": "Artificial intelligence and robotics.",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2726,15 +2299,9 @@
     "desc_uz": "Mashinasozlik muhandisligi (Germaniyaning TUM — Myunxen texnika universiteti dasturi asosida).",
     "desc_ru": "Машиностроение (на основе программы Мюнхенского технического университета TUM, Германия).",
     "desc_en": "Mechanical engineering (based on the programme of the Technical University of Munich, TUM, Germany).",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2749,15 +2316,9 @@
     "desc_uz": "Kimyo va materiallar muhandisligi.",
     "desc_ru": "Химическая инженерия и материаловедение.",
     "desc_en": "Chemical and materials engineering.",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2772,15 +2333,9 @@
     "desc_uz": "Aerokosmik muhandislik.",
     "desc_ru": "Аэрокосмическая инженерия.",
     "desc_en": "Aerospace engineering.",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2795,15 +2350,9 @@
     "desc_uz": "Amaliy matematika.",
     "desc_ru": "Прикладная математика.",
     "desc_en": "Applied mathematics.",
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2818,15 +2367,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2841,15 +2384,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2864,15 +2401,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2887,15 +2418,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2910,15 +2435,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2933,15 +2452,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2956,15 +2469,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -2979,15 +2486,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3002,15 +2503,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3025,15 +2520,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3048,15 +2537,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3071,15 +2554,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3094,15 +2571,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3117,15 +2588,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3140,15 +2605,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3163,15 +2622,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3186,15 +2639,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3209,15 +2656,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3232,15 +2673,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3255,15 +2690,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3278,15 +2707,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3301,15 +2724,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3324,15 +2741,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3347,15 +2758,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3370,15 +2775,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3393,15 +2792,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3416,15 +2809,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3439,15 +2826,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3462,15 +2843,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3485,15 +2860,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3508,15 +2877,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3531,15 +2894,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3554,15 +2911,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3577,15 +2928,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3600,15 +2945,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3623,15 +2962,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3646,15 +2979,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    },
    "note": "В заметках «Story» — опечатка; в разделе II написано «History, Physical Culture»."
   },
@@ -3670,15 +2997,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3693,15 +3014,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3716,15 +3031,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3739,15 +3048,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3762,15 +3065,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3785,15 +3082,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3808,15 +3099,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3831,15 +3116,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    },
    "note": "Нет ни в одном списке направлений в заметках. Направление 14 назначено по смыслу — подтвердить."
   },
@@ -3855,15 +3134,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3878,15 +3151,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3901,15 +3168,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3924,15 +3185,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3947,15 +3202,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3970,15 +3219,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -3993,15 +3236,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4016,15 +3253,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4039,15 +3270,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4062,15 +3287,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4085,15 +3304,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4108,15 +3321,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4131,15 +3338,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4154,15 +3355,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4177,15 +3372,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4200,15 +3389,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4223,15 +3406,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4246,15 +3423,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4269,15 +3440,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4292,15 +3457,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4315,15 +3474,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4338,15 +3491,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4361,15 +3508,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4384,15 +3525,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4407,15 +3542,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4430,15 +3559,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4453,15 +3576,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4476,15 +3593,9 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
    }
   },
   {
@@ -4499,15 +3610,1586 @@
     "desc_uz": null,
     "desc_ru": null,
     "desc_en": null,
-    "achievements_uz": null,
-    "achievements_ru": null,
-    "achievements_en": null,
-    "statistics_uz": null,
-    "statistics_ru": null,
-    "statistics_en": null,
     "foundation_years": 0,
     "bachelor_years": 4,
-    "bg_img": null
+    "bg_img": "tracks/backgrounds/default-track-bg.jpg"
+   }
+  }
+ ],
+ "DirectionJob": [
+  {
+   "ref": "1#1",
+   "fields": {
+    "direction": 1,
+    "order": 0,
+    "name_uz": "Software Engineer (Dasturchi)",
+    "name_ru": "Software Engineer (разработчик)",
+    "name_en": "Software Engineer"
+   }
+  },
+  {
+   "ref": "1#2",
+   "fields": {
+    "direction": 1,
+    "order": 1,
+    "name_uz": "Backend/Frontend Developer",
+    "name_ru": "Backend/Frontend Developer",
+    "name_en": "Backend/Frontend Developer"
+   }
+  },
+  {
+   "ref": "1#3",
+   "fields": {
+    "direction": 1,
+    "order": 2,
+    "name_uz": "Mobile Developer",
+    "name_ru": "Mobile Developer",
+    "name_en": "Mobile Developer"
+   }
+  },
+  {
+   "ref": "1#4",
+   "fields": {
+    "direction": 1,
+    "order": 3,
+    "name_uz": "System Architect",
+    "name_ru": "System Architect",
+    "name_en": "System Architect"
+   }
+  },
+  {
+   "ref": "2#1",
+   "fields": {
+    "direction": 2,
+    "order": 0,
+    "name_uz": "AI Engineer",
+    "name_ru": "AI Engineer",
+    "name_en": "AI Engineer"
+   }
+  },
+  {
+   "ref": "2#2",
+   "fields": {
+    "direction": 2,
+    "order": 1,
+    "name_uz": "Data Scientist",
+    "name_ru": "Data Scientist",
+    "name_en": "Data Scientist"
+   }
+  },
+  {
+   "ref": "2#3",
+   "fields": {
+    "direction": 2,
+    "order": 2,
+    "name_uz": "Data Engineer",
+    "name_ru": "Data Engineer",
+    "name_en": "Data Engineer"
+   }
+  },
+  {
+   "ref": "2#4",
+   "fields": {
+    "direction": 2,
+    "order": 3,
+    "name_uz": "ML mutaxassisi",
+    "name_ru": "специалист по ML",
+    "name_en": "ML specialist"
+   }
+  },
+  {
+   "ref": "3#1",
+   "fields": {
+    "direction": 3,
+    "order": 0,
+    "name_uz": "Cybersecurity Analyst",
+    "name_ru": "Cybersecurity Analyst",
+    "name_en": "Cybersecurity Analyst"
+   }
+  },
+  {
+   "ref": "3#2",
+   "fields": {
+    "direction": 3,
+    "order": 1,
+    "name_uz": "Information Security Engineer",
+    "name_ru": "Information Security Engineer",
+    "name_en": "Information Security Engineer"
+   }
+  },
+  {
+   "ref": "3#3",
+   "fields": {
+    "direction": 3,
+    "order": 2,
+    "name_uz": "Pentester",
+    "name_ru": "Pentester",
+    "name_en": "Pentester"
+   }
+  },
+  {
+   "ref": "4#1",
+   "fields": {
+    "direction": 4,
+    "order": 0,
+    "name_uz": "Network Engineer",
+    "name_ru": "Network Engineer",
+    "name_en": "Network Engineer"
+   }
+  },
+  {
+   "ref": "4#2",
+   "fields": {
+    "direction": 4,
+    "order": 1,
+    "name_uz": "Hardware/Embedded Systems Engineer",
+    "name_ru": "Hardware/Embedded Systems Engineer",
+    "name_en": "Hardware/Embedded Systems Engineer"
+   }
+  },
+  {
+   "ref": "4#3",
+   "fields": {
+    "direction": 4,
+    "order": 2,
+    "name_uz": "IT Specialist",
+    "name_ru": "IT Specialist",
+    "name_en": "IT Specialist"
+   }
+  },
+  {
+   "ref": "5#1",
+   "fields": {
+    "direction": 5,
+    "order": 0,
+    "name_uz": "IT Business Analyst",
+    "name_ru": "IT Business Analyst",
+    "name_en": "IT Business Analyst"
+   }
+  },
+  {
+   "ref": "5#2",
+   "fields": {
+    "direction": 5,
+    "order": 1,
+    "name_uz": "Product Manager",
+    "name_ru": "Product Manager",
+    "name_en": "Product Manager"
+   }
+  },
+  {
+   "ref": "5#3",
+   "fields": {
+    "direction": 5,
+    "order": 2,
+    "name_uz": "ERP/CRM tizimlar mutaxassisi",
+    "name_ru": "специалист по ERP/CRM-системам",
+    "name_en": "ERP/CRM systems specialist"
+   }
+  },
+  {
+   "ref": "6#1",
+   "fields": {
+    "direction": 6,
+    "order": 0,
+    "name_uz": "Business Manager",
+    "name_ru": "Business Manager",
+    "name_en": "Business Manager"
+   }
+  },
+  {
+   "ref": "6#2",
+   "fields": {
+    "direction": 6,
+    "order": 1,
+    "name_uz": "Project Manager",
+    "name_ru": "Project Manager",
+    "name_en": "Project Manager"
+   }
+  },
+  {
+   "ref": "6#3",
+   "fields": {
+    "direction": 6,
+    "order": 2,
+    "name_uz": "HR Manager",
+    "name_ru": "HR Manager",
+    "name_en": "HR Manager"
+   }
+  },
+  {
+   "ref": "6#4",
+   "fields": {
+    "direction": 6,
+    "order": 3,
+    "name_uz": "Tadbirkor",
+    "name_ru": "предприниматель",
+    "name_en": "Entrepreneur"
+   }
+  },
+  {
+   "ref": "7#1",
+   "fields": {
+    "direction": 7,
+    "order": 0,
+    "name_uz": "Iqtisodchi",
+    "name_ru": "Экономист",
+    "name_en": "Economist"
+   }
+  },
+  {
+   "ref": "7#2",
+   "fields": {
+    "direction": 7,
+    "order": 1,
+    "name_uz": "Bozor tahlilchisi",
+    "name_ru": "аналитик рынка",
+    "name_en": "Market Analyst"
+   }
+  },
+  {
+   "ref": "7#3",
+   "fields": {
+    "direction": 7,
+    "order": 2,
+    "name_uz": "Davlat va xalqaro tashkilotlar eksperti",
+    "name_ru": "эксперт государственных и международных организаций",
+    "name_en": "Expert at government and international organisations"
+   }
+  },
+  {
+   "ref": "8#1",
+   "fields": {
+    "direction": 8,
+    "order": 0,
+    "name_uz": "Moliyaviy tahlilchi",
+    "name_ru": "Финансовый аналитик",
+    "name_en": "Financial Analyst"
+   }
+  },
+  {
+   "ref": "8#2",
+   "fields": {
+    "direction": 8,
+    "order": 1,
+    "name_uz": "Auditor",
+    "name_ru": "аудитор",
+    "name_en": "Auditor"
+   }
+  },
+  {
+   "ref": "8#3",
+   "fields": {
+    "direction": 8,
+    "order": 2,
+    "name_uz": "Buxgalter",
+    "name_ru": "бухгалтер",
+    "name_en": "Accountant"
+   }
+  },
+  {
+   "ref": "8#4",
+   "fields": {
+    "direction": 8,
+    "order": 3,
+    "name_uz": "Bankir",
+    "name_ru": "банкир",
+    "name_en": "Banker"
+   }
+  },
+  {
+   "ref": "8#5",
+   "fields": {
+    "direction": 8,
+    "order": 4,
+    "name_uz": "Investitsiya menejeri",
+    "name_ru": "инвестиционный менеджер",
+    "name_en": "Investment Manager"
+   }
+  },
+  {
+   "ref": "9#1",
+   "fields": {
+    "direction": 9,
+    "order": 0,
+    "name_uz": "Marketolog",
+    "name_ru": "Маркетолог",
+    "name_en": "Marketer"
+   }
+  },
+  {
+   "ref": "9#2",
+   "fields": {
+    "direction": 9,
+    "order": 1,
+    "name_uz": "Digital Marketer",
+    "name_ru": "Digital Marketer",
+    "name_en": "Digital Marketer"
+   }
+  },
+  {
+   "ref": "9#3",
+   "fields": {
+    "direction": 9,
+    "order": 2,
+    "name_uz": "Brand Manager",
+    "name_ru": "Brand Manager",
+    "name_en": "Brand Manager"
+   }
+  },
+  {
+   "ref": "9#4",
+   "fields": {
+    "direction": 9,
+    "order": 3,
+    "name_uz": "PR mutaxassisi",
+    "name_ru": "PR-специалист",
+    "name_en": "PR Specialist"
+   }
+  },
+  {
+   "ref": "10#1",
+   "fields": {
+    "direction": 10,
+    "order": 0,
+    "name_uz": "Logistika menejeri",
+    "name_ru": "Менеджер по логистике",
+    "name_en": "Logistics Manager"
+   }
+  },
+  {
+   "ref": "10#2",
+   "fields": {
+    "direction": 10,
+    "order": 1,
+    "name_uz": "Supply Chain Analyst",
+    "name_ru": "Supply Chain Analyst",
+    "name_en": "Supply Chain Analyst"
+   }
+  },
+  {
+   "ref": "11#1",
+   "fields": {
+    "direction": 11,
+    "order": 0,
+    "name_uz": "Muhandis-mexanik",
+    "name_ru": "Инженер-механик",
+    "name_en": "Mechanical Engineer"
+   }
+  },
+  {
+   "ref": "11#2",
+   "fields": {
+    "direction": 11,
+    "order": 1,
+    "name_uz": "Konstruktor",
+    "name_ru": "конструктор",
+    "name_en": "Design Engineer"
+   }
+  },
+  {
+   "ref": "12#1",
+   "fields": {
+    "direction": 12,
+    "order": 0,
+    "name_uz": "Sanoat muhandisi",
+    "name_ru": "Промышленный инженер",
+    "name_en": "Industrial Engineer"
+   }
+  },
+  {
+   "ref": "12#2",
+   "fields": {
+    "direction": 12,
+    "order": 1,
+    "name_uz": "Ishlab chiqarish menejeri",
+    "name_ru": "менеджер производства",
+    "name_en": "Production Manager"
+   }
+  },
+  {
+   "ref": "13#1",
+   "fields": {
+    "direction": 13,
+    "order": 0,
+    "name_uz": "Aviamuhandis",
+    "name_ru": "Авиационный инженер",
+    "name_en": "Aviation Engineer"
+   }
+  },
+  {
+   "ref": "13#2",
+   "fields": {
+    "direction": 13,
+    "order": 1,
+    "name_uz": "Aerokosmik tizimlar mutaxassisi",
+    "name_ru": "специалист по аэрокосмическим системам",
+    "name_en": "Aerospace Systems Specialist"
+   }
+  },
+  {
+   "ref": "14#1",
+   "fields": {
+    "direction": 14,
+    "order": 0,
+    "name_uz": "Qurilish muhandisi",
+    "name_ru": "Инженер-строитель",
+    "name_en": "Civil Engineer"
+   }
+  },
+  {
+   "ref": "14#2",
+   "fields": {
+    "direction": 14,
+    "order": 1,
+    "name_uz": "Transport logistikasi va harakat xavfsizligi muhandisi",
+    "name_ru": "инженер по транспортной логистике и безопасности движения",
+    "name_en": "Transport Logistics and Traffic Safety Engineer"
+   }
+  },
+  {
+   "ref": "15#1",
+   "fields": {
+    "direction": 15,
+    "order": 0,
+    "name_uz": "Arxitektor",
+    "name_ru": "Архитектор",
+    "name_en": "Architect"
+   }
+  },
+  {
+   "ref": "15#2",
+   "fields": {
+    "direction": 15,
+    "order": 1,
+    "name_uz": "Interyer dizayneri",
+    "name_ru": "дизайнер интерьера",
+    "name_en": "Interior Designer"
+   }
+  },
+  {
+   "ref": "15#3",
+   "fields": {
+    "direction": 15,
+    "order": 2,
+    "name_uz": "Shaharsoz",
+    "name_ru": "градостроитель",
+    "name_en": "Urban Planner"
+   }
+  },
+  {
+   "ref": "16#1",
+   "fields": {
+    "direction": 16,
+    "order": 0,
+    "name_uz": "Umumiy amaliyot shifokori",
+    "name_ru": "Врач общей практики",
+    "name_en": "General Practitioner"
+   }
+  },
+  {
+   "ref": "16#2",
+   "fields": {
+    "direction": 16,
+    "order": 1,
+    "name_uz": "Pediatr",
+    "name_ru": "педиатр",
+    "name_en": "Paediatrician"
+   }
+  },
+  {
+   "ref": "16#3",
+   "fields": {
+    "direction": 16,
+    "order": 2,
+    "name_uz": "Tor soha vrachi",
+    "name_ru": "узкопрофильный врач",
+    "name_en": "Medical Specialist"
+   }
+  },
+  {
+   "ref": "17#1",
+   "fields": {
+    "direction": 17,
+    "order": 0,
+    "name_uz": "Stomatolog",
+    "name_ru": "Стоматолог",
+    "name_en": "Dentist"
+   }
+  },
+  {
+   "ref": "18#1",
+   "fields": {
+    "direction": 18,
+    "order": 0,
+    "name_uz": "Oliy ma'lumotli hamshira",
+    "name_ru": "Медсестра с высшим образованием",
+    "name_en": "Registered Nurse (degree-level)"
+   }
+  },
+  {
+   "ref": "18#2",
+   "fields": {
+    "direction": 18,
+    "order": 1,
+    "name_uz": "Tibbiyot menejeri",
+    "name_ru": "медицинский менеджер",
+    "name_en": "Healthcare Manager"
+   }
+  },
+  {
+   "ref": "19#1",
+   "fields": {
+    "direction": 19,
+    "order": 0,
+    "name_uz": "Diplomat",
+    "name_ru": "Дипломат",
+    "name_en": "Diplomat"
+   }
+  },
+  {
+   "ref": "19#2",
+   "fields": {
+    "direction": 19,
+    "order": 1,
+    "name_uz": "Korporativ yurist",
+    "name_ru": "корпоративный юрист",
+    "name_en": "Corporate Lawyer"
+   }
+  },
+  {
+   "ref": "19#3",
+   "fields": {
+    "direction": 19,
+    "order": 2,
+    "name_uz": "Xalqaro huquq eksperti",
+    "name_ru": "эксперт по международному праву",
+    "name_en": "International Law Expert"
+   }
+  },
+  {
+   "ref": "20#1",
+   "fields": {
+    "direction": 20,
+    "order": 0,
+    "name_uz": "Turizm menejeri",
+    "name_ru": "Менеджер по туризму",
+    "name_en": "Tourism Manager"
+   }
+  },
+  {
+   "ref": "20#2",
+   "fields": {
+    "direction": 20,
+    "order": 1,
+    "name_uz": "Mehmonxona direktori",
+    "name_ru": "директор гостиницы",
+    "name_en": "Hotel Director"
+   }
+  },
+  {
+   "ref": "21#1",
+   "fields": {
+    "direction": 21,
+    "order": 0,
+    "name_uz": "O'qituvchi",
+    "name_ru": "Учитель",
+    "name_en": "Teacher"
+   }
+  },
+  {
+   "ref": "21#2",
+   "fields": {
+    "direction": 21,
+    "order": 1,
+    "name_uz": "Psixolog",
+    "name_ru": "психолог",
+    "name_en": "Psychologist"
+   }
+  },
+  {
+   "ref": "21#3",
+   "fields": {
+    "direction": 21,
+    "order": 2,
+    "name_uz": "Ta'lim metodisti",
+    "name_ru": "методист",
+    "name_en": "Education Methodologist"
+   }
+  },
+  {
+   "ref": "22#1",
+   "fields": {
+    "direction": 22,
+    "order": 0,
+    "name_uz": "Matematik-tahlilchi",
+    "name_ru": "Математик-аналитик",
+    "name_en": "Mathematical Analyst"
+   }
+  },
+  {
+   "ref": "22#2",
+   "fields": {
+    "direction": 22,
+    "order": 1,
+    "name_uz": "Aktuariy",
+    "name_ru": "актуарий",
+    "name_en": "Actuary"
+   }
+  },
+  {
+   "ref": "22#3",
+   "fields": {
+    "direction": 22,
+    "order": 2,
+    "name_uz": "Data Analyst",
+    "name_ru": "Data Analyst",
+    "name_en": "Data Analyst"
+   }
+  },
+  {
+   "ref": "23#1",
+   "fields": {
+    "direction": 23,
+    "order": 0,
+    "name_uz": "Kimyogar-muhandis",
+    "name_ru": "Инженер-химик",
+    "name_en": "Chemical Engineer"
+   }
+  },
+  {
+   "ref": "23#2",
+   "fields": {
+    "direction": 23,
+    "order": 1,
+    "name_uz": "Laboratoriya tadqiqotchisi",
+    "name_ru": "лабораторный исследователь",
+    "name_en": "Laboratory Researcher"
+   }
+  }
+ ],
+ "QuestionTopic": [
+  {
+   "ref": "algebra",
+   "fields": {
+    "name_uz": "Algebra",
+    "name_ru": "Алгебра",
+    "name_en": "Algebra",
+    "icon": "π"
+   }
+  },
+  {
+   "ref": "logarithms",
+   "fields": {
+    "name_uz": "Logarifmlar",
+    "name_ru": "Логарифмы",
+    "name_en": "Logarithms",
+    "icon": "log"
+   }
+  },
+  {
+   "ref": "trigonometry",
+   "fields": {
+    "name_uz": "Trigonometriya",
+    "name_ru": "Тригонометрия",
+    "name_en": "Trigonometry",
+    "icon": "△"
+   }
+  },
+  {
+   "ref": "geometry",
+   "fields": {
+    "name_uz": "Geometriya",
+    "name_ru": "Геометрия",
+    "name_en": "Geometry",
+    "icon": "⬡"
+   }
+  },
+  {
+   "ref": "functions",
+   "fields": {
+    "name_uz": "Funksiyalar",
+    "name_ru": "Функции",
+    "name_en": "Functions",
+    "icon": "<i style=\"font-size:20px\">f(x)</i>"
+   }
+  },
+  {
+   "ref": "others",
+   "fields": {
+    "name_uz": "Boshqalar",
+    "name_ru": "Другое",
+    "name_en": "Others",
+    "icon": "+"
+   }
+  }
+ ],
+ "EntranceExam": [
+  {
+   "ref": "TIL",
+   "fields": {
+    "name_uz": "TIL (Test in Laib)",
+    "name_ru": "TIL (Test in Laib)",
+    "name_en": "TIL (Test in Laib)",
+    "desc_uz": "TIL yo'nalishi bo'yicha kirish imtihoni formati, fanlar kesimida savollar soni va baholash tizimi bilan tanishib chiqing.",
+    "desc_ru": "Ознакомьтесь с форматом вступительного онлайн-теста TIL (Politecnico di Torino), разбивкой вопросов по предметам и системой штрафов.",
+    "desc_en": "Explore the official TIL (Test in Laib) entrance exam format, subject weights, and penalty scoring rules.",
+    "correct_points": 1,
+    "penalty_points": 0.25,
+    "skip_points": 0,
+    "duration_minutes": 90,
+    "total_questions": 40
+   },
+   "university_tracks": [
+    "TURIN::Civil Engineering",
+    "TURIN::Mechanical Engineering",
+    "TURIN::Computer Engineering",
+    "TURIN::Architecture and Design",
+    "TURIN::Artificial Intelligence",
+    "TURIN::Aviation Engineering",
+    "TURIN::Business Administration and Management",
+    "TURIN::Cybersecurity Engineering",
+    "TURIN::Economics",
+    "TURIN::Manufacturing Technologies",
+    "TURIN::Software Engineering",
+    "TURIN::Sustainable Transport"
+   ],
+   "_note": "В текущей модели EntranceExam.university_track — один FK, поэтому для 12 программ TTPU пришлось бы создавать 12 копий экзамена. Список university_tracks — предложение для схемы M2M (см. docs/SEED-DECISIONS.md, В7); привязка TIL ко всем TTPU-программам — предположение."
+  }
+ ],
+ "SampleTest": [
+  {
+   "ref": "SAMPLE_TRY",
+   "fields": {
+    "entrance_exam": "TIL",
+    "title_uz": "Sample Try",
+    "title_ru": "Sample Try",
+    "title_en": "Sample Try",
+    "desc_uz": "Imtihon formatini amaliy ravishda sinab ko'ring (savollar darajasi real imtihonga yaqinlashtirilgan).",
+    "desc_ru": "Проверьте свои силы на практике (сложность вопросов соответствует реальному экзамену TIL).",
+    "desc_en": "Practice with authentic TIL-level sample questions before the real exam."
+   }
+  }
+ ],
+ "SampleQuestion": [
+  {
+   "ref": "Q1",
+   "fields": {
+    "sample_test": "SAMPLE_TRY",
+    "topic": "algebra",
+    "text_uz": "Quyidagi ko'phadlardan qaysi biri $P(x)=2x^4-5x^2+2x+1$ ko'phadning bo'luvchisi?",
+    "text_ru": "Какой из следующих многочленов является делителем многочлена $P(x)=2x^4-5x^2+2x+1$?",
+    "text_en": "Which of the following polynomials is a divisor of the polynomial $P(x)=2x^4-5x^2+2x+1$?",
+    "img": null
+   },
+   "_img_source": null
+  },
+  {
+   "ref": "Q2",
+   "fields": {
+    "sample_test": "SAMPLE_TRY",
+    "topic": "functions",
+    "text_uz": "Rasmda $y=f(x)$ funksiyaning grafigi tasvirlangan (uzluksiz chiziq).<br>Punktir chiziq qaysi funksiyaning grafigi:",
+    "text_ru": "На рисунке изображён график функции $y=f(x)$ (сплошная линия).<br>Пунктирная линия — это график функции:",
+    "text_en": "In the figure the graph of the function $y=f(x)$ is shown (continuous curve).<br>The dashed curve is the graph of the function:",
+    "img": "tests/questions/functions-graph.png"
+   },
+   "_img_source": "images/exam/questions/functions-graph.png"
+  },
+  {
+   "ref": "Q3",
+   "fields": {
+    "sample_test": "SAMPLE_TRY",
+    "topic": "algebra",
+    "text_uz": "Quyidagilardan qaysi biri $\\dfrac{1}{x^2-1}$ ga teng?",
+    "text_ru": "Какое из следующих выражений равно $\\dfrac{1}{x^2-1}$ ?",
+    "text_en": "Which of the following is equivalent to $\\dfrac{1}{x^2-1}$ ?",
+    "img": null
+   },
+   "_img_source": null
+  },
+  {
+   "ref": "Q4",
+   "fields": {
+    "sample_test": "SAMPLE_TRY",
+    "topic": "logarithms",
+    "text_uz": "Tenglamani yeching: $\\log_2 x+\\log_2(x-2)=3$.",
+    "text_ru": "Решите уравнение: $\\log_2 x+\\log_2(x-2)=3$.",
+    "text_en": "Solve: $\\log_2 x+\\log_2(x-2)=3$.",
+    "img": null
+   },
+   "_img_source": null
+  },
+  {
+   "ref": "Q5",
+   "fields": {
+    "sample_test": "SAMPLE_TRY",
+    "topic": "trigonometry",
+    "text_uz": "Agar $\\sin x=0.6$ va $0<x<\\pi/2$ bo'lsa, $\\cos x$ ni toping.",
+    "text_ru": "Если $\\sin x=0.6$ и $0<x<\\pi/2$, найдите $\\cos x$.",
+    "text_en": "If $\\sin x=0.6$ and $0<x<\\pi/2$, find $\\cos x$.",
+    "img": null
+   },
+   "_img_source": null
+  },
+  {
+   "ref": "Q6",
+   "fields": {
+    "sample_test": "SAMPLE_TRY",
+    "topic": "geometry",
+    "text_uz": "To'g'ri burchakli uchburchakning katetlari $6$ va $8$. Gipotenuzani toping.",
+    "text_ru": "Катеты прямоугольного треугольника равны $6$ и $8$. Найдите гипотенузу.",
+    "text_en": "A right triangle has legs $6$ and $8$. Find the hypotenuse.",
+    "img": null
+   },
+   "_img_source": null
+  }
+ ],
+ "SampleAnswer": [
+  {
+   "ref": "Q1-A",
+   "fields": {
+    "sample_question": "Q1",
+    "order": 0,
+    "text_uz": "$x-1$",
+    "text_ru": "$x-1$",
+    "text_en": "$x-1$",
+    "is_correct": true,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": null,
+    "why_ru": null,
+    "why_en": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q1-B",
+   "fields": {
+    "sample_question": "Q1",
+    "order": 1,
+    "text_uz": "$x^3+1$",
+    "text_ru": "$x^3+1$",
+    "text_en": "$x^3+1$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Uning ildizi $x=-1$, lekin $P(-1)=-4$.",
+    "why_ru": "Его корень $x=-1$, но $P(-1)=-4$.",
+    "why_en": "Its root is $x=-1$, but $P(-1)=-4$.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q1-C",
+   "fields": {
+    "sample_question": "Q1",
+    "order": 2,
+    "text_uz": "$x^2-1$",
+    "text_ru": "$x^2-1$",
+    "text_en": "$x^2-1$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "U $x+1$ ko'paytuvchini o'z ichiga oladi, lekin $P(-1)\\ne0$.",
+    "why_ru": "Он содержит множитель $x+1$, а $P(-1)\\ne0$.",
+    "why_en": "It contains $x+1$, and $P(-1)\\ne0$.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q1-D",
+   "fields": {
+    "sample_question": "Q1",
+    "order": 3,
+    "text_uz": "$x^4$",
+    "text_ru": "$x^4$",
+    "text_en": "$x^4$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "$P(0)=1$, shuning uchun $x$ ko'paytuvchi emas.",
+    "why_ru": "$P(0)=1$, поэтому $x$ не является множителем.",
+    "why_en": "$P(0)=1$, so $x$ is not a factor.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q1-E",
+   "fields": {
+    "sample_question": "Q1",
+    "order": 4,
+    "text_uz": "$x+1$",
+    "text_ru": "$x+1$",
+    "text_en": "$x+1$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "$P(-1)=-4\\ne0$.",
+    "why_ru": "$P(-1)=-4\\ne0$.",
+    "why_en": "$P(-1)=-4\\ne0$.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q2-A",
+   "fields": {
+    "sample_question": "Q2",
+    "order": 0,
+    "text_uz": "$y=-f(x)$",
+    "text_ru": "$y=-f(x)$",
+    "text_en": "$y=-f(x)$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Aks ettirish to'g'ri, lekin 4 ga surish yo'q.",
+    "why_ru": "Отражение верное, но нет сдвига на 4.",
+    "why_en": "The reflection is right, but the shift by 4 is missing.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q2-B",
+   "fields": {
+    "sample_question": "Q2",
+    "order": 1,
+    "text_uz": "$y=f(x+4)$",
+    "text_ru": "$y=f(x+4)$",
+    "text_en": "$y=f(x+4)$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Bu gorizontal surish, aks ettirish yo'q.",
+    "why_ru": "Это сдвиг по горизонтали, без отражения.",
+    "why_en": "This is a horizontal shift, with no reflection.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q2-C",
+   "fields": {
+    "sample_question": "Q2",
+    "order": 2,
+    "text_uz": "$y=-4-f(x)$",
+    "text_ru": "$y=-4-f(x)$",
+    "text_en": "$y=-4-f(x)$",
+    "is_correct": true,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": null,
+    "why_ru": null,
+    "why_en": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q2-D",
+   "fields": {
+    "sample_question": "Q2",
+    "order": 3,
+    "text_uz": "$y=4f(x)$",
+    "text_ru": "$y=4f(x)$",
+    "text_en": "$y=4f(x)$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Bu vertikal cho'zish, aks ettirish yo'q.",
+    "why_ru": "Это растяжение по вертикали, без отражения.",
+    "why_en": "This is a vertical stretch, with no reflection.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q2-E",
+   "fields": {
+    "sample_question": "Q2",
+    "order": 4,
+    "text_uz": "$y=f(x)-4$",
+    "text_ru": "$y=f(x)-4$",
+    "text_en": "$y=f(x)-4$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Bu pastga surish, aks ettirish yo'q.",
+    "why_ru": "Это сдвиг вниз, без отражения.",
+    "why_en": "This is a shift down, with no reflection.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q3-A",
+   "fields": {
+    "sample_question": "Q3",
+    "order": 0,
+    "text_uz": "$\\dfrac{1}{(x-1)(x+1)}$",
+    "text_ru": "$\\dfrac{1}{(x-1)(x+1)}$",
+    "text_en": "$\\dfrac{1}{(x-1)(x+1)}$",
+    "is_correct": true,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": null,
+    "why_ru": null,
+    "why_en": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q3-B",
+   "fields": {
+    "sample_question": "Q3",
+    "order": 1,
+    "text_uz": "$\\dfrac{x+1}{x^2-1}$",
+    "text_ru": "$\\dfrac{x+1}{x^2-1}$",
+    "text_en": "$\\dfrac{x+1}{x^2-1}$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Bu $\\frac{1}{x^2-1}$ ga teng emas: suratda ortiqcha $x+1$ ko'paytuvchi bor.",
+    "why_ru": "Не равно $\\frac{1}{x^2-1}$: в числителе лишний множитель $x+1$.",
+    "why_en": "This is not equal to $\\frac{1}{x^2-1}$; it has an extra factor $x+1$ in the numerator.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q3-C",
+   "fields": {
+    "sample_question": "Q3",
+    "order": 2,
+    "text_uz": "$\\dfrac{x-1}{x^2-1}$",
+    "text_ru": "$\\dfrac{x-1}{x^2-1}$",
+    "text_en": "$\\dfrac{x-1}{x^2-1}$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Bu ham teng emas: suratda $x-1$ bor.",
+    "why_ru": "Тоже не равно: в числителе $x-1$.",
+    "why_en": "This is not equal either; it has $x-1$ in the numerator.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q3-D",
+   "fields": {
+    "sample_question": "Q3",
+    "order": 3,
+    "text_uz": "$\\dfrac{1}{x^2+1}$",
+    "text_ru": "$\\dfrac{1}{x^2+1}$",
+    "text_en": "$\\dfrac{1}{x^2+1}$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Maxraj boshqa: $x^2+1\\ne x^2-1$.",
+    "why_ru": "Другой знаменатель: $x^2+1\\ne x^2-1$.",
+    "why_en": "Different denominator: $x^2+1\\ne x^2-1$.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-A",
+   "fields": {
+    "sample_question": "Q4",
+    "order": 0,
+    "text_uz": "$4$",
+    "text_ru": "$4$",
+    "text_en": "$4$",
+    "is_correct": true,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": null,
+    "why_ru": null,
+    "why_en": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-B",
+   "fields": {
+    "sample_question": "Q4",
+    "order": 1,
+    "text_uz": "$-2$",
+    "text_ru": "$-2$",
+    "text_en": "$-2$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "$-2$ aniqlanish sohasiga kirmaydi.",
+    "why_ru": "$-2$ не входит в область определения.",
+    "why_en": "$-2$ is outside the domain.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-C",
+   "fields": {
+    "sample_question": "Q4",
+    "order": 2,
+    "text_uz": "$4$ va $-2$",
+    "text_ru": "$4$ и $-2$",
+    "text_en": "$4$ and $-2$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Aniqlanish sohasiga faqat $4$ kiradi.",
+    "why_ru": "В область определения входит только $4$.",
+    "why_en": "Only $4$ is in the domain.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-D",
+   "fields": {
+    "sample_question": "Q4",
+    "order": 3,
+    "text_uz": "$8$",
+    "text_ru": "$8$",
+    "text_en": "$8$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "$\\log_2 8+\\log_2 6>3$.",
+    "why_ru": "$\\log_2 8+\\log_2 6>3$.",
+    "why_en": "$\\log_2 8+\\log_2 6>3$.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q5-A",
+   "fields": {
+    "sample_question": "Q5",
+    "order": 0,
+    "text_uz": "$0.4$",
+    "text_ru": "$0.4$",
+    "text_en": "$0.4$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Bu $1-0.6$, ayniyat emas.",
+    "why_ru": "Это $1-0.6$, а не тождество.",
+    "why_en": "This is $1-0.6$, not the identity.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q5-B",
+   "fields": {
+    "sample_question": "Q5",
+    "order": 1,
+    "text_uz": "$0.8$",
+    "text_ru": "$0.8$",
+    "text_en": "$0.8$",
+    "is_correct": true,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": null,
+    "why_ru": null,
+    "why_en": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q5-C",
+   "fields": {
+    "sample_question": "Q5",
+    "order": 2,
+    "text_uz": "$0.36$",
+    "text_ru": "$0.36$",
+    "text_en": "$0.36$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Bu $\\sin^2x$.",
+    "why_ru": "Это $\\sin^2x$.",
+    "why_en": "This is $\\sin^2x$.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q5-D",
+   "fields": {
+    "sample_question": "Q5",
+    "order": 3,
+    "text_uz": "$0.64$",
+    "text_ru": "$0.64$",
+    "text_en": "$0.64$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Bu $\\cos^2x$, kvadrat ildiz olish kerak.",
+    "why_ru": "Это $\\cos^2x$, нужно извлечь корень.",
+    "why_en": "This is $\\cos^2x$, take the square root.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q6-A",
+   "fields": {
+    "sample_question": "Q6",
+    "order": 0,
+    "text_uz": "$10$",
+    "text_ru": "$10$",
+    "text_en": "$10$",
+    "is_correct": true,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": null,
+    "why_ru": null,
+    "why_en": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q6-B",
+   "fields": {
+    "sample_question": "Q6",
+    "order": 1,
+    "text_uz": "$12$",
+    "text_ru": "$12$",
+    "text_en": "$12$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "$c^2=100$ shartini qanoatlantirmaydi.",
+    "why_ru": "Не удовлетворяет $c^2=100$.",
+    "why_en": "It does not satisfy $c^2=100$.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q6-C",
+   "fields": {
+    "sample_question": "Q6",
+    "order": 2,
+    "text_uz": "$14$",
+    "text_ru": "$14$",
+    "text_en": "$14$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Bu $6+8$.",
+    "why_ru": "Это $6+8$.",
+    "why_en": "This is $6+8$.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q6-D",
+   "fields": {
+    "sample_question": "Q6",
+    "order": 3,
+    "text_uz": "$100$",
+    "text_ru": "$100$",
+    "text_en": "$100$",
+    "is_correct": false,
+    "analiz_uz": null,
+    "analiz_ru": null,
+    "analiz_en": null,
+    "why_uz": "Bu $c^2$.",
+    "why_ru": "Это $c^2$.",
+    "why_en": "This is $c^2$.",
+    "img": null
+   }
+  }
+ ],
+ "Analiz_Steps": [
+  {
+   "ref": "Q1-S1",
+   "fields": {
+    "question": "Q1",
+    "step_num": 1,
+    "text_uz": "Ko'phad $x-a$ ga faqat $P(a)=0$ bo'lganda bo'linadi.",
+    "text_ru": "Многочлен делится на $x-a$ тогда и только тогда, когда $P(a)=0$.",
+    "text_en": "A polynomial is divisible by $x-a$ exactly when $P(a)=0$.",
+    "math": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q1-S2",
+   "fields": {
+    "question": "Q1",
+    "step_num": 2,
+    "text_uz": "$x=1$ ni qo'yamiz:",
+    "text_ru": "Подставим $x=1$:",
+    "text_en": "Substitute $x=1$:",
+    "math": "P(1)=2-5+2+1=0",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q1-S3",
+   "fields": {
+    "question": "Q1",
+    "step_num": 3,
+    "text_uz": "Demak, $x-1$ ko'phad $P(x)$ ning bo'luvchisi.",
+    "text_ru": "Значит, $x-1$ — делитель $P(x)$.",
+    "text_en": "So $x-1$ is a divisor of $P(x)$.",
+    "math": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q2-S1",
+   "fields": {
+    "question": "Q2",
+    "step_num": 1,
+    "text_uz": "Punktir chiziq $f$ ga nisbatan teskari, demak, $x$ o'qiga nisbatan aks ettiramiz:",
+    "text_ru": "Пунктирная линия перевёрнута относительно $f$, значит, отражаем относительно оси $x$:",
+    "text_en": "The dashed curve is upside down compared with $f$, so reflect in the $x$-axis:",
+    "math": "y=-f(x)",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q2-S2",
+   "fields": {
+    "question": "Q2",
+    "step_num": 2,
+    "text_uz": "$x=0$ da $f(0)=0$, punktir chiziq esa $-4$ da.",
+    "text_ru": "При $x=0$ имеем $f(0)=0$, а пунктирная линия проходит через $-4$.",
+    "text_en": "At $x=0$ we have $f(0)=0$, while the dashed curve is at $-4$.",
+    "math": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q2-S3",
+   "fields": {
+    "question": "Q2",
+    "step_num": 3,
+    "text_uz": "4 birlik pastga suramiz:",
+    "text_ru": "Сдвигаем вниз на 4:",
+    "text_en": "Shift down by 4:",
+    "math": "y=-4-f(x)",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q3-S1",
+   "fields": {
+    "question": "Q3",
+    "step_num": 1,
+    "text_uz": "Maxrajni ko'paytuvchilarga ajratamiz:",
+    "text_ru": "Разложим знаменатель на множители:",
+    "text_en": "Factor the denominator:",
+    "math": "x^2-1=(x-1)(x+1).",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q3-S2",
+   "fields": {
+    "question": "Q3",
+    "step_num": 2,
+    "text_uz": "Kasrni qayta yozamiz:",
+    "text_ru": "Перепишем дробь:",
+    "text_en": "Rewrite the fraction:",
+    "math": "\\dfrac{1}{x^2-1}=\\dfrac{1}{(x-1)(x+1)}.",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-S1",
+   "fields": {
+    "question": "Q4",
+    "step_num": 1,
+    "text_uz": "Aniqlanish sohasi: $x>0$.",
+    "text_ru": "Область определения: $x>0$.",
+    "text_en": "Domain: $x>0$.",
+    "math": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-S2",
+   "fields": {
+    "question": "Q4",
+    "step_num": 2,
+    "text_uz": "Shuningdek, $x-2>0$, demak, $x>2$.",
+    "text_ru": "Также $x-2>0$, значит, $x>2$.",
+    "text_en": "Also $x-2>0$, so $x>2$.",
+    "math": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-S3",
+   "fields": {
+    "question": "Q4",
+    "step_num": 3,
+    "text_uz": "$\\log a+\\log b=\\log ab$ formulasini qo'llaymiz:",
+    "text_ru": "Применим $\\log a+\\log b=\\log ab$:",
+    "text_en": "Use $\\log a+\\log b=\\log ab$:",
+    "math": "\\log_2\\big(x(x-2)\\big)=3",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-S4",
+   "fields": {
+    "question": "Q4",
+    "step_num": 4,
+    "text_uz": "Logarifm ta'rifiga ko'ra:",
+    "text_ru": "По определению логарифма:",
+    "text_en": "By the definition of a logarithm:",
+    "math": "x(x-2)=2^3",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-S5",
+   "fields": {
+    "question": "Q4",
+    "step_num": 5,
+    "text_uz": "Qavslarni ochamiz:",
+    "text_ru": "Раскроем скобки:",
+    "text_en": "Expand:",
+    "math": "x^2-2x=8",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-S6",
+   "fields": {
+    "question": "Q4",
+    "step_num": 6,
+    "text_uz": "Hammasini bir tomonga o'tkazamiz:",
+    "text_ru": "Перенесём всё в одну сторону:",
+    "text_en": "Rearrange:",
+    "math": "x^2-2x-8=0",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-S7",
+   "fields": {
+    "question": "Q4",
+    "step_num": 7,
+    "text_uz": "Ko'paytuvchilarga ajratamiz:",
+    "text_ru": "Разложим на множители:",
+    "text_en": "Factor:",
+    "math": "(x-4)(x+2)=0",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-S8",
+   "fields": {
+    "question": "Q4",
+    "step_num": 8,
+    "text_uz": "Nomzodlar: $x=4$ va $x=-2$.",
+    "text_ru": "Кандидаты: $x=4$ и $x=-2$.",
+    "text_en": "The candidates are $x=4$ and $x=-2$.",
+    "math": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-S9",
+   "fields": {
+    "question": "Q4",
+    "step_num": 9,
+    "text_uz": "$x>2$ bo'lgani uchun $x=-2$ ni chiqarib tashlaymiz.",
+    "text_ru": "Отбрасываем $x=-2$, так как $x>2$.",
+    "text_en": "Reject $x=-2$ because $x>2$.",
+    "math": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q4-S10",
+   "fields": {
+    "question": "Q4",
+    "step_num": 10,
+    "text_uz": "$x=4$ ni tekshiramiz:",
+    "text_ru": "Проверим $x=4$:",
+    "text_en": "Check $x=4$:",
+    "math": "\\log_2 4+\\log_2 2=3",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q5-S1",
+   "fields": {
+    "question": "Q5",
+    "step_num": 1,
+    "text_uz": "Ayniyatdan foydalanamiz:",
+    "text_ru": "Используем тождество:",
+    "text_en": "Use the identity:",
+    "math": "\\sin^2x+\\cos^2x=1",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q5-S2",
+   "fields": {
+    "question": "Q5",
+    "step_num": 2,
+    "text_uz": "U holda $\\cos^2x=1-0.36=0.64$.",
+    "text_ru": "Тогда $\\cos^2x=1-0.36=0.64$.",
+    "text_en": "Then $\\cos^2x=1-0.36=0.64$.",
+    "math": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q5-S3",
+   "fields": {
+    "question": "Q5",
+    "step_num": 3,
+    "text_uz": "I chorakda kosinus musbat, shuning uchun $\\cos x=0.8$.",
+    "text_ru": "В I четверти косинус положителен, поэтому $\\cos x=0.8$.",
+    "text_en": "In Quadrant I cosine is positive, so $\\cos x=0.8$.",
+    "math": null,
+    "img": null
+   }
+  },
+  {
+   "ref": "Q6-S1",
+   "fields": {
+    "question": "Q6",
+    "step_num": 1,
+    "text_uz": "Pifagor teoremasi:",
+    "text_ru": "Теорема Пифагора:",
+    "text_en": "Pythagorean theorem:",
+    "math": "c^2=6^2+8^2=100",
+    "img": null
+   }
+  },
+  {
+   "ref": "Q6-S2",
+   "fields": {
+    "question": "Q6",
+    "step_num": 2,
+    "text_uz": "Demak, $c=10$.",
+    "text_ru": "Значит, $c=10$.",
+    "text_en": "So $c=10$.",
+    "math": null,
+    "img": null
    }
   }
  ]
