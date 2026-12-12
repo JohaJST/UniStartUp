@@ -7,6 +7,7 @@
    "University",
    "Faculty",
    "UniversityTrack",
+   "Subject",
    "QuestionTopic",
    "EntranceExam",
    "SampleTest",
@@ -29,7 +30,7 @@
   },
   "enrichment_2026_12_12": "University: location_*, country_*, website_url, phone, short_name, students_count найдены в интернете (источники в _sources, уверенность в _confidence); UniversityTrack: bachelor_years=4, foundation_years=0 по решению Amina. Остальные правки из docs/NOTION-SEED-CHECK.md (DirectionJob, statistics/achievements, category/icon) ещё не внесены.",
   "bg_img_temporary": "Всем программам временно один файл: загрузчик копирует static/images/turin_bg.jpg в media/tracks/backgrounds/default-track-bg.jpg. Потом заменить фонами программ/вузов.",
-  "not_included": "Subject, TrackSubject, TopicMaterial, Instruction, ExamSubjectRule (нужны Subject) — по решению Amina пока не трогаем.",
+  "not_included": "TrackSubject, TopicMaterial, Instruction, ExamSubjectRule — пока не трогаем (Subject добавлены временно: math, english, fizika, logika).",
   "sample_exam_source": "static/data/sample-exam.json: 6 уникальных вопросов; config.total_questions=40 — фронт повторяет пул до 40."
  },
  "Direction": [
@@ -46,8 +47,7 @@
     "bg_img": null,
     "category": "aniq",
     "icon": "it"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 2,
@@ -62,8 +62,7 @@
     "bg_img": null,
     "category": "aniq",
     "icon": "it"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 3,
@@ -78,8 +77,7 @@
     "bg_img": null,
     "category": "aniq",
     "icon": "it"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 4,
@@ -94,8 +92,7 @@
     "bg_img": null,
     "category": "aniq",
     "icon": "it"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 5,
@@ -110,8 +107,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "business"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 6,
@@ -126,8 +122,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "business"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 7,
@@ -142,8 +137,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "finance"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 8,
@@ -158,8 +152,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "finance"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 9,
@@ -174,8 +167,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "business"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 10,
@@ -190,8 +182,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "business"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 11,
@@ -206,8 +197,7 @@
     "bg_img": null,
     "category": "texnik",
     "icon": "engineering"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 12,
@@ -222,8 +212,7 @@
     "bg_img": null,
     "category": "texnik",
     "icon": "engineering"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 13,
@@ -238,8 +227,7 @@
     "bg_img": null,
     "category": "texnik",
     "icon": "engineering"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 14,
@@ -254,8 +242,7 @@
     "bg_img": null,
     "category": "texnik",
     "icon": "engineering"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 15,
@@ -270,8 +257,7 @@
     "bg_img": null,
     "category": "sanat",
     "icon": "architecture"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 16,
@@ -286,8 +272,7 @@
     "bg_img": null,
     "category": "tibbiyot",
     "icon": "medicine"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 17,
@@ -302,8 +287,7 @@
     "bg_img": null,
     "category": "tibbiyot",
     "icon": "medicine"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 18,
@@ -318,8 +302,7 @@
     "bg_img": null,
     "category": "tibbiyot",
     "icon": "medicine"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 19,
@@ -334,8 +317,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "law"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 20,
@@ -350,8 +332,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "geography"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 21,
@@ -366,8 +347,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "english"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 22,
@@ -382,8 +362,7 @@
     "bg_img": null,
     "category": "aniq",
     "icon": "math"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 23,
@@ -398,8 +377,7 @@
     "bg_img": null,
     "category": "aniq",
     "icon": "chemistry"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 24,
@@ -414,8 +392,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "languages"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 25,
@@ -430,8 +407,7 @@
     "bg_img": null,
     "category": "texnik",
     "icon": "medicine"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 26,
@@ -446,8 +422,7 @@
     "bg_img": null,
     "category": "texnik",
     "icon": "engineering"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 27,
@@ -462,8 +437,7 @@
     "bg_img": null,
     "category": "aniq",
     "icon": "biology"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 28,
@@ -478,8 +452,7 @@
     "bg_img": null,
     "category": "tibbiyot",
     "icon": "medicine"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 29,
@@ -494,8 +467,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "languages"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 30,
@@ -510,8 +482,7 @@
     "bg_img": null,
     "category": "sanat",
     "icon": "architecture"
-   },
-   "_frontend_hint": null
+   }
   },
   {
    "ref": 31,
@@ -526,8 +497,7 @@
     "bg_img": null,
     "category": "gumanitar",
     "icon": "history"
-   },
-   "_frontend_hint": null
+   }
   }
  ],
  "University": [
@@ -583,14 +553,14 @@
     "country_ru": "Узбекистан",
     "country_en": "Uzbekistan",
     "short_name": "INHA",
-    "students_count": null
+    "students_count": 2304
    },
    "_full_name_suggestion": "Inha University in Tashkent",
    "_sources": [
     "https://inha.uz/general/statistics-of-inha-university-in-tashkent/",
     "https://gov.uz/en/digital/news/view/45014"
    ],
-   "_confidence": "высокая: адрес, телефон, сайт; students_count не найден (Wikipedia: 370 бакалавров в 2016 — устарело; квота приёма 2025/26 — 700 по gov.uz)",
+   "_confidence": "высокая: адрес, телефон, сайт; students_count не найден (Wikipedia: 370 бакалавров в 2016 — устарело; квота приёма 2025/26 — 700 по gov.uz); students_count — данные Amina (2026-12-12)",
    "_desc_basis": "филиал Inha University (Wikipedia); список программ — из заметок",
    "_logo_source": "static/images/universities/logos/inha.jpg",
    "_front_slug": "inha"
@@ -615,13 +585,13 @@
     "country_ru": "Узбекистан",
     "country_en": "Uzbekistan",
     "short_name": "Webster",
-    "students_count": null
+    "students_count": 6800
    },
    "_full_name_suggestion": "Webster University in Tashkent",
    "_sources": [
     "https://www.webster.uz/"
    ],
-   "_confidence": "средняя: адрес и телефон со страницы webster.uz; students_count не найден (7606 — это весь Webster, не Ташкент)",
+   "_confidence": "средняя: адрес и телефон со страницы webster.uz; students_count не найден (7606 — это весь Webster, не Ташкент); students_count — данные Amina (2026-12-12)",
    "_desc_basis": "«Central Asia's first American university» — формулировка webster.edu/uzbekistan; 2019 — kun.uz 20.03.2019; программы — из заметок",
    "_logo_source": "static/images/universities/logos/webster.svg",
    "_front_slug": "webster"
@@ -646,14 +616,14 @@
     "country_ru": "Узбекистан",
     "country_en": "Uzbekistan",
     "short_name": "MDIST",
-    "students_count": null
+    "students_count": 5000
    },
    "_full_name_suggestion": "Management Development Institute of Singapore in Tashkent",
    "_sources": [
     "https://en.wikipedia.org/wiki/Management_Development_Institute_of_Singapore_in_Tashkent",
     "https://www.unirank.org/uz/uni/management-development-institute-of-singapore-in-tashkent/"
    ],
-   "_confidence": "средняя: телефон из unirank (может быть устаревшим); students_count — источники расходятся (Wikipedia «5000+», unirank 1000–1999), оставлено null",
+   "_confidence": "средняя: телефон из unirank (может быть устаревшим); students_count — источники расходятся (Wikipedia «5000+», unirank 1000–1999), оставлено null; students_count — данные Amina (2026-12-12)",
    "_desc_basis": "партнёры Sunderland и Teesside — из заметок; название — Wikipedia",
    "_logo_source": "static/images/universities/logos/mdis.webp",
    "_front_slug": "mdis"
@@ -710,7 +680,7 @@
     "country_ru": "Узбекистан",
     "country_en": "Uzbekistan",
     "short_name": "BMU",
-    "students_count": null
+    "students_count": 1500
    },
    "_full_name_suggestion": "British Management University in Tashkent",
    "_sources": [
@@ -718,7 +688,7 @@
     "https://www.bmu-edu.uz/",
     "https://daryo.uz/en/2023/11/13/british-management-university-opened-its-new-brand-campus-in-tashkent"
    ],
-   "_confidence": "низкая: адрес из справочника goldenpages, но в 2023 открылся новый кампус — проверить; students_count не найден. Название «BMU» = British Management University (диплом QMU), не Berlin",
+   "_confidence": "низкая: адрес из справочника goldenpages, но в 2023 открылся новый кампус — проверить; students_count не найден. Название «BMU» = British Management University (диплом QMU), не Berlin; students_count — данные Amina (2026-12-12)",
    "_desc_basis": "QMU и дата первого набора — bmu-edu.uz, qmu.ac.uk; новый кампус 2023 — daryo.uz 13.11.2023; ACCA — из заметок",
    "_logo_source": "static/images/universities/logos/bmu.svg",
    "_front_slug": "bmu"
@@ -808,14 +778,14 @@
     "country_ru": "Узбекистан",
     "country_en": "Uzbekistan",
     "short_name": "KIUT",
-    "students_count": null
+    "students_count": 47403
    },
    "_full_name_suggestion": "Kimyo International University in Tashkent",
    "_sources": [
     "https://kiut.uz/en/institute/about-us/",
     "https://www.goldenpages.uz/en/company/?Id=95577"
    ],
-   "_confidence": "высокая: адрес, телефон, сайт. Сайт пишет «40 000+ студентов» — похоже на общее число с филиалами/заочным, для карточки не подходит, оставлено null; уточнить",
+   "_confidence": "высокая: адрес, телефон, сайт. Сайт пишет «40 000+ студентов» — похоже на общее число с филиалами/заочным, для карточки не подходит, оставлено null; уточнить; students_count — данные Amina (2026-12-12)",
    "_desc_basis": "8 факультетов и 47 программ — из заметок (в описании не использованы спорные «40 000+ студентов»)",
    "_logo_source": "static/images/universities/logos/kiut.webp",
    "_front_slug": "kiut"

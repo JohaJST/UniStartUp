@@ -73,6 +73,13 @@ for r in seed["University"]:
     r["_logo_source"] = "static/images/universities/logos/" + LOGO[r["ref"]]
     r["_front_slug"] = SLUG[r["ref"]]
 
+# 6. students_count (предоставила Amina 2026-12-12)
+STUDENTS = {"INHA": 2304, "WEBSTER": 6800, "MDIST": 5000, "BMU": 1500, "KIUT": 47403}
+for r in seed["University"]:
+    if r["ref"] in STUDENTS:
+        r["fields"]["students_count"] = STUDENTS[r["ref"]]
+        r["_confidence"] = r.get("_confidence", "") + "; students_count — данные Amina (2026-12-12)"
+
 lo = seed["_readme"]["load_order"]
 if "Subject" not in lo:
     lo.insert(lo.index("QuestionTopic"), "Subject")
