@@ -21,6 +21,11 @@ from django.urls import path, include
 
 from core import urls as core_urls
 
+handler400 = "core.error_views.bad_request"
+handler403 = "core.error_views.permission_denied"
+handler404 = "core.error_views.page_not_found"
+# handler500 не задан: Django отдаёт автономный templates/500.html (не зависит от БД и контекста)
+
 urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
 ]

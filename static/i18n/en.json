@@ -592,5 +592,22 @@
   "lp_176": "Too many attempts. Please try again a bit later.",
   "err_404_title": "Page not found",
   "err_404_text": "This page doesn't exist or has been moved.",
-  "err_back_home": "Back to home"
+  "err_back_home": "Back to home",
+  "err_400_title": "Bad request",
+  "err_400_text": "The server couldn't understand your request. Refresh the page and try again.",
+  "err_403_title": "Access denied",
+  "err_403_text": "You don't have permission to view this page.",
+  "err_csrf_title": "Session expired",
+  "err_csrf_text": "The security check failed: the page may have been open for too long. Refresh it and submit the form again.",
+  "err_405_title": "Can't do that here",
+  "err_405_text": "This address can't be used that way. Continue from the home page.",
+  "err_429_title": "Too many requests",
+  "err_429_text": "You're trying too often. Wait a little and try again.",
+  "err_go_back": "Go back",
+  "err_reload": "Reload",
+  "err_hint_title": "Try these instead",
+  "err_d_dirs": "Find your career path",
+  "err_d_unis": "Programs and requirements",
+  "err_d_exam": "Take a sample exam",
+  "err_d_course": "Prepare for the exam"
 }

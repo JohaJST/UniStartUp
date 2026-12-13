@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ APP_NAME }} — {{ status }}{% endblock %}
+{% block title_key %}err_{{ key }}_title{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/errors.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
+{% block content %}
+<main class="err err--{{ key }}" id="main">
+  <div class="err__blob err__blob--a" aria-hidden="true"></div>
+  <div class="err__blob err__blob--b" aria-hidden="true"></div>
+
+  <div class="err__inner">
+    <div class="err__code" aria-hidden="true">
+      <span class="err__digit">{{ status|stringformat:"s"|slice:":1" }}</span>
+      <span class="err__cap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </span>
+      <span class="err__digit">{{ status|stringformat:"s"|slice:"2:" }}</span>
+    </div>
+    <p class="err__badge">{{ status }}</p>
+    <h1 class="err__title" data-i18n="err_{{ key }}_title">{{ title }}</h1>
+    <p class="err__text" data-i18n="err_{{ key }}_text">{{ text }}</p>
+
+    <div class="err__actions">
+      <a href="{% url 'home' %}" class="qb-cta qb-cta--lg">
+        <span data-i18n="err_back_home">Bosh sahifaga</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button type="button" class="err__btn" data-err-back hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span data-i18n="err_go_back">Orqaga</span>
+      </button>
+      {% if can_reload %}
+      <a href="" class="err__btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>
+        <span data-i18n="err_reload">Yangilash</span>
+      </a>
+      {% endif %}
+    </div>
+
+    <p class="err__hint" data-i18n="err_hint_title">Quyidagilardan birini sinab ko'ring</p>
+    <ul class="err__links">
+      <li><a href="{% url 'directions' %}">
+        <span class="err__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></svg></span>
+        <b data-i18n="nav_dirs">Yo'nalishlar</b><small data-i18n="err_d_dirs">Kasbingizni tanlang</small></a></li>
+      <li><a href="{% url 'universities' %}">
+        <span class="err__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span>
+        <b data-i18n="nav_unis">Universitetlar</b><small data-i18n="err_d_unis">Dasturlar va talablar</small></a></li>
+      <li><a href="{% url 'exam_instructions' %}">
+        <span class="err__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+        <b data-i18n="nav_exams">Imtihonlar</b><small data-i18n="err_d_exam">Sinov imtihonini topshiring</small></a></li>
+      <li><a href="{% url 'prep_course' %}">
+        <span class="err__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 .8-5.3 4.7 1.6 7.2L12 18l-6.3 3.7 1.6-7.2L2 9.8 9 9z"/></svg></span>
+        <b data-i18n="nav_course">Tayyorlov kursi</b><small data-i18n="err_d_course">Imtihonga tayyorlaning</small></a></li>
+    </ul>
+  </div>
+</main>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/errors.js' %}?v={{ STATIC_VERSION }}"></script>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "errors/standalone.html" %}
+{% block code %}503{% endblock %}
+{% block accent %}#14B8A6{% endblock %}
+{% block digits %}5<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>3{% endblock %}
+{% block title_all %}<span lang="uz">Texnik ishlar olib borilmoqda</span><span lang="ru">Идут технические работы</span><span lang="en">Down for maintenance</span>{% endblock %}
+{% block texts %}
+<p><span lang="uz">Sayt tezda qaytadi. Birozdan keyin sahifani yangilang.</span>
+<span lang="ru">Сайт скоро вернётся. Обновите страницу чуть позже.</span>
+<span lang="en">We'll be right back. Please reload in a little while.</span></p>
+{% endblock %}
+{% block actions %}
+<a class="primary" href="">↻ Yangilash · Обновить · Reload</a>
+{% endblock %}
