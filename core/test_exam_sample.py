@@ -11,7 +11,7 @@ from django.test import TestCase, override_settings
 from core.models import EntranceExam, SampleAnswer, SampleQuestion, SampleTest
 from core.testing_data import make_site_data
 
-ORIGINAL = json.loads((Path(settings.BASE_DIR) / "static/data/sample-exam.json").read_text(encoding="utf-8"))
+ORIGINAL = json.loads((Path(settings.BASE_DIR) / "core/seed/sample-exam.json").read_text(encoding="utf-8"))
 LANGS = ("uz", "ru", "en")
 
 

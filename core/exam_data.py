@@ -1,4 +1,4 @@
-"""Пробный экзамен из БД в том же JSON-формате, что был в static/data/sample-exam.json.
+"""Пробный экзамен из БД в том же JSON-формате, что был в core/seed/sample-exam.json.
 
 Фронт (static/js/sample-exam.js) не менялся: он получает те же ключи config/topics/questions.
 Тексты отдаются сразу на трёх языках {uz, ru, en}; пустой перевод заменяется на uz/en.
