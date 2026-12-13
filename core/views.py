@@ -152,6 +152,7 @@ def directions(request):
             uni_count=Count("tracks__university", distinct=True),
             program_count=Count("tracks", distinct=True),
         )
+        .prefetch_related("jobs")
         .order_by("pk")
     )
     rows = [
@@ -163,6 +164,7 @@ def directions(request):
             "icon": d.icon,
             "color": ui.icon_color(d.icon),
             "uni_count": d.uni_count,
+            "jobs": [j.name for j in d.jobs.all()],
             "search": _all_langs(d, "name"),
         }
         for d in items

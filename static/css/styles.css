@@ -619,6 +619,30 @@ button { cursor: pointer; }
 .dir-row { cursor: pointer; }
 .dir-row:hover td { background: #EEF5FF; }
 .dir-row:hover .row-chevron { transform: translateX(5px); color: var(--primary); }
+/* Профессии направления: чипы с цветом направления, первые 3 + «+N» */
+.dir-jobs { display: flex; flex-wrap: wrap; gap: 6px; max-width: 440px; }
+.dir-table td:nth-child(2) { white-space: nowrap; width: 190px; }
+.dir-table td:last-child { width: 56px; padding-left: 8px; padding-right: 20px; }
+.dir-table .row-chevron svg { flex: none; }
+.dir-job {
+  display: inline-block; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.3;
+  color: var(--text); border: 1px solid color-mix(in srgb, var(--jc, var(--primary)) 35%, transparent);
+  background: color-mix(in srgb, var(--jc, var(--primary)) 12%, transparent);
+}
+.dir-job[hidden] { display: none; }
+.dir-jobs.is-open .dir-job-extra { animation: dirJobIn 160ms ease both; }
+.dir-job-more {
+  cursor: pointer; font-family: inherit; color: #fff; border-color: transparent;
+  background: var(--jc, var(--primary)); min-width: 38px; text-align: center;
+}
+.dir-job-more:hover { filter: brightness(1.1); }
+.dir-job-more:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.dir-jobs-empty { color: var(--muted); }
+@keyframes dirJobIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dir-jobs.is-open .dir-job-extra { animation: none; } }
+@media (max-width: 768px) { .dir-jobs { max-width: none; } }
+
 .dir-icon-box {
   width: 64px;
   height: 64px;

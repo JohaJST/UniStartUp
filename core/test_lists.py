@@ -6,7 +6,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 
 from core import ui
-from core.models import Direction, Faculty, University, UniversityTrack
+from core.models import Direction, DirectionJob, Faculty, University, UniversityTrack
 
 
 def make_track(uni, direction, name="Prog", faculty=None):
@@ -118,3 +118,21 @@ class UiHelpersTests(TestCase):
         from core.models import Direction
         for value, _ in Direction.Icon.choices:
             self.assertIn(value, ui.ICON_COLORS)
+
+
+class DirectionJobsListTests(TestCase):
+    def test_jobs_limited_and_no_n_plus_one(self):
+        d1 = Direction.objects.create(name="A", category="aniq", icon="it")
+        d2 = Direction.objects.create(name="B", category="texnik", icon="engineering")
+        for i in range(6):
+            DirectionJob.objects.create(direction=d1, name=f"Job{i}", order=i)
+        DirectionJob.objects.create(direction=d2, name="Solo", order=1)
+        with self.assertNumQueries(2):
+            html = self.client.get("/directions.html").content.decode()
+        row = re.search(r'<tr class="dir-row"[^>]*data-cat="aniq".*?</tr>', html, re.S).group(0)
+        self.assertEqual(row.count('class="dir-job"'), 3)
+        self.assertEqual(row.count("dir-job-extra"), 3)
+        self.assertIn("+3", row)
+        row2 = re.search(r'<tr class="dir-row"[^>]*data-cat="texnik".*?</tr>', html, re.S).group(0)
+        self.assertIn("Solo", row2)
+        self.assertNotIn("dir-job-more", row2)

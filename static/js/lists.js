@@ -56,5 +56,19 @@ window.UG_LISTS = (function () {
     run();
   }
 
-  return { filterList: filterList, hydrateTiles: hydrateTiles };
+  /* Кнопка «+N» раскрывает скрытые профессии в строке; повторный клик сворачивает. Клик не открывает строку (button). */
+  function jobsToggle(sel) {
+    document.querySelectorAll(sel).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.closest('[data-jobs]');
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        box.querySelectorAll('.dir-job-extra').forEach(function (el) { el.hidden = !open; });
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        box.classList.toggle('is-open', open);
+        btn.querySelector('[data-jobs-label]').textContent = open ? '−' : '+' + btn.getAttribute('data-more');
+      });
+    });
+  }
+
+  return { filterList: filterList, jobsToggle: jobsToggle, hydrateTiles: hydrateTiles };
 })();
