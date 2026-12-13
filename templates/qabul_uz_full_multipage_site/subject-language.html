@@ -3,14 +3,15 @@
 
 {% block title %}{{ APP_NAME }} — Select language{% endblock %}
 {% block title_key %}title_lang{% endblock %}
+{% block i18n_mode %}reload{% endblock %}
 
 {% block extra_head %}<link rel="stylesheet" href="{% static 'css/flow.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
 
 {% block content %}
   <main class="section lg-gate">
     <div class="container animate-fade-up">
-      <form class="lang-form" id="langForm">
-        <span class="lang-form__tag" id="lgTag"></span>
+      <form class="lang-form" id="langForm" data-next="{{ next_url }}" data-initial="{{ initial_lang }}">
+        <span class="lang-form__tag" id="lgTag" data-i18n="lg_tag" data-i18n-args="{{ tag_args }}">{{ subject.name }}</span>
         <h1 data-i18n="lg_title">Tilni tanlang</h1>
         <p class="lang-form__sub" data-i18n="lg_sub">Video darslar, darslik PDF va qo'llanma qaysi tilda bo'lishini belgilang.</p>
 
@@ -32,31 +33,22 @@
 {% block extra_js %}
 <script nonce="{{ csp_nonce }}">
 (function () {
-  var params = new URLSearchParams(location.search);
-  var subjectId = parseInt(params.get('subjectId') || '1', 10);
   var form = document.getElementById('langForm');
+  var codes = ['uz', 'ru', 'en'];
 
-  /* Язык материала: сохранённый выбор, иначе язык интерфейса */
-  var saved = localStorage.getItem(STORAGE_KEYS.MAT_LANG);
-  var initial = ['uz', 'ru', 'en'].indexOf(saved) > -1 ? saved : getLang();
+  /* Язык материала: выбор из cookie qb_matlang (его же читает сервер), иначе язык интерфейса */
+  var initial = form.getAttribute('data-initial');
+  if (codes.indexOf(initial) < 0) initial = getLang();
   form.querySelector('input[value="' + initial + '"]').checked = true;
-
-  function render() {
-    var lang = getLang();
-    var subj = SQL_DB.subjects.find(function (s) { return s.id === subjectId; }) || SQL_DB.subjects[0];
-    var name = subj.name[lang] || subj.name.uz;
-    document.getElementById('lgTag').textContent = t('lg_tag', { subject: name });
-  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var chosen = new FormData(form).get('matlang');
-    localStorage.setItem(STORAGE_KEYS.MAT_LANG, chosen);
-    location.href = "{% url 'subject_materials' %}?subjectId=" + subjectId;
+    if (codes.indexOf(chosen) < 0) return;
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = 'qb_matlang=' + chosen + '; path=/; max-age=' + (365 * 24 * 60 * 60) + '; SameSite=Lax' + secure;
+    location.href = form.getAttribute('data-next');
   });
-
-  window.onLanguageChanged = render;
-  document.addEventListener('DOMContentLoaded', render);
 })();
 </script>
 {% endblock %}
