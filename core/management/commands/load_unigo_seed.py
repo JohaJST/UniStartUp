@@ -32,6 +32,7 @@ STEPS = {
         ("university", "track_name_en"),
     ),
     "Subject": (models.Subject, {}, {}, ("name_en",)),
+    "TopicMaterial": (models.TopicMaterial, {"subject": "Subject"}, {}, ("subject", "language")),
     "QuestionTopic": (models.QuestionTopic, {}, {}, ("name_en",)),
     "EntranceExam": (models.EntranceExam, {}, {"university_tracks": "UniversityTrack"}, ("name_en",)),
     "SampleTest": (models.SampleTest, {"entrance_exam": "EntranceExam"}, {}, ("entrance_exam", "title_en")),

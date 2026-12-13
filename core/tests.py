@@ -209,6 +209,7 @@ class LoadUnigoSeedTests(TestCase):
         core_models.Faculty: 31,
         core_models.UniversityTrack: 137,
         core_models.Subject: 4,
+        core_models.TopicMaterial: 12,
         core_models.QuestionTopic: 6,
         core_models.EntranceExam: 1,
         core_models.SampleTest: 1,
@@ -234,6 +235,18 @@ class LoadUnigoSeedTests(TestCase):
         for model, n in self.EXPECTED.items():
             self.assertEqual(model.objects.count(), n, model.__name__)
         self.assertEqual(set(core_models.UniversityTrack.objects.values_list("pk", flat=True)), ids)
+
+    def test_subjects_and_shared_materials(self):
+        self.run_cmd()
+        self.assertEqual(
+            set(core_models.Subject.objects.values_list("name_en", flat=True)),
+            {"Mathematics", "Physics", "Logic", "English"},
+        )
+        for subject in core_models.Subject.objects.all():
+            langs = set(subject.materials.values_list("language", flat=True))
+            self.assertEqual(langs, {"uz", "ru", "en"}, subject.name)
+        urls = set(core_models.TopicMaterial.objects.values_list("youtube_url", "book_url"))
+        self.assertEqual(urls, {("https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo", "https://www.py4e.com/code3/words.txt")})
 
     def test_til_linked_to_ttpu(self):
         self.run_cmd()
