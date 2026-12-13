@@ -47,7 +47,7 @@ server {
     server_name unigo.uz;
     # сертификат: certbot --nginx
     ssl_protocols TLSv1.2 TLSv1.3;
-    client_max_body_size 60m;           # PDF из админки до 50 МБ
+    client_max_body_size 200m;          # размер загрузок из админки не ограничен кодом; лимит задаёт nginx
 
     location /static/ {
         alias /srv/unigo/staticfiles/;
@@ -85,7 +85,7 @@ gunicorn: `gunicorn src.wsgi -b 127.0.0.1:8000 -w 3` под systemd, от отд
 - Админка на своём адресе; вход ограничен: 10 попыток за 15 минут с IP и 20 на одно имя; пароль от 12 символов; сессия 12 часов.
 - XSS: автоэкранирование шаблонов, `|safe` и `autoescape off` запрещены тестом; JS-вывод через `escapeHTML`; внешние ссылки с `noopener`.
 - CSRF включён на всех POST. SQL только через ORM.
-- Загрузки: изображения — jpg/png/webp/gif/avif до 5 МБ (SVG запрещён), PDF — до 50 МБ и с проверкой сигнатуры `%PDF-`.
+- Загрузки: изображения jpg/png/webp/gif/avif/svg и PDF (с проверкой сигнатуры `%PDF-`), размер кодом не ограничен. Безопасность SVG: `/media/` отдаётся с `CSP: sandbox` и `nosniff` (скрипты внутри не исполняются), а в `<img>` их нет по определению.
 - Админка не тянет скрипты с CDN: jQuery UI лежит в `static/vendor/jquery-ui/` (версия 1.13.3).
 - Логи в stdout без тел запросов и персональных данных.
 - Зависимости зафиксированы (`requirements.txt`), `pip-audit` в CI; миграции в git.

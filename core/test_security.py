@@ -16,7 +16,7 @@ from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 
-from core.validators import validate_image_size, validate_pdf_signature
+from core.validators import validate_pdf_signature
 from src.throttle import client_ip
 
 BASE = Path(settings.BASE_DIR)
@@ -184,17 +184,20 @@ class UploadValidatorTests(SimpleTestCase):
         with self.assertRaises(ValidationError):
             validate_pdf_signature(SimpleUploadedFile("a.pdf", b"<script>alert(1)</script>"))
 
-    def test_image_size_limit(self):
-        validate_image_size(SimpleUploadedFile("a.png", b"x" * 1024))
-        with self.assertRaises(ValidationError):
-            validate_image_size(SimpleUploadedFile("a.png", b"x" * (5 * 1024 * 1024 + 1)))
-
-    def test_svg_not_allowed(self):
+    def test_svg_allowed_but_not_html(self):
         from core.models import University
         field = University._meta.get_field("logo")
+        for v in field.validators:
+            v(SimpleUploadedFile("logo.svg", b"<svg/>"))
         with self.assertRaises(ValidationError):
             for v in field.validators:
-                v(SimpleUploadedFile("logo.svg", b"<svg onload=alert(1)/>"))
+                v(SimpleUploadedFile("page.html", b"<script>1</script>"))
+
+    def test_admin_form_accepts_svg(self):
+        from core.models import University
+        form_field = University._meta.get_field("logo").formfield()
+        svg = SimpleUploadedFile("logo.svg", b'<svg xmlns="http://www.w3.org/2000/svg"/>', content_type="image/svg+xml")
+        self.assertEqual(form_field.clean(svg).name, "logo.svg")
 
 
 class EnvConfigTests(SimpleTestCase):
