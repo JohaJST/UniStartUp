@@ -84,7 +84,6 @@ class SampleAnswer(TimeStampedModel):
     )
     order = models.PositiveSmallIntegerField("Порядок", default=0)
     is_correct = models.BooleanField(default=False)
-    analiz = models.TextField(null=True, blank=True)
     why = models.TextField("Почему (для неверного варианта)", null=True, blank=True)
 
     class Meta:

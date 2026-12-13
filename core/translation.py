@@ -87,7 +87,7 @@ class SampleQuestionTranslationOptions(TranslationOptions):
 
 @register(SampleAnswer)
 class SampleAnswerTranslationOptions(TranslationOptions):
-    fields = ("text", "analiz", "why")
+    fields = ("text", "why")
 
 
 @register(Analiz_Steps)

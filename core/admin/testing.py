@@ -21,7 +21,7 @@ class SampleQuestionInline(TranslationStackedInline):
 class SampleAnswerInline(TranslationTabularInline):
     model = SampleAnswer
     extra = 4
-    fields = ("order", "text", "is_correct", "why", "analiz", "img", "img_preview")
+    fields = ("order", "text", "is_correct", "why", "img", "img_preview")
     readonly_fields = ("img_preview",)
 
     @admin.display(description="Превью")
@@ -214,7 +214,7 @@ class SampleAnswerAdmin(TranslatedModelAdmin):
     list_editable = ("is_correct",)
     list_filter = ("is_correct", "sample_question__sample_test")
     list_select_related = ("sample_question", "sample_question__sample_test")
-    search_fields = ("text", "why", "analiz", "sample_question__text")
+    search_fields = ("text", "why", "sample_question__text")
     autocomplete_fields = ("sample_question",)
     readonly_fields = ("img_preview", "created_at", "updated_at")
 
@@ -222,7 +222,7 @@ class SampleAnswerAdmin(TranslatedModelAdmin):
         (
             "Вариант ответа",
             {
-                "fields": ("sample_question", "order", "text", "is_correct", "why", "analiz"),
+                "fields": ("sample_question", "order", "text", "is_correct", "why"),
             },
         ),
         (

@@ -209,8 +209,7 @@ Meta: `ordering = ("university", "order", "name")`; `UniqueConstraint(university
 | `text` | TextField | да | 🌐 |
 | `img` | ImageField(`tests/answers/`, 500) | нет | |
 | `is_correct` | BooleanField, default `False` | нет (default) | |
-| `why` | CharField(255) — почему вариант неверный | нет | 🌐 |
-| `analiz` | TextField — расширенное объяснение | нет | 🌐 |
+| `why` | TextField — почему вариант неверный | нет | 🌐 |
 
 ### Analiz_Steps — `db_table="sample_analiz_steps"`, «Анализ Шаги Ответа»
 | Поле | Тип | Обяз. | 🌐 |
@@ -248,7 +247,7 @@ Meta: `ordering = ("university", "order", "name")`; `UniqueConstraint(university
 | SampleTest | `title`, `desc` |
 | QuestionTopic | `name` |
 | SampleQuestion | `text` |
-| SampleAnswer | `text`, `analiz`, `why` |
+| SampleAnswer | `text`, `why` |
 | Analiz_Steps | `text` |
 
 Не переводятся: `TopicMaterial` и `Instruction` (своё поле `language`), `ExamSubjectRule`, а также числа, URL, файлы и изображения.
