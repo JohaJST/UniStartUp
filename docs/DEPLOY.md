@@ -78,7 +78,25 @@ server {
 
 `DJANGO_NUM_PROXIES=1` (по умолчанию) соответствует одному nginx. Если перед nginx стоит ещё CDN/балансировщик — увеличить.
 
-gunicorn: `gunicorn src.wsgi -b 127.0.0.1:8000 -w 3` под systemd, от отдельного пользователя без прав на запись в код.
+gunicorn под systemd, от отдельного пользователя без прав на запись в код. Пример `/etc/systemd/system/unigo.service`:
+
+```ini
+[Unit]
+Description=UniGo (gunicorn)
+After=network.target postgresql.service
+
+[Service]
+User=unigo
+WorkingDirectory=/srv/unigo/app
+EnvironmentFile=/etc/unigo.env
+ExecStart=/srv/unigo/venv/bin/gunicorn src.wsgi -b 127.0.0.1:8000 -w 3 --timeout 30
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+nginx читает `/media/` и `staticfiles/`; пользователю `unigo` нужна запись в `media/`.
 
 ## 4. Что уже защищено в коде
 
@@ -91,8 +109,20 @@ gunicorn: `gunicorn src.wsgi -b 127.0.0.1:8000 -w 3` под systemd, от отд
 - Загрузки: изображения jpg/png/webp/gif/avif/svg и PDF (с проверкой сигнатуры `%PDF-`), размер кодом не ограничен. Безопасность SVG: `/media/` отдаётся с `CSP: sandbox` и `nosniff` (скрипты внутри не исполняются), а в `<img>` их нет по определению.
 - Админка не тянет скрипты с CDN: jQuery UI лежит в `static/vendor/jquery-ui/` (версия 1.13.3).
 - Логи в stdout без тел запросов и персональных данных.
-- Зависимости зафиксированы (`requirements.txt`), `pip-audit` в CI; миграции в git.
+- Зависимости зафиксированы (`requirements.txt`), `pip-audit` в CI; файлов миграций в git нет (см. раздел 2).
+- Свои страницы 404 и 500 (`templates/404.html`, `500.html`); 500 не зависит от БД и контекста.
 
 ## 5. Что остаётся на стороне сервера
 
 Firewall (открыты только 80/443/SSH по ключам), `fail2ban` для SSH, автообновления ОС, бэкап БД (`pg_dump` раз в сутки) и `media/` вне сервера, 2FA на хостинге/домене, мониторинг сертификата.
+
+## 6. Чек-лист выкладки
+
+1. `.env`/окружение заполнено по `.env.example` (ключ, хосты, CSRF-origins, `DJANGO_ADMIN_URL`, PostgreSQL, `DJANGO_BEHIND_PROXY=1`).
+2. `pip install -r requirements.txt`, `makemigrations`, `migrate`, `createcachetable`, `collectstatic --noinput`.
+3. Первый раз: `createsuperuser`, `load_unigo_seed`.
+4. `python manage.py check --deploy`: допустимы только предупреждения про `HSTS_INCLUDE_SUBDOMAINS`/`PRELOAD` (включать осознанно, после проверки HTTPS на всех поддоменах).
+5. HTTPS работает, `http://` редиректит на `https://`, `/admin/` отдаёт 404, админка на своём адресе.
+6. Главная, направления, вузы, пробный экзамен и результат открываются на uz/ru/en; заявка с `prep-course.html` попадает в админку (Lead).
+7. `/media/` отдаёт заголовок `Content-Security-Policy: ... sandbox`; `/static/` отдаёт nginx.
+8. Включены бэкапы БД и `media/`; HSTS поднят до `31536000` после проверки.
