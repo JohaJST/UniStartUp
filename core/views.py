@@ -1,6 +1,9 @@
 import json
+import logging
+from datetime import datetime, timedelta
 
 from django.conf import settings
+from django.core.mail import send_mail
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
@@ -8,7 +11,9 @@ from django.views.decorators.http import require_POST
 
 from django.db.models import Count
 
-from core import ui
+from core import leads, ui
+from src.throttle import client_ip, hit
+
 from core.models import Direction, EntranceExam, Lead, Subject, TopicMaterial, TrackSubject, University, UniversityTrack
 
 PAGES_DIR = "qabul_uz_full_multipage_site"
@@ -22,22 +27,107 @@ def _page(template_name):
 
 exam_format = _page("exam-format.html")
 result = _page("result.html")
-prep_course = _page("prep-landing.html")
+
+LEAD_MAX_BODY = 4096
+logger = logging.getLogger("core.leads")
+
+
+def _lead_response(ok, status, error=None):
+    payload = {"ok": ok}
+    if error:
+        payload["error"] = error
+    return JsonResponse(payload, status=status)
+
+
+def _notify_new_lead(lead):
+    """Письмо менеджерам (если задан DJANGO_LEAD_NOTIFY_EMAILS). Ошибка почты заявку не ломает."""
+    recipients = getattr(settings, "LEAD_NOTIFY_EMAILS", [])
+    if not recipients:
+        return
+    try:
+        send_mail(
+            "Новая заявка на курс UniGo Prep",
+            f"Имя: {lead.name}\nТелефон: {lead.phone}\nТрек: {lead.track or '-'}\n",
+            None,
+            recipients,
+            fail_silently=False,
+        )
+    except Exception:  # noqa: BLE001 — почта не должна ронять приём заявки
+        logger.warning("lead notify failed id=%s", lead.pk)
+
 
 @require_POST
 def lead_create(request):
-    """Сохраняет заявку с формы курса. Тело: JSON {name, phone}."""
+    """
+    Заявка с формы курса. Тело: JSON {name, phone, track?, website, token}.
+
+    Защита: только application/json и малое тело, проверка и нормализация полей, ловушка-honeypot
+    (`website`), подписанный токен формы со временем заполнения, ограничение частоты по IP
+    и по телефону, защита от дублей. Ботов не выдаём: на ловушку отвечаем «успехом» без записи.
+    """
+    if request.content_type != "application/json":
+        return _lead_response(False, 415, "content_type")
     try:
-        data = json.loads(request.body or b"{}")
+        length = int(request.META.get("CONTENT_LENGTH") or 0)
     except ValueError:
-        return JsonResponse({"ok": False}, status=400)
-    name = str(data.get("name", "")).strip()[:255]
-    phone = str(data.get("phone", "")).strip()[:50]
-    if not name or not phone:
-        return JsonResponse({"ok": False}, status=400)
-    track = str(data.get("track", "")).strip()[:50] or None
-    Lead.objects.create(name=name, phone=phone, track=track)
-    return JsonResponse({"ok": True}, status=201)
+        return _lead_response(False, 400, "length")
+    if length <= 0 or length > LEAD_MAX_BODY:
+        return _lead_response(False, 413 if length > LEAD_MAX_BODY else 400, "length")
+    try:
+        data = json.loads(request.body.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return _lead_response(False, 400, "json")
+    if not isinstance(data, dict):
+        return _lead_response(False, 400, "json")
+
+    ip = client_ip(request)
+    # Общий ограничитель до любой работы: 5 попыток за 10 минут и 30 за сутки с одного IP.
+    if not (hit("lead-ip-short", ip, 5, 600) and hit("lead-ip-day", ip, 30, 86400)):
+        logger.warning("lead rejected reason=rate_ip")
+        response = _lead_response(False, 429, "rate")
+        response["Retry-After"] = "600"
+        return response
+    if not hit("lead-global", "all", 300, 3600):
+        logger.warning("lead rejected reason=rate_global")
+        response = _lead_response(False, 429, "rate")
+        response["Retry-After"] = "600"
+        return response
+
+    # Ловушка для ботов: человек это поле не видит и не заполняет.
+    if data.get("website"):
+        logger.info("lead dropped reason=honeypot")
+        return _lead_response(True, 201)
+    state = leads.check_token(data.get("token"))
+    if state == "bad":
+        return _lead_response(False, 400, "token")
+    if state == "fast":
+        logger.info("lead dropped reason=too_fast")
+        return _lead_response(True, 201)
+
+    try:
+        name = leads.clean_name(data.get("name"))
+        phone = leads.clean_phone(data.get("phone"))
+    except leads.LeadError as exc:
+        return _lead_response(False, 400, exc.code)
+    track = leads.clean_track(data.get("track"))
+
+    # Один телефон — не больше 3 заявок в сутки, а повтор в течение суток считаем уже принятым.
+    if not hit("lead-phone", phone, 3, 86400):
+        logger.warning("lead rejected reason=rate_phone")
+        return _lead_response(True, 201)
+    since = datetime.now() - timedelta(days=1)
+    if Lead.objects.filter(phone=phone, created_at__gte=since).exists():
+        logger.info("lead dropped reason=duplicate")
+        return _lead_response(True, 201)
+
+    lead = Lead.objects.create(name=name, phone=phone, track=track)
+    logger.info("lead created id=%s", lead.pk)
+    _notify_new_lead(lead)
+    return _lead_response(True, 201)
+
+
+def prep_course(request):
+    return render(request, f"{PAGES_DIR}/prep-landing.html", {"lead_token": leads.make_token()})
 
 
 def _all_langs(obj, field):

@@ -475,6 +475,10 @@
 
       <form class="lp-form" id="lpLeadForm" data-url="{% url 'lead_create' %}" novalidate>
         {% csrf_token %}
+        <input type="hidden" id="lpLeadToken" value="{{ lead_token }}">
+        <div class="lp-form__hp" aria-hidden="true">
+          <label>Website <input type="text" id="lpLeadWebsite" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
         <label class="lp-form__field">
           <span data-i18n="lp_168">Ваше имя</span>
           <input class="lp-form__input" id="lpLeadName" name="name" type="text" required maxlength="255" autocomplete="name" data-i18n-attr="placeholder:lp_169" placeholder="Жавохир">
