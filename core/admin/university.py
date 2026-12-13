@@ -188,7 +188,9 @@ class UniversityTrackAdmin(TranslatedModelAdmin):
     list_display_links = ("bg_thumb", "track_name")
     list_filter = ("university", "faculty", "direction", "bachelor_years", "foundation_years")
     list_select_related = ("university", "faculty", "direction")
-    search_fields = ("track_name", "university__name", "faculty__name", "direction__name")
+    search_fields = (
+        "track_name", "university__name", "university__short_name", "faculty__name", "direction__name",
+    )
     autocomplete_fields = ("university", "faculty", "direction")
     readonly_fields = ("bg_preview", "created_at", "updated_at")
     inlines = (TrackSubjectInline, EntranceExamInline)

@@ -12,6 +12,7 @@ from django.views.decorators.http import require_GET, require_POST
 from django.db.models import Count
 
 from core import exam_data, leads, ui
+from core.search import langs_text, normalize
 from src.throttle import client_ip, hit
 
 from core.models import Direction, EntranceExam, Lead, Subject, TopicMaterial, TrackSubject, University, UniversityTrack
@@ -128,22 +129,17 @@ def prep_course(request):
     return render(request, f"{PAGES_DIR}/prep-landing.html", {"lead_token": leads.make_token()})
 
 
-def _all_langs(obj, field):
-    """Значения поля на всех языках одной строкой в нижнем регистре: поиск работает на любом языке."""
-    values = []
-    for code, _ in settings.LANGUAGES:
-        value = getattr(obj, f"{field}_{code}", None)
-        if value:
-            values.append(value)
-    return " ".join(values).lower()
-
-
 JOBS_SHOWN = 3
 
 
-def _all_langs_jobs(direction):
+def _search_blob(*parts):
+    """Строка для клиентского поиска: уже нормализована (регистр, ё/е, апострофы), см. core/search.py."""
+    return " ".join(p for p in parts if p)
+
+
+def _jobs_search(direction):
     """Профессии направления на всех языках: поиск по списку находит и профессию."""
-    return " ".join(_all_langs(j, "name") for j in direction.jobs.all())
+    return " ".join(langs_text(j, "name") for j in direction.jobs.all())
 
 
 def home(request):
@@ -177,7 +173,7 @@ def directions(request):
             # Профессии: на карточке видны первые JOBS_SHOWN, остальные идут в «+N» (подсказка со всем списком)
             "jobs": jobs[:JOBS_SHOWN],
             "jobs_more": jobs[JOBS_SHOWN:],
-            "search": f"{_all_langs(d, 'name')} {_all_langs_jobs(d)}",
+            "search": _search_blob(langs_text(d, "name", "short_desc"), _jobs_search(d)),
         })
     return render(request, f"{PAGES_DIR}/directions.html", {"directions": rows})
 
@@ -201,7 +197,7 @@ def universities(request):
             "mark": ui.uni_mark(u),
             "faculties_count": u.faculties_count,
             "directions_count": u.directions_count,
-            "search": f"{u.name} {u.short_name or ''} {_all_langs(u, 'country')}".lower(),
+            "search": _search_blob(langs_text(u, "name", "country", "location"), normalize(u.short_name)),
         }
         for u in items
     ]
@@ -237,7 +233,13 @@ def _track_rows(tracks):
             "exam": ui.exam_label(t),
             "uni": u,
             "mark": ui.uni_mark(u),
-            "search": f"{_all_langs(t, 'track_name')} {t.desc or ''} {u.name} {u.short_name or ''}".lower(),
+            "search": _search_blob(
+                langs_text(t, "track_name"),
+                langs_text(u, "name"),
+                normalize(u.short_name),
+                langs_text(t.direction, "name"),
+                langs_text(t.faculty, "name") if t.faculty_id else "",
+            ),
         })
     return rows
 
@@ -245,7 +247,7 @@ def _track_rows(tracks):
 def _tracks_qs(**filters):
     return (
         UniversityTrack.objects.filter(**filters)
-        .select_related("university", "direction")
+        .select_related("university", "direction", "faculty")
         .prefetch_related("entrance_exams__subject_rules__subject")
         .order_by("university_id", "pk")
     )
