@@ -32,7 +32,7 @@
 
 {% block extra_js %}
 <script src="{% static 'vendor/katex/katex.min.js' %}"></script>
-<script src="{% static 'js/sample-exam.js' %}?v={{ STATIC_VERSION }}" data-url="{% static 'data/sample-exam.json' %}?v={{ STATIC_VERSION }}" data-static="{% static '' %}"></script>
+<script src="{% static 'js/sample-exam.js' %}?v={{ STATIC_VERSION }}" data-url="{{ sample_url }}" data-static="{% static '' %}"></script>
 <script nonce="{{ csp_nonce }}">
 (function () {
   const X = SampleExam, $ = id => document.getElementById(id);
