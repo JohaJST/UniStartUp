@@ -123,3 +123,61 @@ class NoExamTests(TestCase):
     def test_pages_404_without_exam(self):
         self.assertEqual(self.client.get("/exam-format.html").status_code, 404)
         self.assertEqual(self.client.get("/result.html").status_code, 404)
+
+
+class SampleExamAdminEditsTests(TestCase):
+    """Правки в админке живут в БД: порядок вопросов, защита от повторного seed, привязка к программам."""
+
+    def setUp(self):
+        call_command("load_unigo_seed", "--skip-media", verbosity=0)
+        self.exam = EntranceExam.objects.get(sample_tests__isnull=False)
+
+    def ids(self):
+        return [q["id"] for q in self.client.get(f"/api/exam/{self.exam.pk}/sample/").json()["questions"]]
+
+    def test_question_order_field_changes_output(self):
+        before = self.ids()
+        first = SampleQuestion.objects.get(pk=before[0])
+        first.order = 99
+        first.save()
+        self.assertEqual(self.ids(), before[1:] + [before[0]])
+
+    def test_reseed_keeps_admin_edits(self):
+        q = SampleQuestion.objects.order_by("order").first()
+        q.text_en = "Edited in admin"
+        q.save()
+        SampleAnswer.objects.filter(sample_question=q).first().delete()
+        tracks = list(self.exam.university_tracks.all()[:2])
+        self.exam.university_tracks.set(tracks)
+        n_questions, n_answers = SampleQuestion.objects.count(), SampleAnswer.objects.count()
+
+        call_command("load_unigo_seed", "--skip-media", verbosity=0)
+
+        self.assertEqual(SampleQuestion.objects.count(), n_questions)
+        self.assertEqual(SampleAnswer.objects.count(), n_answers)
+        q.refresh_from_db()
+        self.assertEqual(q.text_en, "Edited in admin")
+        self.assertEqual(self.exam.university_tracks.count(), 2)
+
+    def test_overwrite_flag_restores_seed(self):
+        q = SampleQuestion.objects.order_by("order").first()
+        original = q.text_en
+        q.text_en = "Edited in admin"
+        q.save()
+        call_command("load_unigo_seed", "--skip-media", "--overwrite-exam", verbosity=0)
+        q.refresh_from_db()
+        self.assertEqual(q.text_en, original)
+        self.assertEqual(SampleQuestion.objects.count(), 6)
+
+    def test_renamed_question_is_not_duplicated_after_overwrite(self):
+        q = SampleQuestion.objects.order_by("order").first()
+        q.text_en = "Renamed"
+        q.save()
+        call_command("load_unigo_seed", "--skip-media", "--overwrite-exam", verbosity=0)
+        self.assertEqual(SampleQuestion.objects.count(), 6)
+
+    def test_exam_for_track_is_taken_from_db(self):
+        track = self.exam.university_tracks.first()
+        r = self.client.get(f"/exam-format.html?track={track.pk}")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, f"/api/exam/{self.exam.pk}/sample/")

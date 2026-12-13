@@ -81,7 +81,7 @@ for q in ex["questions"]:
     for i, o in enumerate(q["options"]):
         why = q["why"][i]
         answers.append({"ref": "%s-%s" % (qref, "ABCDE"[i]), "fields": {"sample_question": qref, "order": i,
-            **tr(o, "text"), "is_correct": i == q["correct"], "analiz_uz": None, "analiz_ru": None, "analiz_en": None,
+            **tr(o, "text"), "is_correct": i == q["correct"],
             **tr(why, "why"), "img": None}})
     for n, s in enumerate(q["steps"], 1):
         steps.append({"ref": "%s-S%d" % (qref, n), "fields": {"question": qref, "step_num": n, **tr(s["text"], "text"),

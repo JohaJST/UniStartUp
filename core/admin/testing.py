@@ -1,4 +1,7 @@
+from django.conf import settings
 from django.contrib import admin
+from django.urls import reverse
+from django.utils.html import format_html, format_html_join
 from modeltranslation.admin import TranslationStackedInline, TranslationTabularInline
 from django.db.models import Count, Q
 
@@ -10,14 +13,15 @@ from .base import BaseModelAdmin, TranslatedModelAdmin
 class SampleQuestionInline(TranslationStackedInline):
     model = SampleQuestion
     extra = 1
-    fields = ("topic", "text", "img")
+    fields = ("order", "topic", "text", "img")
+    ordering = ("order", "pk")
     show_change_link = True  # Ссылка для быстрого перехода к редактированию ответов
 
 
 class SampleAnswerInline(TranslationTabularInline):
     model = SampleAnswer
     extra = 4
-    fields = ("order", "text", "is_correct", "why", "analiz", "img", "img_preview")
+    fields = ("order", "text", "is_correct", "why", "img", "img_preview")
     readonly_fields = ("img_preview",)
 
     @admin.display(description="Превью")
@@ -44,13 +48,14 @@ class SampleTestAdmin(TranslatedModelAdmin):
     list_select_related = ("entrance_exam",)
     search_fields = ("title", "entrance_exam__name")
     autocomplete_fields = ("entrance_exam",)
+    readonly_fields = ("site_link", "created_at", "updated_at")
     inlines = (SampleQuestionInline,)
 
     fieldsets = (
         (
             "Пробный тест",
             {
-                "fields": ("entrance_exam", "title", "desc"),
+                "fields": ("entrance_exam", "title", "desc", "site_link"),
             },
         ),
         (
@@ -69,6 +74,14 @@ class SampleTestAdmin(TranslatedModelAdmin):
             .annotate(_questions_count=Count("questions"))
         )
 
+    @admin.display(description="На сайте")
+    def site_link(self, obj: SampleTest) -> str:
+        if not obj.pk:
+            return "—"
+        track = obj.entrance_exam.university_tracks.first()
+        url = reverse("exam_format") + (f"?track={track.pk}" if track else "")
+        return format_html('<a href="{}" target="_blank">Открыть пробный экзамен</a> (программа: {})', url, track or "—")
+
     @admin.display(description="Вопросов", ordering="_questions_count")
     def questions_count(self, obj: SampleTest) -> int:
         return obj._questions_count
@@ -78,6 +91,7 @@ class SampleTestAdmin(TranslatedModelAdmin):
 class SampleQuestionAdmin(TranslatedModelAdmin):
     list_display = (
         "id",
+        "order",
         "short_text",
         "topic",
         "sample_test",
@@ -86,18 +100,27 @@ class SampleQuestionAdmin(TranslatedModelAdmin):
         "img_thumb",
     )
     list_display_links = ("id", "short_text")
+    list_editable = ("order",)
+    ordering = ("sample_test", "order", "id")
     list_filter = ("topic", "sample_test", "sample_test__entrance_exam")
     list_select_related = ("sample_test", "sample_test__entrance_exam")
     search_fields = ("text", "sample_test__title")
     autocomplete_fields = ("sample_test",)
-    readonly_fields = ("img_preview", "created_at", "updated_at")
+    readonly_fields = ("img_preview", "preview", "created_at", "updated_at")
     inlines = (SampleAnswerInline, AnalizStepsInline)
 
     fieldsets = (
         (
             "Вопрос",
             {
-                "fields": ("sample_test", "topic", "text"),
+                "fields": ("sample_test", "order", "topic", "text"),
+            },
+        ),
+        (
+            "Как увидит пользователь (все языки)",
+            {
+                "fields": ("preview",),
+                "description": "Сохраните вопрос, чтобы обновить превью. Формулы показаны в TeX.",
             },
         ),
         (
@@ -137,6 +160,37 @@ class SampleQuestionAdmin(TranslatedModelAdmin):
     def img_preview(self, obj: SampleQuestion) -> str:
         return self.render_image(obj.img, height=150)
 
+    @admin.display(description="Превью")
+    def preview(self, obj: SampleQuestion) -> str:
+        if not obj.pk:
+            return "—"
+        blocks = []
+        for code, label in settings.LANGUAGES:
+            text = getattr(obj, f"text_{code}", None) or "—"
+            answers = format_html_join(
+                "",
+                '<li style="{}">{}{}</li>',
+                (
+                    (
+                        "color:#0a7a3d;font-weight:600" if a.is_correct else "",
+                        getattr(a, f"text_{code}", None) or "—",
+                        " ✓" if a.is_correct else "",
+                    )
+                    for a in obj.answers.all()
+                ),
+            )
+            steps = format_html_join(
+                "",
+                "<li>{} <code>{}</code></li>",
+                ((getattr(s, f"text_{code}", None) or "—", s.math or "") for s in obj.steps.all()),
+            )
+            blocks.append(format_html(
+                '<div style="margin:0 0 14px"><b>{}</b><p>{}</p>{}<ol type="A" style="margin:6px 0 6px 20px">{}</ol>'
+                '<div style="color:#666">Шаги разбора:</div><ol style="margin:4px 0 0 20px">{}</ol></div>',
+                label, text, self.render_image(obj.img, height=90), answers, steps,
+            ))
+        return format_html_join("", "{}", ((b,) for b in blocks))
+
     @admin.display(description="Ответов", ordering="_answers_count")
     def answers_count(self, obj: SampleQuestion) -> int:
         return obj._answers_count
@@ -160,7 +214,7 @@ class SampleAnswerAdmin(TranslatedModelAdmin):
     list_editable = ("is_correct",)
     list_filter = ("is_correct", "sample_question__sample_test")
     list_select_related = ("sample_question", "sample_question__sample_test")
-    search_fields = ("text", "why", "analiz", "sample_question__text")
+    search_fields = ("text", "why", "sample_question__text")
     autocomplete_fields = ("sample_question",)
     readonly_fields = ("img_preview", "created_at", "updated_at")
 
@@ -168,7 +222,7 @@ class SampleAnswerAdmin(TranslatedModelAdmin):
         (
             "Вариант ответа",
             {
-                "fields": ("sample_question", "order", "text", "is_correct", "why", "analiz"),
+                "fields": ("sample_question", "order", "text", "is_correct", "why"),
             },
         ),
         (

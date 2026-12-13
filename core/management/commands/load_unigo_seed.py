@@ -2,6 +2,11 @@
 
 Команда идемпотентна: повторный запуск обновляет уже загруженные записи по
 натуральному ключу (не создаёт дубликатов) и не удаляет ничего.
+
+Исключение — пробный экзамен (PROTECTED): его правят в админке, поэтому уже существующие
+записи (экзамен с привязкой к программам, тест, вопросы, варианты, шаги, темы) повторный
+запуск не трогает; добавляются только недостающие. Затереть правки админки данными seed
+можно только явным флагом --overwrite-exam.
 """
 import json
 import shutil
@@ -54,11 +59,27 @@ STEPS = {
 }
 
 
+STEPS_KEYS = {m: k for m, _, _, k in STEPS.values()}
+
+# секции, которыми владеет админка: существующее не перезаписываем без --overwrite-exam
+PROTECTED = {"QuestionTopic", "EntranceExam", "SampleTest", "SampleQuestion", "SampleAnswer", "Analiz_Steps"}
+
+
+# у этих секций родитель (поле) владеет детьми
+OWNER = {"SampleTest": "entrance_exam", "SampleQuestion": "sample_test", "SampleAnswer": "sample_question", "Analiz_Steps": "question"}
+
+
 class Command(BaseCommand):
     help = "Идемпотентно загружает seed UniGo в БД и копирует логотипы/фон в MEDIA_ROOT."
 
     def add_arguments(self, parser):
         parser.add_argument("--file", default=str(DEFAULT_SEED), help="Путь к JSON seed.")
+        parser.add_argument(
+            "--overwrite-exam",
+            action="store_true",
+            help="Перезаписать пробный экзамен (вопросы, варианты, шаги, привязку к программам) данными seed, "
+            "затерев правки админки.",
+        )
         parser.add_argument("--skip-media", action="store_true", help="Не копировать картинки в MEDIA_ROOT.")
 
     def handle(self, *args, **options):
@@ -73,12 +94,23 @@ class Command(BaseCommand):
 
         with transaction.atomic():
             objs = {}  # {секция: {ref: объект}}
+            kept = {}  # {секция: {ref}}: записи, оставленные как в админке
             for section in order:
                 model, fks, m2ms, key_fields = STEPS[section]
                 objs[section] = {}
-                created = updated = 0
-                for row in data[section]:
+                kept[section] = set()
+                created = updated = skipped = 0
+                protected = section in PROTECTED and not options["overwrite_exam"]
+                for position, row in enumerate(data[section], 1):
                     fields = dict(row["fields"])
+                    if protected and OWNER.get(section):
+                        # дети уже существующего родителя не трогаем: админ мог удалить или добавить строки
+                        owner = OWNER[section]
+                        if fields.get(owner) in kept[fks[owner]]:
+                            self.mark_legacy(section, model, row, fks, objs)
+                            kept[section].add(row["ref"])
+                            skipped += 1
+                            continue
                     for name, target in fks.items():
                         ref = fields.get(name)
                         if ref is not None:
@@ -86,18 +118,65 @@ class Command(BaseCommand):
                                 fields[name] = objs[target][ref]
                             except KeyError:
                                 raise CommandError(f"{section} {row['ref']!r}: нет {target} с ref {ref!r}")
+                    if section == "SampleQuestion":
+                        fields.setdefault("order", position)
                     lookup = {k: fields.pop(k) for k in key_fields}
-                    obj, was_created = model.objects.update_or_create(defaults=fields, **lookup)
+                    existing = self.find_existing(model, row["ref"], lookup) if hasattr(model, "seed_ref") else None
+                    if existing is None and not hasattr(model, "seed_ref"):
+                        existing = model.objects.filter(**lookup).first()
+                    if existing is not None and protected:
+                        if hasattr(model, "seed_ref") and existing.seed_ref is None:
+                            model.objects.filter(pk=existing.pk).update(seed_ref=row["ref"])  # пометка старой записи
+                        objs[section][row["ref"]] = existing
+                        kept[section].add(row["ref"])
+                        skipped += 1
+                        continue
+                    if hasattr(model, "seed_ref"):
+                        fields["seed_ref"] = row["ref"]
+                    if existing is None:
+                        obj = model.objects.create(**lookup, **fields)
+                        created += 1
+                    else:
+                        obj = existing
+                        for k, v in {**lookup, **fields}.items():
+                            setattr(obj, k, v)
+                        obj.save()
+                        updated += 1
                     objs[section][row["ref"]] = obj
-                    created += was_created
-                    updated += not was_created
                     for name, target in m2ms.items():
                         getattr(obj, name).set([objs[target][r] for r in row.get(name, [])])
-                self.stdout.write(f"{section}: создано {created}, обновлено {updated}")
+                extra = f", оставлено как в админке {skipped}" if protected else ""
+                self.stdout.write(f"{section}: создано {created}, обновлено {updated}{extra}")
 
         if not options["skip_media"]:
             self.copy_media(data)
         self.stdout.write(self.style.SUCCESS("Seed загружен."))
+
+    def mark_legacy(self, section, model, row, fks, objs):
+        """Запись без seed_ref под оставленным родителем: ставим метку, чтобы правка текста не дала дубликат."""
+        if not hasattr(model, "seed_ref"):
+            return
+        fields = dict(row["fields"])
+        try:
+            for name, target in fks.items():
+                if fields.get(name) is not None:
+                    fields[name] = objs[target][fields[name]]
+        except KeyError:
+            return
+        key = {k: fields[k] for k in STEPS_KEYS[model]}
+        obj = self.find_existing(model, row["ref"], key)
+        if obj is not None:
+            objs[section][row["ref"]] = obj  # нужен детям (внешний ключ)
+            if obj.seed_ref is None:
+                model.objects.filter(pk=obj.pk).update(seed_ref=row["ref"])
+
+    @staticmethod
+    def find_existing(model, ref, lookup):
+        """Запись по seed_ref; у записей, созданных до появления seed_ref, — по натуральному ключу."""
+        obj = model.objects.filter(seed_ref=ref).first()
+        if obj is None:
+            obj = model.objects.filter(seed_ref__isnull=True, **lookup).first()
+        return obj
 
     def copy_media(self, data):
         media_root = Path(settings.MEDIA_ROOT)

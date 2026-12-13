@@ -2,10 +2,10 @@ from django.db import models
 
 from core.fields import UploadImageField
 
-from .base import TimeStampedModel
+from .base import SeedRefMixin, TimeStampedModel
 
 
-class SampleTest(TimeStampedModel):
+class SampleTest(SeedRefMixin, TimeStampedModel):
     entrance_exam = models.ForeignKey(
         "core.EntranceExam",
         on_delete=models.CASCADE,
@@ -23,7 +23,7 @@ class SampleTest(TimeStampedModel):
         return self.title
 
 
-class QuestionTopic(TimeStampedModel):
+class QuestionTopic(SeedRefMixin, TimeStampedModel):
     name = models.CharField("Тема", max_length=255)
     icon = models.CharField("Иконка (символ или HTML)", max_length=100, null=True, blank=True)
 
@@ -36,7 +36,7 @@ class QuestionTopic(TimeStampedModel):
         return self.name
 
 
-class SampleQuestion(TimeStampedModel):
+class SampleQuestion(SeedRefMixin, TimeStampedModel):
     topic = models.ForeignKey(
         QuestionTopic,
         on_delete=models.SET_NULL,
@@ -50,6 +50,7 @@ class SampleQuestion(TimeStampedModel):
         on_delete=models.CASCADE,
         related_name="questions",
     )
+    order = models.PositiveSmallIntegerField("Порядок", default=0, help_text="Порядок вопроса в тесте (меньше — раньше).")
     text = models.TextField()
     img = UploadImageField(
         upload_to="tests/questions/",
@@ -60,6 +61,7 @@ class SampleQuestion(TimeStampedModel):
 
     class Meta:
         db_table = "sample_question"
+        ordering = ("sample_test", "order", "id")
         verbose_name = "Вопрос теста"
         verbose_name_plural = "Вопросы тестов"
 
@@ -82,8 +84,7 @@ class SampleAnswer(TimeStampedModel):
     )
     order = models.PositiveSmallIntegerField("Порядок", default=0)
     is_correct = models.BooleanField(default=False)
-    analiz = models.TextField(null=True, blank=True)
-    why = models.CharField("Почему (для неверного варианта)", max_length=255, null=True, blank=True)
+    why = models.TextField("Почему (для неверного варианта)", null=True, blank=True)
 
     class Meta:
         db_table = "sample_answer"
