@@ -83,10 +83,12 @@ class HeadersTests(TestCase):
         self.assertNotEqual(nonce, nonce2)
 
     def test_all_pages_render_with_nonce(self):
+        from core.testing_data import make_site_data, page_urls
+        urls = page_urls(make_site_data())
         for url in ["/", "/directions.html", "/universities.html", "/direction-detail.html", "/university-detail.html",
                     "/track-detail.html", "/subject-language.html", "/subject-materials.html",
                     "/exam-instructions.html", "/exam-format.html", "/result.html", "/prep-course.html"]:
-            r = Client().get(url)
+            r = Client().get(urls.get(url, url))
             self.assertEqual(r.status_code, 200, url)
             nonce = re.search(r"'nonce-([^']+)'", r["Content-Security-Policy"]).group(1)
             for t in re.findall(r"<script\b[^>]*>", r.content.decode()):

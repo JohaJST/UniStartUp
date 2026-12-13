@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title_key %}title_university{% endblock %}
-{% block title %}{{ APP_NAME }} — Universitet{% endblock %}
+{% block title %}{{ APP_NAME }} — {{ u.name }}{% endblock %}
+{% block i18n_mode %}reload{% endblock %}
 
 {% block extra_head %}
 <style>
@@ -42,57 +42,60 @@
 {% endblock %}
 
 {% block content %}
-
-  <section class="hero-navy uni-hero ug-hero" id="uniHero">
+  <section class="hero-navy uni-hero ug-hero" id="uniHero" style="{{ hero_style }}">
     <div class="container animate-fade-up" style="position:relative; z-index:1;">
         <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:a11y_breadcrumb">
           <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
           <span class="sep" aria-hidden="true">&gt;</span>
           <a href="{% url 'universities' %}" data-i18n="nav_unis">Universitetlar</a>
           <span class="sep" aria-hidden="true">&gt;</span>
-          <span id="uniCrumb" class="current" aria-current="page">Turin Polytechnic</span>
+          <span id="uniCrumb" class="current" aria-current="page" title="{{ u.name }}">{{ u.name }}</span>
         </nav>
 
       <div class="grid-12" style="align-items:center;">
         <div class="col-7">
-          <!-- Round logo slot (img) + short name -->
           <div class="trk-brand">
             <div class="trk-logo">
-              <span id="uniLogoText">TTPU</span>
-              <img id="uniLogoImg" src="" alt="" style="display:none;">
+              {% if mark.logo %}<img src="{{ mark.logo }}" alt="{{ mark.text }}">{% else %}<span>{{ mark.text }}</span>{% endif %}
             </div>
-            <div class="trk-short" id="uniShort">TTPU</div>
+            <div class="trk-short" id="uniShort">{{ mark.text }}</div>
           </div>
-
-          <h1 id="uniHeroTitle" style="font-size:clamp(2.2rem, 4.2vw, 3.6rem); margin-bottom:14px;">Turin Polytechnic</h1>
-          <p id="uniHeroDesc" style="font-size:17px; color:rgba(255,255,255,0.88); max-width:600px; margin-bottom:20px;"></p>
-
+          <h1 id="uniHeroTitle" style="font-size:clamp(2.2rem, 4.2vw, 3.6rem); margin-bottom:14px;">{{ u.name }}</h1>
+          {% if u.desc %}<p id="uniHeroDesc" style="font-size:17px; color:rgba(255,255,255,0.88); max-width:600px; margin-bottom:20px;">{{ u.desc }}</p>{% endif %}
           <div class="trk-meta">
+            {% if u.location %}
             <span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span id="uniLoc"></span>
+              <span id="uniLoc">{{ u.location }}</span>
             </span>
-            <a id="uniPhone" href="#" class="trk-phone">
+            {% endif %}
+            {% if tel %}
+            <a id="uniPhone" href="{{ tel }}" class="trk-phone">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
-              <span id="uniPhoneText"></span>
+              <span id="uniPhoneText">{{ u.phone }}</span>
             </a>
-            <a id="uniSite" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">
+            {% endif %}
+            {% if site %}
+            <a id="uniSite" href="{{ site }}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <span id="uniSiteText"></span>
+              <span id="uniSiteText">{{ site_label }}</span>
             </a>
+            {% endif %}
           </div>
         </div>
 
         <div class="col-5">
           <div class="glass-stat-grid">
             <div class="glass-stat">
-              <div class="stat-num" id="uniProgCount">0</div>
-              <div style="font-size:13px; opacity:0.85;" id="uniProgLabel">dastur</div>
+              <div class="stat-num" data-count="{{ prog_total }}">{{ prog_total }}</div>
+              <div style="font-size:13px; opacity:0.85;" id="uniProgLabel" data-i18n="common_programs_label" data-i18n-args='{"n": {{ prog_total }}}'>dastur</div>
             </div>
+            {% if u.students_count %}
             <div class="glass-stat">
-              <div class="stat-num" id="uniStudCount">0</div>
-              <div style="font-size:13px; opacity:0.85;" id="uniStudLabel">talaba</div>
+              <div class="stat-num" data-count="{{ u.students_count }}">{{ u.students_count }}</div>
+              <div style="font-size:13px; opacity:0.85;" id="uniStudLabel" data-i18n="common_students_label" data-i18n-args='{"n": {{ u.students_count }}}'>talaba</div>
             </div>
+            {% endif %}
           </div>
         </div>
       </div>
@@ -102,219 +105,30 @@
   <section class="section">
     <div class="container">
       <h2 data-i18n="p3b_tracks_title" style="margin-bottom:24px;">Universitet yo'nalishlari va dasturlari</h2>
-      <div id="uniTracksContainer" style="display:flex; flex-direction:column; gap:18px;"></div>
-    </div>
-  </section>
-
-  {% endblock %}
-
-  {% block extra_js %}
-    <script nonce="{{ csp_nonce }}">
-    const STATIC_IMG = "{% static 'images/' %}";
-    const TRACK_URL = "{% url 'track_detail' %}";
-
-    /* ---------- Universities ----------
-       Фон hero и логотип берутся из static/js/media.js (UG_MEDIA.universities).
-       students — ПЛЕЙСХОЛДЕР, замените на реальные цифры. */
-    const UNI_PAGE = {
-      ttpu: {
-        short: 'TTPU', bg: 'turin_bg.jpg', logo: 'turin_logo.png', students: 1200,
-        name: { uz: 'Turin Politexnika Universiteti (Toshkent)', ru: 'Туринский политехнический университет в Ташкенте', en: 'Turin Polytechnic University in Tashkent' },
-        loc:  { uz: "O'zbekiston / Italiya", ru: 'Узбекистан / Италия', en: 'Uzbekistan / Italy' },
-        phone: '+998712030777', phoneLabel: '+998 (71) 203-07-77',
-        site: 'https://polito.uz', siteLabel: 'polito.uz',
-        desc: {
-          uz: "1859-yilda asos solingan nufuzli texnik universitet. Muhandislik, kompyuter injiniringi va arxitektura bo'yicha Yevropada yetakchi oliygoh.",
-          ru: 'Престижный технический университет, основанный в 1859 году. Лидер в области компьютерной инженерии, машиностроения и архитектуры.',
-          en: 'Prestigious technical university founded in 1859. A European leader in computer engineering, mechanical design, and innovation.'
-        }
-      },
-      inha: {
-        short: 'INHA', bg: 'inha_bg.jpg', logo: 'inha_logo.png', students: 1500,
-        name: { uz: 'INHA Universiteti', ru: 'Университет INHA', en: 'INHA University' },
-        loc:  { uz: "O'zbekiston / Koreya", ru: 'Узбекистан / Корея', en: 'Uzbekistan / Korea' },
-        phone: '+998712899999', phoneLabel: '+998 71 289-99-99',
-        site: 'https://inha.uz', siteLabel: 'inha.uz',
-        desc: {
-          uz: "Koreyaning yetakchi tadqiqot universitetlaridan biri. Global IT ta'lim, dasturiy injiniring va logistika bo'yicha kuchli dasturlar.",
-          ru: 'Один из ведущих исследовательских вузов Кореи. Глобальное IT-образование и сильное индустриальное партнёрство.',
-          en: "One of Korea's premier research universities offering top-tier IT, CSE, and business logistics programs."
-        }
-      },
-      amity: {
-        short: 'AMITY', bg: 'amity_bg.jpg', logo: 'amity_logo.png', students: 800,
-        name: { uz: 'AMITY Universiteti', ru: 'Университет AMITY', en: 'AMITY University' },
-        loc:  { uz: "O'zbekiston / Hindiston", ru: 'Узбекистан / Индия', en: 'Uzbekistan / India' },
-        phone: '+998712079007', phoneLabel: '+998 71 207-90-07',
-        site: 'https://amity.uz', siteLabel: 'amity.uz',
-        desc: {
-          uz: "Hindistonning xalqaro AMITY universiteti: axborot texnologiyalari, sun'iy intellekt va kiberxavfsizlik bo'yicha zamonaviy dasturlar.",
-          ru: 'Международный университет AMITY из Индии: современные программы по информационным технологиям, искусственному интеллекту и кибербезопасности.',
-          en: 'AMITY, an international university from India, offering modern programs in IT, artificial intelligence and cybersecurity.'
-        }
-      }
-    };
-
-    /* ?id=1|2|3 (как в universities.html) или ?id=ttpu|inha|amity */
-    const UNI_ID_MAP = { '1': 'ttpu', '2': 'inha', '3': 'amity' };
-
-    /* ---------- Programs (те же, что на direction-detail). exam — текст для синей строки ---------- */
-    const UNI_PROGRAMS = [
-      {
-        id: 1, uni: 'ttpu', direction_id: 3, foundation: 1, bachelor: 3,
-        name: { uz: 'Kompyuter injiniringi', ru: 'Компьютерная инженерия', en: 'Computer Engineering' },
-        desc: {
-          uz: "Kompyuterning texnik qurilmalari, mikroprotsessorlar, telekommunikatsiya va axborot tizimlari infratuzilmasi.",
-          ru: 'Технические устройства компьютеров, микропроцессоры, телекоммуникации и инфраструктура информационных систем.',
-          en: 'Computer hardware, microprocessors, telecommunications and the infrastructure of information systems.'
-        },
-        exam: { uz: 'TIL (Matematika, Fizika, Logika)', ru: 'TIL (Математика, Физика, Логика)', en: 'TIL (Mathematics, Physics, Logic)' }
-      },
-      {
-        id: 2, uni: 'ttpu', direction_id: 3, foundation: 0, bachelor: 4,
-        name: { uz: 'Dasturiy injiniring', ru: 'Программная инженерия', en: 'Software Engineering' },
-        desc: {
-          uz: "Dasturlash tillari, algoritmlar, veb va mobil ilovalar yaratish hamda tizimlar arxitekturasi o'rgatiladi.",
-          ru: 'Языки программирования, алгоритмы, создание веб- и мобильных приложений, архитектура систем.',
-          en: 'Programming languages, algorithms, building web and mobile applications, and systems architecture.'
-        },
-        exam: { uz: 'TIL (Matematika, Fizika, Logika)', ru: 'TIL (Математика, Физика, Логика)', en: 'TIL (Mathematics, Physics, Logic)' }
-      },
-      {
-        id: 3, uni: 'inha', direction_id: 3, foundation: 0, bachelor: 4,
-        name: { uz: 'Axborot va kommunikatsiya injiniringi', ru: 'Информационная и коммуникационная инженерия', en: 'Information and Communication Engineering' },
-        desc: {
-          uz: "Hardware va tarmoqlar yo'nalishi: kompyuterning ichki qurilmalari (mikroprotsessorlar, sxemalar, elektronika), telekommunikatsiya, tarmoq xavfsizligi va qurilmalarni dasturlash (Embedded systems) chuqur o'rgatiladi.",
-          ru: 'Направление hardware и сетей: устройство компьютера (микропроцессоры, схемы, электроника), телекоммуникации, сетевая безопасность и программирование устройств (Embedded systems).',
-          en: 'A hardware and networking track: computer internals (microprocessors, circuits, electronics), telecommunications, network security and device programming (embedded systems) in depth.'
-        },
-        exam: { uz: 'Ichki imtihon (Matematika, Fizika) + ingliz tili', ru: 'Внутренний экзамен (Математика, Физика) + английский', en: 'Internal exam (Mathematics, Physics) + English' }
-      },
-      {
-        id: 4, uni: 'amity', direction_id: 3, foundation: 0, bachelor: 4,
-        name: { uz: "Sun'iy intellekt va ma'lumotlar fani", ru: 'Искусственный интеллект и наука о данных', en: 'Artificial Intelligence and Data Science' },
-        desc: {
-          uz: "Mashinaviy o'rganish (Machine Learning), katta ma'lumotlar tahlili va robototexnika tizimlarini yaratish.",
-          ru: 'Машинное обучение (Machine Learning), анализ больших данных и создание робототехнических систем.',
-          en: 'Machine Learning, big data analysis and building robotics systems.'
-        },
-        exam: { uz: 'Kirish testi (Matematika, ingliz tili)', ru: 'Вступительный тест (Математика, английский)', en: 'Entrance test (Mathematics, English)' }
-      },
-      {
-        id: 5, uni: 'amity', direction_id: 3, foundation: 0, bachelor: 4,
-        name: { uz: 'Kiberxavfsizlik va blokcheyn', ru: 'Кибербезопасность и блокчейн', en: 'Cybersecurity and Blockchain' },
-        desc: {
-          uz: "Axborot tizimlari, tarmoqlar va ma'lumotlarni kiberhujumlardan himoya qilish hamda blokcheyn texnologiyalari.",
-          ru: 'Защита информационных систем, сетей и данных от кибератак, а также блокчейн-технологии.',
-          en: 'Protecting information systems, networks and data from cyberattacks, plus blockchain technologies.'
-        },
-        exam: { uz: 'Kirish testi (Matematika, ingliz tili)', ru: 'Вступительный тест (Математика, английский)', en: 'Entrance test (Mathematics, English)' }
-      }
-    ];
-
-    /* UI strings: static/i18n/<lang>.json (ключи common_*) */
-    const UNI_UI = () => ({
-      students: n => t('common_students_label', { n }), programs: n => t('common_programs_label', { n }),
-      exam: t('common_exam'), open: t('common_open_program'), years: (f, b) => yearsLabel(f, b)
-    });
-
-    function pick(obj, lang) { return obj[lang] || obj.uz || obj.en; }
-
-    /* Плавный счётчик (app.js запускает свой только для data-count) */
-    const _counted = {};
-    function countUp(id, target) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const fmt = n => Math.round(n).toLocaleString('ru-RU');
-      if (_counted[id] === target || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        el.textContent = fmt(target); _counted[id] = target; return;
-      }
-      _counted[id] = target;
-      const start = performance.now(), dur = 900;
-      (function tick(now) {
-        const p = Math.min((now - start) / dur, 1);
-        el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      })(start);
-    }
-
-    function renderUniDetail() {
-      const lang = getLang();
-      const ui = UNI_UI();
-      const params = new URLSearchParams(window.location.search);
-      const rawId = (params.get('id') || '1').toLowerCase();
-      const key = UNI_PAGE[rawId] ? rawId : (UNI_ID_MAP[rawId] || 'ttpu');
-      const uni = UNI_PAGE[key];
-      const name = pick(uni.name, lang);
-
-      /* Breadcrumb + hero */
-      const crumb = document.getElementById('uniCrumb');
-      crumb.textContent = name;
-      crumb.setAttribute('title', name);
-      document.getElementById('uniHeroTitle').textContent = name;
-      document.getElementById('uniHeroDesc').textContent = pick(uni.desc, lang);
-      document.getElementById('uniShort').textContent = uni.short;
-      document.getElementById('uniLogoText').textContent = uni.short;
-
-      /* Фон hero */
-      /* Фон hero: рисунок кампуса + реальное фото вуза, если оно есть (static/js/media.js) */
-      UG_MEDIA.setBg('uniHero', UG_MEDIA.universityBg(key));
-
-      /* Логотип (img поверх текста-заглушки; если файла нет — остаётся текст) */
-      const logo = document.getElementById('uniLogoImg');
-      logo.onload = () => { logo.style.display = 'block'; };
-      logo.onerror = () => { logo.style.display = 'none'; };
-      const logoUrl = UG_MEDIA.uniLogoUrl(key);
-      if (logo.getAttribute('data-key') !== key) {
-        logo.setAttribute('data-key', key);
-        logo.alt = uni.short;
-        if (logoUrl) logo.src = logoUrl; else { logo.removeAttribute('src'); logo.style.display = 'none'; }
-      }
-
-      /* Meta: город, call-центр, сайт */
-      document.getElementById('uniLoc').textContent = pick(uni.loc, lang);
-      const phone = document.getElementById('uniPhone');
-      phone.setAttribute('href', 'tel:' + uni.phone);
-      document.getElementById('uniPhoneText').textContent = uni.phoneLabel;
-      const site = document.getElementById('uniSite');
-      site.setAttribute('href', uni.site);
-      document.getElementById('uniSiteText').textContent = uni.siteLabel;
-
-      /* Программы вуза */
-      const dir = SQL_DB.directions.find(d => d.id === 3);
-      const dirName = dir ? pick(dir.name, lang) : 'IT';
-      const progs = UNI_PROGRAMS.filter(p => p.uni === key);
-
-      /* Статистика: программы (авто) + студенты */
-      countUp('uniProgCount', progs.length);
-      countUp('uniStudCount', uni.students);
-      document.getElementById('uniProgLabel').textContent = ui.programs(progs.length);
-      document.getElementById('uniStudLabel').textContent = ui.students(uni.students);
-
-      const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
-      const examIco = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>';
-
-      document.getElementById('uniTracksContainer').innerHTML = progs.map(p => `
-        <div class="horiz-card" data-href="${TRACK_URL}?id=${encodeURIComponent(p.id)}" style="cursor:pointer;">
+      <div id="uniTracksContainer" style="display:flex; flex-direction:column; gap:18px;">
+        {% for p in programs %}
+        <div class="horiz-card" data-href="{% url 'track_detail' %}?id={{ p.id }}" style="cursor:pointer;">
           <div style="border-right:1px solid var(--border); padding-right:16px;">
-            <span class="badge badge-teal">${escapeHTML(dirName)}</span>
-            <div class="uni-prog-years">${escapeHTML(ui.years(p.foundation, p.bachelor))}</div>
+            <span class="badge badge-teal">{{ p.direction_name }}</span>
+            <div class="uni-prog-years">{% if p.foundation %}<span data-i18n="common_years_fb" data-i18n-args='{"f": {{ p.foundation }}, "b": {{ p.bachelor }}, "n": {{ p.bachelor }}}'>{{ p.foundation }}+{{ p.bachelor }}</span>{% else %}<span data-i18n="common_years" data-i18n-args='{"n": {{ p.bachelor }}}'>{{ p.bachelor }}</span>{% endif %}</div>
           </div>
           <div>
-            <h3 style="font-size:20px; margin-bottom:6px;">${escapeHTML(pick(p.name, lang))}</h3>
-            <p style="font-size:14px; color:var(--muted);">${escapeHTML(pick(p.desc, lang))}</p>
+            <h3 style="font-size:20px; margin-bottom:6px;">{{ p.name }}</h3>
+            {% if p.desc %}<p style="font-size:14px; color:var(--muted);">{{ p.desc }}</p>{% endif %}
           </div>
           <div>
-            <span class="uni-exam">${examIco}<span>${escapeHTML(ui.exam)}: ${escapeHTML(pick(p.exam, lang))}</span></span>
+            {% if p.exam %}
+            <span class="uni-exam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg><span><span data-i18n="common_exam">Imtihon</span>: {{ p.exam }}</span></span>
+            {% endif %}
           </div>
           <div>
-            <a href="${TRACK_URL}?id=${p.id}" class="btn btn-accent" aria-label="${escapeHTML(ui.open)}" style="width:44px; height:44px; padding:0; border-radius:12px;">${arrow}</a>
+            <a href="{% url 'track_detail' %}?id={{ p.id }}" class="btn btn-accent" data-i18n-attr="aria-label:common_open_program" style="width:44px; height:44px; padding:0; border-radius:12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </div>
-      `).join('');
-    }
-
-    window.onLanguageChanged = renderUniDetail;
-    document.addEventListener('DOMContentLoaded', renderUniDetail);
-    </script>
+        {% empty %}
+        <p style="color:var(--muted);" data-i18n="common_empty">Hech narsa topilmadi</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
   {% endblock %}

@@ -1,14 +1,11 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}{{ APP_NAME }} — Yo'nalish{% endblock %}
-{% block title_key %}title_direction{% endblock %}
+{% block title %}{{ APP_NAME }} — {{ d.name }}{% endblock %}
+{% block i18n_mode %}reload{% endblock %}
 
 {% block extra_head %}
 <style>
     .trk-hero {
-      background-image:
-        linear-gradient(135deg, rgba(15,42,92,0.93) 0%, rgba(21,56,120,0.80) 55%, rgba(13,34,74,0.90) 100%),
-        url("{% static 'images/it_direction_bg.jfif' %}");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -68,33 +65,37 @@
 {% block content %}
 
   <!-- Navy Hero Section -->
-  <section class="hero-navy trk-hero ug-hero" id="dirHero">
+  <section class="hero-navy trk-hero ug-hero" id="dirHero" style="{{ hero_style }}">
     <div class="container animate-fade-up">
       <div class="breadcrumb" style="color:rgba(255,255,255,0.7);">
         <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
         <span class="sep">&gt;</span>
         <a href="{% url 'directions' %}" data-i18n="nav_dirs">Yo'nalishlar</a>
         <span class="sep">&gt;</span>
-        <span id="dirHeroCrumb" style="color:#fff; font-weight:600;">IT</span>
+        <span id="dirHeroCrumb" style="color:#fff; font-weight:600;">{{ d.name }}</span>
       </div>
 
       <div class="grid-12" style="align-items:center;">
         <div class="col-7">
-          <h1 id="dirHeroTitle" style="font-size:clamp(2.5rem, 5vw, 4.25rem); margin-bottom:16px;">IT</h1>
-          <p id="dirHeroDesc" style="font-size:18px; color:rgba(255,255,255,0.85); max-width:580px; margin-bottom:24px;"></p>
-          <div id="dirJobs" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+          <h1 id="dirHeroTitle" style="font-size:clamp(2.5rem, 5vw, 4.25rem); margin-bottom:16px;">{{ d.name }}</h1>
+          {% if d.desc %}<p id="dirHeroDesc" style="font-size:18px; color:rgba(255,255,255,0.85); max-width:580px; margin-bottom:24px;">{{ d.desc }}</p>{% endif %}
+          {% if jobs %}
+          <div id="dirJobs" style="display:flex; flex-wrap:wrap; gap:10px;">
+            {% for j in jobs %}<span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;">{{ j }}</span>{% endfor %}
+          </div>
+          {% endif %}
         </div>
 
         <div class="col-5">
           <div class="glass-stat-grid">
             <div class="glass-stat">
-              <div class="stat-num" data-count="3">3</div>
-              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="common_unis_label" data-i18n-args='{"n": 3}'>universitet</div>
+              <div class="stat-num" data-count="{{ uni_total }}">{{ uni_total }}</div>
+              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="common_unis_label" data-i18n-args='{"n": {{ uni_total }}}'>universitet</div>
               <svg style="margin:0 auto; opacity:0.75;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
             </div>
             <div class="glass-stat">
-              <div class="stat-num" data-count="5">5</div>
-              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="common_programs_label" data-i18n-args='{"n": 5}'>dastur</div>
+              <div class="stat-num" data-count="{{ prog_total }}">{{ prog_total }}</div>
+              <div style="font-size:13px; opacity:0.85; margin-bottom:12px;" data-i18n="common_programs_label" data-i18n-args='{"n": {{ prog_total }}}'>dastur</div>
               <svg style="margin:0 auto; opacity:0.75;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
           </div>
@@ -108,11 +109,11 @@
     <div class="container">
       <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
         <div>
-          <h2 id="progTitle" style="margin-bottom:6px;"></h2>
-          <p id="progSub" style="color:var(--muted);"></p>
+          <h2 id="progTitle" style="margin-bottom:6px;" data-i18n="p3p_title">Dasturlar</h2>
+          <p id="progSub" style="color:var(--muted);" data-i18n="p3p_sub"></p>
         </div>
         <a href="{% url 'universities' %}" id="allUnisBtn" class="btn btn-sm btn-secondary">
-          <span id="allUnisText"></span>
+          <span id="allUnisText" data-i18n="p3p_all_unis"></span>
           <span>→</span>
         </a>
       </div>
@@ -120,220 +121,62 @@
       <div class="prog-toolbar">
         <div class="search-box">
           <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="progSearch" class="search-input" autocomplete="off">
+          <input type="text" id="progSearch" class="search-input" autocomplete="off" data-i18n-placeholder="p3p_search">
         </div>
-        <div class="chip-group" id="progChips"></div>
+        <div class="chip-group" id="progChips">
+          <button type="button" class="chip active" data-cat="all"><span data-i18n="common_all">Barchasi</span> ({{ prog_total }})</button>
+          {% for c in chips %}<button type="button" class="chip" data-cat="{{ c.id }}">{{ c.short }} ({{ c.count }})</button>{% endfor %}
+        </div>
       </div>
 
-      <div id="progCount" class="prog-count"></div>
-      <div id="progList" class="prog-list"></div>
+      <div class="prog-count"><span id="progCount" data-i18n="p3p_count" data-i18n-args='{"n": {{ prog_total }}}'>{{ prog_total }}</span></div>
+      <div id="progList" class="prog-list">
+        {% for p in programs %}
+        <article class="prog-card" style="--c:{{ p.mark.color }}; animation-delay:{% widthratio forloop.counter0 1 60 %}ms;" data-cat="{{ p.uni.pk }}" data-search="{{ p.search }}" data-href="{% url 'track_detail' %}?id={{ p.id }}" tabindex="0" role="link" aria-label="{{ p.name }}">
+          <div class="prog-uni">
+            <div class="prog-logo">{% if p.mark.logo %}<img src="{{ p.mark.logo }}" alt="{{ p.mark.text }}" loading="lazy">{% else %}<span>{{ p.mark.text }}</span>{% endif %}</div>
+            <div class="prog-short">{{ p.mark.text }}</div>
+          </div>
+
+          <div class="prog-main">
+            <div class="prog-title-row">
+              <h3 class="prog-title">{{ p.name }}</h3>
+              <span class="badge">{% if p.foundation %}<span data-i18n="common_years_fb" data-i18n-args='{"f": {{ p.foundation }}, "b": {{ p.bachelor }}, "n": {{ p.bachelor }}}'>{{ p.foundation }}+{{ p.bachelor }}</span>{% else %}<span data-i18n="common_years" data-i18n-args='{"n": {{ p.bachelor }}}'>{{ p.bachelor }}</span>{% endif %}</span>
+            </div>
+            <div class="prog-full">{{ p.uni.name }}</div>
+            <div class="prog-tags"><span class="badge badge-teal">{{ d.name }}</span></div>
+          </div>
+
+          <div class="prog-info">
+            <div class="prog-loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>{{ p.uni.country|default:"" }}</span></div>
+            {% if p.desc %}<p class="prog-desc">{{ p.desc }}</p>{% endif %}
+          </div>
+
+          <a href="{% url 'track_detail' %}?id={{ p.id }}" class="btn btn-accent prog-go" data-i18n-attr="aria-label:common_open_program"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </article>
+        {% endfor %}
+      </div>
+      <div id="progEmpty" class="prog-empty" hidden data-i18n="common_empty">Hech narsa topilmadi</div>
     </div>
   </section>
 
 {% endblock %}
 
 {% block extra_js %}
+<script src="{% static 'js/lists.js' %}?v={{ STATIC_VERSION }}"></script>
 <script nonce="{{ csp_nonce }}">
-  const TRACK_URL = "{% url 'track_detail' %}";
-
-  /* ---------- Universities (3) ----------
-     logo: null — логотип берётся из static/js/media.js (UG_MEDIA.universities),
-     если его там нет — показывается цветной круг-заглушка с текстом. */
-  const PROG_UNIS = {
-    ttpu: {
-      short: 'TTPU', color: '#0F2A5C', logo: null,
-      full: { uz: 'Turin Politexnika Universiteti (Toshkent)', ru: 'Туринский политехнический университет в Ташкенте', en: 'Turin Polytechnic University in Tashkent' },
-      loc:  { uz: "O'zbekiston / Italiya", ru: 'Узбекистан / Италия', en: 'Uzbekistan / Italy' }
-    },
-    inha: {
-      short: 'INHA', color: '#1D4ED8', logo: null,
-      full: { uz: 'INHA Universiteti', ru: 'Университет INHA', en: 'INHA University' },
-      loc:  { uz: "O'zbekiston / Koreya", ru: 'Узбекистан / Корея', en: 'Uzbekistan / Korea' }
-    },
-    amity: {
-      short: 'AMITY', color: '#B45309', logo: null,
-      full: { uz: 'AMITY Universiteti', ru: 'Университет AMITY', en: 'AMITY University' },
-      loc:  { uz: "O'zbekiston / Hindiston", ru: 'Узбекистан / Индия', en: 'Uzbekistan / India' }
-    }
-  };
-
-  /* ---------- Programs (5). direction_id 3 = IT (см. SQL_DB.directions) ---------- */
-  const PROGRAMS = [
-    {
-      id: 1, uni: 'ttpu', direction_id: 3, foundation: 1, bachelor: 3,
-      name: { uz: 'Kompyuter injiniringi', ru: 'Компьютерная инженерия', en: 'Computer Engineering' },
-      desc: {
-        uz: "Kompyuterning texnik qurilmalari, mikroprotsessorlar, telekommunikatsiya va axborot tizimlari infratuzilmasi.",
-        ru: 'Технические устройства компьютеров, микропроцессоры, телекоммуникации и инфраструктура информационных систем.',
-        en: 'Computer hardware, microprocessors, telecommunications and the infrastructure of information systems.'
-      }
-    },
-    {
-      id: 2, uni: 'ttpu', direction_id: 3, foundation: 0, bachelor: 4,
-      name: { uz: 'Dasturiy injiniring', ru: 'Программная инженерия', en: 'Software Engineering' },
-      desc: {
-        uz: "Dasturlash tillari, algoritmlar, veb va mobil ilovalar yaratish hamda tizimlar arxitekturasi o'rgatiladi.",
-        ru: 'Языки программирования, алгоритмы, создание веб- и мобильных приложений, архитектура систем.',
-        en: 'Programming languages, algorithms, building web and mobile applications, and systems architecture.'
-      }
-    },
-    {
-      id: 3, uni: 'inha', direction_id: 3, foundation: 0, bachelor: 4,
-      name: { uz: 'Axborot va kommunikatsiya injiniringi', ru: 'Информационная и коммуникационная инженерия', en: 'Information and Communication Engineering' },
-      desc: {
-        uz: "Hardware va tarmoqlar yo'nalishi: kompyuterning ichki qurilmalari (mikroprotsessorlar, sxemalar, elektronika), telekommunikatsiya, tarmoq xavfsizligi va qurilmalarni dasturlash (Embedded systems) chuqur o'rgatiladi.",
-        ru: 'Направление hardware и сетей: устройство компьютера (микропроцессоры, схемы, электроника), телекоммуникации, сетевая безопасность и программирование устройств (Embedded systems).',
-        en: 'A hardware and networking track: computer internals (microprocessors, circuits, electronics), telecommunications, network security and device programming (embedded systems) in depth.'
-      }
-    },
-    {
-      id: 4, uni: 'amity', direction_id: 3, foundation: 0, bachelor: 4,
-      name: { uz: "Sun'iy intellekt va ma'lumotlar fani", ru: 'Искусственный интеллект и наука о данных', en: 'Artificial Intelligence and Data Science' },
-      desc: {
-        uz: "Mashinaviy o'rganish (Machine Learning), katta ma'lumotlar tahlili va robototexnika tizimlarini yaratish.",
-        ru: 'Машинное обучение (Machine Learning), анализ больших данных и создание робототехнических систем.',
-        en: 'Machine Learning, big data analysis and building robotics systems.'
-      }
-    },
-    {
-      id: 5, uni: 'amity', direction_id: 3, foundation: 0, bachelor: 4,
-      name: { uz: 'Kiberxavfsizlik va blokcheyn', ru: 'Кибербезопасность и блокчейн', en: 'Cybersecurity and Blockchain' },
-      desc: {
-        uz: "Axborot tizimlari, tarmoqlar va ma'lumotlarni kiberhujumlardan himoya qilish hamda blokcheyn texnologiyalari.",
-        ru: 'Защита информационных систем, сетей и данных от кибератак, а также блокчейн-технологии.',
-        en: 'Protecting information systems, networks and data from cyberattacks, plus blockchain technologies.'
-      }
-    }
-  ];
-
-  /* ---------- UI strings (UZ / RU / EN) ---------- */
-  /* ---------- UI strings: static/i18n/<lang>.json (ключи p3p_*, common_*) ---------- */
-  const PROG_UI = () => ({
-    title: t('p3p_title'), sub: t('p3p_sub'), all: t('common_all'), search: t('p3p_search'),
-    allUnis: t('p3p_all_unis'), count: n => t('p3p_count', { n }), empty: t('common_empty'),
-    open: t('common_open_program'), years: (f, b) => yearsLabel(f, b)
+  UG_LISTS.filterList({
+    rows: '#progList .prog-card',
+    search: '#progSearch',
+    chips: '#progChips .chip',
+    empty: '#progEmpty',
+    total: '#progCount'
   });
-
-  let progUni = 'all';
-  let progQuery = '';
-
-  function pick(obj, lang) { return obj[lang] || obj.uz || obj.en; }
-
-  function renderPrograms() {
-    const lang = getLang();
-    const ui = PROG_UI();
-    const params = new URLSearchParams(window.location.search);
-    const id = parseInt(params.get('id') || '3', 10);
-    const dir = SQL_DB.directions.find(d => d.id === id) || SQL_DB.directions.find(d => d.id === 3) || SQL_DB.directions[0];
-    const dirName = pick(dir.name, lang);
-
-    /* Hero */
-    document.getElementById('dirHeroCrumb').textContent = dirName;
-    document.getElementById('dirHeroTitle').textContent = dirName;
-    document.getElementById('dirHeroDesc').textContent = pick(dir.description, lang);
-    /* Профессии направления (DirectionJob): плашки под описанием */
-    document.getElementById('dirJobs').innerHTML = (dir.jobs ? pick(dir.jobs, lang) : []).map(j =>
-      `<span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;">${escapeHTML(j)}</span>`
-    ).join('');
-    /* Фон hero по направлению (фото направления, если есть, см. media.js) */
-    UG_MEDIA.setBg('dirHero', UG_MEDIA.directionBg(dir));
-
-    /* Section header + toolbar texts */
-    document.getElementById('progTitle').textContent = ui.title;
-    document.getElementById('progSub').textContent = ui.sub;
-    document.getElementById('allUnisText').textContent = ui.allUnis;
-    document.getElementById('progSearch').setAttribute('placeholder', ui.search);
-
-    /* Programs of this direction */
-    const inDir = PROGRAMS.filter(p => p.direction_id === dir.id);
-    const uniKeys = [...new Set(inDir.map(p => p.uni))];
-    if (progUni !== 'all' && !uniKeys.includes(progUni)) progUni = 'all';
-
-    /* University chips */
-    document.getElementById('progChips').innerHTML =
-      `<button type="button" class="chip ${progUni === 'all' ? 'active' : ''}" data-uni="all">${escapeHTML(ui.all)} (${inDir.length})</button>` +
-      uniKeys.map(k => {
-        const n = inDir.filter(p => p.uni === k).length;
-        return `<button type="button" class="chip ${progUni === k ? 'active' : ''}" data-uni="${k}">${escapeHTML(PROG_UNIS[k].short)} (${n})</button>`;
-      }).join('');
-
-    /* Filter */
-    const q = progQuery.trim().toLowerCase();
-    const list = inDir.filter(p => {
-      if (progUni !== 'all' && p.uni !== progUni) return false;
-      if (!q) return true;
-      const u = PROG_UNIS[p.uni];
-      const hay = `${pick(p.name, lang)} ${pick(p.desc, lang)} ${u.short} ${pick(u.full, lang)}`.toLowerCase();
-      return hay.includes(q);
-    });
-
-    document.getElementById('progCount').textContent = ui.count(list.length);
-
-    const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
-    const pin = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
-
-    if (list.length === 0) {
-      document.getElementById('progList').innerHTML = `<div class="prog-empty">${escapeHTML(ui.empty)}</div>`;
-      return;
-    }
-
-    document.getElementById('progList').innerHTML = list.map((p, i) => {
-      const u = PROG_UNIS[p.uni];
-      const name = pick(p.name, lang);
-      const logoUrl = u.logo || UG_MEDIA.uniLogoUrl(p.uni);
-      const logo = logoUrl
-        ? `<img src="${escapeHTML(logoUrl)}" alt="${escapeHTML(u.short)}" loading="lazy">`
-        : `<span>${escapeHTML(u.short)}</span>`;
-      return `
-        <article class="prog-card" style="--c:${u.color}; animation-delay:${i * 60}ms;" data-id="${p.id}" tabindex="0" role="link" aria-label="${escapeHTML(name)}">
-          <div class="prog-uni">
-            <div class="prog-logo">${logo}</div>
-            <div class="prog-short">${escapeHTML(u.short)}</div>
-          </div>
-
-          <div class="prog-main">
-            <div class="prog-title-row">
-              <h3 class="prog-title">${escapeHTML(name)}</h3>
-              <span class="badge">${escapeHTML(ui.years(p.foundation, p.bachelor))}</span>
-            </div>
-            <div class="prog-full">${escapeHTML(pick(u.full, lang))}</div>
-            <div class="prog-tags"><span class="badge badge-teal">${escapeHTML(dirName)}</span></div>
-          </div>
-
-          <div class="prog-info">
-            <div class="prog-loc">${pin}<span>${escapeHTML(pick(u.loc, lang))}</span></div>
-            <p class="prog-desc">${escapeHTML(pick(p.desc, lang))}</p>
-          </div>
-
-          <a href="${TRACK_URL}?id=${p.id}" class="btn btn-accent prog-go" aria-label="${escapeHTML(ui.open)}">${arrow}</a>
-        </article>`;
-    }).join('');
-  }
-
-  /* Events (delegated: список перерисовывается) */
-  document.getElementById('progChips').addEventListener('click', e => {
-    const btn = e.target.closest('.chip');
-    if (!btn) return;
-    progUni = btn.getAttribute('data-uni');
-    renderPrograms();
-  });
-
-  document.getElementById('progSearch').addEventListener('input', e => {
-    progQuery = e.target.value;
-    renderPrograms();
-  });
-
-  document.getElementById('progList').addEventListener('click', e => {
-    const card = e.target.closest('.prog-card');
-    if (card && !e.target.closest('a')) window.location.href = `${TRACK_URL}?id=${card.dataset.id}`;
-  });
-  document.getElementById('progList').addEventListener('keydown', e => {
+  /* Клавиатура: Enter/Space на карточке открывает программу (клик обрабатывает base.js через data-href) */
+  document.getElementById('progList').addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const card = e.target.closest('.prog-card');
-    if (card) { e.preventDefault(); window.location.href = `${TRACK_URL}?id=${card.dataset.id}`; }
+    var card = e.target.closest('.prog-card');
+    if (card && e.target === card) { e.preventDefault(); window.location.href = card.getAttribute('data-href'); }
   });
-
-  window.onLanguageChanged = renderPrograms;
-  document.addEventListener('DOMContentLoaded', renderPrograms);
 </script>
 {% endblock %}
