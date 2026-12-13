@@ -8,7 +8,7 @@ from django.views.decorators.http import require_POST
 from django.db.models import Count
 
 from core import ui
-from core.models import Direction, Lead, University, UniversityTrack
+from core.models import Direction, EntranceExam, Lead, University, UniversityTrack
 
 PAGES_DIR = "qabul_uz_full_multipage_site"
 
@@ -21,7 +21,6 @@ def _page(template_name):
 
 subject_language = _page("subject-language.html")
 subject_materials = _page("subject-materials.html")
-exam_instructions = _page("exam-instructions.html")
 exam_format = _page("exam-format.html")
 result = _page("result.html")
 prep_course = _page("prep-landing.html")
@@ -208,3 +207,22 @@ def track_detail(request):
             for i, ts in enumerate(t.track_subjects.all())
         ],
     })
+
+
+def exam_instructions(request):
+    """
+    Инструкция к пробному экзамену. Параметры (вопросы, минуты, баллы) берутся из EntranceExam:
+    экзамен выбранной программы (?track=N) или, без программы, первый экзамен с пробным тестом.
+    """
+    track = None
+    if "track" in request.GET:
+        track = get_object_or_404(
+            UniversityTrack.objects.select_related("university"), pk=_pk(request, "track")
+        )
+    exams = EntranceExam.objects.all()
+    exam = None
+    if track:
+        exam = exams.filter(university_tracks=track).first()
+    if exam is None:
+        exam = exams.filter(sample_tests__isnull=False).order_by("pk").first() or exams.order_by("pk").first()
+    return render(request, f"{PAGES_DIR}/exam-instructions.html", {"exam": exam, "track": track})
