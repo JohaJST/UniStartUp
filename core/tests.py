@@ -217,6 +217,8 @@ class LoadUnigoSeedTests(TestCase):
         core_models.UniversityTrack: 137,
         core_models.Subject: 4,
         core_models.TopicMaterial: 12,
+        core_models.TrackSubject: 137 * 4,
+        core_models.Instruction: 12 * 4,
         core_models.QuestionTopic: 6,
         core_models.EntranceExam: 1,
         core_models.SampleTest: 1,
@@ -272,6 +274,21 @@ class LoadUnigoSeedTests(TestCase):
             call_command("load_unigo_seed", stdout=StringIO(), stderr=StringIO())
             self.assertTrue((Path(media) / "tracks/backgrounds/default-track-bg.jpg").exists())
             self.assertTrue((Path(media) / "universities/logos/wiut.png").exists())
+
+    def test_every_track_has_same_four_subjects_and_steps(self):
+        self.run_cmd()
+        for track in core_models.UniversityTrack.objects.all():
+            self.assertEqual(
+                set(track.track_subjects.values_list("subject__name_en", flat=True)),
+                {"Mathematics", "Physics", "Logic", "English"}, str(track))
+        ts = core_models.TrackSubject.objects.first()
+        for lang in ("uz", "ru", "en"):
+            self.assertTrue(getattr(ts, "goal_chip_" + lang) and getattr(ts, "target_level_" + lang)
+                            and getattr(ts, "avg_completion_time_" + lang))
+        for material in core_models.TopicMaterial.objects.all():
+            nums = list(material.instructions.values_list("num", flat=True))
+            self.assertEqual(nums, [1, 2, 3, 4], str(material))
+            self.assertTrue(all(i.title and i.desc for i in material.instructions.all()))
 
     def test_missing_file(self):
         with self.assertRaises(CommandError):
