@@ -7,7 +7,7 @@
 - **UniversityTrack.bg_img**: у всех 137 программ один временный путь `tracks/backgrounds/default-track-bg.jpg`. Загрузчик должен скопировать `static/images/turin_bg.jpg` в `media/tracks/backgrounds/default-track-bg.jpg` (это фото здания TTPU, оно же сейчас запасной фон на странице программы).
 - **DirectionJob**: 65 записей из `jobs_*` направлений 1–23; поля `jobs_*` у Direction убраны.
 - **statistics/achievements** убраны; фраза про диплом QMU дописана в `desc` двух программ BMU.
-- **Пробный экзамен** из актуального `static/data/sample-exam.json`: QuestionTopic 6, EntranceExam 1, SampleTest 1, SampleQuestion 6, SampleAnswer 26, Analiz_Steps 23.
+- **Пробный экзамен** из актуального `core/seed/sample-exam.json`: QuestionTopic 6, EntranceExam 1, SampleTest 1, SampleQuestion 6, SampleAnswer 26, Analiz_Steps 23.
 - `frontend_hint` направлений переименован в `_frontend_hint` (не поле модели, в БД не грузится).
 
 ## Важно про «40 вопросов»

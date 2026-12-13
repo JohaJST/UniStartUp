@@ -2,7 +2,7 @@
 """Дополняет core/seed/unigo-notion-by-models.json (в БД ничего не грузит):
 описания вузов, общий bg_img программ, DirectionJob, убирает statistics/achievements,
 добавляет QuestionTopic / EntranceExam / SampleTest / SampleQuestion / SampleAnswer / Analiz_Steps
-из static/data/sample-exam.json. Запуск: python3 core/seed/enrich_seed.py"""
+из core/seed/sample-exam.json. Запуск: python3 core/seed/enrich_seed.py"""
 import json, re, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -50,8 +50,8 @@ for r in seed["Direction"]:
 if jobs:  # идемпотентность: при повторном запуске jobs_* уже убраны
     seed["DirectionJob"] = jobs
 
-# 4. Пробный экзамен из static/data/sample-exam.json
-ex = json.loads((ROOT / "static/data/sample-exam.json").read_text(encoding="utf-8"))
+# 4. Пробный экзамен из core/seed/sample-exam.json
+ex = json.loads((ROOT / "core/seed/sample-exam.json").read_text(encoding="utf-8"))
 def tr(v, key):
     if v is None: return {key + "_" + l: None for l in L}
     if isinstance(v, str): v = {l: v for l in L}
@@ -92,6 +92,6 @@ seed["SampleQuestion"], seed["SampleAnswer"], seed["Analiz_Steps"] = questions, 
 seed["_readme"]["load_order"] = ["Direction", "DirectionJob", "University", "Faculty", "UniversityTrack",
     "QuestionTopic", "EntranceExam", "SampleTest", "SampleQuestion", "SampleAnswer", "Analiz_Steps"]
 seed["_readme"]["not_included"] = "Subject, TrackSubject, TopicMaterial, Instruction, ExamSubjectRule (нужны Subject) — по решению Amina пока не трогаем."
-seed["_readme"]["sample_exam_source"] = "static/data/sample-exam.json: 6 уникальных вопросов; config.total_questions=40 — фронт повторяет пул до 40."
+seed["_readme"]["sample_exam_source"] = "core/seed/sample-exam.json: 6 уникальных вопросов; config.total_questions=40 — фронт повторяет пул до 40."
 (HERE / "unigo-notion-by-models.json").write_text(json.dumps(seed, ensure_ascii=False, indent=1), encoding="utf-8")
 print({k: len(v) for k, v in seed.items() if isinstance(v, list)})

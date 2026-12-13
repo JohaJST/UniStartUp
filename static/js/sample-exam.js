@@ -1,6 +1,6 @@
 /* ==========================================================================
    Пробный экзамен (exam-format.html, result.html): общие функции.
-   Вопросы, варианты, решения и переводы uz/ru/en лежат в static/data/sample-exam.json.
+   Вопросы, варианты, решения и переводы uz/ru/en приходят из БД: GET /api/exam/<id>/sample/ (core/exam_data.py).
    Формулы пишутся в TeX между $...$ и выводятся KaTeX (static/vendor/katex).
    ========================================================================== */
 window.SampleExam = (function () {
@@ -14,7 +14,7 @@ window.SampleExam = (function () {
   function load() {
     if (!cache) {
       cache = fetch(DATA_URL, { credentials: 'same-origin' })
-        .then(function (r) { if (!r.ok) throw new Error('sample-exam.json: ' + r.status); return r.json(); })
+        .then(function (r) { if (!r.ok) throw new Error('sample exam: ' + r.status); return r.json(); })
         .then(function (d) {
           var total = d.config.total_questions || d.questions.length;
           d.list = Array.from({ length: total }, function (_, i) { return d.questions[i % d.questions.length]; });
