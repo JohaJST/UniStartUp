@@ -2,10 +2,10 @@ from decimal import Decimal
 
 from django.db import models
 
-from .base import TimeStampedModel
+from .base import SeedRefMixin, TimeStampedModel
 
 
-class EntranceExam(TimeStampedModel):
+class EntranceExam(SeedRefMixin, TimeStampedModel):
     university_tracks = models.ManyToManyField(
         "core.UniversityTrack",
         blank=True,

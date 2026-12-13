@@ -30,7 +30,7 @@ def build_sample(exam, test):
     questions_qs = (
         test.questions.select_related("topic")
         .prefetch_related("answers", "steps")
-        .order_by("pk")
+        .order_by("order", "pk")
     )
     topics, questions = {}, []
     for q in questions_qs:
