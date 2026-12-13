@@ -469,6 +469,7 @@
   "ei_s_ok": "to'g'ri javob",
   "ei_s_bad": "noto'g'ri javob",
   "ei_s_skip": "javobsiz savol",
+  "ei_warn": "Javoblarni tasodifiy belgilamang — noto'g'ri javob uchun {n} jarima balli ayiriladi!",
   "ei_back": "Dasturga qaytish",
   "ei_start": "Imtihonni boshlash",
   "ex_lock": "Imtihon rejimi: boshqa sahifaga o'tsangiz, urinish bekor bo'ladi",
