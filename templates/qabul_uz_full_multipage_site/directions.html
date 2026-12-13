@@ -54,7 +54,7 @@
   {% endblock %}
   
   {% block extra_js %}
-    <script>
+    <script nonce="{{ csp_nonce }}">
     let currentCat = 'all';
     let searchQuery = '';
 
@@ -77,7 +77,7 @@
         tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:48px; color:var(--muted);">${escapeHTML(t('p2a_empty'))}</td></tr>`;
       } else {
         tbody.innerHTML = filtered.map(d => `
-          <tr class="dir-row" onclick="window.location.href='direction-detail.html?id=${d.id}'">
+          <tr class="dir-row" data-href="direction-detail.html?id=${encodeURIComponent(d.id)}">
             <td>
               <div style="display:flex; align-items:center; gap:18px;">
                 ${getIconSvg(d)}

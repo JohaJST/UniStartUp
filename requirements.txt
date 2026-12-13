@@ -1,3 +1,9 @@
-Django>=6.0,<6.1
-django-modeltranslation>=0.20,<0.21
-Pillow>=11.0
+# Версии зафиксированы: сборка воспроизводима, обновления — осознанно (+ pip-audit).
+Django==6.0.11
+django-modeltranslation==0.20.6
+Pillow==13.0.0
+asgiref==3.13.0
+sqlparse==0.6.1
+# прод
+gunicorn==27.0.1
+psycopg[binary]==3.3.10

@@ -1,5 +1,7 @@
 from django.db import models
 
+from core.fields import UploadImageField
+
 from .base import TimeStampedModel
 
 
@@ -49,11 +51,11 @@ class SampleQuestion(TimeStampedModel):
         related_name="questions",
     )
     text = models.TextField()
-    img = models.ImageField(
+    img = UploadImageField(
         upload_to="tests/questions/",
         max_length=500,
         null=True,
-        blank=True,
+        blank=True
     )
 
     class Meta:
@@ -72,11 +74,11 @@ class SampleAnswer(TimeStampedModel):
         related_name="answers",
     )
     text = models.TextField()
-    img = models.ImageField(
+    img = UploadImageField(
         upload_to="tests/answers/",
         max_length=500,
         null=True,
-        blank=True,
+        blank=True
     )
     order = models.PositiveSmallIntegerField("Порядок", default=0)
     is_correct = models.BooleanField(default=False)
@@ -102,7 +104,7 @@ class Analiz_Steps(TimeStampedModel):
     step_num = models.SmallIntegerField()
     text = models.TextField()
     math = models.TextField("Формула (TeX)", null=True, blank=True)
-    img = models.ImageField(upload_to="tests/steps/", max_length=500, null=True, blank=True)
+    img = UploadImageField(upload_to="tests/steps/", max_length=500, null=True, blank=True)
 
     class Meta:
         db_table = "sample_analiz_steps"

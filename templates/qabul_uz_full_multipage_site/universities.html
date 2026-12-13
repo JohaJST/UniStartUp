@@ -39,7 +39,7 @@
   {% endblock %}
   
   {% block extra_js %}
-    <script>
+    <script nonce="{{ csp_nonce }}">
     function renderUniversities() {
       const lang = getLang();
       const q = (document.getElementById('uniSearch').value || '').toLowerCase();

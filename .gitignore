@@ -180,4 +180,9 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-migrations/
+# UniGo: данные и секреты сервера (миграции в git ОБЯЗАТЕЛЬНЫ — их нельзя игнорировать)
+.env.*
+!.env.example
+media/
+staticfiles/
+*.sqlite3

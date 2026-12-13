@@ -1,0 +1,45 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [claude, main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Тесты (режим разработки, SQLite)
+        env:
+          DJANGO_DEBUG: "1"
+          DJANGO_ENV_FILE: /dev/null
+        run: python manage.py test
+      - name: Нет незаписанных миграций
+        env:
+          DJANGO_DEBUG: "1"
+          DJANGO_ENV_FILE: /dev/null
+        run: python manage.py makemigrations --check --dry-run
+      - name: Проверка настроек для сервера
+        env:
+          DJANGO_ENV_FILE: /dev/null
+          DJANGO_SECRET_KEY: ci-only-secret-key-ci-only-secret-key-ci-only-secret-key-0123456789
+          DJANGO_ALLOWED_HOSTS: unigo.example
+          DJANGO_ADMIN_URL: panel-ci-check-0123456789/
+          DJANGO_DB_NAME: unigo
+          DJANGO_DB_USER: unigo
+          DJANGO_DB_PASSWORD: unused
+          DJANGO_BEHIND_PROXY: "1"
+          DJANGO_HSTS_SECONDS: "31536000"
+          DJANGO_HSTS_INCLUDE_SUBDOMAINS: "1"
+        run: python manage.py check --deploy --fail-level ERROR
+      - name: Уязвимости в зависимостях (pip-audit)
+        run: pip-audit -r requirements.txt

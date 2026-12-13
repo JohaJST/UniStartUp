@@ -22,12 +22,13 @@ from django.urls import path, include
 from core import urls as core_urls
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path(settings.ADMIN_URL, admin.site.urls),
 ]
 
 urlpatterns += [
     path("", include(core_urls.urlpatterns)),
 ]
 
+# static() работает только при DEBUG=True; на сервере статику и /media/ отдаёт nginx (docs/DEPLOY.md).
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

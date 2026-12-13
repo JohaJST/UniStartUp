@@ -8,7 +8,7 @@
   <title data-i18n="{% block title_key %}{% endblock %}">{% block title %}{{ APP_NAME }}{% endblock %}</title>
 
   {# Cookies + тема ДО отрисовки (без мигания). window.QB используют app.js и base.js #}
-  <script>
+  <script nonce="{{ csp_nonce }}">
     window.QB = (function () {
       var LANGS = ['uz', 'ru', 'en'];
 

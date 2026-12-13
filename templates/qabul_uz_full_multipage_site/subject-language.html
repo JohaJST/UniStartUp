@@ -30,7 +30,7 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
+<script nonce="{{ csp_nonce }}">
 (function () {
   var params = new URLSearchParams(location.search);
   var subjectId = parseInt(params.get('subjectId') || '1', 10);
