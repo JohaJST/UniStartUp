@@ -62,11 +62,18 @@ def build_sample(exam, test):
         })
     return {
         "config": {
-            "total_questions": exam.total_questions or len(questions),
-            "duration_minutes": exam.duration_minutes or 90,
+            "total_questions": exam.questions_total or len(questions),
+            "duration_minutes": exam.minutes,
             "points_correct": float(exam.correct_points),
             "points_wrong": float(exam.penalty_points),
+            "points_skip": float(exam.skip_points),
         },
+        "exam": {"name": tr(exam, "name"), "desc": tr(exam, "desc")},
+        "test": {"title": tr(test, "title"), "desc": tr(test, "desc")},
+        "subjects": [
+            {"name": tr(r.subject, "name"), "count": r.questions_count}
+            for r in exam.subject_rules.select_related("subject").order_by("pk")
+        ],
         "topics": topics,
         "questions": questions,
     }
