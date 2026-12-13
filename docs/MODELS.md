@@ -1,6 +1,6 @@
 # Структура Django models (приложение `core`)
 
-Источник: `core/models/*.py`, `core/translation.py`, миграции `0001`–`0006` (ветка `claude`).
+Источник: `core/models/*.py`, `core/translation.py`, миграции (в git не хранятся, создаются `makemigrations`).
 Все модели наследуют `TimeStampedModel` (абстрактная): `created_at` (`DateTimeField`, `auto_now_add`) и `updated_at` (`DateTimeField`, `auto_now`). Эти два поля есть у каждой модели и ниже не повторяются. PK везде — автоматический `id`.
 
 Обозначения: **обяз.** = `null=False, blank=False` без default; «необяз.» = `null=True, blank=True`. 🌐 = поле переводимое (django-modeltranslation, колонки `<поле>_uz/_ru/_en`; порядок fallback uz → ru → en, язык по умолчанию `uz`).
@@ -263,4 +263,4 @@ Meta: `ordering = ("university", "order", "name")`; `UniqueConstraint(university
 ## Заметки
 
 - Пользовательских моделей (студент, результат экзамена и т. п.) в `core` пока нет — только справочные данные и пробные тесты.
-- Папка `migrations/` в `.gitignore`: новые миграции добавлять через `git add -f`.
+- Файлы миграций в `.gitignore` (`core/migrations/*`, кроме `__init__.py`): порядок `makemigrations` → `migrate` → `load_unigo_seed`.

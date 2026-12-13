@@ -18,16 +18,20 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
+      - name: Миграции, база и seed с нуля (файлы миграций в git не хранятся)
+        env:
+          DJANGO_DEBUG: "1"
+          DJANGO_ENV_FILE: /dev/null
+        run: |
+          python manage.py makemigrations
+          python manage.py migrate
+          python manage.py load_unigo_seed
+          python manage.py makemigrations --check --dry-run
       - name: Тесты (режим разработки, SQLite)
         env:
           DJANGO_DEBUG: "1"
           DJANGO_ENV_FILE: /dev/null
         run: python manage.py test
-      - name: Нет незаписанных миграций
-        env:
-          DJANGO_DEBUG: "1"
-          DJANGO_ENV_FILE: /dev/null
-        run: python manage.py makemigrations --check --dry-run
       - name: Проверка настроек для сервера
         env:
           DJANGO_ENV_FILE: /dev/null

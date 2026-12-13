@@ -23,6 +23,7 @@
 
 ```
 pip install -r requirements.txt
+python manage.py makemigrations       # файлов миграций в git нет: схема создаётся на сервере
 python manage.py migrate
 python manage.py createcachetable      # один раз: таблица счётчиков лимитов
 python manage.py collectstatic --noinput
@@ -30,7 +31,9 @@ sudo systemctl restart unigo
 python manage.py check --deploy
 ```
 
-Первый запуск: `python manage.py createsuperuser` (пароль от 12 символов), затем `python manage.py load_unigo_seed`.
+Первый запуск: `python manage.py createsuperuser` (пароль от 12 символов), затем `python manage.py load_unigo_seed` (идемпотентна: повторный запуск обновляет данные).
+
+**Миграции не хранятся в git** (`core/migrations/*` в `.gitignore`, кроме `__init__.py`). Порядок всегда: `makemigrations` → `migrate` → `load_unigo_seed`. Первый раз на уже существующей базе, где применялись старые закоммиченные миграции, пересоздайте базу (`DROP DATABASE`/`CREATE DATABASE`) и заново загрузите seed. Заявки (Lead) и пользователи при этом теряются. После изменения моделей на сервере `makemigrations` добавит новую миграцию рядом с созданными ранее; файлы в `core/migrations/` на сервере не удаляйте.
 Перед обновлением зависимостей: `pip-audit -r requirements.txt` (то же делает CI).
 
 ## 3. nginx (пример)
