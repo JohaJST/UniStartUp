@@ -70,6 +70,7 @@ class TopicMaterial(TimeStampedModel):
     video_count = models.PositiveSmallIntegerField("Видео (шт.)", null=True, blank=True)
     video_desc = models.TextField("Описание видео", null=True, blank=True)
     pdf_desc = models.TextField("Описание PDF", null=True, blank=True)
+    book_url = models.URLField("Ссылка на книгу", max_length=500, null=True, blank=True)
     book_pdf = models.FileField(
         upload_to="materials/books/",
         max_length=500,

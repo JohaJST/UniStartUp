@@ -13,7 +13,8 @@
    "SampleTest",
    "SampleQuestion",
    "SampleAnswer",
-   "Analiz_Steps"
+   "Analiz_Steps",
+   "TopicMaterial"
   ],
   "fk": "Faculty.university -> University.ref; UniversityTrack.university -> University.ref; UniversityTrack.faculty -> Faculty.ref (или null); UniversityTrack.direction -> Direction.ref",
   "null_means": "В Notion этих данных нет. null у поля, которое в модели обязательно (см. required_but_missing), нужно заполнить до загрузки в БД.",
@@ -30,7 +31,7 @@
   },
   "enrichment_2026_12_12": "University: location_*, country_*, website_url, phone, short_name, students_count найдены в интернете (источники в _sources, уверенность в _confidence); UniversityTrack: bachelor_years=4, foundation_years=0 по решению Amina. Остальные правки из docs/NOTION-SEED-CHECK.md (DirectionJob, statistics/achievements, category/icon) ещё не внесены.",
   "bg_img_temporary": "Всем программам временно один файл: загрузчик копирует static/images/turin_bg.jpg в media/tracks/backgrounds/default-track-bg.jpg. Потом заменить фонами программ/вузов.",
-  "not_included": "TrackSubject, TopicMaterial, Instruction, ExamSubjectRule — пока не трогаем (Subject добавлены временно: math, english, fizika, logika).",
+  "not_included": "TrackSubject, Instruction, ExamSubjectRule — пока не трогаем (Subject добавлены временно: math, english, fizika, logika). TopicMaterial: временные одинаковые материалы (YouTube + книга) для 4 предметов на 3 языках, общие для subject.",
   "sample_exam_source": "static/data/sample-exam.json: 6 уникальных вопросов; config.total_questions=40 — фронт повторяет пул до 40."
  },
  "Direction": [
@@ -5175,6 +5176,116 @@
     "name_ru": "Логика",
     "name_en": "Logic",
     "icon": "brain"
+   }
+  }
+ ],
+ "TopicMaterial": [
+  {
+   "ref": "math-uz",
+   "fields": {
+    "subject": "math",
+    "language": "uz",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "math-ru",
+   "fields": {
+    "subject": "math",
+    "language": "ru",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "math-en",
+   "fields": {
+    "subject": "math",
+    "language": "en",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "fizika-uz",
+   "fields": {
+    "subject": "fizika",
+    "language": "uz",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "fizika-ru",
+   "fields": {
+    "subject": "fizika",
+    "language": "ru",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "fizika-en",
+   "fields": {
+    "subject": "fizika",
+    "language": "en",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "logika-uz",
+   "fields": {
+    "subject": "logika",
+    "language": "uz",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "logika-ru",
+   "fields": {
+    "subject": "logika",
+    "language": "ru",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "logika-en",
+   "fields": {
+    "subject": "logika",
+    "language": "en",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "english-uz",
+   "fields": {
+    "subject": "english",
+    "language": "uz",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "english-ru",
+   "fields": {
+    "subject": "english",
+    "language": "ru",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
+   }
+  },
+  {
+   "ref": "english-en",
+   "fields": {
+    "subject": "english",
+    "language": "en",
+    "youtube_url": "https://youtu.be/J849DNTKecA?si=ixWS5W-90xiAdwMo",
+    "book_url": "https://www.py4e.com/code3/words.txt"
    }
   }
  ]
