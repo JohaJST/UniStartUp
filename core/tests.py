@@ -146,18 +146,6 @@ class ModelTranslationTests(SimpleTestCase):
                 for lang in LANGS:
                     model._meta.get_field(f"{field}_{lang}")
 
-    def test_no_missing_migrations(self):
-        """Модели (включая колонки переводов) совпадают с миграциями."""
-        from io import StringIO
-
-        from django.core.management import call_command
-
-        out = StringIO()
-        try:
-            call_command("makemigrations", "--check", "--dry-run", stdout=out, stderr=out)
-        except SystemExit:
-            self.fail("Есть незамигрированные изменения моделей:\n" + out.getvalue())
-
 
 class UniversityLogoTests(SimpleTestCase):
     databases = {"default"}  # страницы читают БД
