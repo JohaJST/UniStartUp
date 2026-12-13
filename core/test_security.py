@@ -179,6 +179,24 @@ class ClientIpTests(SimpleTestCase):
             r = self.Req(REMOTE_ADDR="127.0.0.1", HTTP_X_FORWARDED_FOR="6.6.6.6, 2.2.2.2")
             self.assertEqual(client_ip(r), "2.2.2.2")  # подделанное слева игнорируется
 
+    def test_ipv6_counted_per_64_network(self):
+        # Смена адреса внутри /64 не должна давать новый лимит.
+        with override_settings(BEHIND_PROXY=False):
+            a = client_ip(self.Req(REMOTE_ADDR="2001:db8:1:2::1"))
+            b = client_ip(self.Req(REMOTE_ADDR="2001:db8:1:2:ffff:ffff:ffff:ffff"))
+            c = client_ip(self.Req(REMOTE_ADDR="2001:db8:1:3::1"))
+            self.assertEqual(a, b)
+            self.assertNotEqual(a, c)
+            self.assertEqual(client_ip(self.Req(REMOTE_ADDR="::ffff:1.2.3.4")), "1.2.3.4")
+
+
+class ThrottleCacheTests(SimpleTestCase):
+    def test_db_cache_limit_is_large(self):
+        # Лимит записей кэша 300 (по умолчанию) позволял сбросить счётчик входа потоком случайных имён.
+        # В режиме разработки кэш в памяти, поэтому смотрим настройку прод-конфигурации в исходнике.
+        text = (BASE / "src" / "settings.py").read_text(encoding="utf-8")
+        self.assertRegex(text, r"MAX_ENTRIES['\"]:\s*1_000_000")
+
 
 class UploadValidatorTests(SimpleTestCase):
     def test_pdf_signature(self):
