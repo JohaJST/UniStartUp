@@ -97,7 +97,7 @@
   {% endblock %}
   
   {% block extra_js %}
-    <script>
+    <script nonce="{{ csp_nonce }}">
     /* Язык самого учебного материала (не интерфейса). По умолчанию = язык интерфейса */
     const savedMatLang = localStorage.getItem(STORAGE_KEYS.MAT_LANG);
     const matLang = ['uz', 'ru', 'en'].includes(savedMatLang) ? savedMatLang : getLang();

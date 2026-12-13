@@ -274,7 +274,7 @@
   {% endblock %}
 
   {% block extra_js %}
-    <script>
+    <script nonce="{{ csp_nonce }}">
     /* Статические тексты страницы — data-i18n в разметке (static/i18n/<lang>.json) */
     function renderTrackSubjects() {
       const lang = getLang();

@@ -1,5 +1,7 @@
 from django.db import models
 
+from core.validators import IMAGE_VALIDATORS
+
 from .base import TimeStampedModel
 
 
@@ -28,8 +30,8 @@ class Direction(TimeStampedModel):
         GEOGRAPHY = "geography", "География и туризм"
         ENGLISH = "english", "Педагогика и английский"
 
-    logo = models.ImageField(upload_to="directions/logos/", max_length=255, null=True, blank=True)
-    bg_img = models.ImageField(upload_to="directions/bg/", max_length=255, null=True, blank=True)
+    logo = models.ImageField(upload_to="directions/logos/", max_length=255, null=True, blank=True, validators=IMAGE_VALIDATORS)
+    bg_img = models.ImageField(upload_to="directions/bg/", max_length=255, null=True, blank=True, validators=IMAGE_VALIDATORS)
     short_desc = models.CharField("Слоган", max_length=255, null=True, blank=True)
     desc = models.TextField(null=True, blank=True)
     category = models.CharField("Категория", max_length=20, choices=Category.choices, default=Category.TECHNICAL)
@@ -69,8 +71,8 @@ class University(TimeStampedModel):
     short_name = models.CharField("Короткое название", max_length=50, null=True, blank=True)
     desc = models.TextField(null=True, blank=True)
     website_url = models.URLField(max_length=500, null=True, blank=True)
-    logo = models.ImageField(upload_to="universities/logos/", max_length=255, null=True, blank=True)
-    bg = models.ImageField(upload_to="universities/bg/", max_length=255, null=True, blank=True)
+    logo = models.ImageField(upload_to="universities/logos/", max_length=255, null=True, blank=True, validators=IMAGE_VALIDATORS)
+    bg = models.ImageField(upload_to="universities/bg/", max_length=255, null=True, blank=True, validators=IMAGE_VALIDATORS)
     country = models.CharField("Страна", max_length=255, null=True, blank=True)
     location = models.CharField(max_length=255)
     students_count = models.PositiveIntegerField("Студентов", null=True, blank=True)
@@ -137,7 +139,7 @@ class UniversityTrack(TimeStampedModel):
     desc = models.TextField(null=True, blank=True)
     foundation_years = models.PositiveSmallIntegerField(null=True, blank=True)
     bachelor_years = models.PositiveSmallIntegerField()
-    bg_img = models.ImageField(upload_to="tracks/backgrounds/", max_length=255)
+    bg_img = models.ImageField(upload_to="tracks/backgrounds/", max_length=255, validators=IMAGE_VALIDATORS)
 
     subjects = models.ManyToManyField(
         "core.Subject",

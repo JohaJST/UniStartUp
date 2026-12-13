@@ -154,3 +154,13 @@
        Здесь только обновляем подсказку кнопки темы при смене языка. */
     if (window.I18n) window.I18n.onChange(function () { paintTheme(currentTheme()); });
 })();
+
+/* Переход по клику на карточку/строку: <div data-href="page.html?id=1">.
+   Замена inline onclick (запрещён политикой CSP). Только относительные адреса. */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest && e.target.closest('[data-href]');
+  if (!el || e.target.closest('a, button')) return;
+  var href = el.getAttribute('data-href') || '';
+  if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.indexOf('//') === 0) return;
+  window.location.href = href;
+});

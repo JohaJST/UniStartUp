@@ -1,5 +1,7 @@
 from django.db import models
 
+from core.validators import IMAGE_VALIDATORS
+
 from .base import TimeStampedModel
 
 
@@ -54,6 +56,7 @@ class SampleQuestion(TimeStampedModel):
         max_length=500,
         null=True,
         blank=True,
+        validators=IMAGE_VALIDATORS,
     )
 
     class Meta:
@@ -77,6 +80,7 @@ class SampleAnswer(TimeStampedModel):
         max_length=500,
         null=True,
         blank=True,
+        validators=IMAGE_VALIDATORS,
     )
     order = models.PositiveSmallIntegerField("Порядок", default=0)
     is_correct = models.BooleanField(default=False)
@@ -102,7 +106,7 @@ class Analiz_Steps(TimeStampedModel):
     step_num = models.SmallIntegerField()
     text = models.TextField()
     math = models.TextField("Формула (TeX)", null=True, blank=True)
-    img = models.ImageField(upload_to="tests/steps/", max_length=500, null=True, blank=True)
+    img = models.ImageField(upload_to="tests/steps/", max_length=500, null=True, blank=True, validators=IMAGE_VALIDATORS)
 
     class Meta:
         db_table = "sample_analiz_steps"

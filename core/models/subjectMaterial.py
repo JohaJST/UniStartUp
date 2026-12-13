@@ -1,5 +1,7 @@
 from django.db import models
 
+from core.validators import PDF_VALIDATORS
+
 from .base import TimeStampedModel
 
 
@@ -76,6 +78,7 @@ class TopicMaterial(TimeStampedModel):
         max_length=500,
         null=True,
         blank=True,
+        validators=PDF_VALIDATORS,
     )
 
     class Meta:
