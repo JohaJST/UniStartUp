@@ -15,6 +15,14 @@ window.UG_LISTS = (function () {
     });
   }
 
+  /* Та же нормализация, что core/search.py: регистр, ё/е, апострофы o' o‘ oʻ, пробелы. */
+  var APOS = /['\u2018\u2019\u201b\u02bb\u02bc\u02b9\u02bd\u2032`\u00b4]/g;
+  function normalize(text) {
+    text = String(text || '');
+    if (text.normalize) text = text.normalize('NFKC');
+    return text.toLowerCase().replace(/ё/g, 'е').replace(APOS, '').replace(/\s+/g, ' ').trim();
+  }
+
   function $(sel) { return sel ? document.querySelector(sel) : null; }
 
   /* opts: rows (селектор строк с data-search и, для чипов, data-cat), search (поле поиска),
@@ -27,13 +35,16 @@ window.UG_LISTS = (function () {
     var empty = $(opts.empty);
     var total = $(opts.total);
     var cat = 'all';
+    /* Строки нормализуются один раз, а не при каждом нажатии клавиши */
+    var haystack = rows.map(function (row) { return normalize(row.getAttribute('data-search')); });
 
     function run() {
-      var q = input ? input.value.trim().toLowerCase() : '';
+      var words = input ? normalize(input.value).split(' ').filter(Boolean) : [];
       var shown = 0;
-      rows.forEach(function (row) {
+      rows.forEach(function (row, i) {
+        /* несколько слов: должны найтись все (в любом порядке) */
         var ok = (cat === 'all' || row.getAttribute('data-cat') === cat) &&
-                 (!q || (row.getAttribute('data-search') || '').indexOf(q) > -1);
+                 words.every(function (w) { return haystack[i].indexOf(w) > -1; });
         row.hidden = !ok;
         if (ok) shown++;
       });
@@ -56,5 +67,5 @@ window.UG_LISTS = (function () {
     run();
   }
 
-  return { filterList: filterList, hydrateTiles: hydrateTiles };
+  return { filterList: filterList, hydrateTiles: hydrateTiles, normalize: normalize };
 })();
