@@ -365,7 +365,7 @@ function yearsLabel(foundation, bachelor) {
 document.addEventListener('DOMContentLoaded', () => {
   const track = SQL_DB.universityTracks.find(tr => tr.id === 1);
   if (!track) return;
-  document.querySelectorAll('[data-track-name]').forEach(el => { el.textContent = track.track_name; });
+  document.querySelectorAll('[data-track-name]:not([data-server])').forEach(el => { el.textContent = track.track_name; });
 });
 
 // 5. Modal & Toast Helpers (Prep Course & Global Use)

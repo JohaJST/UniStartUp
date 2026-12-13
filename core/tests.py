@@ -102,6 +102,8 @@ class LanguageSelectionTests(SimpleTestCase):
         self.assertEqual(response.headers.get("Content-Language"), "ru")
 
     def test_all_pages_render(self):
+        from core.testing_data import make_site_data, page_urls
+        urls = page_urls(make_site_data())
         pages = [
             "/", "/directions.html", "/direction-detail.html", "/universities.html",
             "/university-detail.html", "/track-detail.html", "/subject-materials.html",
@@ -109,6 +111,7 @@ class LanguageSelectionTests(SimpleTestCase):
             "/prep-course.html",
         ]
         for url in pages:
+            url = urls.get(url, url)
             for lang in LANGS:
                 self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
                 response = self.client.get(url)
