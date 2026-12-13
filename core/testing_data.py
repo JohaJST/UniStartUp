@@ -1,6 +1,7 @@
 """Минимальные данные для тестов страниц, которые требуют записи в БД (?id=N)."""
 
-from core.models import Direction, Subject, University, UniversityTrack
+from core.models import (Direction, EntranceExam, SampleAnswer, SampleQuestion, SampleTest, Subject, University,
+                         UniversityTrack)
 
 
 def make_site_data():
@@ -11,7 +12,14 @@ def make_site_data():
     t = UniversityTrack.objects.create(university=u, direction=d, track_name="Track", bachelor_years=4,
                                        bg_img="tracks/backgrounds/x.jpg")
     subj = Subject.objects.create(name="Subj", icon="calc")
-    return {"direction": d, "university": u, "track": t, "subject": subj}
+    exam = EntranceExam.objects.create(name="Exam", correct_points=1, penalty_points="0.25", duration_minutes=90,
+                                       total_questions=40)
+    exam.university_tracks.add(t)
+    test = SampleTest.objects.create(entrance_exam=exam, title="Sample")
+    q = SampleQuestion.objects.create(sample_test=test, text="2+2?")
+    SampleAnswer.objects.create(sample_question=q, text="4", order=0, is_correct=True)
+    SampleAnswer.objects.create(sample_question=q, text="5", order=1, why="no")
+    return {"exam": exam, "direction": d, "university": u, "track": t, "subject": subj}
 
 
 def page_urls(data):

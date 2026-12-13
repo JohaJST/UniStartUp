@@ -7,11 +7,11 @@ from django.core.mail import send_mail
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 
 from django.db.models import Count
 
-from core import leads, ui
+from core import exam_data, leads, ui
 from src.throttle import client_ip, hit
 
 from core.models import Direction, EntranceExam, Lead, Subject, TopicMaterial, TrackSubject, University, UniversityTrack
@@ -25,8 +25,6 @@ def _page(template_name):
     return view
 
 
-exam_format = _page("exam-format.html")
-result = _page("result.html")
 
 LEAD_MAX_BODY = 4096
 logger = logging.getLogger("core.leads")
@@ -318,6 +316,42 @@ def exam_instructions(request):
     if exam is None:
         exam = exams.filter(sample_tests__isnull=False).order_by("pk").first() or exams.order_by("pk").first()
     return render(request, f"{PAGES_DIR}/exam-instructions.html", {"exam": exam, "track": track})
+
+
+def _sample_exam_for(request):
+    """Экзамен с пробным тестом: программы ?track=N (если у неё есть такой), иначе первый. Нет ни одного — 404."""
+    track = _optional_track(request)
+    exams = EntranceExam.objects.filter(sample_tests__isnull=False).distinct()
+    exam = exams.filter(university_tracks=track).first() if track else None
+    exam = exam or exams.order_by("pk").first()
+    if exam is None:
+        raise Http404("Нет пробного экзамена")
+    return exam, track
+
+
+def _sample_page(template_name):
+    def view(request):
+        exam, track = _sample_exam_for(request)
+        return render(request, f"{PAGES_DIR}/{template_name}", {
+            "exam": exam, "track": track, "sample_url": reverse("exam_sample", args=[exam.pk]),
+        })
+    return view
+
+
+exam_format = _sample_page("exam-format.html")
+result = _sample_page("result.html")
+
+
+@require_GET
+def exam_sample(request, pk):
+    """JSON пробного экзамена (вопросы, варианты, решения, переводы). Только чтение, без персональных данных."""
+    exam = get_object_or_404(EntranceExam, pk=pk)
+    test = exam_data.sample_test_for(exam)
+    if test is None:
+        raise Http404("Нет пробного теста")
+    resp = JsonResponse(exam_data.build_sample(exam, test), json_dumps_params={"ensure_ascii": False})
+    resp["Cache-Control"] = "public, max-age=300"
+    return resp
 
 
 MATERIAL_LANG_COOKIE = "qb_matlang"

@@ -99,6 +99,10 @@ class Command(BaseCommand):
             if logo:
                 self.copy_file(STATIC_LOGOS / Path(logo).name, media_root / logo)
         self.copy_file(STATIC_TRACK_BG, media_root / TRACK_BG_NAME)
+        for row in data.get("SampleQuestion", []):  # рисунки вопросов пробного экзамена
+            target, source = row["fields"].get("img"), row.get("_img_source")
+            if target and source:
+                self.copy_file(BASE / "static" / source, media_root / target)
 
     def copy_file(self, source, target):
         if not source.exists():
