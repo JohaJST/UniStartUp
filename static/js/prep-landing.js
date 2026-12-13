@@ -185,8 +185,14 @@
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf ? csrf.value : '' },
-        body: JSON.stringify({ name: name, phone: phone, track: selectedTrack })
+        body: JSON.stringify({
+          name: name, phone: phone, track: selectedTrack,
+          website: (document.getElementById('lpLeadWebsite') || {}).value || '',
+          token: (document.getElementById('lpLeadToken') || {}).value || ''
+        })
       }).then(function (r) {
+        if (r.status === 429) { say('lp_176', false); return; }
+        if (r.status === 400) { say('lp_173', false); return; }
         if (!r.ok) throw new Error('lead ' + r.status);
         form.reset();
         say('lp_174', true);

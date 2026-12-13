@@ -239,6 +239,15 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 # https://docs.djangoproject.com/en/6.0/topics/email/#topic-email-configuration
 
 EMAIL_BACKEND = env_str("DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = env_str("DJANGO_EMAIL_HOST", "localhost")
+EMAIL_PORT = env_int("DJANGO_EMAIL_PORT", 587)
+EMAIL_HOST_USER = env_str("DJANGO_EMAIL_USER")
+EMAIL_HOST_PASSWORD = env_str("DJANGO_EMAIL_PASSWORD")
+EMAIL_USE_TLS = env_bool("DJANGO_EMAIL_TLS", True)
+EMAIL_TIMEOUT = 5
+DEFAULT_FROM_EMAIL = env_str("DJANGO_FROM_EMAIL", "UniGo <noreply@localhost>")
+# Кому слать письмо о новой заявке (через запятую); пусто — не слать.
+LEAD_NOTIFY_EMAILS = env_list("DJANGO_LEAD_NOTIFY_EMAILS")
 
 APP_NAME = "UniGo"
 
