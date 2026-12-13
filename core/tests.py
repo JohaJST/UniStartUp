@@ -77,6 +77,8 @@ class StaticTranslationsTests(SimpleTestCase):
 
 
 class LanguageSelectionTests(SimpleTestCase):
+    databases = {"default"}  # страницы читают БД
+
     def test_cookie_sets_page_language(self):
         for lang in LANGS:
             self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
@@ -155,6 +157,8 @@ class ModelTranslationTests(SimpleTestCase):
 
 
 class UniversityLogoTests(SimpleTestCase):
+    databases = {"default"}  # страницы читают БД
+
     def test_logo_file_is_picked_up_by_name(self):
         """Файл <slug>.png в static/images/universities/logos/ находится без правки кода."""
         import tempfile

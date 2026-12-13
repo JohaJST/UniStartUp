@@ -1,7 +1,9 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}{{ APP_NAME }} — Yo'nalishlar{% endblock %}
 {% block title_key %}title_directions{% endblock %}
+{% block i18n_mode %}reload{% endblock %}
 
 {% block content %}
 
@@ -43,79 +45,50 @@
               <th style="width:60px;"></th>
             </tr>
           </thead>
-          <tbody id="dirTableBody"></tbody>
+          <tbody id="dirTableBody">
+            {% for d in directions %}
+            <tr class="dir-row" data-href="{% url 'direction_detail' %}?id={{ d.id }}" data-cat="{{ d.category }}" data-search="{{ d.search }}">
+              <td>
+                <div style="display:flex; align-items:center; gap:18px;">
+                  <span data-ug-tile="{{ d.icon }}" data-ug-color="{{ d.color }}" data-ug-size="64"></span>
+                  <div>
+                    <a href="{% url 'direction_detail' %}?id={{ d.id }}" style="display:block; font-size:18px; font-weight:700; color:var(--primary);">{{ d.name }}</a>
+                    {% if d.short_desc %}<div style="font-size:14px; color:var(--muted);">{{ d.short_desc }}</div>{% endif %}
+                  </div>
+                </div>
+              </td>
+              <td style="font-size:16px; font-weight:600; color:var(--text);">
+                <span data-i18n="common_unis_count" data-i18n-args='{"n": {{ d.uni_count }}}'>{{ d.uni_count }}</span>
+              </td>
+              <td style="text-align:right;">
+                <span class="row-chevron" style="display:inline-flex; color:var(--muted); transition:transform 150ms ease;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+            <tr id="dirEmpty" hidden>
+              <td colspan="3" style="text-align:center; padding:48px; color:var(--muted);" data-i18n="p2a_empty">Hech narsa topilmadi</td>
+            </tr>
+          </tbody>
         </table>
       </div>
 
-      <p id="dirTotalText" style="margin-top:16px; font-size:14px; color:var(--muted); font-weight:600;"></p>
+      <p id="dirTotal" style="margin-top:16px; font-size:14px; color:var(--muted); font-weight:600;"><span id="dirTotalText" data-i18n="p2a_total" data-i18n-args='{"n": {{ directions|length }}}'>{{ directions|length }}</span></p>
     </div>
   </main>
 
   {% endblock %}
   
   {% block extra_js %}
+    <script src="{% static 'js/lists.js' %}?v={{ STATIC_VERSION }}"></script>
     <script nonce="{{ csp_nonce }}">
-    let currentCat = 'all';
-    let searchQuery = '';
-
-    /* Иконка направления: плитка из static/js/media.js (светлая и тёмная тема) */
-    function getIconSvg(d) {
-      return UG_MEDIA.tile(d.icon_type, d.icon_color, { size: 64 });
-    }
-
-    function renderDirections() {
-      const lang = getLang();
-      const tbody = document.getElementById('dirTableBody');
-      const filtered = SQL_DB.directions.filter(d => {
-        const matchCat = currentCat === 'all' || d.category === currentCat;
-        const nameStr = (d.name[lang] || d.name.uz).toLowerCase();
-        const matchQ = nameStr.includes(searchQuery.toLowerCase());
-        return matchCat && matchQ;
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:48px; color:var(--muted);">${escapeHTML(t('p2a_empty'))}</td></tr>`;
-      } else {
-        tbody.innerHTML = filtered.map(d => `
-          <tr class="dir-row" data-href="direction-detail.html?id=${encodeURIComponent(d.id)}">
-            <td>
-              <div style="display:flex; align-items:center; gap:18px;">
-                ${getIconSvg(d)}
-                <div>
-                  <div style="font-size:18px; font-weight:700; color:var(--primary);">${escapeHTML(d.name[lang] || d.name.uz)}</div>
-                  <div style="font-size:14px; color:var(--muted);">${escapeHTML(d.short[lang] || d.short.uz)}</div>
-                </div>
-              </div>
-            </td>
-            <td style="font-size:16px; font-weight:600; color:var(--text);">
-              ${escapeHTML(t('common_unis_count', { n: d.uni_count }))}
-            </td>
-            <td style="text-align:right;">
-              <span class="row-chevron" style="display:inline-flex; color:var(--muted); transition:transform 150ms ease;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
-              </span>
-            </td>
-          </tr>
-        `).join('');
-      }
-      document.getElementById('dirTotalText').textContent = t('p2a_total', { n: filtered.length });
-    }
-
-    document.getElementById('dirSearch').addEventListener('input', e => {
-      searchQuery = e.target.value;
-      renderDirections();
+    UG_LISTS.filterList({
+      rows: '#dirTableBody tr[data-search]',
+      search: '#dirSearch',
+      chips: '#dirChips .chip',
+      empty: '#dirEmpty',
+      total: '#dirTotalText'
     });
-
-    document.querySelectorAll('#dirChips .chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#dirChips .chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCat = btn.getAttribute('data-cat');
-        renderDirections();
-      });
-    });
-
-    window.onLanguageChanged = renderDirections;
-    document.addEventListener('DOMContentLoaded', renderDirections);
     </script>
   {% endblock %}

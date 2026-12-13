@@ -81,10 +81,16 @@
   "home_desc": "Start with the career you are interested in and its employment statistics, or go straight to a specific university",
   "home_dir_title": "Direction",
   "home_dir_desc": "Explore directions (Engineering, AD, IT), compare graduate employment rates and see which universities offer them.",
-  "home_dir_meta": "12 directions • Employment statistics",
+  "home_dir_meta": {
+    "one": "{n} direction • Employment statistics",
+    "other": "{n} directions • Employment statistics"
+  },
   "home_uni_title": "University",
   "home_uni_desc": "Go straight to universities (Turin, INHA, TATU, Westminster) and review faculties, the TIL exam format and Prep courses.",
-  "home_uni_meta": "10 universities • 2 exclusive Prep courses",
+  "home_uni_meta": {
+    "one": "{n} university • 2 exclusive Prep courses",
+    "other": "{n} universities • 2 exclusive Prep courses"
+  },
   "home_cta_select": "Select",
   "home_aria_choice": "Choose where to start",
   "home_aria_dir": "Choose a direction",

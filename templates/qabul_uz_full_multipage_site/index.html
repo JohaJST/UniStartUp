@@ -3,6 +3,7 @@
 
 {% block title %}{{ APP_NAME }} — Sizga qaysi biri kerak?{% endblock %}
 {% block title_key %}title_home{% endblock %}
+{% block i18n_mode %}reload{% endblock %}
 {% block header_theme %}qb-header--dark{% endblock %}
 {% block page_css %}<link rel="stylesheet" href="{% static 'css/page1.css' %}?v={{ STATIC_VERSION }}" />{% endblock %}
 {% block extra_head %}
@@ -40,7 +41,7 @@
         role="button"
         aria-label="Выбрать направление Yo'nalish"
         data-i18n-attr="aria-label:home_aria_dir"
-        data-target="directions.html?mode=direction&id=muhandislik"
+        data-target="{% url 'directions' %}"
       >
         <div class="card-spotlight" aria-hidden="true"></div>
 
@@ -60,7 +61,7 @@
         </div>
 
         <div class="card-footer">
-          <span class="card-meta mono" data-i18n="home_dir_meta">12 направлений • Статистика Ishga kirish</span>
+          <span class="card-meta mono" data-i18n="home_dir_meta" data-i18n-args='{"n": {{ directions_total }}}'>{{ directions_total }}</span>
           <span class="card-action indigo-action">
             <span data-i18n="home_cta_select">Выбрать</span>
             <span class="action-arrow" aria-hidden="true">→</span>
@@ -76,7 +77,7 @@
         role="button"
         aria-label="Выбрать университет Universitet"
         data-i18n-attr="aria-label:home_aria_uni"
-        data-target="universities.html?mode=university&id=turin"
+        data-target="{% url 'universities' %}"
       >
         <div class="card-spotlight" aria-hidden="true"></div>
 
@@ -96,7 +97,7 @@
         </div>
 
         <div class="card-footer">
-          <span class="card-meta mono" data-i18n="home_uni_meta">10 университетов • 2 эксклюзивных Prep</span>
+          <span class="card-meta mono" data-i18n="home_uni_meta" data-i18n-args='{"n": {{ universities_total }}}'>{{ universities_total }}</span>
           <span class="card-action cyan-action">
             <span data-i18n="home_cta_select">Выбрать</span>
             <span class="action-arrow" aria-hidden="true">→</span>
