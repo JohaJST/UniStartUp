@@ -188,3 +188,71 @@ class LeadTests(SimpleTestCase):
         from django.template import TemplateDoesNotExist
         with self.assertRaises(TemplateDoesNotExist):
             get_template("qabul_uz_full_multipage_site/prep-course.html")
+
+
+# --- load_unigo_seed -------------------------------------------------------
+import tempfile
+from io import StringIO
+
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import TestCase, override_settings
+
+from core import models as core_models
+
+
+class LoadUnigoSeedTests(TestCase):
+    EXPECTED = {
+        core_models.Direction: 31,
+        core_models.DirectionJob: 65,
+        core_models.University: 10,
+        core_models.Faculty: 31,
+        core_models.UniversityTrack: 137,
+        core_models.Subject: 4,
+        core_models.QuestionTopic: 6,
+        core_models.EntranceExam: 1,
+        core_models.SampleTest: 1,
+        core_models.SampleQuestion: 6,
+        core_models.SampleAnswer: 26,
+        core_models.Analiz_Steps: 23,
+    }
+
+    def run_cmd(self, *args):
+        with tempfile.TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media):
+            call_command("load_unigo_seed", *args, stdout=StringIO(), stderr=StringIO())
+            return media
+
+    def test_counts(self):
+        self.run_cmd()
+        for model, n in self.EXPECTED.items():
+            self.assertEqual(model.objects.count(), n, model.__name__)
+
+    def test_idempotent(self):
+        self.run_cmd()
+        ids = set(core_models.UniversityTrack.objects.values_list("pk", flat=True))
+        self.run_cmd()
+        for model, n in self.EXPECTED.items():
+            self.assertEqual(model.objects.count(), n, model.__name__)
+        self.assertEqual(set(core_models.UniversityTrack.objects.values_list("pk", flat=True)), ids)
+
+    def test_til_linked_to_ttpu(self):
+        self.run_cmd()
+        til = core_models.EntranceExam.objects.get()
+        self.assertEqual(til.university_tracks.count(), 12)
+
+    def test_second_run_restores_edited_fields(self):
+        self.run_cmd()
+        core_models.University.objects.filter(short_name="WIUT").update(phone="0")
+        self.run_cmd()
+        self.assertEqual(core_models.University.objects.get(short_name="WIUT").phone, "+998 71 238 74 00")
+
+    def test_media_copied(self):
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media):
+            call_command("load_unigo_seed", stdout=StringIO(), stderr=StringIO())
+            self.assertTrue((Path(media) / "tracks/backgrounds/default-track-bg.jpg").exists())
+            self.assertTrue((Path(media) / "universities/logos/wiut.png").exists())
+
+    def test_missing_file(self):
+        with self.assertRaises(CommandError):
+            call_command("load_unigo_seed", "--file", "/nonexistent.json", stdout=StringIO())
