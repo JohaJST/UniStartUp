@@ -164,6 +164,11 @@
   "p5_open": "Open Playlist",
   "p5_pdf_over": "TEXTBOOK",
   "p5_pdf_title": "PDF Study Book",
+  "p5_video_count": {
+    "one": "{n} video",
+    "other": "{n} videos"
+  },
+  "p5_empty": "Materials for this subject are coming soon.",
   "p5_download": "Download PDF",
   "p5_guide_title": "Study Roadmap",
   "p5_guide_sub": "Follow these sequential steps to master the subject effectively.",

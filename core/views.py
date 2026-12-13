@@ -3,12 +3,13 @@ import json
 from django.conf import settings
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from django.db.models import Count
 
 from core import ui
-from core.models import Direction, EntranceExam, Lead, University, UniversityTrack
+from core.models import Direction, EntranceExam, Lead, Subject, TopicMaterial, TrackSubject, University, UniversityTrack
 
 PAGES_DIR = "qabul_uz_full_multipage_site"
 
@@ -19,8 +20,6 @@ def _page(template_name):
     return view
 
 
-subject_language = _page("subject-language.html")
-subject_materials = _page("subject-materials.html")
 exam_format = _page("exam-format.html")
 result = _page("result.html")
 prep_course = _page("prep-landing.html")
@@ -115,6 +114,13 @@ def _pk(request, name="id"):
     if not raw.isascii() or not raw.isdigit() or not (0 < int(raw) < 2**31):
         raise Http404("Некорректный идентификатор")
     return int(raw)
+
+
+def _optional_track(request):
+    """?track=N (необязателен): программа, через которую пользователь пришёл. Если задан, но неверный — 404."""
+    if "track" not in request.GET:
+        return None
+    return get_object_or_404(UniversityTrack.objects.select_related("university"), pk=_pk(request, "track"))
 
 
 def _track_rows(tracks):
@@ -214,11 +220,7 @@ def exam_instructions(request):
     Инструкция к пробному экзамену. Параметры (вопросы, минуты, баллы) берутся из EntranceExam:
     экзамен выбранной программы (?track=N) или, без программы, первый экзамен с пробным тестом.
     """
-    track = None
-    if "track" in request.GET:
-        track = get_object_or_404(
-            UniversityTrack.objects.select_related("university"), pk=_pk(request, "track")
-        )
+    track = _optional_track(request)
     exams = EntranceExam.objects.all()
     exam = None
     if track:
@@ -226,3 +228,69 @@ def exam_instructions(request):
     if exam is None:
         exam = exams.filter(sample_tests__isnull=False).order_by("pk").first() or exams.order_by("pk").first()
     return render(request, f"{PAGES_DIR}/exam-instructions.html", {"exam": exam, "track": track})
+
+
+MATERIAL_LANG_COOKIE = "qb_matlang"
+
+
+def _material_lang(request):
+    """Язык учебных материалов: cookie выбора на странице языка, иначе язык интерфейса."""
+    chosen = request.COOKIES.get(MATERIAL_LANG_COOKIE)
+    codes = [c for c, _ in settings.LANGUAGES]
+    return chosen if chosen in codes else (getattr(request, "LANGUAGE_CODE", None) or settings.LANGUAGE_CODE)
+
+
+def _subject_query(request):
+    """?subjectId=N и необязательный ?track=N -> (предмет, программа или None)."""
+    return get_object_or_404(Subject, pk=_pk(request, "subjectId")), _optional_track(request)
+
+
+def _chain_qs(subject, track):
+    qs = f"?subjectId={subject.pk}"
+    return qs + (f"&track={track.pk}" if track else "")
+
+
+def subject_language(request):
+    subject, track = _subject_query(request)
+    return render(request, f"{PAGES_DIR}/subject-language.html", {
+        "subject": subject,
+        "track": track,
+        "tag_args": json.dumps({"subject": subject.name}, ensure_ascii=False),
+        "next_url": reverse("subject_materials") + _chain_qs(subject, track),
+        "initial_lang": _material_lang(request),
+    })
+
+
+def subject_materials(request):
+    subject, track = _subject_query(request)
+    langs = list(TopicMaterial.objects.filter(subject=subject).prefetch_related("instructions"))
+    wanted = _material_lang(request)
+    ui_lang = getattr(request, "LANGUAGE_CODE", settings.LANGUAGE_CODE)
+    by_lang = {m.language: m for m in langs}
+    material = by_lang.get(wanted) or by_lang.get(ui_lang) or (langs[0] if langs else None)
+    track_subject = (
+        TrackSubject.objects.filter(university_track=track, subject=subject).first() if track else None
+    )
+    pdf_url, pdf_size = "", ""
+    video = ""
+    if material:
+        video = ui.safe_url(material.youtube_url)
+        if material.book_pdf:
+            pdf_url = material.book_pdf.url
+            try:
+                pdf_size = f"{material.book_pdf.size / 1048576:.1f} MB"
+            except OSError:
+                pdf_size = ""
+        else:
+            pdf_url = ui.safe_url(material.book_url)
+    return render(request, f"{PAGES_DIR}/subject-materials.html", {
+        "subject": subject,
+        "track": track,
+        "ts": track_subject,
+        "material": material,
+        "video_url": video,
+        "pdf_url": pdf_url,
+        "pdf_size": pdf_size,
+        "steps": list(material.instructions.all()) if material else [],
+        "lang_url": reverse("subject_language") + _chain_qs(subject, track),
+    })
