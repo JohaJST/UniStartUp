@@ -813,7 +813,6 @@ button { cursor: pointer; }
   transform: scale(1.06);
 }
 .stepper-item.done .step-title {
-  text-decoration: line-through;
   color: var(--muted);
 }
 
