@@ -864,3 +864,29 @@ html[data-theme="dark"] .qb-header .qb-mobile__bottom { border-top-color: rgba(2
     animation: none !important;
   }
 }
+/* Профессии на странице направлений: чипы с цветной точкой направления, «+N» для остальных */
+.dir-table th:nth-child(2) { width: 15%; }
+.dir-table th:nth-child(3), .dir-jobs-cell { width: 40%; }
+.dir-table th:last-child { width: 64px; min-width: 64px; }
+.job-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.job-chip {
+  display: inline-flex; align-items: center; gap: 7px; max-width: 100%;
+  padding: 5px 12px 5px 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--jc) 9%, var(--surface, #fff));
+  border: 1px solid color-mix(in srgb, var(--jc) 22%, transparent);
+  font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--text);
+  transition: transform var(--transition-fast, .15s), background var(--transition-fast, .15s);
+}
+.job-chip i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--jc); }
+.job-chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 190px; }
+.job-chips { --jc: var(--primary); }
+.job-chip--more {
+  padding: 5px 11px; cursor: help; color: var(--muted);
+  background: transparent; border-style: dashed; border-color: var(--border);
+}
+.dir-row:hover .job-chip { background: color-mix(in srgb, var(--jc) 16%, var(--surface, #fff)); }
+.dir-row:hover .job-chip--more { background: transparent; color: var(--primary); border-color: var(--primary); }
+.job-none { color: var(--muted); }
+@media (max-width: 768px) { .dir-jobs-cell { width: 100%; } .job-chip span { max-width: 240px; } }
+.dir-table td:last-child { padding-left: 0; padding-right: 20px; }
+@media (max-width: 768px) { .dir-table td:last-child { padding-right: 0; } }

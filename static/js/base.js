@@ -149,6 +149,14 @@
       if (systemDark.addEventListener) systemDark.addEventListener('change', onSystemChange);
     }
   
+    // Другая вкладка сменила тему: при возврате на эту вкладку (и из bfcache) подхватываем cookie
+    function syncThemeFromCookie() {
+      var saved = QB.getCookie('qb_theme');
+      if ((saved === 'dark' || saved === 'light') && saved !== currentTheme()) paintTheme(saved);
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) syncThemeFromCookie(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) syncThemeFromCookie(); });
+
     /* ---------- Язык ----------
        Переводы, переключатель и cookie qb_lang — в static/js/i18n.js.
        Здесь только обновляем подсказку кнопки темы при смене языка. */

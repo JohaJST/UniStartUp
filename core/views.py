@@ -138,6 +138,14 @@ def _all_langs(obj, field):
     return " ".join(values).lower()
 
 
+JOBS_SHOWN = 3
+
+
+def _all_langs_jobs(direction):
+    """Профессии направления на всех языках: поиск по списку находит и профессию."""
+    return " ".join(_all_langs(j, "name") for j in direction.jobs.all())
+
+
 def home(request):
     return render(request, f"{PAGES_DIR}/index.html", {
         "directions_total": Direction.objects.count(),
@@ -152,10 +160,13 @@ def directions(request):
             uni_count=Count("tracks__university", distinct=True),
             program_count=Count("tracks", distinct=True),
         )
+        .prefetch_related("jobs")
         .order_by("pk")
     )
-    rows = [
-        {
+    rows = []
+    for d in items:
+        jobs = [j.name for j in d.jobs.all()]
+        rows.append({
             "id": d.pk,
             "name": d.name,
             "short_desc": d.short_desc,
@@ -163,10 +174,11 @@ def directions(request):
             "icon": d.icon,
             "color": ui.icon_color(d.icon),
             "uni_count": d.uni_count,
-            "search": _all_langs(d, "name"),
-        }
-        for d in items
-    ]
+            # Профессии: на карточке видны первые JOBS_SHOWN, остальные идут в «+N» (подсказка со всем списком)
+            "jobs": jobs[:JOBS_SHOWN],
+            "jobs_more": jobs[JOBS_SHOWN:],
+            "search": f"{_all_langs(d, 'name')} {_all_langs_jobs(d)}",
+        })
     return render(request, f"{PAGES_DIR}/directions.html", {"directions": rows})
 
 

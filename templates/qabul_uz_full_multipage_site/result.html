@@ -56,7 +56,7 @@
       $('r-time').textContent = X.time(saved.elapsed || 0);
       $('r-score').textContent = `${Math.max(0, Math.round(100 * (right * C.points_correct - wrong * C.points_wrong) / (TOTAL * C.points_correct)))} / 100`;
       $('pct').textContent = pct + '%'; $('donut').style.setProperty('--p', pct + '%');
-      $('counts').innerHTML = `<li><i class="y">✓</i>${escapeHTML(t('rs_n_correct', { n: right }))}</li><li><i style="background:#d8453c">✕</i>${escapeHTML(t('rs_n_wrong', { n: wrong }))}</li><li><i style="border:2px solid #c3c9e6"></i>${escapeHTML(t('rs_n_skipped', { n: skipped }))}</li>`;
+      $('counts').innerHTML = `<li><i class="y">✓</i>${escapeHTML(t('rs_n_correct', { n: right }))}</li><li><i style="background:#d8453c">✕</i>${escapeHTML(t('rs_n_wrong', { n: wrong }))}</li><li><i style="border:2px solid var(--ug-radio-line)"></i>${escapeHTML(t('rs_n_skipped', { n: skipped }))}</li>`;
       $('topics').innerHTML = Object.keys(d.topics).map(key => {
         const tp = d.topics[key];
         const ids = QUESTIONS.map((q, i) => q.topic === key ? i : -1).filter(i => i >= 0);

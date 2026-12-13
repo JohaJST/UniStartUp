@@ -118,3 +118,42 @@ class UiHelpersTests(TestCase):
         from core.models import Direction
         for value, _ in Direction.Icon.choices:
             self.assertIn(value, ui.ICON_COLORS)
+
+
+class DirectionJobsListTests(TestCase):
+    """Профессии направления на странице направлений: первые три чипом, остальные в «+N»."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from core.models import DirectionJob
+        cls.many = Direction.objects.create(name="Many", category="aniq", icon="it")
+        for i in range(5):
+            DirectionJob.objects.create(direction=cls.many, name=f"Job{i}", name_ru=f"Работа{i}", order=i)
+        cls.none = Direction.objects.create(name="NoJobs", category="texnik", icon="engineering")
+
+    def html(self):
+        return self.client.get("/directions.html").content.decode()
+
+    def test_limit_and_more_chip(self):
+        row = self.html().split(f"?id={self.many.pk}", 1)[1].split("</tr>", 1)[0]
+        shown = re.findall(r'<li class="job-chip" title="([^"]+)"', row)
+        self.assertEqual(shown, ["Job0", "Job1", "Job2"])
+        self.assertIn(">+2</li>", row)
+        self.assertIn('title="Job3, Job4"', row)
+
+    def test_direction_without_jobs_shows_dash(self):
+        row = self.html().split(f"?id={self.none.pk}", 1)[1].split("</tr>", 1)[0]
+        self.assertIn("job-none", row)
+        self.assertNotIn("job-chip", row)
+
+    def test_jobs_are_searchable_in_all_languages(self):
+        html = self.html()
+        self.assertRegex(html, r'data-search="[^"]*работа4[^"]*"')
+        self.assertRegex(html, r'data-search="[^"]*job4[^"]*"')
+
+    def test_no_n_plus_one_queries(self):
+        with self.assertNumQueries(2):
+            self.client.get("/directions.html")
+
+    def test_footer_has_no_dead_materials_link(self):
+        self.assertNotIn('href="/subject-materials.html"', self.html())
