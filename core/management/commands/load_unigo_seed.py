@@ -21,6 +21,7 @@ from core import models
 BASE = Path(settings.BASE_DIR)
 DEFAULT_SEED = BASE / "core" / "seed" / "unigo-notion-by-models.json"
 STATIC_LOGOS = BASE / "static" / "images" / "universities" / "logos"
+STATIC_UNI_BG = BASE / "static" / "images" / "universities" / "bg"
 STATIC_TRACK_BG = BASE / "static" / "images" / "turin_bg.jpg"
 TRACK_BG_NAME = "tracks/backgrounds/default-track-bg.jpg"
 
@@ -138,6 +139,8 @@ class Command(BaseCommand):
                         created += 1
                     else:
                         obj = existing
+                        if section == "University" and obj.bg:
+                            fields.pop("bg", None)  # фон, загруженный в админке, seed не затирает
                         for k, v in {**lookup, **fields}.items():
                             setattr(obj, k, v)
                         obj.save()
@@ -184,6 +187,9 @@ class Command(BaseCommand):
             logo = row["fields"].get("logo")
             if logo:
                 self.copy_file(STATIC_LOGOS / Path(logo).name, media_root / logo)
+            bg = row["fields"].get("bg")
+            if bg:
+                self.copy_file(STATIC_UNI_BG / Path(bg).name, media_root / bg)
         self.copy_file(STATIC_TRACK_BG, media_root / TRACK_BG_NAME)
         for row in data.get("SampleQuestion", []):  # рисунки вопросов пробного экзамена
             target, source = row["fields"].get("img"), row.get("_img_source")
