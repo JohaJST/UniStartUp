@@ -191,3 +191,8 @@ staticfiles/
 # иначе `makemigrations` без указания приложения не увидит core)
 core/migrations/*
 !core/migrations/__init__.py
+
+# Telegram-бот: локальные копии БД и миграции приложения tgbot (как у core)
+backups/
+tgbot/migrations/*
+!tgbot/migrations/__init__.py
