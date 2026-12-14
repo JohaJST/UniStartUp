@@ -264,13 +264,13 @@ html[data-theme="dark"] [style*="linear-gradient("][style*="var(--k3-fcd34d)" i]
 /* ==========================================================================
    5. DARK — SVG (кольцо результата и диаграмма в тесте)
    ========================================================================== */
-html[data-theme="dark"] circle[stroke="#E5E8EF"] { stroke: #26334B; }
-html[data-theme="dark"] stop[stop-color="#0F2A5C"] { stop-color: #6EA0FF; }
+html[data-theme="dark"] circle[stroke="#E5E8EF"] { stroke: var(--kn-26334b); }
+html[data-theme="dark"] stop[stop-color="#0F2A5C"] { stop-color: var(--k1-6ea0ff); }
 
-html[data-theme="dark"] #questionContentArea svg line[stroke="#0F2A5C"] { stroke: #BCD0FF; }
+html[data-theme="dark"] #questionContentArea svg line[stroke="#0F2A5C"] { stroke: var(--k1-bcd0ff); }
 html[data-theme="dark"] #questionContentArea svg polygon[fill="#0F2A5C"],
 html[data-theme="dark"] #questionContentArea svg circle[fill="#0F2A5C"],
-html[data-theme="dark"] #questionContentArea svg text[fill="#0F2A5C"] { fill: #BCD0FF; }
+html[data-theme="dark"] #questionContentArea svg text[fill="#0F2A5C"] { fill: var(--k1-bcd0ff); }
 
 /* ==========================================================================
    6. DARK — общий футер (CTA-полоса и сам футер)
