@@ -485,7 +485,7 @@
         </label>
         <label class="lp-form__field">
           <span data-i18n="lp_170">Телефон</span>
-          <input class="lp-form__input" id="lpLeadPhone" name="phone" type="tel" required maxlength="50" autocomplete="tel" inputmode="tel" placeholder="+998 90 123 45 67">
+          <input class="lp-form__input" id="lpLeadPhone" name="phone" type="tel" required value="+998 " maxlength="17" minlength="17" autocomplete="tel" inputmode="numeric" pattern="\+998 [0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}" data-phone-mask>
         </label>
         <button type="submit" class="lp-btn lp-btn--amber lp-btn--block" id="lpLeadSubmit" data-i18n="lp_171">Отправить заявку</button>
         <p class="lp-form__status" id="lpLeadStatus" role="status" aria-live="polite" hidden></p>
