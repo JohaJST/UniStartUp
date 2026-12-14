@@ -75,3 +75,10 @@ def uni_logos():
 
 def UNI_LOGOS(request):
     return {"UNI_LOGOS": uni_logos()}
+
+
+def ANALYTICS(request):
+    """Данные для подключения Umami в base.html (пусто, если аналитика выключена)."""
+    if not settings.UMAMI_ENABLED:
+        return {"UMAMI": None}
+    return {"UMAMI": {"website_id": settings.UMAMI_WEBSITE_ID, "script_url": settings.UMAMI_SCRIPT_URL}}
