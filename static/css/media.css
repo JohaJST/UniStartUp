@@ -9,7 +9,7 @@
 
 /* ---------- Плитка иконки ---------- */
 .ug-tile {
-  --ic: #2563EB;
+  --ic: var(--k1-2563eb);
   --ts: 64px;
   position: relative;
   width: var(--ts);
@@ -20,8 +20,8 @@
   border-radius: calc(var(--ts) * 0.28);
   color: var(--ic);
   background:
-    radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(145deg, color-mix(in srgb, var(--ic) 10%, #fff) 0%, color-mix(in srgb, var(--ic) 22%, #fff) 100%);
+    radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--kn-ffffff) 90%, transparent) 0%, color-mix(in srgb, var(--kn-ffffff) 0%, transparent) 55%),
+    linear-gradient(145deg, color-mix(in srgb, var(--ic) 10%, var(--kn-ffffff)) 0%, color-mix(in srgb, var(--ic) 22%, var(--kn-ffffff)) 100%);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--ic) 22%, transparent),
     0 6px 16px -8px color-mix(in srgb, var(--ic) 55%, transparent);
@@ -49,15 +49,15 @@
 }
 
 html[data-theme="dark"] .ug-tile {
-  color: color-mix(in srgb, var(--ic) 45%, #fff);
+  color: color-mix(in srgb, var(--ic) 45%, var(--kn-ffffff));
   background:
-    radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(145deg, color-mix(in srgb, var(--ic) 22%, #0F172A) 0%, color-mix(in srgb, var(--ic) 34%, #0B1220) 100%);
+    radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--kn-ffffff) 8%, transparent) 0%, color-mix(in srgb, var(--kn-ffffff) 0%, transparent) 55%),
+    linear-gradient(145deg, color-mix(in srgb, var(--ic) 22%, var(--kn-0f172a)) 0%, color-mix(in srgb, var(--ic) 34%, var(--kn-0b1220)) 100%);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--ic) 40%, transparent),
     0 6px 16px -8px rgba(0, 0, 0, 0.6);
 }
-html[data-theme="dark"] .ug-tile::after { background: color-mix(in srgb, var(--ic) 45%, #fff); opacity: 0.45; }
+html[data-theme="dark"] .ug-tile::after { background: color-mix(in srgb, var(--ic) 45%, var(--kn-ffffff)); opacity: 0.45; }
 html[data-theme="dark"] .ug-ico .ug-d { opacity: 0.22; }
 
 /* В старой разметке .dir-icon-box имела инлайн-фон: плитка внутри её перекрывает */
@@ -65,7 +65,7 @@ html[data-theme="dark"] .ug-ico .ug-d { opacity: 0.22; }
 
 /* ---------- Знак вуза (логотип или монограмма) ---------- */
 .ug-mark {
-  --mc: #0F2A5C;
+  --mc: var(--k1-0f2a5c);
   --ms: 76px;
   position: relative;
   width: var(--ms);
@@ -75,26 +75,26 @@ html[data-theme="dark"] .ug-ico .ug-d { opacity: 0.22; }
   place-items: center;
   border-radius: 24%;
   overflow: hidden;
-  color: #fff;
-  font-family: 'Manrope', sans-serif;
+  color: var(--kn-ffffff);
+  font-family: var(--font-head);
   font-weight: 800;
   font-size: calc(var(--ms) * 0.2);
   letter-spacing: 0.03em;
   text-align: center;
   background:
-    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
-    linear-gradient(145deg, color-mix(in srgb, var(--mc) 80%, #fff) 0%, var(--mc) 70%);
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--kn-ffffff) 28%, transparent), color-mix(in srgb, var(--kn-ffffff) 0%, transparent) 55%),
+    linear-gradient(145deg, color-mix(in srgb, var(--mc) 80%, var(--kn-ffffff)) 0%, var(--mc) 70%);
   box-shadow: 0 8px 18px -10px var(--mc);
 }
 .ug-mark.is-long { font-size: calc(var(--ms) * 0.15); }
 /* С логотипом: белая плашка, логотип с прозрачным фоном вписан целиком */
-.ug-mark.has-logo { background: #fff; border: 1px solid var(--border, #E2E8F0); box-shadow: none; }
+.ug-mark.has-logo { background: var(--kn-ffffff); border: 1px solid var(--border, var(--kn-e2e8f0)); box-shadow: none; }
 .ug-mark img { width: 80%; height: 80%; object-fit: contain; }
 
 /* Реальный логотип (прозрачный PNG/SVG) в существующих круглых слотах:
    белая «монета», логотип вписан целиком, без обрезки */
-.prog-logo:has(img), .trk-logo:has(img[src]) { background: #fff; }
-.prog-logo img, .trk-logo img { object-fit: contain !important; padding: 11%; background: #fff; }
+.prog-logo:has(img), .trk-logo:has(img[src]) { background: var(--kn-ffffff); }
+.prog-logo img, .trk-logo img { object-fit: contain !important; padding: 11%; background: var(--kn-ffffff); }
 
 /* ---------- Hero-navy с фоном-рисунком ---------- */
 .hero-navy.ug-hero { background-size: cover; background-position: center; background-repeat: no-repeat; }
@@ -105,7 +105,7 @@ html[data-theme="dark"] .ug-ico .ug-d { opacity: 0.22; }
   .hero-navy.ug-hero { background-position: 70% center; }
   .hero-navy.ug-hero::before {
     display: block; inset: 0; width: auto; opacity: 1;
-    background: linear-gradient(180deg, rgba(13, 34, 74, 0.55) 0%, rgba(13, 34, 74, 0.7) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--k1-0d224a) 55%, transparent) 0%, color-mix(in srgb, var(--k1-0d224a) 70%, transparent) 100%);
     background-size: auto;
   }
 }

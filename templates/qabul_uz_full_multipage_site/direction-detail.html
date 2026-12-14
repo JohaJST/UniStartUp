@@ -32,12 +32,12 @@
   .prog-uni { display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; padding-right:22px; border-right:1px solid var(--border); }
   .prog-logo {
     width:68px; height:68px; border-radius:50%; overflow:hidden; flex-shrink:0;
-    display:grid; place-items:center; background:var(--c); color:#fff;
-    font-family:'Manrope',sans-serif; font-weight:800; font-size:12px; letter-spacing:.02em;
+    display:grid; place-items:center; background:var(--c); color:var(--kn-ffffff);
+    font-family: var(--font-head); font-weight:800; font-size:12px; letter-spacing:.02em;
     border:3px solid var(--border); box-shadow:0 0 0 2px var(--c);
   }
   .prog-logo img { width:100%; height:100%; object-fit:cover; }
-  .prog-short { font-family:'Manrope',sans-serif; font-weight:800; font-size:15px; color:var(--primary); }
+  .prog-short { font-family: var(--font-head); font-weight:800; font-size:15px; color:var(--primary); }
 
   .prog-title-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:4px; }
   .prog-title { font-size:21px; line-height:1.25; }
@@ -66,21 +66,21 @@
   <!-- Navy Hero Section -->
   <section class="hero-navy trk-hero ug-hero" id="dirHero" style="{{ hero_style }}">
     <div class="container animate-fade-up">
-      <div class="breadcrumb" style="color:rgba(255,255,255,0.7);">
+      <div class="breadcrumb" style="color:color-mix(in srgb, var(--kn-ffffff) 70%, transparent);">
         <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
         <span class="sep">&gt;</span>
         <a href="{% url 'directions' %}" data-i18n="nav_dirs">Yo'nalishlar</a>
         <span class="sep">&gt;</span>
-        <span id="dirHeroCrumb" style="color:#fff; font-weight:600;">{{ d.name }}</span>
+        <span id="dirHeroCrumb" style="color:var(--kn-ffffff); font-weight:600;">{{ d.name }}</span>
       </div>
 
       <div class="grid-12" style="align-items:center;">
         <div class="col-7">
           <h1 id="dirHeroTitle" style="font-size:clamp(2.5rem, 5vw, 4.25rem); margin-bottom:16px;">{{ d.name }}</h1>
-          {% if d.desc %}<p id="dirHeroDesc" style="font-size:18px; color:rgba(255,255,255,0.85); max-width:580px; margin-bottom:24px;">{{ d.desc }}</p>{% endif %}
+          {% if d.desc %}<p id="dirHeroDesc" style="font-size:18px; color:color-mix(in srgb, var(--kn-ffffff) 85%, transparent); max-width:580px; margin-bottom:24px;">{{ d.desc }}</p>{% endif %}
           {% if jobs %}
           <div id="dirJobs" style="display:flex; flex-wrap:wrap; gap:10px;">
-            {% for j in jobs %}<span style="padding:6px 16px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); font-size:13px; font-weight:600;">{{ j }}</span>{% endfor %}
+            {% for j in jobs %}<span style="padding:6px 16px; border-radius:999px; background:color-mix(in srgb, var(--kn-ffffff) 12%, transparent); border:1px solid color-mix(in srgb, var(--kn-ffffff) 20%, transparent); font-size:13px; font-weight:600;">{{ j }}</span>{% endfor %}
           </div>
           {% endif %}
         </div>

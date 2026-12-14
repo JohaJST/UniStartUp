@@ -85,7 +85,8 @@
       var isDark = theme === 'dark';
       var hint = getThemeHint(theme);
       root.setAttribute('data-theme', theme);
-      if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0B1120' : '#FFFFFF');
+      var customBg = window.UG_THEME_BG && window.UG_THEME_BG[theme];   // фон из UG_THEME (theme.js), если color2 изменён
+      if (themeMeta) themeMeta.setAttribute('content', customBg || (isDark ? '#0B1120' : '#FFFFFF'));
       themeButtons.forEach(function (btn) {
         btn.setAttribute('aria-checked', isDark ? 'true' : 'false');
         if (hint) {

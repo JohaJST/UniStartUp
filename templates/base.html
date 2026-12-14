@@ -80,11 +80,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap">
 
+      <link rel="stylesheet" href="{% static 'css/palette.css' %}?v={{ STATIC_VERSION }}">
       {% block page_css %}<link rel="stylesheet" href="{% static 'css/styles.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
       <link rel="stylesheet" href="{% static 'css/base.css' %}?v={{ STATIC_VERSION }}">
       <link rel="stylesheet" href="{% static 'css/theme.css' %}?v={{ STATIC_VERSION }}">
       <link rel="stylesheet" href="{% static 'css/media.css' %}?v={{ STATIC_VERSION }}">
       {% block extra_head %}{% endblock %}
+
+  {% comment %} ==========================================================================
+     ЦВЕТА И ШРИФТ ПЛАТФОРМЫ. Меняйте значения ниже, остальное делает static/js/theme.js.
+       color1 = основной (кнопки, заголовки, ссылки, шапка/футер)   — сейчас тёмно-синий
+       color2 = фон и карточки                                      — сейчас белый (тёмная тема: тёмный)
+       color3 = призыв к действию (жёлтые кнопки, подсветки)        — сейчас жёлтый
+       color4 = акцент (галочки, чипы, hover)                       — сейчас бирюзовый
+     Форматы цвета: red, #F8E62B, rgb(60, 70, 120), hsl(220 40% 30%). Светлая и тёмная
+     темы задаются отдельно. shrift = 'default' или имя шрифта Google Fonts ('Nunito', 'comic').
+     Значения по умолчанию = текущий дизайн: пока они не изменены, сайт не меняется.
+     prep-landing не затрагивается: у него своя палитра в static/css/prep-landing.css.
+     ========================================================================== {% endcomment %}
+  <script nonce="{{ csp_nonce }}">
+    window.UG_THEME = {
+      light: { color1: '#0F2A5C', color2: '#FFFFFF', color3: '#F59E0B', color4: '#14B8A6' },
+      dark:  { color1: '#2F5FC4', color2: '#0B1120', color3: '#F59E0B', color4: '#14B8A6' },
+      shrift: 'default'
+    };
+  </script>
+  <script src="{% static 'js/theme.js' %}?v={{ STATIC_VERSION }}"></script>
 
   {# Аналитика Umami: без cookie, без персональных данных; выключена, пока не задан DJANGO_UMAMI_WEBSITE_ID #}
   {% if UMAMI %}<script defer src="{{ UMAMI.script_url }}" data-website-id="{{ UMAMI.website_id }}" data-do-not-track="true"></script>{% endif %}
