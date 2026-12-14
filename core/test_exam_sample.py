@@ -49,7 +49,7 @@ class SampleExamFromDbTests(TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r["Content-Type"], "application/json")
         d = r.json()
-        self.assertEqual(d["config"], ORIGINAL["config"])
+        self.assertEqual({**d["config"], "total_questions": ORIGINAL["config"]["total_questions"]}, {**ORIGINAL["config"], "points_skip": 0})
         self.assertEqual(len(d["questions"]), len(ORIGINAL["questions"]))
         for got, want in zip(d["questions"], ORIGINAL["questions"]):
             ctx = f"вопрос {want['id']}"
@@ -64,6 +64,18 @@ class SampleExamFromDbTests(TestCase):
             self.assertEqual(bool(got["image"]), bool(want["image"]), ctx)
             self.assertEqual(d["topics"][got["topic"]]["name"], as_tr(ORIGINAL["topics"][want["topic"]]["name"]), ctx)
             self.assertEqual(d["topics"][got["topic"]]["icon"], ORIGINAL["topics"][want["topic"]]["icon"], ctx)
+
+    def test_no_padding_total_equals_real_question_count(self):
+        """total_questions в JSON и число вопросов на инструкции = реальное число вопросов, без повторов."""
+        self.exam.total_questions = 40
+        self.exam.save()
+        d = self.get().json()
+        real = SampleQuestion.objects.filter(sample_test__entrance_exam=self.exam).count()
+        self.assertEqual(d["config"]["total_questions"], real)
+        self.assertEqual(len(d["questions"]), real)
+        self.assertEqual(len({q["id"] for q in d["questions"]}), real)
+        html = self.client.get("/exam-instructions.html").content.decode()
+        self.assertIn(f'id="eiCount">{real}<', html)
 
     def test_image_is_served_from_media_and_copied(self):
         d = self.get().json()

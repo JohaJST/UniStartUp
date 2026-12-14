@@ -523,6 +523,8 @@
   "ei_s_ok": "correct answer",
   "ei_s_bad": "wrong answer",
   "ei_s_skip": "unanswered question",
+  "ei_subj_t": "Questions by subject",
+  "ei_subj_total": "Total",
   "ei_warn": "Do not guess randomly — each incorrect answer incurs a {n} point penalty!",
   "ei_back": "Back to the program",
   "ei_start": "Start the exam",
@@ -589,5 +591,8 @@
   "lp_173": "Enter your name and phone number.",
   "lp_174": "Application sent! We will contact you shortly.",
   "lp_175": "Could not send. Please try again.",
-  "lp_176": "Too many attempts. Please try again a bit later."
+  "lp_176": "Too many attempts. Please try again a bit later.",
+  "err_404_title": "Page not found",
+  "err_404_text": "This page doesn't exist or has been moved.",
+  "err_back_home": "Back to home"
 }

@@ -281,3 +281,11 @@ class LoadUnigoSeedTests(TestCase):
     def test_missing_file(self):
         with self.assertRaises(CommandError):
             call_command("load_unigo_seed", "--file", "/nonexistent.json", stdout=StringIO())
+
+
+class HiddenAttributeCssTests(SimpleTestCase):
+    """lists.js прячет строки через row.hidden: CSS обязан это уважать, иначе фильтры/поиск «не работают»."""
+
+    def test_hidden_attribute_always_hides(self):
+        css = (Path(settings.BASE_DIR) / "static/css/styles.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\[hidden\]\s*\{\s*display:\s*none\s*!important")

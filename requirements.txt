@@ -2,8 +2,16 @@
 Django==6.0.11
 django-modeltranslation==0.20.6
 Pillow==13.0.0
+# импорт/экспорт в админке
+django-import-export==4.4.7
+tablib==3.10.0
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+diff-match-patch==20241021
 asgiref==3.13.0
 sqlparse==0.6.1
 # прод
 gunicorn==27.0.1
 psycopg[binary]==3.3.10
+requests==2.34.2
+pyzipper==0.4.0
