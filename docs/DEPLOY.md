@@ -15,6 +15,7 @@
 | `DJANGO_DB_NAME/USER/PASSWORD/HOST/PORT` | да | PostgreSQL (SQLite только при `DJANGO_DEBUG=1`) |
 | `DJANGO_BEHIND_PROXY` | за nginx: `1` | доверять `X-Forwarded-Proto` и брать IP клиента из `X-Forwarded-For` |
 | `DJANGO_HSTS_SECONDS` | нет | по умолчанию 3600; после проверки HTTPS поднять до `31536000` |
+| `DJANGO_UPLOAD_IMAGE_MAX_SIDE` | нет | максимум длинной стороны загружаемой картинки в px, по умолчанию 2560 |
 | `DJANGO_SENTRY_DSN` | нет | адрес проекта Sentry; пусто — мониторинг ошибок выключен |
 | `DJANGO_SENTRY_ENVIRONMENT`, `DJANGO_SENTRY_RELEASE`, `DJANGO_SENTRY_TRACES_RATE` | нет | метки окружения/релиза; трассировка по умолчанию 0 (выключена) |
 | `DJANGO_UMAMI_WEBSITE_ID` | нет | ID сайта в Umami; пусто — аналитика выключена |
@@ -111,6 +112,7 @@ nginx читает `/media/` и `staticfiles/`; пользователю `unigo`
 - XSS: автоэкранирование шаблонов, `|safe` и `autoescape off` запрещены тестом; JS-вывод через `escapeHTML`; внешние ссылки с `noopener`.
 - CSRF включён на всех POST. SQL только через ORM.
 - Загрузки: изображения jpg/png/webp/gif/avif/svg и PDF (с проверкой сигнатуры `%PDF-`), размер кодом не ограничен. Безопасность SVG: `/media/` отдаётся с `CSP: sandbox` и `nosniff` (скрипты внутри не исполняются), а в `<img>` их нет по определению.
+- Картинки: при загрузке JPEG/PNG автоматически конвертируются в WebP (`core/imaging.py`). JPEG -> lossy, качество 85; PNG с прозрачностью и логотипы -> lossless; длинная сторона режется до 2560 px; EXIF-метаданные (GPS) не сохраняются. SVG, WebP, GIF, AVIF не трогаем, а если WebP получился не меньше исходника, остаётся оригинал. Путь в БД меняется на `.webp`, nginx отдаёт его как `image/webp` (стандартный `mime.types`), CSP `/media/` и `img-src 'self'` менять не нужно.
 - Админка не тянет скрипты с CDN: jQuery UI лежит в `static/vendor/jquery-ui/` (версия 1.13.3).
 - Логи в stdout без тел запросов и персональных данных.
 - Зависимости зафиксированы (`requirements.txt`), `pip-audit` в CI; файлов миграций в git нет (см. раздел 2).
@@ -233,3 +235,13 @@ WantedBy=timers.target
 ### Как создать аккаунты
 1. Sentry: sentry.io → Sign up → Create Project → платформа Django → скопировать DSN → `DJANGO_SENTRY_DSN=…` в окружение сервиса → `systemctl restart unigo`. Проверка: временно открыть любой несуществующий внутренний сбой или выполнить `python manage.py shell -c "import sentry_sdk; sentry_sdk.capture_message('test')"`, событие появится в Issues. В Alerts включить письмо о новых ошибках.
 2. Umami: cloud.umami.is → Sign up → Websites → Add website (домен unigo.uz) → из Edit скопировать Website ID → `DJANGO_UMAMI_WEBSITE_ID=…` → перезапуск. Открыть сайт и убедиться, что визит виден в Realtime. Воронка: Reports → Funnel, шаги события `cta_click` → `apply_open` → `lead_success`.
+
+## 9. Конвертация уже загруженных картинок (один раз после обновления)
+
+```
+python manage.py optimize_images --dry-run      # отчёт: что и насколько уменьшится, ничего не меняет
+python manage.py optimize_images                # конвертирует, пути в БД -> .webp, старые файлы остаются
+python manage.py optimize_images --delete-old    # то же и удаляет старые файлы
+```
+
+Рекомендуется сначала `--dry-run`, потом без флагов, проверить сайт, и только после этого `--delete-old` (старые файлы нужны, если откатываетесь). Команда идемпотентна. Перед массовым запуском сделайте бэкап `media/` и БД. `load_unigo_seed` копирует логотипы из `static/` в исходном формате и прописывает прежние пути, поэтому после повторного seed запустите `optimize_images` снова.
