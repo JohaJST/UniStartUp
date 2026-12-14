@@ -60,6 +60,17 @@ class FacultyAdmin(TranslatedModelAdmin):
         return obj._tracks_count
 
 
+@admin.register(DirectionJob)
+class DirectionJobAdmin(TranslatedModelAdmin):
+    list_display = ("name", "direction", "order")
+    list_editable = ("order",)
+    list_filter = ("direction",)
+    list_select_related = ("direction",)
+    search_fields = ("name", "direction__name")
+    autocomplete_fields = ("direction",)
+    fields = ("direction", "name", "order", "created_at", "updated_at")
+
+
 @admin.register(Direction)
 class DirectionAdmin(TranslatedModelAdmin):
     list_display = ("logo_thumb", "name", "category", "short_desc", "tracks_count", "updated_at")
