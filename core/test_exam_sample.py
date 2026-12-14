@@ -49,7 +49,7 @@ class SampleExamFromDbTests(TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r["Content-Type"], "application/json")
         d = r.json()
-        self.assertEqual({**d["config"], "total_questions": ORIGINAL["config"]["total_questions"]}, ORIGINAL["config"])
+        self.assertEqual({**d["config"], "total_questions": ORIGINAL["config"]["total_questions"]}, {**ORIGINAL["config"], "points_skip": 0})
         self.assertEqual(len(d["questions"]), len(ORIGINAL["questions"]))
         for got, want in zip(d["questions"], ORIGINAL["questions"]):
             ctx = f"вопрос {want['id']}"

@@ -68,10 +68,17 @@ def build_sample(exam, test):
     return {
         "config": {
             "total_questions": len(questions),  # ровно столько, сколько есть в БД: без повторов и «накрутки»
-            "duration_minutes": exam.duration_minutes or 90,
+            "duration_minutes": exam.minutes,
             "points_correct": float(exam.correct_points),
             "points_wrong": float(exam.penalty_points),
+            "points_skip": float(exam.skip_points),
         },
+        "exam": {"name": tr(exam, "name"), "desc": tr(exam, "desc")},
+        "test": {"title": tr(test, "title"), "desc": tr(test, "desc")},
+        "subjects": [
+            {"name": tr(r.subject, "name"), "count": r.questions_count}
+            for r in exam.subject_rules.select_related("subject").order_by("pk")
+        ],
         "topics": topics,
         "questions": questions,
     }
