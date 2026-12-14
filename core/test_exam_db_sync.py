@@ -61,11 +61,11 @@ class ExamDbSyncTests(TestCase):
             skip_points=Decimal("0.1"))
         html = self.page()
         self.assertIn('id="eiMinutes">80<', html)
-        self.assertIn('id="eiCount">33<', html)
+        self.assertIn('id="eiCount">1<', html)          # реальное число вопросов в тесте, а не поле «Всего вопросов» (33)
         self.assertIn("+2<", html)
         self.assertIn(">−0.5<", html)
         self.assertIn('id="eiSkip">+0.1<', html)
-        self.assertEqual(self.api()["config"], {"total_questions": 33, "duration_minutes": 80, "points_correct": 2.0,
+        self.assertEqual(self.api()["config"], {"total_questions": 1, "duration_minutes": 80, "points_correct": 2.0,
                                                  "points_wrong": 0.5, "points_skip": 0.1})
 
     def test_api_has_exam_test_and_subjects(self):
@@ -76,7 +76,7 @@ class ExamDbSyncTests(TestCase):
     def test_empty_duration_and_total_fall_back(self):
         EntranceExam.objects.filter(pk=self.exam.pk).update(duration_minutes=None, total_questions=None)
         c = self.api()["config"]
-        self.assertEqual((c["total_questions"], c["duration_minutes"]), (40, 90))   # сумма правил, запасные 90
+        self.assertEqual((c["total_questions"], c["duration_minutes"]), (1, 90))    # реальные вопросы теста, запасные 90
         ExamSubjectRule.objects.all().delete()
         self.assertEqual(self.api()["config"]["total_questions"], 1)               # число вопросов теста
 

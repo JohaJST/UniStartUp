@@ -10,14 +10,13 @@ window.SampleExam = (function () {
   var KEYS = { STATE: 'ug_exam_state_v2', RESULT: 'ug_exam_result_v2' };
   var cache = null;
 
-  /* Загружает JSON; list — вопросы экзамена: пул повторяется до config.total_questions (как в оригинале) */
+  /* Загружает JSON; list — вопросы экзамена: ровно столько, сколько есть в БД, без повторов */
   function load() {
     if (!cache) {
       cache = fetch(DATA_URL, { credentials: 'same-origin' })
         .then(function (r) { if (!r.ok) throw new Error('sample exam: ' + r.status); return r.json(); })
         .then(function (d) {
-          var total = d.config.total_questions || d.questions.length;
-          d.list = Array.from({ length: total }, function (_, i) { return d.questions[i % d.questions.length]; });
+          d.list = d.questions.slice();
           return d;
         });
     }

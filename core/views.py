@@ -341,8 +341,11 @@ def exam_instructions(request):
     exam = _pick_exam(track)
     test = exam_data.sample_test_for(exam) if exam else None
     rules = list(exam.subject_rules.all()) if exam else []
+    # Число вопросов: реальное количество в пробном тесте (экран экзамена показывает столько же);
+    # нет пробного теста — запасное EntranceExam.questions_total.
+    count = exam_data.questions_count(test) if test else (exam.questions_total if exam else None)
     return render(request, f"{PAGES_DIR}/exam-instructions.html", {
-        "exam": exam, "track": track, "test": test,
+        "exam": exam, "track": track, "test": test, "questions_count": count,
         "rules": rules, "rules_total": sum(r.questions_count for r in rules),
     })
 

@@ -26,6 +26,11 @@ def sample_test_for(exam):
     return SampleTest.objects.filter(entrance_exam=exam).order_by("pk").first()
 
 
+def questions_count(test):
+    """Сколько вопросов реально в пробном тесте (число на инструкции = экран экзамена = результат)."""
+    return test.questions.count() if test else None
+
+
 def build_sample(exam, test):
     questions_qs = (
         test.questions.select_related("topic")
@@ -62,7 +67,7 @@ def build_sample(exam, test):
         })
     return {
         "config": {
-            "total_questions": exam.questions_total or len(questions),
+            "total_questions": len(questions),  # ровно столько, сколько есть в БД: без повторов и «накрутки»
             "duration_minutes": exam.minutes,
             "points_correct": float(exam.correct_points),
             "points_wrong": float(exam.penalty_points),
