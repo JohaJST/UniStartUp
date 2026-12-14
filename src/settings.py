@@ -64,6 +64,9 @@ if not DEBUG and ADMIN_URL == "admin/":
     raise ImproperlyConfigured("DJANGO_ADMIN_URL не должен быть стандартным «admin/».")
 
 # nginx/балансировщик перед gunicorn: доверяем его заголовкам (включать только за прокси!).
+# Режим техработ: DJANGO_MAINTENANCE=1 — сайт отвечает 503 (админка и статика работают)
+MAINTENANCE_MODE = env_bool("DJANGO_MAINTENANCE", False)
+MAINTENANCE_RETRY_AFTER = env_int("DJANGO_MAINTENANCE_RETRY_AFTER", 1800)
 BEHIND_PROXY = env_bool("DJANGO_BEHIND_PROXY", False)
 NUM_PROXIES = env_int("DJANGO_NUM_PROXIES", 1)
 if BEHIND_PROXY:
@@ -87,6 +90,8 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.middleware.csp.ContentSecurityPolicyMiddleware',
+    'src.middleware.MaintenanceMiddleware',
+    'src.middleware.ErrorPagesMiddleware',
     'src.middleware.SecurityHeadersMiddleware',
     'src.throttle.AdminLoginThrottleMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -259,6 +264,7 @@ SESSION_COOKIE_SAMESITE = 'Lax'
 SESSION_COOKIE_AGE = 12 * 60 * 60          # сессия админки живёт 12 часов
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 # Токен формы лида идёт в поле формы, JS cookie не читает — HttpOnly безопасно.
+CSRF_FAILURE_VIEW = 'core.error_views.csrf_failure'
 CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = 'Lax'
 

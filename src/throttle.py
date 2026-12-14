@@ -9,7 +9,6 @@ import hashlib
 
 from django.conf import settings
 from django.core.cache import cache
-from django.http import HttpResponse
 
 
 def client_ip(request):
@@ -60,11 +59,7 @@ class AdminLoginThrottleMiddleware:
             ok_ip = hit("admin-ip", client_ip(request), self.IP_LIMIT, self.WINDOW)
             ok_user = hit("admin-user", username, self.USER_LIMIT, self.WINDOW) if username else True
             if not (ok_ip and ok_user):
-                response = HttpResponse(
-                    "Слишком много попыток входа. Подождите 15 минут.",
-                    status=429,
-                    content_type="text/plain; charset=utf-8",
-                )
-                response["Retry-After"] = str(self.WINDOW)
-                return response
+                from core.error_views import too_many_requests  # поздний импорт: нет цикла src <-> core
+
+                return too_many_requests(request, retry_after=self.WINDOW)
         return self.get_response(request)

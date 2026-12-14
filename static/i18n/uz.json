@@ -541,5 +541,22 @@
   "lp_176": "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring.",
   "err_404_title": "Sahifa topilmadi",
   "err_404_text": "Bunday sahifa yo'q yoki u ko'chirilgan.",
-  "err_back_home": "Bosh sahifaga"
+  "err_back_home": "Bosh sahifaga",
+  "err_400_title": "So'rov noto'g'ri",
+  "err_400_text": "Server so'rovingizni tushunmadi. Sahifani yangilab, qayta urinib ko'ring.",
+  "err_403_title": "Kirish taqiqlangan",
+  "err_403_text": "Bu sahifani ko'rishga ruxsatingiz yo'q.",
+  "err_csrf_title": "Sessiya eskirdi",
+  "err_csrf_text": "Xavfsizlik tekshiruvi o'tmadi: sahifa uzoq vaqt ochiq turgan bo'lishi mumkin. Sahifani yangilab, formani qayta yuboring.",
+  "err_405_title": "Bu amal mumkin emas",
+  "err_405_text": "Bu manzilga bunday usulda murojaat qilib bo'lmaydi. Asosiy sahifadan davom eting.",
+  "err_429_title": "Juda ko'p so'rovlar",
+  "err_429_text": "Siz juda tez-tez urinyapsiz. Bir ozdan keyin qayta urinib ko'ring.",
+  "err_go_back": "Orqaga",
+  "err_reload": "Yangilash",
+  "err_hint_title": "Quyidagilardan birini sinab ko'ring",
+  "err_d_dirs": "Kasbingizni tanlang",
+  "err_d_unis": "Dasturlar va talablar",
+  "err_d_exam": "Sinov imtihonini topshiring",
+  "err_d_course": "Imtihonga tayyorlaning"
 }
