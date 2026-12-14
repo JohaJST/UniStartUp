@@ -4,14 +4,14 @@ from datetime import datetime, timedelta
 
 from django.conf import settings
 from django.core.mail import send_mail
-from django.http import Http404, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 
 from django.db.models import Count
 
-from core import exam_data, leads, ui
+from core import exam_data, leads, seo, ui
 from core.search import langs_text, normalize
 from src.throttle import client_ip, hit
 
@@ -126,7 +126,10 @@ def lead_create(request):
 
 
 def prep_course(request):
-    return render(request, f"{PAGES_DIR}/prep-landing.html", {"lead_token": leads.make_token()})
+    return render(request, f"{PAGES_DIR}/prep-landing.html", {
+        "lead_token": leads.make_token(),
+        "seo": seo.page(request, title_key="lp_title", desc_key="seo_prep_desc"),
+    })
 
 
 JOBS_SHOWN = 3
@@ -146,6 +149,7 @@ def home(request):
     return render(request, f"{PAGES_DIR}/index.html", {
         "directions_total": Direction.objects.count(),
         "universities_total": University.objects.count(),
+        "seo": seo.page(request, title_key="title_home", desc_key="seo_home_desc", path="/"),
     })
 
 
@@ -175,7 +179,10 @@ def directions(request):
             "jobs_more": jobs[JOBS_SHOWN:],
             "search": _search_blob(langs_text(d, "name", "short_desc"), _jobs_search(d)),
         })
-    return render(request, f"{PAGES_DIR}/directions.html", {"directions": rows})
+    return render(request, f"{PAGES_DIR}/directions.html", {
+        "directions": rows,
+        "seo": seo.page(request, title_key="title_directions", desc_key="seo_directions_desc"),
+    })
 
 
 def universities(request):
@@ -201,7 +208,10 @@ def universities(request):
         }
         for u in items
     ]
-    return render(request, f"{PAGES_DIR}/universities.html", {"universities": rows})
+    return render(request, f"{PAGES_DIR}/universities.html", {
+        "universities": rows,
+        "seo": seo.page(request, title_key="title_universities", desc_key="seo_universities_desc"),
+    })
 
 
 def _pk(request, name="id"):
@@ -269,6 +279,11 @@ def direction_detail(request):
         "uni_total": len(chips),
         "prog_total": len(rows),
         "color": ui.icon_color(d.icon),
+        "seo": seo.page(
+            request, title=f"{settings.APP_NAME} — {d.name}", description=d.desc or d.short_desc,
+            desc_key="seo_direction_desc", desc_args={"name": d.name}, image=seo.image_url(d.bg_img, d.logo),
+            params={"id": d.pk},
+        ),
     })
 
 
@@ -287,6 +302,11 @@ def university_detail(request):
         "site_label": ui.site_label(ui.safe_url(u.website_url)),
         "programs": rows,
         "prog_total": len(rows),
+        "seo": seo.page(
+            request, title=f"{settings.APP_NAME} — {u.name}", description=u.desc,
+            desc_key="seo_university_desc", desc_args={"name": u.name, "location": u.location},
+            image=seo.image_url(u.bg, u.logo), params={"id": u.pk},
+        ),
     })
 
 
@@ -314,6 +334,11 @@ def track_detail(request):
             {"ts": ts, "name": ts.subject.name, "icon": ts.subject.icon, "color": ui.subject_color(i)}
             for i, ts in enumerate(t.track_subjects.all())
         ],
+        "seo": seo.page(
+            request, title=f"{settings.APP_NAME} — {u.name} · {t.track_name}", description=t.desc or u.desc,
+            desc_key="seo_track_desc", desc_args={"track": t.track_name, "uni": u.name},
+            image=seo.image_url(t.bg_img, u.bg, u.logo), params={"id": t.pk},
+        ),
     })
 
 
@@ -329,7 +354,10 @@ def exam_instructions(request):
         exam = exams.filter(university_tracks=track).first()
     if exam is None:
         exam = exams.filter(sample_tests__isnull=False).order_by("pk").first() or exams.order_by("pk").first()
-    return render(request, f"{PAGES_DIR}/exam-instructions.html", {"exam": exam, "track": track})
+    return render(request, f"{PAGES_DIR}/exam-instructions.html", {
+        "exam": exam, "track": track,
+        "seo": seo.page(request, title_key="title_exam_intro", desc_key="seo_exam_desc", noindex=True),
+    })
 
 
 def _sample_exam_for(request):
@@ -343,17 +371,18 @@ def _sample_exam_for(request):
     return exam, track
 
 
-def _sample_page(template_name):
+def _sample_page(template_name, title_key):
     def view(request):
         exam, track = _sample_exam_for(request)
         return render(request, f"{PAGES_DIR}/{template_name}", {
             "exam": exam, "track": track, "sample_url": reverse("exam_sample", args=[exam.pk]),
+            "seo": seo.page(request, title_key=title_key, desc_key="seo_exam_desc", noindex=True),
         })
     return view
 
 
-exam_format = _sample_page("exam-format.html")
-result = _sample_page("result.html")
+exam_format = _sample_page("exam-format.html", "title_exam")
+result = _sample_page("result.html", "title_result")
 
 
 @require_GET
@@ -396,6 +425,8 @@ def subject_language(request):
         "tag_args": json.dumps({"subject": subject.name}, ensure_ascii=False),
         "next_url": reverse("subject_materials") + _chain_qs(subject, track),
         "initial_lang": _material_lang(request),
+        "seo": seo.page(request, title_key="title_lang", desc_key="seo_materials_desc",
+                        desc_args={"subject": subject.name}, noindex=True),
     })
 
 
@@ -431,4 +462,23 @@ def subject_materials(request):
         "pdf_size": pdf_size,
         "steps": list(material.instructions.all()) if material else [],
         "lang_url": reverse("subject_language") + _chain_qs(subject, track),
+        # Без материалов страница пустая — в поиск не берём
+        "seo": seo.page(
+            request, title=f"{settings.APP_NAME} — {subject.name}", desc_key="seo_materials_desc",
+            desc_args={"subject": subject.name}, noindex=material is None, params={"subjectId": subject.pk},
+        ),
     })
+
+
+@require_GET
+def sitemap_xml(request):
+    resp = HttpResponse(seo.sitemap_xml(request), content_type="application/xml; charset=utf-8")
+    resp["Cache-Control"] = "public, max-age=3600"
+    return resp
+
+
+@require_GET
+def robots_txt(request):
+    resp = HttpResponse(seo.robots_txt(request), content_type="text/plain; charset=utf-8")
+    resp["Cache-Control"] = "public, max-age=3600"
+    return resp

@@ -589,5 +589,15 @@
   "lp_173": "Enter your name and phone number.",
   "lp_174": "Application sent! We will contact you shortly.",
   "lp_175": "Could not send. Please try again.",
-  "lp_176": "Too many attempts. Please try again a bit later."
+  "lp_176": "Too many attempts. Please try again a bit later.",
+  "seo_default_desc": "{brand} — admission to universities abroad: study directions, universities, entrance exams and a preparation course.",
+  "seo_home_desc": "{brand}: pick a study direction and a university abroad, take a sample entrance exam and prepare for admission.",
+  "seo_directions_desc": "Study directions: IT, engineering, economics, medicine and more. Programs, universities and careers — {brand}.",
+  "seo_universities_desc": "Catalog of universities abroad: faculties, study programs and entrance exams. Find yours with {brand}.",
+  "seo_direction_desc": "{name}: study programs, universities, careers and entrance exams — {brand}.",
+  "seo_university_desc": "{name} ({location}): faculties, study programs and entrance exams — {brand}.",
+  "seo_track_desc": "{track} — {uni}: study length, entrance exam and subjects. {brand}.",
+  "seo_materials_desc": "{subject}: video lessons, a book and preparation steps for the entrance exam — {brand}.",
+  "seo_exam_desc": "{brand}: a sample entrance test — practice in the format of the real exam.",
+  "seo_prep_desc": "{brand} Prep: a 3-month course to prepare for Turin Polytechnic and other foreign universities in Tashkent. Try it free for 3 days."
 }

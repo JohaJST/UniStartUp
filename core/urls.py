@@ -17,5 +17,7 @@ urlpatterns = [
     path("exam-format.html", views.exam_format, name="exam_format"),
     path("result.html", views.result, name="result"),
     path("api/lead/", views.lead_create, name="lead_create"),
+    path("sitemap.xml", views.sitemap_xml, name="sitemap"),
+    path("robots.txt", views.robots_txt, name="robots"),
     path("prep-course.html", views.prep_course, name="prep_course"),
 ]

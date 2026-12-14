@@ -88,6 +88,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.middleware.csp.ContentSecurityPolicyMiddleware',
     'src.middleware.SecurityHeadersMiddleware',
+    'src.middleware.RobotsTagMiddleware',
     'src.throttle.AdminLoginThrottleMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     # Язык запроса: cookie qb_lang -> Accept-Language -> LANGUAGE_CODE
@@ -116,6 +117,7 @@ TEMPLATES = [
                 'src.context_processors.APP_NAME',
                 'src.context_processors.I18N',
                 'src.context_processors.UNI_LOGOS',
+                'src.context_processors.SEO',
             ],
         },
     },
@@ -250,6 +252,12 @@ DEFAULT_FROM_EMAIL = env_str("DJANGO_FROM_EMAIL", "UniGo <noreply@localhost>")
 LEAD_NOTIFY_EMAILS = env_list("DJANGO_LEAD_NOTIFY_EMAILS")
 
 APP_NAME = "UniGo"
+
+# Публичный адрес сайта для sitemap.xml, canonical и Open Graph (https://unigo.uz, без «/» в конце).
+# Не задан — берётся из адреса, по которому пришёл запрос.
+SITE_URL = env_str("DJANGO_SITE_URL").rstrip("/")
+if SITE_URL and not SITE_URL.startswith(("http://", "https://")):
+    raise ImproperlyConfigured("DJANGO_SITE_URL должен начинаться с http:// или https:// (например https://unigo.uz).")
 
 
 # --- Безопасность: cookie, HTTPS, заголовки -----------------------------------

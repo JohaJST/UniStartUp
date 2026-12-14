@@ -538,5 +538,15 @@
   "lp_173": "Ism va telefon raqamini kiriting.",
   "lp_174": "Ariza yuborildi! Tez orada bog'lanamiz.",
   "lp_175": "Yuborib bo'lmadi. Qayta urinib ko'ring.",
-  "lp_176": "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring."
+  "lp_176": "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring.",
+  "seo_default_desc": "{brand} — chet el universitetlariga kirish: yo'nalishlar, universitetlar, imtihonlar va tayyorgarlik kursi.",
+  "seo_home_desc": "{brand}: chet el universitetlarida o'qish uchun yo'nalish va universitet tanlang, namunaviy imtihonni yeching va qabulga tayyorlaning.",
+  "seo_directions_desc": "Ta'lim yo'nalishlari: IT, muhandislik, iqtisod, tibbiyot va boshqalar. Dasturlar, universitetlar va kasblar — {brand}.",
+  "seo_universities_desc": "Chet el universitetlari katalogi: fakultetlar, o'qish dasturlari va kirish imtihonlari. {brand} bilan o'zingizga mosini toping.",
+  "seo_direction_desc": "{name}: o'qish dasturlari, universitetlar, kasblar va kirish imtihonlari — {brand}.",
+  "seo_university_desc": "{name} ({location}): fakultetlar, o'qish dasturlari va kirish imtihonlari — {brand}.",
+  "seo_track_desc": "{track} — {uni}: o'qish muddati, kirish imtihoni va fanlar. {brand}.",
+  "seo_materials_desc": "{subject}: kirish imtihoniga tayyorlanish uchun videodarslar, kitob va qadamlar — {brand}.",
+  "seo_exam_desc": "{brand}: kirish imtihonining namunaviy testi — haqiqiy imtihon formatida mashq qiling.",
+  "seo_prep_desc": "{brand} Prep: Turin Politexnika va boshqa Toshkentdagi xorijiy universitetlarga 3 oyda tayyorlov kursi. 3 kun bepul sinab ko'ring."
 }

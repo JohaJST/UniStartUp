@@ -15,6 +15,7 @@
 | `DJANGO_DB_NAME/USER/PASSWORD/HOST/PORT` | да | PostgreSQL (SQLite только при `DJANGO_DEBUG=1`) |
 | `DJANGO_BEHIND_PROXY` | за nginx: `1` | доверять `X-Forwarded-Proto` и брать IP клиента из `X-Forwarded-For` |
 | `DJANGO_HSTS_SECONDS` | нет | по умолчанию 3600; после проверки HTTPS поднять до `31536000` |
+| `DJANGO_SITE_URL` | рекомендуется | публичный адрес `https://unigo.uz` для sitemap, canonical и Open Graph (см. `docs/SEO.md`) |
 | `DJANGO_DEBUG` | нет | **по умолчанию выключен**; `1` только локально |
 
 Приложение само отказывается стартовать при DEBUG-режиме без ключа, с коротким/`django-insecure` ключом, без хостов, с админкой на `/admin/` или без PostgreSQL.
