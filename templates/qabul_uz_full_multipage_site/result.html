@@ -37,7 +37,7 @@
   const X = SampleExam, $ = id => document.getElementById(id);
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(X.KEYS.RESULT) || 'null'); } catch (e) {}
-  if (!saved || !Array.isArray(saved.answers)) { location.replace("{% url 'exam_instructions' %}"); return; }
+  if (!saved || !Array.isArray(saved.answers)) { location.replace("{% url 'exam_instructions' %}{% if track %}?track={{ track.pk }}{% endif %}"); return; }
   $('screenWrap').hidden = false;
   function fit() { X.fit($('screenWrap'), $('reviewScreen')); }
   addEventListener('resize', fit); fit();
@@ -53,7 +53,8 @@
       const skipped = answers.filter(a => a === null).length, wrong = TOTAL - right - skipped;
       const pct = Math.round(100 * right / TOTAL);
       $('r-time').textContent = X.time(saved.elapsed || 0);
-      $('r-score').textContent = `${Math.max(0, Math.round(100 * (right * C.points_correct - wrong * C.points_wrong) / (TOTAL * C.points_correct)))} / 100`;
+      const points = right * C.points_correct - wrong * C.points_wrong + skipped * (C.points_skip || 0);
+      $('r-score').textContent = `${Math.max(0, Math.round(100 * points / (TOTAL * C.points_correct)))} / 100`;
       $('pct').textContent = pct + '%'; $('donut').style.setProperty('--p', pct + '%');
       $('counts').innerHTML = `<li><i class="y">✓</i>${escapeHTML(t('rs_n_correct', { n: right }))}</li><li><i style="background:#d8453c">✕</i>${escapeHTML(t('rs_n_wrong', { n: wrong }))}</li><li><i style="border:2px solid var(--ug-radio-line)"></i>${escapeHTML(t('rs_n_skipped', { n: skipped }))}</li>`;
       $('topics').innerHTML = Object.keys(d.topics).map(key => {

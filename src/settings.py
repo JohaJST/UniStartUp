@@ -81,7 +81,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'core'
+    'import_export',
+    'core',
+    'tgbot',
 ]
 
 MIDDLEWARE = [
@@ -260,6 +262,16 @@ if SITE_URL and not SITE_URL.startswith(("http://", "https://")):
     raise ImproperlyConfigured("DJANGO_SITE_URL должен начинаться с http:// или https:// (например https://unigo.uz).")
 
 
+# --- Telegram-бот для админов (приложение tgbot, docs/DEPLOY.md §6) --------------
+# Токен только из окружения/.env. Пустой токен — бот и бэкап в Telegram выключены.
+TELEGRAM_BOT_TOKEN = env_str("DJANGO_TELEGRAM_BOT_TOKEN")
+# Пароль AES-256 для zip с копией БД (от 12 символов). Без него копия в Telegram не отправляется.
+TELEGRAM_BACKUP_PASSWORD = env_str("DJANGO_TELEGRAM_BACKUP_PASSWORD")
+# Где хранить локальные копии (вне каталога кода и вне /media/) и сколько дней их держать.
+BACKUP_DIR = Path(env_str("DJANGO_BACKUP_DIR") or BASE_DIR / "backups")
+BACKUP_KEEP_DAYS = env_int("DJANGO_BACKUP_KEEP_DAYS", 14)
+
+
 # --- Безопасность: cookie, HTTPS, заголовки -----------------------------------
 
 SESSION_COOKIE_HTTPONLY = True
@@ -327,5 +339,8 @@ LOGGING = {
     'loggers': {
         'django.security': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
         'core': {'handlers': ['console'], 'level': 'INFO', 'propagate': False},
+        'tgbot': {'handlers': ['console'], 'level': 'INFO', 'propagate': False},
+        # urllib3 на DEBUG пишет адреса запросов, а в адресе Bot API стоит токен
+        'urllib3': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
     },
 }

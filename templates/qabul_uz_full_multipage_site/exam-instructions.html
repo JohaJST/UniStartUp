@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static exam_extras %}
 
 {% block title_key %}title_exam_intro{% endblock %}
 {% block i18n_mode %}reload{% endblock %}
@@ -23,17 +23,29 @@
         <h1 data-i18n="ei_title">Namunaviy imtihon</h1>
         <span class="badge badge-amber" data-i18n="ei_badge">Bepul · ro'yxatdan o'tmasdan</span>
       </div>
+      {% if exam and exam.desc %}
+      <p class="ei-lead" id="eiLead">{{ exam.desc }}</p>
+      {% else %}
       <p class="ei-lead" id="eiLead" data-i18n="ei_lead">Haqiqiy kirish imtihoni formatidagi qisqa mashq: savollar, taymer va ballar tizimi real imtihondagidek.</p>
+      {% endif %}
+
+      {% if exam and test %}
+      <section class="ei-box ei-test" id="eiTest">
+        <small id="eiExamName">{{ exam.name }}</small>
+        <h2 id="eiTestTitle">{{ test.title }}</h2>
+        {% if test.desc %}<p id="eiTestDesc">{{ test.desc }}</p>{% endif %}
+      </section>
+      {% endif %}
 
       {% if exam %}
       <div class="ei-facts">
         <div class="ei-fact">
           <span class="ei-fact__ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-          <div><b id="eiCount">{{ exam.total_questions|default_if_none:"" }}</b><span data-i18n="ei_f_questions">savol</span></div>
+          <div><b id="eiCount">{{ questions_count|default_if_none:"" }}</b><span data-i18n="ei_f_questions">savol</span></div>
         </div>
         <div class="ei-fact">
           <span class="ei-fact__ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-          <div><b id="eiMinutes">{{ exam.duration_minutes|default_if_none:"" }}</b><span data-i18n="ei_f_minutes">daqiqa</span></div>
+          <div><b id="eiMinutes">{{ exam.minutes }}</b><span data-i18n="ei_f_minutes">daqiqa</span></div>
         </div>
         <div class="ei-fact">
           <span class="ei-fact__ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span>
@@ -59,17 +71,27 @@
         <section class="ei-box">
           <h2 data-i18n="ei_score_t">Ballar</h2>
           <div class="ei-score">
-            <div class="is-ok"><b id="eiPlus">+{{ exam.correct_points|floatformat:"-2u" }}</b><span data-i18n="ei_s_ok">to'g'ri javob</span></div>
-            <div class="is-bad"><b id="eiMinus">−{{ exam.penalty_points|floatformat:"-2u" }}</b><span data-i18n="ei_s_bad">noto'g'ri javob</span></div>
-            <div class="is-zero"><b>0</b><span data-i18n="ei_s_skip">javobsiz savol</span></div>
+            <div class="is-ok"><b id="eiPlus">+{{ exam.correct_points|pts }}</b><span data-i18n="ei_s_ok">to'g'ri javob</span></div>
+            <div class="is-bad"><b id="eiMinus">−{{ exam.penalty_points|pts }}</b><span data-i18n="ei_s_bad">noto'g'ri javob</span></div>
+            <div class="is-zero"><b id="eiSkip">{% if exam.skip_points > 0 %}+{{ exam.skip_points|pts }}{% else %}0{% endif %}</b><span data-i18n="ei_s_skip">javobsiz savol</span></div>
           </div>
           <div class="ei-warn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex:none;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
-            <span id="eiWarn" data-i18n="ei_warn" data-i18n-args='{"n": "{{ exam.penalty_points|floatformat:"-2u" }}"}'></span>
+            <span id="eiWarn" data-i18n="ei_warn" data-i18n-args='{"n": "{{ exam.penalty_points|pts }}"}'></span>
           </div>
         </section>
         {% endif %}
       </div>
+
+      {% if rules %}
+      <section class="ei-box ei-subjects" id="eiSubjects">
+        <h2 data-i18n="ei_subj_t">Fanlar bo'yicha savollar</h2>
+        <ul>
+          {% for r in rules %}<li><span>{{ r.subject.name }}</span><b>{{ r.questions_count }}</b></li>{% endfor %}
+        </ul>
+        <p class="ei-subjects__sum"><span data-i18n="ei_subj_total">Jami</span><b>{{ rules_total }}</b></p>
+      </section>
+      {% endif %}
 
       <div class="ei-start">
         <a class="xm-btn" href="{% if track %}{% url 'track_detail' %}?id={{ track.pk }}{% else %}{% url 'directions' %}{% endif %}"><span aria-hidden="true">←</span> <span data-i18n="ei_back">Dasturga qaytish</span></a>
