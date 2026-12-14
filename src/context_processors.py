@@ -82,3 +82,10 @@ def SEO(request):
     from core import seo
 
     return {"seo": seo.page(request, noindex=True)}
+
+
+def ANALYTICS(request):
+    """Данные для подключения Umami в base.html (пусто, если аналитика выключена)."""
+    if not settings.UMAMI_ENABLED:
+        return {"UMAMI": None}
+    return {"UMAMI": {"website_id": settings.UMAMI_WEBSITE_ID, "script_url": settings.UMAMI_SCRIPT_URL}}

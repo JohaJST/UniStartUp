@@ -12,10 +12,12 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
+import sys
 
 from django.core.exceptions import ImproperlyConfigured
 from django.utils.csp import CSP
 
+from src.monitoring import init_sentry, umami_origins
 from src.env import env_bool, env_int, env_list, env_str, load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -120,6 +122,7 @@ TEMPLATES = [
                 'src.context_processors.I18N',
                 'src.context_processors.UNI_LOGOS',
                 'src.context_processors.SEO',
+                'src.context_processors.ANALYTICS',
             ],
         },
     },
@@ -237,6 +240,8 @@ JQUERY_UI_URL = STATIC_URL + "vendor/jquery-ui/jquery-ui.min.js"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+# Новые загрузки JPEG/PNG конвертируются в WebP, длинная сторона не больше этого (px), см. core/imaging.py
+UPLOAD_IMAGE_MAX_SIDE = int(os.environ.get("DJANGO_UPLOAD_IMAGE_MAX_SIDE", "2560"))
 
 
 # Email (письма админам; в проде задайте SMTP через переменные окружения при необходимости)
@@ -308,6 +313,14 @@ if not DEBUG:
 # встроенные блоки с nonce ({{ csp_nonce }}); inline-обработчики событий запрещены.
 # Стили: в разметке много style="…", поэтому для style-src оставлен 'unsafe-inline'
 # (скрипты это не затрагивает).
+# Аналитика Umami (без cookie). Адрес скрипта и принимающего сервера добавляются в CSP только при включении.
+UMAMI_WEBSITE_ID = env_str("DJANGO_UMAMI_WEBSITE_ID")
+UMAMI_SCRIPT_URL = env_str("DJANGO_UMAMI_SCRIPT_URL", "https://cloud.umami.is/script.js")
+_umami_script_origin, _umami_collect_origin = umami_origins(UMAMI_SCRIPT_URL)
+if UMAMI_WEBSITE_ID and not _umami_script_origin:
+    raise ImproperlyConfigured("DJANGO_UMAMI_SCRIPT_URL должен быть адресом https://…")
+UMAMI_ENABLED = bool(UMAMI_WEBSITE_ID)
+
 SECURE_CSP = {
     "default-src": [CSP.SELF],
     "script-src": [CSP.SELF, CSP.NONCE],
@@ -322,6 +335,21 @@ SECURE_CSP = {
 }
 if not DEBUG:
     SECURE_CSP["upgrade-insecure-requests"] = True
+if UMAMI_ENABLED:
+    SECURE_CSP["script-src"] = [*SECURE_CSP["script-src"], _umami_script_origin]
+    SECURE_CSP["connect-src"] = [*SECURE_CSP["connect-src"], _umami_collect_origin]
+
+
+# --- Мониторинг ошибок: Sentry (включается только заданным DSN, не в тестах) --
+
+SENTRY_DSN = env_str("DJANGO_SENTRY_DSN")
+if SENTRY_DSN and "test" not in sys.argv[1:2]:
+    init_sentry(
+        SENTRY_DSN,
+        environment=env_str("DJANGO_SENTRY_ENVIRONMENT", "development" if DEBUG else "production"),
+        release=env_str("DJANGO_SENTRY_RELEASE"),
+        traces_sample_rate=float(env_str("DJANGO_SENTRY_TRACES_RATE", "0") or 0),
+    )
 
 
 # --- Логи: в stdout, без персональных данных (тело запросов не пишем) ---------

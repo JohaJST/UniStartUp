@@ -139,6 +139,7 @@
     if (!modal) return;
     lastFocus = document.activeElement;
     modal.hidden = false;
+    if (window.QBTrack) QBTrack('apply_open');
     document.body.classList.add('qb-no-scroll');
     var first = modal.querySelector('.lp-track.is-active');
     if (first) first.focus();
@@ -241,6 +242,7 @@
         form.reset();
         phoneInput.value = PHONE_PREFIX;
         say('lp_174', true);
+        if (window.QBTrack) QBTrack('lead_success', { track: selectedTrack });
       }).catch(function () {
         say('lp_175', false);
       }).then(function () { submitBtn.disabled = false; });
