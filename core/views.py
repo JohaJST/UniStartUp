@@ -329,7 +329,12 @@ def exam_instructions(request):
         exam = exams.filter(university_tracks=track).first()
     if exam is None:
         exam = exams.filter(sample_tests__isnull=False).order_by("pk").first() or exams.order_by("pk").first()
-    return render(request, f"{PAGES_DIR}/exam-instructions.html", {"exam": exam, "track": track})
+    # Число вопросов: реальное количество в пробном тесте (экран экзамена показывает столько же);
+    # нет пробного теста — запасное EntranceExam.total_questions.
+    count = exam_data.questions_count(exam_data.sample_test_for(exam)) if exam else None
+    if count is None and exam:
+        count = exam.total_questions
+    return render(request, f"{PAGES_DIR}/exam-instructions.html", {"exam": exam, "track": track, "questions_count": count})
 
 
 def _sample_exam_for(request):

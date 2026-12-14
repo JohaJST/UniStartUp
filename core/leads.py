@@ -33,29 +33,19 @@ def clean_name(value):
     return value
 
 
+# Телефон: строго «+998 99 777 33 44», только ASCII-цифры (re.ASCII: арабские/деванагари цифры и т.п. не проходят).
+_PHONE_RE = re.compile(r"\+998 [0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}", re.ASCII)
+
+
 def clean_phone(value):
     """
-    Приводит телефон к виду +998901234567.
-    Принимает: +998 90 123-45-67, 998901234567, 90 123 45 67 (9 цифр = Узбекистан) и
-    международные номера с «+» (8–15 цифр). Всё остальное — ошибка.
+    Принимает только формат «+998 99 777 33 44» (так отправляет форма) и возвращает его же.
+    Это и есть единственная нормализованная форма: по ней считаются лимиты и дубли,
+    она же хранится в Lead.phone. Любые буквы, символы, другие разделители и длины — ошибка.
     """
-    if not isinstance(value, str) or len(value) > 40:
+    if not isinstance(value, str) or not _PHONE_RE.fullmatch(value):
         raise LeadError("phone")
-    if re.search(r"[^\d\s()+\-.]", value):
-        raise LeadError("phone")
-    plus = value.strip().startswith("+")
-    if value.count("+") > (1 if plus else 0):
-        raise LeadError("phone")
-    digits = re.sub(r"\D", "", value)
-    if plus:
-        if not 8 <= len(digits) <= 15 or digits.startswith("0"):
-            raise LeadError("phone")
-        return "+" + digits
-    if len(digits) == 9:
-        return "+998" + digits
-    if len(digits) == 12 and digits.startswith("998"):
-        return "+" + digits
-    raise LeadError("phone")
+    return value
 
 
 def clean_track(value):
