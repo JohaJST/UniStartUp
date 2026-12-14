@@ -1,12 +1,14 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}{{ APP_NAME }} — Yo'nalishlar{% endblock %}
+{% block title_key %}title_directions{% endblock %}
+{% block i18n_mode %}reload{% endblock %}
 
 {% block content %}
 
   <main class="section">
     <div class="container animate-fade-up">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:a11y_breadcrumb">
           <a href="{% url 'home' %}" data-i18n="nav_home">Bosh sahifa</a>
           <span class="sep" aria-hidden="true">/</span>
           <span class="current" aria-current="page" data-i18n="p2a_title">Yo'nalishlar</span>
@@ -23,11 +25,12 @@
         </div>
 
         <div class="chip-group" id="dirChips">
-          <button type="button" class="chip active" data-cat="all">Barchasi</button>
-          <button type="button" class="chip" data-cat="texnik">Texnik</button>
-          <button type="button" class="chip" data-cat="aniq">Aniq fanlar (IT)</button>
-          <button type="button" class="chip" data-cat="sanat">San'at va Arxitektura</button>
-          <button type="button" class="chip" data-cat="gumanitar">Iqtisodiyot</button>
+          <button type="button" class="chip active" data-cat="all" data-i18n="common_all">Barchasi</button>
+          <button type="button" class="chip" data-cat="texnik" data-i18n="p2a_cat_texnik">Texnik</button>
+          <button type="button" class="chip" data-cat="aniq" data-i18n="p2a_cat_aniq">Aniq fanlar (IT)</button>
+          <button type="button" class="chip" data-cat="sanat" data-i18n="p2a_cat_sanat">San'at va Arxitektura</button>
+          <button type="button" class="chip" data-cat="gumanitar" data-i18n="p2a_cat_gumanitar">Iqtisodiyot va gumanitar</button>
+          <button type="button" class="chip" data-cat="tibbiyot" data-i18n="p2a_cat_tibbiyot">Tibbiyot</button>
         </div>
       </div>
 
@@ -38,95 +41,62 @@
             <tr>
               <th data-i18n="p2a_col_dir">Yo'nalish</th>
               <th data-i18n="p2a_col_uni">Universitetlar</th>
-              <th data-i18n="p2a_col_emp">Ishga kirish</th>
-              <th style="width:60px;"></th>
+              <th data-i18n="p2a_col_jobs">Kasblar</th>
+              <th aria-hidden="true"></th>
             </tr>
           </thead>
-          <tbody id="dirTableBody"></tbody>
+          <tbody id="dirTableBody">
+            {% for d in directions %}
+            <tr class="dir-row" data-href="{% url 'direction_detail' %}?id={{ d.id }}" data-cat="{{ d.category }}" data-search="{{ d.search }}">
+              <td>
+                <div style="display:flex; align-items:center; gap:18px;">
+                  <span data-ug-tile="{{ d.icon }}" data-ug-color="{{ d.color }}" data-ug-size="64"></span>
+                  <div>
+                    <a href="{% url 'direction_detail' %}?id={{ d.id }}" style="display:block; font-size:18px; font-weight:700; color:var(--primary);">{{ d.name }}</a>
+                    {% if d.short_desc %}<div style="font-size:14px; color:var(--muted);">{{ d.short_desc }}</div>{% endif %}
+                  </div>
+                </div>
+              </td>
+              <td style="font-size:16px; font-weight:600; color:var(--text);">
+                <span data-i18n="common_unis_count" data-i18n-args='{"n": {{ d.uni_count }}}'>{{ d.uni_count }}</span>
+              </td>
+              <td class="dir-jobs-cell">
+                {% if d.jobs %}
+                <ul class="job-chips" style="--jc:{{ d.color }};">
+                  {% for j in d.jobs %}<li class="job-chip" title="{{ j }}"><i aria-hidden="true"></i><span>{{ j }}</span></li>{% endfor %}
+                  {% if d.jobs_more %}<li class="job-chip job-chip--more" title="{% for j in d.jobs_more %}{{ j }}{% if not forloop.last %}, {% endif %}{% endfor %}" aria-label="{% for j in d.jobs_more %}{{ j }}{% if not forloop.last %}, {% endif %}{% endfor %}">+{{ d.jobs_more|length }}</li>{% endif %}
+                </ul>
+                {% else %}<span class="job-none">—</span>{% endif %}
+              </td>
+              <td style="text-align:right;">
+                <span class="row-chevron" style="display:inline-flex; color:var(--muted); transition:transform 150ms ease;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+            <tr id="dirEmpty" hidden>
+              <td colspan="4" style="text-align:center; padding:48px; color:var(--muted);" data-i18n="p2a_empty">Hech narsa topilmadi</td>
+            </tr>
+          </tbody>
         </table>
       </div>
 
-      <p id="dirTotalText" style="margin-top:16px; font-size:14px; color:var(--muted); font-weight:600;"></p>
+      <p id="dirTotal" style="margin-top:16px; font-size:14px; color:var(--muted); font-weight:600;"><span id="dirTotalText" data-i18n="p2a_total" data-i18n-args='{"n": {{ directions|length }}}'>{{ directions|length }}</span></p>
     </div>
   </main>
 
   {% endblock %}
   
   {% block extra_js %}
-    <script>
-    let currentCat = 'all';
-    let searchQuery = '';
-
-    function getIconSvg(type) {
-      if (type === 'cog') return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
-      if (type === 'pen') return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>';
-      if (type === 'code') return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
-      return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
-    }
-
-    function renderDirections() {
-      const lang = getLang();
-      const tbody = document.getElementById('dirTableBody');
-      const filtered = SQL_DB.directions.filter(d => {
-        const matchCat = currentCat === 'all' || d.category === currentCat;
-        const nameStr = (d.name[lang] || d.name.uz).toLowerCase();
-        const matchQ = nameStr.includes(searchQuery.toLowerCase());
-        return matchCat && matchQ;
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:48px; color:var(--muted);">${escapeHTML(t('p2a_empty'))}</td></tr>`;
-      } else {
-        tbody.innerHTML = filtered.map(d => `
-          <tr class="dir-row" onclick="window.location.href='direction-detail.html?id=${d.id}'">
-            <td>
-              <div style="display:flex; align-items:center; gap:18px;">
-                <div class="dir-icon-box" style="background:${d.icon_bg}; color:${d.icon_color};">
-                  ${getIconSvg(d.icon_type)}
-                </div>
-                <div>
-                  <div style="font-size:18px; font-weight:700; color:var(--primary);">${escapeHTML(d.name[lang] || d.name.uz)}</div>
-                  <div style="font-size:14px; color:var(--muted);">${escapeHTML(d.short[lang] || d.short.uz)}</div>
-                </div>
-              </div>
-            </td>
-            <td style="font-size:16px; font-weight:600; color:var(--text);">
-              ${d.uni_count} universitet
-            </td>
-            <td>
-              <div style="display:flex; align-items:center; gap:16px; max-width:340px;">
-                <div class="progress-track">
-                  <div class="progress-fill" style="width:${d.employment_rate}%;"></div>
-                </div>
-                <span style="font-size:18px; font-weight:700; color:var(--primary); min-width:44px;">${d.employment_rate}%</span>
-              </div>
-            </td>
-            <td style="text-align:right;">
-              <span class="row-chevron" style="display:inline-flex; color:var(--muted); transition:transform 150ms ease;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
-              </span>
-            </td>
-          </tr>
-        `).join('');
-      }
-      document.getElementById('dirTotalText').textContent = `${t('p2a_total')} ${filtered.length} ta yo'nalish`;
-    }
-
-    document.getElementById('dirSearch').addEventListener('input', e => {
-      searchQuery = e.target.value;
-      renderDirections();
+    <script src="{% static 'js/lists.js' %}?v={{ STATIC_VERSION }}"></script>
+    <script nonce="{{ csp_nonce }}">
+    UG_LISTS.filterList({
+      rows: '#dirTableBody tr[data-search]',
+      search: '#dirSearch',
+      chips: '#dirChips .chip',
+      empty: '#dirEmpty',
+      total: '#dirTotalText'
     });
-
-    document.querySelectorAll('#dirChips .chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#dirChips .chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCat = btn.getAttribute('data-cat');
-        renderDirections();
-      });
-    });
-
-    window.onLanguageChanged = renderDirections;
-    document.addEventListener('DOMContentLoaded', renderDirections);
     </script>
   {% endblock %}

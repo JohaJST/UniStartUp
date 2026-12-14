@@ -62,7 +62,7 @@
     });
   }
   /* ======================================================================
-       Тема (cookie qb_theme) и язык (cookie qb_lang).
+       Тема (cookie qb_theme).
        window.QB объявлен inline-скриптом в <head> (base.html).
        ====================================================================== */
     var QB = window.QB;
@@ -72,97 +72,27 @@
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var activeTransition = null;
   
-    var SHELL_I18N = {
-      uz: {
-        theme_to_dark: "Tungi rejimni yoqish",
-        theme_to_light: "Kunduzgi rejimni yoqish",
-        nav_home: "Bosh sahifa",
-        nav_dirs: "Yo'nalishlar",
-        nav_unis: "Universitetlar",
-        nav_exams: "Imtihonlar",
-        nav_course: "Tayyorlov kursi",
-        nav_contact: "Aloqa",
-        footer_pages: "Sahifalar",
-        footer_study: "O'qish",
-        footer_results: "Natijalar",
-        p4_materials: "Materiallar",
-        p8_hero_title: "Turin'ga 3 oyda tayyorlaning",
-        p8_hero_sub: "Turin Politexnika Universiteti va boshqa Italiya oliygohlari uchun muvaffaqiyatli qabul sari ishonchli yo'l.",
-        p8_enroll: "Hoziroq yozilish",
-        p8_footer_tag: "Ta'lim orqali katta imkoniyatlar.",
-        p8_hours: "Har kuni 09:00 – 21:00",
-        p8_tg_sub: "Telegram'da yozing",
-        p8_addr1: "Toshkent, Uzbekiston",
-        p8_addr2: "Kichik Xalqa Yoli, 17",
-        p8_rights: "Barcha huquqlar himoyalangan."
-      },
-      ru: {
-        theme_to_dark: "Включить тёмную тему",
-        theme_to_light: "Включить светлую тему",
-        nav_home: "Главная",
-        nav_dirs: "Направления",
-        nav_unis: "Университеты",
-        nav_exams: "Экзамены",
-        nav_course: "Подготовительный курс",
-        nav_contact: "Контакты",
-        footer_pages: "Страницы",
-        footer_study: "Обучение",
-        footer_results: "Результаты",
-        p4_materials: "Материалы",
-        p8_hero_title: "Подготовьтесь в Turin за 3 месяца",
-        p8_hero_sub: "Надёжный путь к поступлению в Туринский политехнический университет и ведущие вузы Италии.",
-        p8_enroll: "Записаться сейчас",
-        p8_footer_tag: "Большие возможности через образование.",
-        p8_hours: "Ежедневно 09:00 – 21:00",
-        p8_tg_sub: "Напишите в Telegram",
-        p8_addr1: "Ташкент, Узбекистан",
-        p8_addr2: "Малая Кольцевая Дорога, 17",
-        p8_rights: "Все права защищены."
-      },
-      en: {
-        theme_to_dark: "Switch to dark mode",
-        theme_to_light: "Switch to light mode",
-        nav_home: "Home",
-        nav_dirs: "Directions",
-        nav_unis: "Universities",
-        nav_exams: "Exams",
-        nav_course: "Prep Course",
-        nav_contact: "Contact",
-        footer_pages: "Pages",
-        footer_study: "Study",
-        footer_results: "Results",
-        p4_materials: "Materials",
-        p8_hero_title: "Prepare for Turin in 3 Months",
-        p8_hero_sub: "A proven pathway to admission at Politecnico di Torino and leading Italian technical universities.",
-        p8_enroll: "Enroll Now",
-        p8_footer_tag: "Bigger opportunities through education.",
-        p8_hours: "Daily 09:00 – 21:00",
-        p8_tg_sub: "Message on Telegram",
-        p8_addr1: "Tashkent, Uzbekistan",
-        p8_addr2: "Little Ring Road 17",
-        p8_rights: "All rights reserved."
-      }
-    };
-  
     function currentTheme() {
       return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     }
   
     function getThemeHint(theme) {
-      var lang = QB.getLang();
-      var dict = SHELL_I18N[lang] || SHELL_I18N.uz;
-      return theme === 'dark' ? dict.theme_to_light : dict.theme_to_dark;
+      var key = theme === 'dark' ? 'theme_to_light' : 'theme_to_dark';
+      return window.I18n ? window.I18n.t(key) : '';
     }
   
     function paintTheme(theme) {
       var isDark = theme === 'dark';
       var hint = getThemeHint(theme);
       root.setAttribute('data-theme', theme);
-      if (themeMeta) themeMeta.setAttribute('content', isDark ? '#0B1120' : '#FFFFFF');
+      var customBg = window.UG_THEME_BG && window.UG_THEME_BG[theme];   // фон из UG_THEME (theme.js), если color2 изменён
+      if (themeMeta) themeMeta.setAttribute('content', customBg || (isDark ? '#0B1120' : '#FFFFFF'));
       themeButtons.forEach(function (btn) {
         btn.setAttribute('aria-checked', isDark ? 'true' : 'false');
-        btn.setAttribute('aria-label', hint);
-        btn.setAttribute('title', hint);
+        if (hint) {
+          btn.setAttribute('aria-label', hint);
+          btn.setAttribute('title', hint);
+        }
       });
     }
   
@@ -220,37 +150,26 @@
       if (systemDark.addEventListener) systemDark.addEventListener('change', onSystemChange);
     }
   
-    /* ---------- Язык шапки/футера (на страницах без app.js) ---------- */
-    // На страницах с app.js перевод делает он сам, здесь только активная кнопка, lang и подсказка темы
-    var hasAppI18n = (typeof I18N !== 'undefined') && (typeof applyTranslations === 'function');
-  
-    function applyShellLang(lang) {
-      root.setAttribute('lang', lang);
-      paintTheme(currentTheme());
-  
-      document.querySelectorAll('.lang-btn').forEach(function (btn) {
-        var on = btn.getAttribute('data-lang') === lang;
-        btn.classList.toggle('active', on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-  
-      if (hasAppI18n) return;
-  
-      var dict = SHELL_I18N[lang];
-      if (!dict) return;
-      document.querySelectorAll('.qb-header [data-i18n], .qb-cta-band [data-i18n], .qb-footer [data-i18n]').forEach(function (el) {
-        var key = el.getAttribute('data-i18n');
-        if (Object.prototype.hasOwnProperty.call(dict, key)) el.textContent = dict[key];
-      });
+    // Другая вкладка сменила тему: при возврате на эту вкладку (и из bfcache) подхватываем cookie
+    function syncThemeFromCookie() {
+      var saved = QB.getCookie('qb_theme');
+      if ((saved === 'dark' || saved === 'light') && saved !== currentTheme()) paintTheme(saved);
     }
-  
-    document.querySelectorAll('.lang-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var lang = btn.getAttribute('data-lang');
-        QB.setLang(lang);
-        applyShellLang(QB.getLang());
-      });
-    });
-  
-    applyShellLang(QB.getLang());
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) syncThemeFromCookie(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) syncThemeFromCookie(); });
+
+    /* ---------- Язык ----------
+       Переводы, переключатель и cookie qb_lang — в static/js/i18n.js.
+       Здесь только обновляем подсказку кнопки темы при смене языка. */
+    if (window.I18n) window.I18n.onChange(function () { paintTheme(currentTheme()); });
 })();
+
+/* Переход по клику на карточку/строку: <div data-href="page.html?id=1">.
+   Замена inline onclick (запрещён политикой CSP). Только относительные адреса. */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest && e.target.closest('[data-href]');
+  if (!el || e.target.closest('a, button')) return;
+  var href = el.getAttribute('data-href') || '';
+  if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.indexOf('//') === 0) return;
+  window.location.href = href;
+});

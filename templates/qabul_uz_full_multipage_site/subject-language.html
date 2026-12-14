@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title_key %}title_lang{% endblock %}
+{% block i18n_mode %}reload{% endblock %}
+
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/flow.css' %}?v={{ STATIC_VERSION }}">{% endblock %}
+
+{% block content %}
+  <main class="section lg-gate">
+    <div class="container animate-fade-up">
+      <form class="lang-form" id="langForm" data-next="{{ next_url }}" data-initial="{{ initial_lang }}">
+        <span class="lang-form__tag" id="lgTag" data-i18n="lg_tag" data-i18n-args="{{ tag_args }}">{{ subject.name }}</span>
+        <h1 data-i18n="lg_title">Tilni tanlang</h1>
+        <p class="lang-form__sub" data-i18n="lg_sub">Video darslar, darslik PDF va qo'llanma qaysi tilda bo'lishini belgilang.</p>
+
+        <fieldset>
+          <label class="lang-choice"><input type="radio" name="matlang" value="uz"><span><b>O'zbekcha</b><small data-i18n="lg_name_uz">O'zbek tili</small></span></label>
+          <label class="lang-choice"><input type="radio" name="matlang" value="ru"><span><b>Русский</b><small data-i18n="lg_name_ru">Rus tili</small></span></label>
+          <label class="lang-choice"><input type="radio" name="matlang" value="en"><span><b>English</b><small data-i18n="lg_name_en">Ingliz tili</small></span></label>
+        </fieldset>
+
+        <div class="lang-form__foot">
+          <small data-i18n="lg_foot">Tilni istalgan vaqtda shu sahifada qayta tanlash mumkin.</small>
+          <button class="xm-btn xm-btn--dark" type="submit"><span data-i18n="lg_continue">Davom etish</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </div>
+  </main>
+{% endblock %}
+
+{% block extra_js %}
+<script nonce="{{ csp_nonce }}">
+(function () {
+  var form = document.getElementById('langForm');
+  var codes = ['uz', 'ru', 'en'];
+
+  /* Язык материала: выбор из cookie qb_matlang (его же читает сервер), иначе язык интерфейса */
+  var initial = form.getAttribute('data-initial');
+  if (codes.indexOf(initial) < 0) initial = getLang();
+  form.querySelector('input[value="' + initial + '"]').checked = true;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var chosen = new FormData(form).get('matlang');
+    if (codes.indexOf(chosen) < 0) return;
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = 'qb_matlang=' + chosen + '; path=/; max-age=' + (365 * 24 * 60 * 60) + '; SameSite=Lax' + secure;
+    location.href = form.getAttribute('data-next');
+  });
+})();
+</script>
+{% endblock %}

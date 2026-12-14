@@ -12,38 +12,92 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
+import sys
+
+from django.core.exceptions import ImproperlyConfigured
+from django.utils.csp import CSP
+
+from src.monitoring import init_sentry, umami_origins
+from src.env import env_bool, env_int, env_list, env_str, load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Локально настройки можно положить в .env (см. .env.example); на сервере — переменные окружения.
+load_dotenv(os.environ.get("DJANGO_ENV_FILE") or BASE_DIR / ".env")
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-&hvc+g*301%j%2dxa5@xwj)sbh1sbad_w=h6_7l=$7=dd102%q'
+# --- Безопасность: режим, ключ, хосты -----------------------------------------
+# https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# По умолчанию DEBUG выключен: забытая переменная не включит отладку на сервере.
+DEBUG = env_bool("DJANGO_DEBUG", False)
 
-ALLOWED_HOSTS = []
+_DEV_SECRET_KEY = "django-insecure-dev-only-key-do-not-use-in-production-0123456789"
+SECRET_KEY = env_str("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured(
+            "Не задана переменная окружения DJANGO_SECRET_KEY. "
+            "Для локальной разработки добавьте DJANGO_DEBUG=1 в .env (см. .env.example)."
+        )
+    SECRET_KEY = _DEV_SECRET_KEY
+elif not DEBUG and (len(SECRET_KEY) < 50 or SECRET_KEY.startswith("django-insecure")):
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY слишком короткий или небезопасный: нужен случайный ключ от 50 символов."
+    )
+
+ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS")
+if DEBUG:
+    ALLOWED_HOSTS += ["localhost", "127.0.0.1", "[::1]", "testserver"]
+elif not ALLOWED_HOSTS:
+    raise ImproperlyConfigured("Не задана переменная окружения DJANGO_ALLOWED_HOSTS (через запятую).")
+
+CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
+
+# Адрес админки. В проде обязателен нестандартный (длинный случайный) — см. .env.example.
+ADMIN_URL = env_str("DJANGO_ADMIN_URL", "admin/" if DEBUG else "")
+if not ADMIN_URL:
+    raise ImproperlyConfigured(
+        "Не задана переменная окружения DJANGO_ADMIN_URL: в проде админка не должна жить на /admin/."
+    )
+ADMIN_URL = ADMIN_URL.strip("/") + "/"
+if not DEBUG and ADMIN_URL == "admin/":
+    raise ImproperlyConfigured("DJANGO_ADMIN_URL не должен быть стандартным «admin/».")
+
+# nginx/балансировщик перед gunicorn: доверяем его заголовкам (включать только за прокси!).
+BEHIND_PROXY = env_bool("DJANGO_BEHIND_PROXY", False)
+NUM_PROXIES = env_int("DJANGO_NUM_PROXIES", 1)
+if BEHIND_PROXY:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    # modeltranslation должен стоять до django.contrib.admin
+    'modeltranslation',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'core'
+    'import_export',
+    'core',
+    'tgbot',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'django.middleware.csp.ContentSecurityPolicyMiddleware',
+    'src.middleware.SecurityHeadersMiddleware',
+    'src.middleware.RobotsTagMiddleware',
+    'src.throttle.AdminLoginThrottleMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # Язык запроса: cookie qb_lang -> Accept-Language -> LANGUAGE_CODE
+    'django.middleware.locale.LocaleMiddleware',
+    'src.middleware.AdminLanguageMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -61,9 +115,14 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
+                'django.template.context_processors.csp',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'src.context_processors.APP_NAME',
+                'src.context_processors.I18N',
+                'src.context_processors.UNI_LOGOS',
+                'src.context_processors.SEO',
+                'src.context_processors.ANALYTICS',
             ],
         },
     },
@@ -75,12 +134,42 @@ WSGI_APPLICATION = 'src.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+if env_str("DJANGO_DB_NAME"):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': env_str("DJANGO_DB_NAME"),
+            'USER': env_str("DJANGO_DB_USER"),
+            'PASSWORD': env_str("DJANGO_DB_PASSWORD"),
+            'HOST': env_str("DJANGO_DB_HOST", "127.0.0.1"),
+            'PORT': env_str("DJANGO_DB_PORT", "5432"),
+            'CONN_MAX_AGE': env_int("DJANGO_DB_CONN_MAX_AGE", 60),
+            'CONN_HEALTH_CHECKS': True,
+            'OPTIONS': {'sslmode': env_str("DJANGO_DB_SSLMODE", "prefer")},
+        }
     }
-}
+elif DEBUG:
+    # SQLite — только для локальной разработки.
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+else:
+    raise ImproperlyConfigured("В проде нужна PostgreSQL: задайте DJANGO_DB_NAME, DJANGO_DB_USER, DJANGO_DB_PASSWORD.")
+
+# Кэш нужен для ограничения частоты запросов (общий для всех процессов gunicorn).
+# Таблицу создаёт `python manage.py createcachetable`.
+if DEBUG:
+    CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
+else:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+            'LOCATION': 'django_cache',
+        }
+    }
 
 
 # Password validation
@@ -92,6 +181,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        'OPTIONS': {'min_length': 12},
     },
     {
         'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
@@ -105,7 +195,30 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'ru-ru'
+# Язык по умолчанию (и запасной) — узбекский: на нём написана разметка шаблонов.
+LANGUAGE_CODE = 'uz'
+
+LANGUAGES = [
+    ('uz', "O'zbekcha"),
+    ('ru', 'Русский'),
+    ('en', 'English'),
+]
+
+# Одна cookie на всю платформу: её читают Django (LocaleMiddleware)
+# и JS (static/js/i18n.js), а пишет переключатель языка.
+LANGUAGE_COOKIE_NAME = 'qb_lang'
+LANGUAGE_COOKIE_AGE = 365 * 24 * 60 * 60
+LANGUAGE_COOKIE_SAMESITE = 'Lax'
+
+LOCALE_PATHS = [BASE_DIR / 'locale']
+
+# Интерфейс админки всегда на русском (см. src/middleware.py)
+ADMIN_LANGUAGE_CODE = 'ru'
+
+# django-modeltranslation: поля name_uz / name_ru / name_en и т. д.
+# Если перевода нет, показываем uz, затем ru, затем en.
+MODELTRANSLATION_DEFAULT_LANGUAGE = 'uz'
+MODELTRANSLATION_FALLBACK_LANGUAGES = ('uz', 'ru', 'en')
 
 TIME_ZONE = 'Asia/Tashkent'
 
@@ -121,17 +234,141 @@ STATIC_URL = "/static/"
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")]
 
+# Вкладки uz/ru/en в админке (modeltranslation) требуют jQuery UI: берём свою копию
+# вместо CDN (без внешних скриптов и без риска подмены). Версия 1.13.3 — с исправленными XSS.
+JQUERY_UI_URL = STATIC_URL + "vendor/jquery-ui/jquery-ui.min.js"
+
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+# Новые загрузки JPEG/PNG конвертируются в WebP, длинная сторона не больше этого (px), см. core/imaging.py
+UPLOAD_IMAGE_MAX_SIDE = int(os.environ.get("DJANGO_UPLOAD_IMAGE_MAX_SIDE", "2560"))
 
 
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+# Email (письма админам; в проде задайте SMTP через переменные окружения при необходимости)
+# https://docs.djangoproject.com/en/6.0/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+EMAIL_BACKEND = env_str("DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = env_str("DJANGO_EMAIL_HOST", "localhost")
+EMAIL_PORT = env_int("DJANGO_EMAIL_PORT", 587)
+EMAIL_HOST_USER = env_str("DJANGO_EMAIL_USER")
+EMAIL_HOST_PASSWORD = env_str("DJANGO_EMAIL_PASSWORD")
+EMAIL_USE_TLS = env_bool("DJANGO_EMAIL_TLS", True)
+EMAIL_TIMEOUT = 5
+DEFAULT_FROM_EMAIL = env_str("DJANGO_FROM_EMAIL", "UniGo <noreply@localhost>")
+# Кому слать письмо о новой заявке (через запятую); пусто — не слать.
+LEAD_NOTIFY_EMAILS = env_list("DJANGO_LEAD_NOTIFY_EMAILS")
 
 APP_NAME = "UniGo"
+
+# Публичный адрес сайта для sitemap.xml, canonical и Open Graph (https://unigo.uz, без «/» в конце).
+# Не задан — берётся из адреса, по которому пришёл запрос.
+SITE_URL = env_str("DJANGO_SITE_URL").rstrip("/")
+if SITE_URL and not SITE_URL.startswith(("http://", "https://")):
+    raise ImproperlyConfigured("DJANGO_SITE_URL должен начинаться с http:// или https:// (например https://unigo.uz).")
+
+
+# --- Telegram-бот для админов (приложение tgbot, docs/DEPLOY.md §6) --------------
+# Токен только из окружения/.env. Пустой токен — бот и бэкап в Telegram выключены.
+TELEGRAM_BOT_TOKEN = env_str("DJANGO_TELEGRAM_BOT_TOKEN")
+# Пароль AES-256 для zip с копией БД (от 12 символов). Без него копия в Telegram не отправляется.
+TELEGRAM_BACKUP_PASSWORD = env_str("DJANGO_TELEGRAM_BACKUP_PASSWORD")
+# Где хранить локальные копии (вне каталога кода и вне /media/) и сколько дней их держать.
+BACKUP_DIR = Path(env_str("DJANGO_BACKUP_DIR") or BASE_DIR / "backups")
+BACKUP_KEEP_DAYS = env_int("DJANGO_BACKUP_KEEP_DAYS", 14)
+
+
+# --- Безопасность: cookie, HTTPS, заголовки -----------------------------------
+
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+SESSION_COOKIE_AGE = 12 * 60 * 60          # сессия админки живёт 12 часов
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+# Токен формы лида идёт в поле формы, JS cookie не читает — HttpOnly безопасно.
+CSRF_COOKIE_HTTPONLY = True
+CSRF_COOKIE_SAMESITE = 'Lax'
+
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin'
+X_FRAME_OPTIONS = 'DENY'
+
+# Лимиты тела запроса (защита от больших POST); файлы из админки в лимит не входят.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 1 * 1024 * 1024
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 3000
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = env_bool("DJANGO_SSL_REDIRECT", True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    LANGUAGE_COOKIE_SECURE = True
+    # Префикс __Host- запрещает перезапись cookie с поддомена и требует Secure.
+    SESSION_COOKIE_NAME = '__Host-sessionid'
+    CSRF_COOKIE_NAME = '__Host-csrftoken'
+    # HSTS начинаем с малого срока: ошибку HTTPS потом не отозвать. Целевое значение 31536000.
+    SECURE_HSTS_SECONDS = env_int("DJANGO_HSTS_SECONDS", 3600)
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("DJANGO_HSTS_INCLUDE_SUBDOMAINS", False)
+    SECURE_HSTS_PRELOAD = env_bool("DJANGO_HSTS_PRELOAD", False)
+
+# Content Security Policy (встроенная в Django 6). Скрипты — только свои файлы и
+# встроенные блоки с nonce ({{ csp_nonce }}); inline-обработчики событий запрещены.
+# Стили: в разметке много style="…", поэтому для style-src оставлен 'unsafe-inline'
+# (скрипты это не затрагивает).
+# Аналитика Umami (без cookie). Адрес скрипта и принимающего сервера добавляются в CSP только при включении.
+UMAMI_WEBSITE_ID = env_str("DJANGO_UMAMI_WEBSITE_ID")
+UMAMI_SCRIPT_URL = env_str("DJANGO_UMAMI_SCRIPT_URL", "https://cloud.umami.is/script.js")
+_umami_script_origin, _umami_collect_origin = umami_origins(UMAMI_SCRIPT_URL)
+if UMAMI_WEBSITE_ID and not _umami_script_origin:
+    raise ImproperlyConfigured("DJANGO_UMAMI_SCRIPT_URL должен быть адресом https://…")
+UMAMI_ENABLED = bool(UMAMI_WEBSITE_ID)
+
+SECURE_CSP = {
+    "default-src": [CSP.SELF],
+    "script-src": [CSP.SELF, CSP.NONCE],
+    "style-src": [CSP.SELF, CSP.UNSAFE_INLINE, "https://fonts.googleapis.com"],
+    "font-src": [CSP.SELF, "data:", "https://fonts.gstatic.com"],
+    "img-src": [CSP.SELF, "data:", "https://images.unsplash.com"],
+    "connect-src": [CSP.SELF],
+    "object-src": [CSP.NONE],
+    "base-uri": [CSP.SELF],
+    "form-action": [CSP.SELF],
+    "frame-ancestors": [CSP.NONE],
+}
+if not DEBUG:
+    SECURE_CSP["upgrade-insecure-requests"] = True
+if UMAMI_ENABLED:
+    SECURE_CSP["script-src"] = [*SECURE_CSP["script-src"], _umami_script_origin]
+    SECURE_CSP["connect-src"] = [*SECURE_CSP["connect-src"], _umami_collect_origin]
+
+
+# --- Мониторинг ошибок: Sentry (включается только заданным DSN, не в тестах) --
+
+SENTRY_DSN = env_str("DJANGO_SENTRY_DSN")
+if SENTRY_DSN and "test" not in sys.argv[1:2]:
+    init_sentry(
+        SENTRY_DSN,
+        environment=env_str("DJANGO_SENTRY_ENVIRONMENT", "development" if DEBUG else "production"),
+        release=env_str("DJANGO_SENTRY_RELEASE"),
+        traces_sample_rate=float(env_str("DJANGO_SENTRY_TRACES_RATE", "0") or 0),
+    )
+
+
+# --- Логи: в stdout, без персональных данных (тело запросов не пишем) ---------
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'plain': {'format': '{asctime} {levelname} {name} {message}', 'style': '{'},
+    },
+    'handlers': {
+        'console': {'class': 'logging.StreamHandler', 'formatter': 'plain'},
+    },
+    'root': {'handlers': ['console'], 'level': env_str("DJANGO_LOG_LEVEL", "WARNING")},
+    'loggers': {
+        'django.security': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
+        'core': {'handlers': ['console'], 'level': 'INFO', 'propagate': False},
+        'tgbot': {'handlers': ['console'], 'level': 'INFO', 'propagate': False},
+        # urllib3 на DEBUG пишет адреса запросов, а в адресе Bot API стоит токен
+        'urllib3': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
+    },
+}

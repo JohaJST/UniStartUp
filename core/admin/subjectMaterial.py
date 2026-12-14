@@ -1,33 +1,34 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationTabularInline
 from django.db.models import Count
 
 from core.models import Instruction, Subject, TopicMaterial, TrackSubject
 
-from .base import BaseModelAdmin
+from .base import BaseModelAdmin, TranslatedModelAdmin
 
 
 class TopicMaterialInline(admin.TabularInline):
     model = TopicMaterial
     extra = 1
-    fields = ("language", "youtube_url", "book_pdf")
+    fields = ("language", "youtube_url", "video_count", "book_pdf")
     show_change_link = True
 
 
 class InstructionInline(admin.TabularInline):
     model = Instruction
     extra = 2
-    fields = ("num", "text")
+    fields = ("num", "title", "desc")
     ordering = ("num", "id")
 
 
 @admin.register(Subject)
-class SubjectAdmin(BaseModelAdmin):
+class SubjectAdmin(TranslatedModelAdmin):
     list_display = ("name", "materials_count", "tracks_count", "updated_at")
     search_fields = ("name",)
     inlines = (TopicMaterialInline,)
 
     fieldsets = (
-        (None, {"fields": ("name",)}),
+        (None, {"fields": ("name", "icon")}),
         (
             "Служебная информация",
             {
@@ -57,7 +58,7 @@ class SubjectAdmin(BaseModelAdmin):
 
 
 @admin.register(TrackSubject)
-class TrackSubjectAdmin(BaseModelAdmin):
+class TrackSubjectAdmin(TranslatedModelAdmin):
     list_display = ("university_track", "subject", "avg_completion_time", "updated_at")
     list_filter = ("subject", "university_track__university")
     list_select_related = ("university_track", "university_track__university", "subject")
@@ -72,7 +73,7 @@ class TrackSubjectAdmin(BaseModelAdmin):
         (
             "Связь программы и предмета",
             {
-                "fields": ("university_track", "subject", "avg_completion_time", "target_level"),
+                "fields": ("university_track", "subject", "target_level", "goal_chip", "avg_completion_time", "order"),
             },
         ),
         (
@@ -98,7 +99,7 @@ class TopicMaterialAdmin(BaseModelAdmin):
         (
             "Учебный материал",
             {
-                "fields": ("subject", "language", "youtube_url", "book_pdf"),
+                "fields": ("subject", "language", "youtube_url", "video_count", "video_desc", "book_pdf", "pdf_desc"),
             },
         ),
         (
@@ -135,11 +136,11 @@ class InstructionAdmin(BaseModelAdmin):
     list_display = ("short_text", "num", "topic_material", "created_at")
     list_filter = ("topic_material__subject", "topic_material__language")
     list_select_related = ("topic_material", "topic_material__subject")
-    search_fields = ("text", "topic_material__subject__name")
+    search_fields = ("title", "desc", "topic_material__subject__name")
     autocomplete_fields = ("topic_material",)
 
     fieldsets = (
-        (None, {"fields": ("topic_material", "num", "text")}),
+        (None, {"fields": ("topic_material", "num", "title", "desc")}),
         (
             "Служебная информация",
             {
@@ -151,4 +152,4 @@ class InstructionAdmin(BaseModelAdmin):
 
     @admin.display(description="Текст инструкции")
     def short_text(self, obj: Instruction) -> str:
-        return obj.text[:80] + ("..." if len(obj.text) > 80 else "")
+        return obj.title[:80] + ("..." if len(obj.title) > 80 else "")
