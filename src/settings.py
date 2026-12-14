@@ -233,6 +233,8 @@ JQUERY_UI_URL = STATIC_URL + "vendor/jquery-ui/jquery-ui.min.js"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+# Новые загрузки JPEG/PNG конвертируются в WebP, длинная сторона не больше этого (px), см. core/imaging.py
+UPLOAD_IMAGE_MAX_SIDE = int(os.environ.get("DJANGO_UPLOAD_IMAGE_MAX_SIDE", "2560"))
 
 
 # Email (письма админам; в проде задайте SMTP через переменные окружения при необходимости)
