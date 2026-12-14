@@ -58,6 +58,10 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Атрибут hidden должен скрывать всегда: иначе display из классов/inline (grid, flex)
+   перебивает UA-правило и фильтры списков (lists.js) не прячут строки. */
+[hidden] { display: none !important; }
+
 body {
   min-height: 100vh;
   display: flex;

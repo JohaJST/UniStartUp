@@ -317,28 +317,44 @@ def track_detail(request):
     })
 
 
+def _pick_exam(track):
+    """Экзамен для страниц экзамена: одна логика для инструкции, экрана вопросов и результата.
+
+    Сначала экзамен программы (?track=N) с пробным тестом, затем первый экзамен с пробным тестом;
+    если пробных тестов нет вовсе — экзамен программы или любой экзамен (или None).
+    """
+    exams = EntranceExam.objects.prefetch_related("subject_rules__subject")
+    with_test = exams.filter(sample_tests__isnull=False).distinct()
+    exam = with_test.filter(university_tracks=track).first() if track else None
+    exam = exam or with_test.order_by("pk").first()
+    if exam is None and track:
+        exam = exams.filter(university_tracks=track).first()
+    return exam or exams.order_by("pk").first()
+
+
 def exam_instructions(request):
     """
-    Инструкция к пробному экзамену. Параметры (вопросы, минуты, баллы) берутся из EntranceExam:
-    экзамен выбранной программы (?track=N) или, без программы, первый экзамен с пробным тестом.
+    Инструкция к пробному экзамену. Всё берётся из БД: EntranceExam (название, описание, минуты, число вопросов,
+    баллы), ExamSubjectRule (предметы и число вопросов), SampleTest (название и описание пробного теста).
     """
     track = _optional_track(request)
-    exams = EntranceExam.objects.all()
-    exam = None
-    if track:
-        exam = exams.filter(university_tracks=track).first()
-    if exam is None:
-        exam = exams.filter(sample_tests__isnull=False).order_by("pk").first() or exams.order_by("pk").first()
-    return render(request, f"{PAGES_DIR}/exam-instructions.html", {"exam": exam, "track": track})
+    exam = _pick_exam(track)
+    test = exam_data.sample_test_for(exam) if exam else None
+    rules = list(exam.subject_rules.all()) if exam else []
+    # Число вопросов: реальное количество в пробном тесте (экран экзамена показывает столько же);
+    # нет пробного теста — запасное EntranceExam.questions_total.
+    count = exam_data.questions_count(test) if test else (exam.questions_total if exam else None)
+    return render(request, f"{PAGES_DIR}/exam-instructions.html", {
+        "exam": exam, "track": track, "test": test, "questions_count": count,
+        "rules": rules, "rules_total": sum(r.questions_count for r in rules),
+    })
 
 
 def _sample_exam_for(request):
-    """Экзамен с пробным тестом: программы ?track=N (если у неё есть такой), иначе первый. Нет ни одного — 404."""
+    """Экзамен с пробным тестом (та же логика, что у инструкции). Нет ни одного — 404."""
     track = _optional_track(request)
-    exams = EntranceExam.objects.filter(sample_tests__isnull=False).distinct()
-    exam = exams.filter(university_tracks=track).first() if track else None
-    exam = exam or exams.order_by("pk").first()
-    if exam is None:
+    exam = _pick_exam(track)
+    if exam is None or exam_data.sample_test_for(exam) is None:
         raise Http404("Нет пробного экзамена")
     return exam, track
 

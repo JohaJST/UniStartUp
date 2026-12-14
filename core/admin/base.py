@@ -3,10 +3,11 @@ from django.utils.html import format_html
 from django.db.models import Q
 from modeltranslation.admin import TabbedTranslationAdmin
 
+from core.data_exchange import SuperuserImportExportMixin
 from core.search import db_normalized, expand_search_fields, normalize
 
 
-class BaseModelAdmin(admin.ModelAdmin):
+class BaseModelAdmin(SuperuserImportExportMixin, admin.ModelAdmin):
     readonly_fields = ("created_at", "updated_at")
     save_on_top = True
 

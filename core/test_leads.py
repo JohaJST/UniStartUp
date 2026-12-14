@@ -16,21 +16,16 @@ def old_token(age=60):
 
 
 class CleanersTests(SimpleTestCase):
-    def test_phone_normalization(self):
-        ok = {
-            "+998 90 123-45-67": "+998901234567",
-            "998901234567": "+998901234567",
-            "90 123 45 67": "+998901234567",
-            "(90) 123.45.67": "+998901234567",
-            "+1 (415) 555-2671": "+14155552671",
-        }
-        for raw, want in ok.items():
-            self.assertEqual(leads.clean_phone(raw), want, raw)
+    def test_phone_accepts_only_spaced_format(self):
+        self.assertEqual(leads.clean_phone("+998 99 777 33 44"), "+998 99 777 33 44")
 
     def test_phone_rejects(self):
-        for bad in ["", "abc", "123", "+998", "9012345", "90123456789012345", "+0123456789", "++998901234567",
-                    "90-123-45-67; DROP TABLE", "<script>", "+998 90 123 45 6x", None, 998901234567, ["90"], "9" * 41,
-                    "12345678901"]:
+        for bad in ["", "abc", "123", "+998", "+998 ", "+998 99 777 33 4", "+998 99 777 33 444",
+                    "+998901234567", "998 99 777 33 44", "99 777 33 44", "+998 90 123-45-67", "+998  99 777 33 44",
+                    "+998 99 777 33 44 ", " +998 99 777 33 44", "+998 99 777 33 44\n", "+998 99 777 33 4x",
+                    "+998 99 777 33 4a", "+998 ٩٩ ٧٧٧ ٣٣ ٤٤", "+998 ९९ ७७७ ३३ ४४", "+９９８ 99 777 33 44",
+                    "+1 415 555 26 71", "++998 99 777 33 44", "<script>", "+998 99 777 33 44; DROP TABLE",
+                    None, 998901234567, ["+998 99 777 33 44"], "9" * 41]:
             with self.assertRaises(leads.LeadError, msg=repr(bad)):
                 leads.clean_phone(bad)
 
@@ -78,7 +73,19 @@ class LeadApiTests(TestCase):
         r = self.post()
         self.assertEqual(r.status_code, 201)
         lead = Lead.objects.get()
-        self.assertEqual((lead.name, lead.phone, lead.track), ("Javohir", "+998901234567", "Turin"))
+        self.assertEqual((lead.name, lead.phone, lead.track), ("Javohir", "+998 90 123 45 67", "Turin"))
+
+    def test_rejects_other_phone_formats_and_symbols(self):
+        for bad in ["+998901234567", "90 123 45 67", "+998 90 123 45 6a", "+998 ٩٠ ١٢٣ ٤٥ ٦٧", "+998 90 123-45-67", "+998 90 123 45 67 "]:
+            cache.clear()
+            r = self.post({"phone": bad})
+            self.assertEqual((r.status_code, r.json().get("error")), (400, "phone"), bad)
+        self.assertEqual(Lead.objects.count(), 0)
+
+    def test_duplicate_uses_stored_format(self):
+        self.post()
+        self.post()
+        self.assertEqual(list(Lead.objects.values_list("phone", flat=True)), ["+998 90 123 45 67"])
 
     def test_bad_track_is_dropped_not_error(self):
         self.assertEqual(self.post({"track": "<b>"}).status_code, 201)
@@ -116,7 +123,7 @@ class LeadApiTests(TestCase):
         self.assertEqual(Lead.objects.count(), 1)
 
     def test_rate_limit_per_ip(self):
-        codes = [self.post({"phone": f"90 111 22 {i:02d}"}).status_code for i in range(7)]
+        codes = [self.post({"phone": f"+998 90 111 22 {i:02d}"}).status_code for i in range(7)]
         self.assertEqual(codes[:5], [201] * 5)
         self.assertEqual(codes[5:], [429, 429])
         self.assertEqual(Lead.objects.count(), 5)
@@ -124,15 +131,15 @@ class LeadApiTests(TestCase):
 
     def test_rate_limit_is_per_ip(self):
         for i in range(5):
-            self.post({"phone": f"90 111 22 {i:02d}"})
-        self.assertEqual(self.post({"phone": "90 333 44 55"}).status_code, 429)
-        other = self.post({"phone": "90 333 44 55"}, REMOTE_ADDR="10.9.9.9")
+            self.post({"phone": f"+998 90 111 22 {i:02d}"})
+        self.assertEqual(self.post({"phone": "+998 90 333 44 55"}).status_code, 429)
+        other = self.post({"phone": "+998 90 333 44 55"}, REMOTE_ADDR="10.9.9.9")
         self.assertEqual(other.status_code, 201)
 
     def test_x_forwarded_for_not_trusted_without_proxy(self):
         for i in range(5):
-            self.post({"phone": f"90 111 22 {i:02d}"}, HTTP_X_FORWARDED_FOR=f"1.2.3.{i}")
-        r = self.post({"phone": "90 333 44 55"}, HTTP_X_FORWARDED_FOR="9.9.9.9")
+            self.post({"phone": f"+998 90 111 22 {i:02d}"}, HTTP_X_FORWARDED_FOR=f"1.2.3.{i}")
+        r = self.post({"phone": "+998 90 333 44 55"}, HTTP_X_FORWARDED_FOR="9.9.9.9")
         self.assertEqual(r.status_code, 429)       # подмена заголовка лимит не обходит
 
     def test_content_type_and_size(self):
@@ -169,7 +176,7 @@ class LeadApiTests(TestCase):
         self.post()
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, ["boss@example.com"])
-        self.assertIn("+998901234567", mail.outbox[0].body)
+        self.assertIn("+998 90 123 45 67", mail.outbox[0].body)
 
     @override_settings(LEAD_NOTIFY_EMAILS=["boss@example.com"], EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend",
                        EMAIL_HOST="127.0.0.1", EMAIL_PORT=1, EMAIL_TIMEOUT=1)

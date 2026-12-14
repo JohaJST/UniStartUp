@@ -90,6 +90,10 @@
     };
   </script>
   <script src="{% static 'js/theme.js' %}?v={{ STATIC_VERSION }}"></script>
+
+  {# Аналитика Umami: без cookie, без персональных данных; выключена, пока не задан DJANGO_UMAMI_WEBSITE_ID #}
+  {% if UMAMI %}<script defer src="{{ UMAMI.script_url }}" data-website-id="{{ UMAMI.website_id }}" data-do-not-track="true"></script>{% endif %}
+  <script src="{% static 'js/analytics.js' %}?v={{ STATIC_VERSION }}" defer></script>
 </head>
 <body class="{% block body_class %}{% endblock %}" data-brand="{{ APP_NAME }}" data-i18n-mode="{% block i18n_mode %}live{% endblock %}">
 

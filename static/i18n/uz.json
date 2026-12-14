@@ -472,6 +472,8 @@
   "ei_s_ok": "to'g'ri javob",
   "ei_s_bad": "noto'g'ri javob",
   "ei_s_skip": "javobsiz savol",
+  "ei_subj_t": "Fanlar bo'yicha savollar",
+  "ei_subj_total": "Jami",
   "ei_warn": "Javoblarni tasodifiy belgilamang — noto'g'ri javob uchun {n} jarima balli ayiriladi!",
   "ei_back": "Dasturga qaytish",
   "ei_start": "Imtihonni boshlash",
@@ -538,5 +540,8 @@
   "lp_173": "Ism va telefon raqamini kiriting.",
   "lp_174": "Ariza yuborildi! Tez orada bog'lanamiz.",
   "lp_175": "Yuborib bo'lmadi. Qayta urinib ko'ring.",
-  "lp_176": "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring."
+  "lp_176": "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring.",
+  "err_404_title": "Sahifa topilmadi",
+  "err_404_text": "Bunday sahifa yo'q yoki u ko'chirilgan.",
+  "err_back_home": "Bosh sahifaga"
 }
