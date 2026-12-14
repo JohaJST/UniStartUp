@@ -6,9 +6,23 @@
 """
 
 import hashlib
+import ipaddress
 
 from django.conf import settings
 from django.core.cache import cache
+
+
+def _network_key(ip):
+    """IPv6 считаем по сети /64: у одного клиента их миллиарды, иначе лимит обходится сменой адреса."""
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return ip
+    if addr.version == 6:
+        if addr.ipv4_mapped:
+            return str(addr.ipv4_mapped)
+        return str(ipaddress.ip_network(f"{addr}/64", strict=False))
+    return str(addr)
 
 
 def client_ip(request):
@@ -22,8 +36,8 @@ def client_ip(request):
         parts = [p.strip() for p in forwarded.split(",") if p.strip()]
         n = max(1, getattr(settings, "NUM_PROXIES", 1))
         if len(parts) >= n:
-            return parts[-n]
-    return request.META.get("REMOTE_ADDR", "unknown")
+            return _network_key(parts[-n])
+    return _network_key(request.META.get("REMOTE_ADDR", "unknown"))
 
 
 def hit(scope, identity, limit, window):

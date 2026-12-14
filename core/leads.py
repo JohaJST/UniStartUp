@@ -41,12 +41,14 @@ def clean_phone(value):
     """
     if not isinstance(value, str) or len(value) > 40:
         raise LeadError("phone")
-    if re.search(r"[^\d\s()+\-.]", value):
+    # Только ASCII-цифры: \d в Python понимает и арабо-индийские, и другие цифры Unicode,
+    # через них один номер записывался бы по-разному и обходил лимит и защиту от дублей.
+    if re.search(r"[^0-9\s()+\-.]", value, re.ASCII):
         raise LeadError("phone")
     plus = value.strip().startswith("+")
     if value.count("+") > (1 if plus else 0):
         raise LeadError("phone")
-    digits = re.sub(r"\D", "", value)
+    digits = re.sub(r"[^0-9]", "", value)
     if plus:
         if not 8 <= len(digits) <= 15 or digits.startswith("0"):
             raise LeadError("phone")

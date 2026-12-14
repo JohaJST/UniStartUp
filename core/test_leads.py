@@ -8,6 +8,7 @@ from django.core.cache import cache
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 
 from core import leads
+from core.leads import LeadError, clean_phone
 from core.models import Lead
 
 
@@ -26,6 +27,11 @@ class CleanersTests(SimpleTestCase):
         }
         for raw, want in ok.items():
             self.assertEqual(leads.clean_phone(raw), want, raw)
+
+    def test_phone_rejects_non_ascii_digits(self):
+        for bad in ("+٩٩٨٩٠١١١٢٢٣٣", "+９９８９０１１１２２３３", "٩٠١١١٢٢٣٣"):
+            with self.assertRaises(LeadError, msg=bad):
+                clean_phone(bad)
 
     def test_phone_rejects(self):
         for bad in ["", "abc", "123", "+998", "9012345", "90123456789012345", "+0123456789", "++998901234567",
