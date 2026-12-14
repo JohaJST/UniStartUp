@@ -169,6 +169,48 @@
     var submitBtn = document.getElementById('lpLeadSubmit');
     var status = document.getElementById('lpLeadStatus');
 
+    /* Маска телефона: «+998 » стереть нельзя, дальше только ASCII-цифры, формат +998 99 777 33 44 */
+    var PHONE_PREFIX = '+998 ';
+    var PHONE_RE = /^\+998 [0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}$/;
+    function phoneDigits(raw, cap) {
+      var d = String(raw).replace(/^\s*\+998/, '').replace(/[^0-9]/g, '');   /* свой префикс и всё, кроме ASCII-цифр, убираем */
+      if (d.length > 9 && d.indexOf('998') === 0) d = d.slice(3);              /* вставка «998901234567» или «+998 90 …» */
+      return cap === false ? d : d.slice(0, 9);
+    }
+    function phoneFormat(d) {
+      var parts = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean);
+      return PHONE_PREFIX + parts.join(' ');
+    }
+    function applyPhoneMask() {
+      var el = phoneInput, v = el.value;
+      var caret = el.selectionStart == null ? v.length : el.selectionStart;
+      var n = Math.min(phoneDigits(v.slice(0, caret), false).length, 9);   /* сколько цифр было слева от каретки */
+      var d = phoneDigits(v), out = phoneFormat(d);
+      var pos = PHONE_PREFIX.length;
+      for (var i = PHONE_PREFIX.length, seen = 0; seen < Math.min(n, d.length) && i < out.length; i++) {
+        if (out[i] !== ' ') { seen++; pos = i + 1; }
+      }
+      if (el.value !== out) el.value = out;
+      if (document.activeElement === el) { try { el.setSelectionRange(pos, pos); } catch (e) {} }
+    }
+    phoneInput.value = PHONE_PREFIX;
+    phoneInput.addEventListener('beforeinput', function (e) {
+      if (e.inputType && e.inputType.indexOf('insert') === 0 && e.data && /[^0-9]/.test(e.data) && e.inputType === 'insertText') e.preventDefault();
+    });
+    ['input', 'change', 'blur'].forEach(function (ev) { phoneInput.addEventListener(ev, applyPhoneMask); });
+    phoneInput.addEventListener('focus', function () { applyPhoneMask(); });
+    /* каретка не заходит в «+998 » */
+    function guardCaret() {
+      var p = PHONE_PREFIX.length;
+      if (phoneInput.selectionStart < p && phoneInput.selectionEnd < p) phoneInput.setSelectionRange(p, p);
+      else if (phoneInput.selectionStart < p) phoneInput.setSelectionRange(p, phoneInput.selectionEnd);
+    }
+    ['click', 'keyup', 'select'].forEach(function (ev) { phoneInput.addEventListener(ev, guardCaret); });
+    phoneInput.addEventListener('keydown', function (e) {
+      if ((e.key === 'Backspace' && phoneInput.selectionStart <= PHONE_PREFIX.length && phoneInput.selectionEnd <= PHONE_PREFIX.length) ||
+          (e.key === 'Delete' && phoneInput.selectionStart < PHONE_PREFIX.length)) e.preventDefault();
+    });
+
     function say(key, ok) {
       status.hidden = false;
       status.className = 'lp-form__status ' + (ok ? 'is-ok' : 'is-err');
@@ -176,10 +218,12 @@
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = nameInput.value.trim(), phone = phoneInput.value.trim();
+      applyPhoneMask();
+      var name = nameInput.value.trim(), phone = phoneInput.value;
+      var phoneOk = PHONE_RE.test(phone);
       nameInput.setAttribute('aria-invalid', name ? 'false' : 'true');
-      phoneInput.setAttribute('aria-invalid', phone.replace(/\D/g, '').length >= 9 ? 'false' : 'true');
-      if (!name || phone.replace(/\D/g, '').length < 9) { say('lp_173', false); return; }
+      phoneInput.setAttribute('aria-invalid', phoneOk ? 'false' : 'true');
+      if (!name || !phoneOk) { say('lp_173', false); return; }
       var csrf = form.querySelector('[name=csrfmiddlewaretoken]');
       submitBtn.disabled = true;
       fetch(form.getAttribute('data-url'), {
@@ -196,6 +240,7 @@
         if (r.status === 400) { say('lp_173', false); return; }
         if (!r.ok) throw new Error('lead ' + r.status);
         form.reset();
+        phoneInput.value = PHONE_PREFIX;
         say('lp_174', true);
         if (window.QBTrack) QBTrack('lead_success', { track: selectedTrack });
       }).catch(function () {
