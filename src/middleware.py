@@ -40,3 +40,26 @@ class SecurityHeadersMiddleware:
         response = self.get_response(request)
         response.headers.setdefault("Permissions-Policy", self.PERMISSIONS_POLICY)
         return response
+
+
+class RobotsTagMiddleware:
+    """
+    Заголовок X-Robots-Tag: noindex для того, что не должно попадать в поиск:
+    админка, API, страницы ошибок (статус 4xx/5xx).
+
+    Адрес админки в robots.txt не пишем (он секретный), закрываем его только здесь.
+    """
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        path = request.path
+        if (
+            response.status_code >= 400
+            or path.startswith("/" + settings.ADMIN_URL)
+            or path.startswith("/api/")
+        ):
+            response.headers.setdefault("X-Robots-Tag", "noindex, nofollow")
+        return response

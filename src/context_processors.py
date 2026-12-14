@@ -77,6 +77,13 @@ def UNI_LOGOS(request):
     return {"UNI_LOGOS": uni_logos()}
 
 
+def SEO(request):
+    """Запасные мета-теги, если view не передала свои (`seo` из core.seo.page): такая страница закрыта от поиска."""
+    from core import seo
+
+    return {"seo": seo.page(request, noindex=True)}
+
+
 def ANALYTICS(request):
     """Данные для подключения Umami в base.html (пусто, если аналитика выключена)."""
     if not settings.UMAMI_ENABLED:

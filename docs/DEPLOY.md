@@ -15,6 +15,7 @@
 | `DJANGO_DB_NAME/USER/PASSWORD/HOST/PORT` | да | PostgreSQL (SQLite только при `DJANGO_DEBUG=1`) |
 | `DJANGO_BEHIND_PROXY` | за nginx: `1` | доверять `X-Forwarded-Proto` и брать IP клиента из `X-Forwarded-For` |
 | `DJANGO_HSTS_SECONDS` | нет | по умолчанию 3600; после проверки HTTPS поднять до `31536000` |
+| `DJANGO_SITE_URL` | рекомендуется | публичный адрес `https://unigo.uz` для sitemap, canonical и Open Graph (см. `docs/SEO.md`) |
 | `DJANGO_UPLOAD_IMAGE_MAX_SIDE` | нет | максимум длинной стороны загружаемой картинки в px, по умолчанию 2560 |
 | `DJANGO_SENTRY_DSN` | нет | адрес проекта Sentry; пусто — мониторинг ошибок выключен |
 | `DJANGO_SENTRY_ENVIRONMENT`, `DJANGO_SENTRY_RELEASE`, `DJANGO_SENTRY_TRACES_RATE` | нет | метки окружения/релиза; трассировка по умолчанию 0 (выключена) |
