@@ -44,14 +44,14 @@
           {% if material %}
           <!-- Card 1: YouTube Video Playlist -->
           <div class="card card-hover" style="display:flex; align-items:center; gap:28px; flex-wrap:wrap;">
-            <div style="width:136px; height:136px; border-radius:24px; background:#EF2B2B; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 12px 24px rgba(239,43,43,0.25);">
+            <div style="width:136px; height:136px; border-radius:24px; background:#EF2B2B; color:var(--kn-ffffff); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 12px 24px rgba(239,43,43,0.25);">
               <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
             </div>
             <div style="flex:1; min-width:220px;">
               <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:var(--muted); margin-bottom:4px;" data-i18n="p5_video_over">VIDEO MATERIALLAR</div>
               <h2 style="font-size:26px; margin-bottom:4px;" data-i18n="p5_video_title">Video darslar playlist</h2>
               {% if material.video_count %}<div id="matVideoMeta" style="font-size:15px; font-weight:600; color:var(--muted); margin-bottom:10px;" data-i18n="p5_video_count" data-i18n-args='{"n": {{ material.video_count }}}'>{{ material.video_count }}</div>{% endif %}
-              {% if material.video_desc %}<p id="matVideoDesc" style="font-size:14.5px; color:#475569; margin-bottom:18px;">{{ material.video_desc }}</p>{% endif %}
+              {% if material.video_desc %}<p id="matVideoDesc" style="font-size:14.5px; color:var(--kn-475569); margin-bottom:18px;">{{ material.video_desc }}</p>{% endif %}
               {% if video_url %}<a id="matVideoLink" href="{{ video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:#FEE2E2; color:#DC2626; font-weight:700; border-radius:10px; padding:0 18px;">
                 <span data-i18n="p5_open">Ochish</span>
                 <span>↗</span>
@@ -61,7 +61,7 @@
 
           <!-- Card 2: PDF Textbook -->
           <div class="card card-hover" style="display:flex; align-items:center; gap:28px; flex-wrap:wrap;">
-            <div style="width:136px; height:136px; border-radius:24px; background:#2563EB; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 12px 24px rgba(37,99,235,0.25);">
+            <div style="width:136px; height:136px; border-radius:24px; background:var(--k1-2563eb); color:var(--kn-ffffff); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 12px 24px color-mix(in srgb, var(--k1-2563eb) 25%, transparent);">
               <div style="text-align:center;">
                 <svg style="margin:0 auto 4px;" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 <span style="font-weight:800; font-size:14px;">PDF</span>
@@ -71,8 +71,8 @@
               <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; color:var(--muted); margin-bottom:4px;" data-i18n="p5_pdf_over">DARSLIK</div>
               <h2 style="font-size:26px; margin-bottom:4px;" data-i18n="p5_pdf_title">Kitob PDF</h2>
               {% if pdf_size %}<div id="matPdfMeta" style="font-size:15px; font-weight:600; color:var(--muted); margin-bottom:10px;">{{ pdf_size }}</div>{% endif %}
-              {% if material.pdf_desc %}<p id="matPdfDesc" style="font-size:14.5px; color:#475569; margin-bottom:18px;">{{ material.pdf_desc }}</p>{% endif %}
-              {% if pdf_url %}<a id="matPdfLink" href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:#DBEAFE; color:#1D4ED8; font-weight:700; border-radius:10px; padding:0 18px;">
+              {% if material.pdf_desc %}<p id="matPdfDesc" style="font-size:14.5px; color:var(--kn-475569); margin-bottom:18px;">{{ material.pdf_desc }}</p>{% endif %}
+              {% if pdf_url %}<a id="matPdfLink" href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:var(--kn-dbeafe); color:var(--k1-1d4ed8); font-weight:700; border-radius:10px; padding:0 18px;">
                 <span data-i18n="p5_download">Yuklab olish</span>
                 <span>↓</span>
               </a>{% endif %}

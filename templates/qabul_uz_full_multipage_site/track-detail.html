@@ -19,40 +19,40 @@
   .trk-logo {
     position:relative; width:64px; height:64px; border-radius:50%; overflow:hidden; flex-shrink:0;
     display:grid; place-items:center;
-    background:rgba(255,255,255,0.14); border:2px solid rgba(255,255,255,0.5);
-    font-family:'Manrope',sans-serif; font-weight:800; font-size:12px; color:#fff;
+    background:color-mix(in srgb, var(--kn-ffffff) 14%, transparent); border:2px solid color-mix(in srgb, var(--kn-ffffff) 50%, transparent);
+    font-family: var(--font-head); font-weight:800; font-size:12px; color:var(--kn-ffffff);
     box-shadow:0 6px 18px rgba(0,0,0,0.25);
   }
-  .trk-logo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff; }
-  .trk-short { font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; letter-spacing:.04em; color:#fff; }
+  .trk-logo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:var(--kn-ffffff); }
+  .trk-short { font-family: var(--font-head); font-weight:800; font-size:22px; letter-spacing:.04em; color:var(--kn-ffffff); }
 
   /* ===== Meta-строка в hero ===== */
-  .trk-meta { display:flex; flex-wrap:wrap; gap:24px; font-size:14px; color:rgba(255,255,255,0.88); }
+  .trk-meta { display:flex; flex-wrap:wrap; gap:24px; font-size:14px; color:color-mix(in srgb, var(--kn-ffffff) 88%, transparent); }
   .trk-meta > * { display:inline-flex; align-items:center; gap:6px; }
-  .trk-meta a:hover { color:#FCD34D; }
+  .trk-meta a:hover { color:var(--k3-fcd34d); }
   .trk-phone { font-weight:700; }
 
   /* ===== Ссылка на страницу университета ===== */
   .uni-link {
     position:relative; overflow:hidden;
     display:inline-flex; align-items:center; gap:14px;
-    padding:12px 18px 12px 14px; border-radius:16px; color:#fff;
-    background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.24);
+    padding:12px 18px 12px 14px; border-radius:16px; color:var(--kn-ffffff);
+    background:color-mix(in srgb, var(--kn-ffffff) 12%, transparent); border:1px solid color-mix(in srgb, var(--kn-ffffff) 24%, transparent);
     -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
     transition:transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
   .uni-link::after {
     content:''; position:absolute; top:0; left:-60%; width:40%; height:100%;
-    background:linear-gradient(100deg, transparent, rgba(255,255,255,0.28), transparent);
+    background:linear-gradient(100deg, transparent, color-mix(in srgb, var(--kn-ffffff) 28%, transparent), transparent);
     transform:skewX(-20deg); transition:left .6s ease;
   }
-  .uni-link:hover { transform:translateY(-2px); background:rgba(255,255,255,0.2); border-color:#FCD34D; box-shadow:0 10px 26px rgba(0,0,0,0.25); }
+  .uni-link:hover { transform:translateY(-2px); background:color-mix(in srgb, var(--kn-ffffff) 20%, transparent); border-color:var(--k3-fcd34d); box-shadow:0 10px 26px rgba(0,0,0,0.25); }
   .uni-link:hover::after { left:120%; }
   .uni-link__ico {
     width:42px; height:42px; border-radius:12px; flex-shrink:0; display:grid; place-items:center;
-    background:linear-gradient(135deg,#FBBF24,#F59E0B); color:#0F2A5C;
+    background:linear-gradient(135deg,var(--k3-fbbf24),var(--k3-f59e0b)); color:var(--k1-0f2a5c);
   }
-  .uni-link__title { font-family:'Manrope',sans-serif; font-weight:800; font-size:16px; line-height:1.2; }
+  .uni-link__title { font-family: var(--font-head); font-weight:800; font-size:16px; line-height:1.2; }
   .uni-link__sub { font-size:12px; opacity:.8; margin-top:2px; }
   .uni-link__arrow { margin-left:6px; transition:transform .25s ease; }
   .uni-link:hover .uni-link__arrow { transform:translateX(5px); }
@@ -60,7 +60,7 @@
   /* ===== Карточка «Путь обучения» (1+3) ===== */
   .path-card { padding:26px; position:relative; overflow:hidden; }
   .path-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
-  .path-big { font-family:'Manrope',sans-serif; font-weight:800; font-size:46px; line-height:1; color:var(--primary); letter-spacing:-0.03em; }
+  .path-big { font-family: var(--font-head); font-weight:800; font-size:46px; line-height:1; color:var(--primary); letter-spacing:-0.03em; }
   .path-cap { font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
 
   .path-bar { display:flex; gap:4px; height:12px; margin-bottom:24px; }
@@ -75,44 +75,44 @@
   .path-step:not(:last-child)::after { content:''; position:absolute; left:19px; top:42px; bottom:2px; width:2px; background:var(--border); }
   .path-node {
     width:40px; height:40px; border-radius:50%; flex-shrink:0; display:grid; place-items:center; z-index:1;
-    font-family:'Manrope',sans-serif; font-weight:800; font-size:16px; color:#0F2A5C;
+    font-family: var(--font-head); font-weight:800; font-size:16px; color:var(--k1-0f2a5c);
     transition:transform .25s ease;
   }
   .path-step:hover .path-node { transform:scale(1.1); }
-  .path-node.f { background:#FDE68A; }
-  .path-node.b { background:#99F6E4; }
-  .path-years { font-family:'Manrope',sans-serif; font-weight:800; font-size:22px; color:var(--primary); line-height:1.1; }
+  .path-node.f { background:var(--k3-fde68a); }
+  .path-node.b { background:var(--k4-99f6e4); }
+  .path-years { font-family: var(--font-head); font-weight:800; font-size:22px; color:var(--primary); line-height:1.1; }
   .path-name { font-size:14px; font-weight:700; color:var(--text); margin:2px 0 4px; }
   .path-note { font-size:13px; line-height:1.5; color:var(--muted); }
 
-  html[data-theme="dark"] .path-node.f { background:#6B5316; color:#FDE68A; }
-  html[data-theme="dark"] .path-node.b { background:#14504B; color:#99F6E4; }
+  html[data-theme="dark"] .path-node.f { background:var(--k3-6b5316); color:var(--k3-fde68a); }
+  html[data-theme="dark"] .path-node.b { background:var(--k4-14504b); color:var(--k4-99f6e4); }
   /* ===== Общий оранжевый CTA-блок: 2 горизонтальные мини-карточки ===== */
   .trk-cta {
     position: relative; overflow: hidden; margin-top: 48px; padding: 22px;
     display: grid; grid-template-columns: 1fr; gap: 14px;
     border-radius: 24px;
-    background: linear-gradient(135deg, #FFA928 0%, #FF8A00 55%, #F97316 100%);
-    box-shadow: 0 18px 40px -16px rgba(249, 115, 22, 0.55);
+    background: linear-gradient(135deg, var(--k3-ffa928) 0%, var(--k3-ff8a00) 55%, var(--k3-f97316) 100%);
+    box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--k3-f97316) 55%, transparent);
   }
   .trk-cta::before, .trk-cta::after {
-    content: ''; position: absolute; border-radius: 50%; pointer-events: none; background: rgba(255,255,255,0.14);
+    content: ''; position: absolute; border-radius: 50%; pointer-events: none; background: color-mix(in srgb, var(--kn-ffffff) 14%, transparent);
   }
   .trk-cta::before { width: 220px; height: 220px; right: -60px; top: -90px; }
   .trk-cta::after { width: 140px; height: 140px; left: 32%; bottom: -80px; }
   .trk-mini {
     position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; padding: 16px 18px;
-    border-radius: 16px; color: #0F2A5C; box-shadow: 0 6px 16px rgba(120, 53, 15, 0.18);
+    border-radius: 16px; color: var(--k1-0f2a5c); box-shadow: 0 6px 16px color-mix(in srgb, var(--k3-78350f) 18%, transparent);
     transition: transform .2s ease, box-shadow .2s ease;
   }
-  .trk-mini:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(120, 53, 15, 0.28); }
-  .trk-mini--prep { background: #FFE27A; }
-  .trk-mini--try { background: #F1F3F8; }
-  .trk-mini__ico { width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center; background: rgba(15,42,92,0.1); }
+  .trk-mini:hover { transform: translateY(-3px); box-shadow: 0 12px 26px color-mix(in srgb, var(--k3-78350f) 28%, transparent); }
+  .trk-mini--prep { background: var(--k3-ffe27a); }
+  .trk-mini--try { background: var(--kn-f1f3f8); }
+  .trk-mini__ico { width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--k1-0f2a5c) 10%, transparent); }
   .trk-mini__txt { flex: 1; min-width: 0; }
-  .trk-mini__txt b { display: block; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 17px; line-height: 1.25; }
-  .trk-mini__txt small { display: block; margin-top: 3px; font-size: 13px; color: #475569; }
-  .trk-mini__go { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: #0F2A5C; color: #fff; font-weight: 800; transition: transform .2s ease; }
+  .trk-mini__txt b { display: block; font-family: var(--font-head); font-weight: 800; font-size: 17px; line-height: 1.25; }
+  .trk-mini__txt small { display: block; margin-top: 3px; font-size: 13px; color: var(--kn-475569); }
+  .trk-mini__go { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: var(--k1-0f2a5c); color: var(--on1); font-weight: 800; transition: transform .2s ease; }
   .trk-mini:hover .trk-mini__go { transform: translateX(4px); }
   @media (max-width: 860px) { .trk-cta { padding: 16px; } }
 </style>
@@ -126,7 +126,7 @@
       <div style="display:flex; align-items:center; gap:12px;">
         <span style="font-weight:800; font-size:17px;">{{ u.name }}</span>
         <span style="opacity:0.5;">•</span>
-        <span style="color:#5EEAD4; font-weight:600; font-size:14px;">{{ t.direction.name }} · {{ t.track_name }} (<span data-i18n="{% if foundation %}common_years_fb{% else %}common_years{% endif %}" data-i18n-args='{"f": {{ foundation }}, "b": {{ bachelor }}, "n": {{ bachelor }}}'>{{ total_years }}</span>)</span>
+        <span style="color:var(--k4-5eead4); font-weight:600; font-size:14px;">{{ t.direction.name }} · {{ t.track_name }} (<span data-i18n="{% if foundation %}common_years_fb{% else %}common_years{% endif %}" data-i18n-args='{"f": {{ foundation }}, "b": {{ bachelor }}, "n": {{ bachelor }}}'>{{ total_years }}</span>)</span>
       </div>
       <div style="display:flex; gap:10px;">
         <a href="{% url 'exam_instructions' %}?track={{ t.pk }}" class="btn btn-sm btn-secondary" style="height:34px; font-size:13px;" data-i18n="p4_cta_exam_t">Imtihon formati</a>
@@ -147,7 +147,7 @@
             <div class="trk-short">{{ mark.text }}</div>
           </div>
           <h1 style="font-size:clamp(2.4rem, 4.5vw, 3.75rem); margin-bottom:8px;">{{ u.name }}</h1>
-          <div style="font-size:22px; color:rgba(255,255,255,0.85); font-weight:500; margin-bottom:22px;"><span>{{ t.direction.name }}</span> · <span data-track-name data-server>{{ t.track_name }}</span></div>
+          <div style="font-size:22px; color:color-mix(in srgb, var(--kn-ffffff) 85%, transparent); font-weight:500; margin-bottom:22px;"><span>{{ t.direction.name }}</span> · <span data-track-name data-server>{{ t.track_name }}</span></div>
           <div class="trk-meta">
             {% if u.location %}
             <span>
@@ -191,7 +191,7 @@
       <div class="grid-12">
         <div class="col-8">
           <h2 data-i18n="p4_about" style="margin-bottom:14px;">Dastur haqida</h2>
-          {% if about %}<p id="trackDescText" style="font-size:16.5px; color:#334155; margin-bottom:28px; line-height:1.7;">{{ about }}</p>{% endif %}
+          {% if about %}<p id="trackDescText" style="font-size:16.5px; color:var(--kn-334155); margin-bottom:28px; line-height:1.7;">{{ about }}</p>{% endif %}
         </div>
 
         <!-- Right 4 cols: Study path -->
@@ -243,13 +243,13 @@
               <span data-ug-tile="{{ s.icon }}" data-ug-color="{{ s.color }}" data-ug-size="46"></span>
               <span style="font-size:18px; font-weight:700; color:var(--primary);">{{ s.name }}</span>
             </div>
-            <div style="font-size:15px; font-weight:500; color:#334155;">{{ s.ts.target_level|default:"" }}</div>
+            <div style="font-size:15px; font-weight:500; color:var(--kn-334155);">{{ s.ts.target_level|default:"" }}</div>
             <div>{% if s.ts.goal_chip %}<span class="badge badge-teal"><span data-i18n="p4_goal">Maqsad:</span> {{ s.ts.goal_chip }}</span>{% endif %}</div>
             <div style="display:flex; align-items:center; gap:6px; font-size:14px; color:var(--muted); font-weight:600;">
               {% if s.ts.avg_completion_time %}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span>{{ s.ts.avg_completion_time }}</span>{% endif %}
             </div>
-            <div style="text-align:right; color:#1D4ED8; font-weight:700; font-size:15px;">
+            <div style="text-align:right; color:var(--k1-1d4ed8); font-weight:700; font-size:15px;">
               <span><span data-i18n="p4_materials">Materiallar</span> &gt;</span>
             </div>
           </a>

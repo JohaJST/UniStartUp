@@ -4,22 +4,22 @@
    ========================================================================== */
 
 :root {
-  --bg-canvas: #0b1120;
-  --bg-card: rgba(20, 29, 49, 0.82);
-  --bg-card-hover: rgba(24, 35, 58, 0.94);
-  --border-subtle: rgba(148, 163, 184, 0.14);
+  --bg-canvas: var(--kn-0b1120);
+  --bg-card: color-mix(in srgb, var(--kn-141d31) 82%, transparent);
+  --bg-card-hover: color-mix(in srgb, var(--kn-18233a) 94%, transparent);
+  --border-subtle: color-mix(in srgb, var(--kn-94a3b8) 14%, transparent);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: var(--kn-f8fafc);
+  --text-secondary: var(--kn-94a3b8);
+  --text-muted: var(--kn-64748b);
 
-  --indigo: #6366f1;
-  --indigo-light: #818cf8;
-  --indigo-soft: rgba(99, 102, 241, 0.15);
+  --indigo: var(--k1-6366f1);
+  --indigo-light: var(--k1-818cf8);
+  --indigo-soft: color-mix(in srgb, var(--k1-6366f1) 15%, transparent);
 
-  --cyan: #0ea5e9;
-  --cyan-light: #38bdf8;
-  --cyan-soft: rgba(14, 165, 233, 0.15);
+  --cyan: var(--k4-0ea5e9);
+  --cyan-light: var(--k4-38bdf8);
+  --cyan-soft: color-mix(in srgb, var(--k4-0ea5e9) 15%, transparent);
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -97,7 +97,7 @@ html {
 .page-transition {
   position: fixed;
   inset: 0;
-  background: rgba(11, 17, 32, 0.94);
+  background: color-mix(in srgb, var(--kn-0b1120) 94%, transparent);
   backdrop-filter: blur(14px);
   z-index: 100;
   display: flex;
@@ -119,7 +119,7 @@ html {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 2.5px solid rgba(99, 102, 241, 0.2);
+  border: 2.5px solid color-mix(in srgb, var(--k1-6366f1) 20%, transparent);
   border-top-color: var(--indigo-light);
   border-right-color: var(--cyan-light);
   animation: spin 0.75s linear infinite;
@@ -141,8 +141,8 @@ html {
 .site-header {
   position: relative;
   z-index: 10;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.09);
-  background: rgba(11, 17, 32, 0.72);
+  border-bottom: 1px solid color-mix(in srgb, var(--kn-94a3b8) 9%, transparent);
+  background: color-mix(in srgb, var(--kn-0b1120) 72%, transparent);
   backdrop-filter: blur(12px);
 }
 
@@ -177,7 +177,7 @@ html {
   justify-content: center;
   font-size: 0.86rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--kn-ffffff);
 }
 
 .logo-accent {
@@ -210,11 +210,11 @@ html {
 
 .lang-btn.active {
   color: var(--text-primary);
-  background: rgba(99, 102, 241, 0.18);
+  background: color-mix(in srgb, var(--k1-6366f1) 18%, transparent);
 }
 
 .lang-sep {
-  color: rgba(148, 163, 184, 0.25);
+  color: color-mix(in srgb, var(--kn-94a3b8) 25%, transparent);
   font-size: 0.78rem;
   user-select: none;
 }
@@ -248,9 +248,9 @@ html {
   gap: 8px;
   padding: 6px 15px;
   border-radius: 999px;
-  background: rgba(99, 102, 241, 0.11);
-  border: 1px solid rgba(99, 102, 241, 0.26);
-  color: #a5b4fc;
+  background: color-mix(in srgb, var(--k1-6366f1) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--k1-6366f1) 26%, transparent);
+  color: var(--k1-a5b4fc);
   font-size: 0.78rem;
   font-weight: 600;
   margin-bottom: 20px;
@@ -324,7 +324,7 @@ html {
   pointer-events: none;
   background: radial-gradient(
     380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(255, 255, 255, 0.065),
+    color-mix(in srgb, var(--kn-ffffff) 6.5%, transparent),
     transparent 50%
   );
   opacity: 0;
@@ -337,14 +337,14 @@ html {
 
 .card-direction:hover {
   background: var(--bg-card-hover);
-  border-color: rgba(99, 102, 241, 0.58);
-  box-shadow: 0 20px 42px -14px rgba(99, 102, 241, 0.28);
+  border-color: color-mix(in srgb, var(--k1-6366f1) 58%, transparent);
+  box-shadow: 0 20px 42px -14px color-mix(in srgb, var(--k1-6366f1) 28%, transparent);
 }
 
 .card-university:hover {
   background: var(--bg-card-hover);
-  border-color: rgba(14, 165, 233, 0.58);
-  box-shadow: 0 20px 42px -14px rgba(14, 165, 233, 0.28);
+  border-color: color-mix(in srgb, var(--k4-0ea5e9) 58%, transparent);
+  box-shadow: 0 20px 42px -14px color-mix(in srgb, var(--k4-0ea5e9) 28%, transparent);
 }
 
 .card-content {
@@ -369,13 +369,13 @@ html {
 
 .indigo-icon {
   background: var(--indigo-soft);
-  border: 1px solid rgba(99, 102, 241, 0.32);
+  border: 1px solid color-mix(in srgb, var(--k1-6366f1) 32%, transparent);
   color: var(--indigo-light);
 }
 
 .cyan-icon {
   background: var(--cyan-soft);
-  border: 1px solid rgba(14, 165, 233, 0.32);
+  border: 1px solid color-mix(in srgb, var(--k4-0ea5e9) 32%, transparent);
   color: var(--cyan-light);
 }
 
@@ -398,7 +398,7 @@ html {
   z-index: 2;
   margin-top: 28px;
   padding-top: 16px;
-  border-top: 1px solid rgba(148, 163, 184, 0.08);
+  border-top: 1px solid color-mix(in srgb, var(--kn-94a3b8) 8%, transparent);
   display: flex;
   align-items: center;
   justify-content: space-between;
