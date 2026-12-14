@@ -49,7 +49,7 @@ class DetailPagesTests(TestCase):
         self.assertIn(">alpha.example<", html)
         self.assertIn('data-count="1525"', html)
         self.assertIn("TIL", html)                       # экзамен показан у программы с экзаменом
-        self.assertEqual(html.count('class="horiz-card"'), 1)
+        self.assertEqual(html.count('class="horiz-card uni-prog"'), 1)
 
     def test_university_without_exam_or_site(self):
         html = self.client.get(f"/university-detail.html?id={self.u2.pk}").content.decode()
