@@ -538,5 +538,8 @@
   "lp_173": "Ism va telefon raqamini kiriting.",
   "lp_174": "Ariza yuborildi! Tez orada bog'lanamiz.",
   "lp_175": "Yuborib bo'lmadi. Qayta urinib ko'ring.",
-  "lp_176": "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring."
+  "lp_176": "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring.",
+  "err_404_title": "Sahifa topilmadi",
+  "err_404_text": "Bunday sahifa yo'q yoki u ko'chirilgan.",
+  "err_back_home": "Bosh sahifaga"
 }
