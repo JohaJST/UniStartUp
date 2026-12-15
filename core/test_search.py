@@ -94,20 +94,20 @@ class ListSearchTextTests(TestCase):
         return re.search(pattern, self.client.get(url).content.decode()).group(1)
 
     def test_directions_blob_normalized_with_jobs(self):
-        b = self.blob("/directions.html", r'data-cat="aniq" data-search="([^"]*)"')
+        b = self.blob("/uz/directions.html", r'data-cat="aniq" data-search="([^"]*)"')
         for w in ("кибербезопасность", "аналитик", "slogan"):
             self.assertIn(w, b)
 
     def test_universities_blob_has_all_languages_and_normalized(self):
-        b = self.blob("/universities.html", r'<article[^>]*data-search="([^"]*)"')
+        b = self.blob("/uz/universities.html", r'<article[^>]*data-search="([^"]*)"')
         for w in ("елка", "ozbek", "ташкент", "toshkent", "uz"):
             self.assertIn(w, b)
 
     def test_programs_blob_has_direction_faculty_university(self):
-        b = self.blob(f"/direction-detail.html?id={self.d.pk}", r'data-search="([^"]*)" data-href')
+        b = self.blob(f"/uz/direction-detail.html?id={self.d.pk}", r'data-search="([^"]*)" data-href')
         for w in ("dastur", "елка", "факультет", "кибербезопасность"):
             self.assertIn(w, b)
 
     def test_search_blob_in_list_queries_stays_flat(self):
         with self.assertNumQueries(2):
-            self.client.get("/directions.html")
+            self.client.get("/uz/directions.html")

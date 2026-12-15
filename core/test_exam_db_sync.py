@@ -21,8 +21,8 @@ class ExamDbSyncTests(TestCase):
         ExamSubjectRule.objects.create(entrance_exam=cls.exam, subject=cls.math, questions_count=25)
         ExamSubjectRule.objects.create(entrance_exam=cls.exam, subject=cls.eng, questions_count=15)
 
-    def page(self, q=""):
-        return self.client.get(f"/exam-instructions.html?track={self.track.pk}{q}").content.decode()
+    def page(self, lang="uz", q=""):
+        return self.client.get(f"/{lang}/exam-instructions.html?track={self.track.pk}{q}").content.decode()
 
     def api(self):
         return self.client.get(f"/api/exam/{self.exam.pk}/sample/").json()
@@ -41,8 +41,7 @@ class ExamDbSyncTests(TestCase):
         self.exam.name_ru, self.exam.name_uz = "Экзамен", "Imtihon"
         self.exam.save()
         with translation.override("ru"):
-            self.client.cookies["qb_lang"] = "ru"
-            self.assertIn("Экзамен", self.page())
+            self.assertIn("Экзамен", self.page("ru"))
 
     def test_subject_rules_block_from_db(self):
         html = self.page()
@@ -86,18 +85,18 @@ class ExamDbSyncTests(TestCase):
         other = EntranceExam.objects.create(name="NoTest", correct_points=1, penalty_points=0, duration_minutes=5,
                                             total_questions=1)
         other.university_tracks.add(t2)
-        html = self.client.get(f"/exam-instructions.html?track={t2.pk}").content.decode()
+        html = self.client.get(f"/uz/exam-instructions.html?track={t2.pk}").content.decode()
         self.assertIn('id="eiMinutes">90<', html)     # тот же экзамен, что откроет exam-format
-        self.assertEqual(self.client.get(f"/exam-format.html?track={t2.pk}").status_code, 200)
+        self.assertEqual(self.client.get(f"/uz/exam-format.html?track={t2.pk}").status_code, 200)
 
     def test_pages_404_without_sample(self):
         SampleTest.objects.all().delete()
-        for u in ("/exam-format.html", "/result.html"):
+        for u in ("/uz/exam-format.html", "/uz/result.html"):
             self.assertEqual(self.client.get(u).status_code, 404, u)
         self.assertEqual(self.client.get(f"/api/exam/{self.exam.pk}/sample/").status_code, 404)
 
     def test_result_page_uses_skip_points_and_track(self):
-        html = self.client.get(f"/result.html?track={self.track.pk}").content.decode()
+        html = self.client.get(f"/uz/result.html?track={self.track.pk}").content.decode()
         self.assertIn("C.points_skip", html)
         self.assertIn(f"exam-instructions.html?track={self.track.pk}", html)
 

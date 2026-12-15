@@ -95,8 +95,8 @@ MIDDLEWARE = [
     'src.middleware.RobotsTagMiddleware',
     'src.throttle.AdminLoginThrottleMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    # Язык запроса: cookie qb_lang -> Accept-Language -> LANGUAGE_CODE
-    'django.middleware.locale.LocaleMiddleware',
+    # Язык запроса: префикс в адресе (/ru/…) -> cookie qb_lang -> Accept-Language -> LANGUAGE_CODE
+    'src.middleware.SiteLocaleMiddleware',
     'src.middleware.AdminLanguageMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -203,6 +203,10 @@ LANGUAGES = [
     ('ru', 'Русский'),
     ('en', 'English'),
 ]
+
+# Страницы сайта живут под /uz/, /ru/, /en/ (src/urls.py): админка не должна занимать такой адрес.
+if ADMIN_URL.split("/")[0] in {code for code, _ in LANGUAGES}:
+    raise ImproperlyConfigured("DJANGO_ADMIN_URL не должен совпадать с кодом языка (uz, ru, en).")
 
 # Одна cookie на всю платформу: её читают Django (LocaleMiddleware)
 # и JS (static/js/i18n.js), а пишет переключатель языка.

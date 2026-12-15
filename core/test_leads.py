@@ -161,11 +161,11 @@ class LeadApiTests(TestCase):
     def test_csrf_enforced(self):
         c = Client(enforce_csrf_checks=True)
         self.assertEqual(self.post(client=c).status_code, 403)
-        page = c.get("/prep-course.html")
+        page = c.get("/uz/prep-course.html")
         self.assertEqual(page.status_code, 200)
 
     def test_page_has_form_token_and_honeypot(self):
-        html = self.c.get("/prep-course.html").content.decode()
+        html = self.c.get("/uz/prep-course.html").content.decode()
         self.assertIn('id="lpLeadToken"', html)
         self.assertIn('name="website"', html)
         token = html.split('id="lpLeadToken" value="')[1].split('"')[0]

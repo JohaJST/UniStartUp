@@ -77,24 +77,30 @@ class StaticTranslationsTests(SimpleTestCase):
 
 
 class LanguageSelectionTests(SimpleTestCase):
+    """Язык страницы задаёт префикс адреса (/uz/, /ru/, /en/); cookie и Accept-Language нужны только для «/»."""
+
     databases = {"default"}  # страницы читают БД
 
-    def test_cookie_sets_page_language(self):
+    def test_prefix_sets_page_language(self):
         for lang in LANGS:
-            self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
-            html = self.client.get("/").content.decode()
+            html = self.client.get(f"/{lang}/").content.decode()
             self.assertIn(f'<html lang="{lang}">', html)
             self.assertIn('id="qb-i18n"', html)
             self.assertTrue(f'"nav_home":"{load(lang)["nav_home"]}"' in html, f"{lang}: словарь не встроен")
 
+    def test_prefix_wins_over_cookie_and_browser_language(self):
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
+        html = self.client.get("/ru/", HTTP_ACCEPT_LANGUAGE="uz").content.decode()
+        self.assertIn('<html lang="ru">', html)
+
     def test_unknown_cookie_falls_back_to_default(self):
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "de"
-        html = self.client.get("/", HTTP_ACCEPT_LANGUAGE="").content.decode()
-        self.assertIn(f'<html lang="{settings.LANGUAGE_CODE}">', html)
+        r = self.client.get("/", HTTP_ACCEPT_LANGUAGE="")
+        self.assertRedirects(r, f"/{settings.LANGUAGE_CODE}/", status_code=302, fetch_redirect_response=False)
 
     def test_browser_language_used_without_cookie(self):
-        html = self.client.get("/", HTTP_ACCEPT_LANGUAGE="ru-RU,ru;q=0.9").content.decode()
-        self.assertIn('<html lang="ru">', html)
+        r = self.client.get("/", HTTP_ACCEPT_LANGUAGE="ru-RU,ru;q=0.9")
+        self.assertRedirects(r, "/ru/", status_code=302, fetch_redirect_response=False)
 
     def test_admin_is_always_russian(self):
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
@@ -105,16 +111,15 @@ class LanguageSelectionTests(SimpleTestCase):
         from core.testing_data import make_site_data, page_urls
         urls = page_urls(make_site_data())
         pages = [
-            "/", "/directions.html", "/direction-detail.html", "/universities.html",
-            "/university-detail.html", "/track-detail.html", "/subject-materials.html",
-            "/subject-language.html", "/exam-instructions.html", "/exam-format.html", "/result.html",
-            "/prep-course.html",
+            "/uz/", "/uz/directions.html", "/uz/direction-detail.html", "/uz/universities.html",
+            "/uz/university-detail.html", "/uz/track-detail.html", "/uz/subject-materials.html",
+            "/uz/subject-language.html", "/uz/exam-instructions.html", "/uz/exam-format.html", "/uz/result.html",
+            "/uz/prep-course.html",
         ]
         for url in pages:
             url = urls.get(url, url)
             for lang in LANGS:
-                self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = lang
-                response = self.client.get(url)
+                response = self.client.get(url.replace("/uz/", f"/{lang}/", 1))
                 self.assertEqual(response.status_code, 200, f"{url} [{lang}]")
                 self.assertContains(response, f'<html lang="{lang}">')
 
@@ -166,14 +171,14 @@ class UniversityLogoTests(SimpleTestCase):
                 self.assertEqual(cp.uni_logos(), {"inha": "inha.png", "ttpu": "TTPU.svg"})
 
     def test_logos_are_embedded_in_page(self):
-        self.assertContains(self.client.get("/universities.html"), 'id="ug-logos"')
+        self.assertContains(self.client.get("/uz/universities.html"), 'id="ug-logos"')
 
 
 class LeadTests(SimpleTestCase):
     databases = {"default"}
 
     def test_landing_has_lead_form_in_modal(self):
-        response = self.client.get("/prep-course.html")
+        response = self.client.get("/uz/prep-course.html")
         self.assertContains(response, 'id="lpLeadForm"')
         self.assertContains(response, 'data-url="/api/lead/"')
         self.assertContains(response, "csrfmiddlewaretoken")

@@ -24,9 +24,9 @@ def make_site_data():
 
 def page_urls(data):
     return {
-        "/direction-detail.html": f"/direction-detail.html?id={data['direction'].pk}",
-        "/university-detail.html": f"/university-detail.html?id={data['university'].pk}",
-        "/track-detail.html": f"/track-detail.html?id={data['track'].pk}",
-        "/subject-language.html": f"/subject-language.html?subjectId={data['subject'].pk}&track={data['track'].pk}",
-        "/subject-materials.html": f"/subject-materials.html?subjectId={data['subject'].pk}&track={data['track'].pk}",
+        "/uz/direction-detail.html": f"/uz/direction-detail.html?id={data['direction'].pk}",
+        "/uz/university-detail.html": f"/uz/university-detail.html?id={data['university'].pk}",
+        "/uz/track-detail.html": f"/uz/track-detail.html?id={data['track'].pk}",
+        "/uz/subject-language.html": f"/uz/subject-language.html?subjectId={data['subject'].pk}&track={data['track'].pk}",
+        "/uz/subject-materials.html": f"/uz/subject-materials.html?subjectId={data['subject'].pk}&track={data['track'].pk}",
     }
