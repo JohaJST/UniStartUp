@@ -48,6 +48,35 @@
     }, 1000);
   }
 
+  /* ---------- 2b. Макет экрана sample test: масштаб 1536×1024 под ширину блока + живые варианты ответа ---------- */
+  var mock = document.getElementById('lpMock');
+  var mockScreen = mock && mock.querySelector('.lp-mock__screen');
+  function fitMock() {
+    if (!mock || !mockScreen) return;
+    var w = mock.clientWidth;
+    if (!w) return;
+    if (window.innerWidth >= 900) {
+      mockScreen.style.zoom = String(w / 1536);
+    } else {
+      mockScreen.style.zoom = '';   /* на телефоне работает мобильная раскладка из unigo-screens.css, как на настоящей странице */
+    }
+  }
+  if (mock) {
+    window.addEventListener('resize', fitMock);
+    if (window.ResizeObserver) new ResizeObserver(fitMock).observe(mock);
+    var cell7 = mock.querySelector('.grid15 button[data-n="7"]');
+    var opts = mock.querySelectorAll('.xopt');
+    mock.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.xopt') : null;
+      if (!b) return;
+      var was = b.classList.contains('on');
+      opts.forEach(function (o) { o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); });
+      if (!was) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
+      if (cell7) cell7.classList.toggle('done', !was);
+    });
+    opts.forEach(function (o) { o.setAttribute('tabindex', '-1'); });
+  }
+
   /* ---------- 3. Тур по кабинету (табы + автопрокрутка) ---------- */
   var tabs = document.querySelectorAll('.lp-tab');
   var panes = document.querySelectorAll('.lp-pane');
@@ -70,6 +99,7 @@
     panes.forEach(function (pane, n) {
       pane.classList.toggle('is-active', n === current);
     });
+    fitMock();
     stepStart = performance.now();
   }
 
@@ -121,12 +151,16 @@
       // Текст сообщения — на языке страницы (ключ lp_tg_msg в static/i18n/<lang>.json)
       var text = window.I18n
         ? I18n.t('lp_tg_msg', { name: name })
-        : 'Здравствуйте! Хочу 3 бесплатных дня в UniGo Prep. Трек: ' + name + '.';
+        : 'Здравствуйте! Хочу получить доступ к UniGo Prep. Трек: ' + name + '.';
       tgLink.href = 'https://t.me/' + TG_USER + '?text=' + encodeURIComponent(text);
     }
   }
   document.querySelectorAll('.lp-track').forEach(function (btn) {
     btn.addEventListener('click', function () { setTrack(btn.getAttribute('data-track')); });
+  });
+  /* Кнопка «Выбрать этот трек» в карточке вуза: сначала выбираем трек, потом (ниже) открывается модалка */
+  document.querySelectorAll('[data-pick-track]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setTrack(btn.getAttribute('data-pick-track')); });
   });
   setTrack(selectedTrack);
   if (window.I18n) I18n.onChange(function () { setTrack(selectedTrack); });
