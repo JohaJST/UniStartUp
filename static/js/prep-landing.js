@@ -48,6 +48,123 @@
     }, 1000);
   }
 
+  /* ---------- 2b. Макет экрана sample test: масштаб 1536×1024 под ширину блока + живые варианты ответа ---------- */
+  var mock = document.getElementById('lpMock');
+  var mockScreen = mock && mock.querySelector('.lp-mock__screen');
+  function fitMock() {
+    if (!mock || !mockScreen) return;
+    var w = mock.clientWidth;
+    if (!w) return;
+    if (window.innerWidth >= 900) {
+      mockScreen.style.zoom = String(w / 1536);
+    } else {
+      mockScreen.style.zoom = '';   /* на телефоне работает мобильная раскладка из unigo-screens.css, как на настоящей странице */
+    }
+  }
+  if (mock) {
+    window.addEventListener('resize', fitMock);
+    if (window.ResizeObserver) new ResizeObserver(fitMock).observe(mock);
+  }
+
+  /* ---------- 2c. Живой макет: те же вопросы из БД и та же отрисовка (SampleExam.body), что у exam-format.html ---------- */
+  var demoReady = null;          /* функция-обработчик «пользователь потрогал макет» (останавливает автотур) */
+  function initDemo() {
+    var X = window.SampleExam;
+    if (!mock || !mock.hasAttribute('data-demo') || !X) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var t = function (k, p) { return window.I18n ? I18n.t(k, p) : k; };
+    var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var LET = function (i) { return '(' + 'abcde'[i] + ')'; };
+
+    X.load().then(function (d) {
+      var Q = d.list, N = Q.length;
+      if (!N) return;
+      /* Эти тексты дальше ставит draw(): статичные data-i18n с аргументами макета больше не нужны */
+      ['lpDemoTitle', 'lpDemoOf', 'lpDemoFlagText', 'lpDemoDoneText', 'lpSolveQ'].forEach(function (id) { var el = $(id); if (el) el.removeAttribute('data-i18n'); });
+      /* Стартуем с вопроса с рисунком, если он есть (самый наглядный), остальное — как на настоящей странице */
+      var startAt = Math.max(0, Q.findIndex(function (q) { return !!q.image; }));
+      var st = { answers: Array(N).fill(null), flags: [], current: startAt };
+      var flagged = function (i) { return st.flags.indexOf(i) !== -1; };
+      var answered = function () { return st.answers.filter(function (a) { return a !== null; }).length; };
+
+      function draw() {
+        var c = st.current;
+        $('lpDemoTitle').textContent = t('ex_question', { n: c + 1 });
+        $('lpDemoOf').textContent = t('ex_q_of', { n: c + 1, total: N });
+        $('lpDemoProg').style.width = Math.max(100 * (c + 1) / N, 21) + '%';
+        $('lpDemoBody').innerHTML = X.body(Q[c], st.answers[c], LET);
+        $('lpDemoBody').querySelectorAll('.xopt').forEach(function (b) {
+          b.type = 'button';
+          b.onclick = function () { var i = +b.dataset.i; st.answers[c] = st.answers[c] === i ? null : i; touched(); draw(); };
+        });
+        var first = Math.floor(c / 15) * 15, grid = $('lpDemoGrid');
+        grid.innerHTML = '';
+        Q.slice(first, first + 15).forEach(function (_, k) {
+          var i = first + k, b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = i + 1;
+          b.className = [st.answers[i] !== null ? 'done' : '', i === c ? 'cur' : '', flagged(i) ? 'flag' : ''].join(' ').trim();
+          b.setAttribute('aria-label', t('ex_question', { n: i + 1 }));
+          if (i === c) b.setAttribute('aria-current', 'true');
+          b.onclick = function () { touched(); go(i); };
+          grid.appendChild(b);
+        });
+        var f = flagged(c);
+        $('lpDemoFlagText').textContent = t(f ? 'ex_flag_on' : 'ex_flag');
+        ['lpDemoFlag', 'lpDemoFlag2'].forEach(function (id) { $(id).classList.toggle('flagged', f); $(id).setAttribute('aria-pressed', f ? 'true' : 'false'); });
+        $('lpDemoPrev').disabled = c === 0;
+        $('lpDemoNext').disabled = c === N - 1;
+        drawSolution();
+      }
+      function go(i) { st.current = Math.max(0, Math.min(N - 1, i)); draw(); }
+      function toggleFlag() { var i = st.current; st.flags = flagged(i) ? st.flags.filter(function (x) { return x !== i; }) : st.flags.concat(i); touched(); draw(); }
+      $('lpDemoFlag').onclick = $('lpDemoFlag2').onclick = toggleFlag;
+      $('lpDemoPrev').onclick = function () { touched(); go(st.current - 1); };
+      $('lpDemoNext').onclick = function () { touched(); go(st.current + 1); };
+
+      /* Submit в макете: не считаем баллы, а ведём на настоящий sample test */
+      var done = $('lpDemoDone');
+      $('lpDemoFinish').onclick = function () {
+        touched();
+        $('lpDemoDoneText').textContent = t('lp3_mx_done_d', { n: answered(), total: N });
+        done.hidden = false;
+        var link = done.querySelector('a'); if (link) link.focus();
+      };
+      $('lpDemoBack').onclick = function () { done.hidden = true; $('lpDemoFinish').focus(); };
+
+      /* Вкладка «Решения и объяснения»: настоящий разбор того же вопроса (шаги и «почему не») */
+      function drawSolution() {
+        var box = $('lpSolve'); if (!box) return;
+        var q = Q[st.current], ok = q.correct;
+        var tag = $('lpSolveQ'); if (tag) { tag.removeAttribute('data-i18n'); tag.textContent = t('ex_question', { n: st.current + 1 }); }
+        var html = '';
+        if (ok != null) {
+          html += '<div class="lp-result lp-result--ok"><b><svg class="lp-i" aria-hidden="true"><use href="#i-circle-check"/></svg>' +
+            esc(t('lp3_sol_ok')) + ' ' + LET(ok) + ' ' + X.rich(q.options[ok]) + '</b></div>';
+        }
+        if (q.steps && q.steps.length) {
+          html += '<ol class="lp-steps">' + q.steps.map(function (s) {
+            return '<li>' + X.rich(s.text) + (s.math ? '<div class="lp-steps__math">' + X.tex(s.math, true) + '</div>' : '') + '</li>';
+          }).join('') + '</ol>';
+        }
+        var wi = (q.why || []).findIndex(function (w) { return !!w; });
+        if (wi !== -1) {
+          html += '<div class="lp-result lp-result--bad"><b>' + esc(t('lp3_sol_why', { opt: LET(wi) })) + '</b> ' + X.rich(q.why[wi]) + '</div>';
+        }
+        box.innerHTML = html;
+      }
+
+      draw();
+      if (window.I18n) I18n.onChange(draw);
+      mock.classList.add('is-live');
+    }).catch(function () { /* нет данных — остаётся статичный макет из разметки */ });
+
+    function touched() {
+      var hint = $('lpDemoHint'); if (hint) hint.classList.add('is-gone');
+      if (demoReady) demoReady();
+    }
+  }
+
   /* ---------- 3. Тур по кабинету (табы + автопрокрутка) ---------- */
   var tabs = document.querySelectorAll('.lp-tab');
   var panes = document.querySelectorAll('.lp-pane');
@@ -70,6 +187,7 @@
     panes.forEach(function (pane, n) {
       pane.classList.toggle('is-active', n === current);
     });
+    fitMock();
     stepStart = performance.now();
   }
 
@@ -100,6 +218,8 @@
     }
     window.requestAnimationFrame(loop);
   }
+  demoReady = function () { autoplay = false; if (bar) bar.style.width = '0'; };
+  initDemo();
   if (tabs.length) {
     show(0);
     window.requestAnimationFrame(loop);
@@ -121,12 +241,16 @@
       // Текст сообщения — на языке страницы (ключ lp_tg_msg в static/i18n/<lang>.json)
       var text = window.I18n
         ? I18n.t('lp_tg_msg', { name: name })
-        : 'Здравствуйте! Хочу 3 бесплатных дня в UniGo Prep. Трек: ' + name + '.';
+        : 'Здравствуйте! Хочу получить доступ к UniGo Prep. Трек: ' + name + '.';
       tgLink.href = 'https://t.me/' + TG_USER + '?text=' + encodeURIComponent(text);
     }
   }
   document.querySelectorAll('.lp-track').forEach(function (btn) {
     btn.addEventListener('click', function () { setTrack(btn.getAttribute('data-track')); });
+  });
+  /* Кнопка «Выбрать этот трек» в карточке вуза: сначала выбираем трек, потом (ниже) открывается модалка */
+  document.querySelectorAll('[data-pick-track]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setTrack(btn.getAttribute('data-pick-track')); });
   });
   setTrack(selectedTrack);
   if (window.I18n) I18n.onChange(function () { setTrack(selectedTrack); });

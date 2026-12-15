@@ -193,3 +193,51 @@ class SampleExamAdminEditsTests(TestCase):
         r = self.client.get(f"/exam-format.html?track={track.pk}")
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, f"/api/exam/{self.exam.pk}/sample/")
+
+
+class PrepLandingFromDbTests(TestCase):
+    """Лендинг prep-курса: макет sample test и карточки вузов берут данные из БД."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._media = tempfile.TemporaryDirectory()
+        cls._ctx = override_settings(MEDIA_ROOT=cls._media.name)
+        cls._ctx.enable()
+        super().setUpClass()
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        cls._ctx.disable()
+        cls._media.cleanup()
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_unigo_seed", verbosity=0)
+
+    def test_demo_uses_real_sample_test(self):
+        exam = EntranceExam.objects.filter(sample_tests__isnull=False).order_by("pk").first()
+        html = self.client.get("/prep-course.html").content.decode()
+        self.assertIn('data-demo="1"', html)
+        self.assertIn(f'data-url="/api/exam/{exam.pk}/sample/"', html)
+        self.assertIn("vendor/katex/katex.min.js", html)
+        total = SampleTest.objects.filter(entrance_exam=exam).first().questions.count()
+        self.assertIn(f'"total":{total}', html)
+
+    def test_uni_cards_list_real_programs(self):
+        from core.models import University
+        html = self.client.get("/prep-course.html").content.decode()
+        for code in ("WIUT", "INHA", "TTPU"):
+            u = University.objects.filter(short_name=code).first()
+            if u is None:
+                continue
+            self.assertIn(f"?id={u.pk}", html)
+            for t in u.tracks.all():
+                self.assertIn(t.track_name.replace("&", "&amp;"), html)
+
+    def test_no_demo_without_sample_test(self):
+        SampleTest.objects.all().delete()
+        html = self.client.get("/prep-course.html").content.decode()
+        self.assertNotIn('data-demo="1"', html)
+        self.assertNotIn("katex.min.js", html)
+        self.assertIn('id="lpMock"', html)  # статичный макет остаётся
