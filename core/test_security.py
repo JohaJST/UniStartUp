@@ -57,7 +57,7 @@ class HeadersTests(TestCase):
         cache.clear()
 
     def test_security_headers_and_csp(self):
-        r = Client().get("/")
+        r = Client().get("/uz/")
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r["X-Frame-Options"], "DENY")
         self.assertEqual(r["X-Content-Type-Options"], "nosniff")
@@ -71,7 +71,7 @@ class HeadersTests(TestCase):
         self.assertNotIn("unsafe-eval", csp)
 
     def test_nonce_matches_inline_scripts(self):
-        r = Client().get("/")
+        r = Client().get("/uz/")
         nonce = re.search(r"'nonce-([^']+)'", r["Content-Security-Policy"]).group(1)
         body = r.content.decode()
         tags = [t for t in re.findall(r"<script\b[^>]*>", body) if "src=" not in t and "application/json" not in t]
@@ -79,15 +79,15 @@ class HeadersTests(TestCase):
         for t in tags:
             self.assertIn(f'nonce="{nonce}"', t)
         # nonce новый на каждый запрос
-        nonce2 = re.search(r"'nonce-([^']+)'", Client().get("/")["Content-Security-Policy"]).group(1)
+        nonce2 = re.search(r"'nonce-([^']+)'", Client().get("/uz/")["Content-Security-Policy"]).group(1)
         self.assertNotEqual(nonce, nonce2)
 
     def test_all_pages_render_with_nonce(self):
         from core.testing_data import make_site_data, page_urls
         urls = page_urls(make_site_data())
-        for url in ["/", "/directions.html", "/universities.html", "/direction-detail.html", "/university-detail.html",
-                    "/track-detail.html", "/subject-language.html", "/subject-materials.html",
-                    "/exam-instructions.html", "/exam-format.html", "/result.html", "/prep-course.html"]:
+        for url in ["/uz/", "/uz/directions.html", "/uz/universities.html", "/uz/direction-detail.html", "/uz/university-detail.html",
+                    "/uz/track-detail.html", "/uz/subject-language.html", "/uz/subject-materials.html",
+                    "/uz/exam-instructions.html", "/uz/exam-format.html", "/uz/result.html", "/uz/prep-course.html"]:
             r = Client().get(urls.get(url, url))
             self.assertEqual(r.status_code, 200, url)
             nonce = re.search(r"'nonce-([^']+)'", r["Content-Security-Policy"]).group(1)
@@ -99,16 +99,16 @@ class HeadersTests(TestCase):
                        SECURE_HSTS_SECONDS=3600, SESSION_COOKIE_SECURE=True, CSRF_COOKIE_SECURE=True)
     def test_https_redirect_and_hsts(self):
         c = Client()
-        r = c.get("/", HTTP_HOST="unigo.test")
+        r = c.get("/uz/", HTTP_HOST="unigo.test")
         self.assertEqual(r.status_code, 301)
         self.assertTrue(r["Location"].startswith("https://unigo.test"))
-        r = c.get("/", HTTP_HOST="unigo.test", secure=True)
+        r = c.get("/uz/", HTTP_HOST="unigo.test", secure=True)
         self.assertEqual(r.status_code, 200)
         self.assertIn("max-age=3600", r["Strict-Transport-Security"])
 
     def test_unknown_host_rejected(self):
         with override_settings(ALLOWED_HOSTS=["unigo.test"]):
-            self.assertEqual(Client().get("/", HTTP_HOST="evil.example").status_code, 400)
+            self.assertEqual(Client().get("/uz/", HTTP_HOST="evil.example").status_code, 400)
 
     def test_csrf_enforced_on_lead(self):
         r = Client(enforce_csrf_checks=True).post("/api/lead/", data='{"name":"a","phone":"1"}', content_type="application/json")

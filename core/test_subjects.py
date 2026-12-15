@@ -27,42 +27,39 @@ class SubjectPagesTests(TestCase):
         return f"?subjectId={subject.pk}" + (f"&track={self.t.pk}" if track else "")
 
     def test_language_page(self):
-        html = self.client.get("/subject-language.html" + self.q()).content.decode()
+        html = self.client.get("/uz/subject-language.html" + self.q()).content.decode()
         self.assertIn('id="langForm"', html)
-        self.assertIn(f"/subject-materials.html?subjectId={self.s.pk}&amp;track={self.t.pk}", html)
+        self.assertIn(f"/uz/subject-materials.html?subjectId={self.s.pk}&amp;track={self.t.pk}", html)
         self.assertIn("Math &lt;b&gt;", html)               # название предмета экранировано
         self.assertNotIn("SQL_DB", html)
 
     def test_language_page_without_track(self):
-        html = self.client.get("/subject-language.html" + self.q(track=False)).content.decode()
+        html = self.client.get("/uz/subject-language.html" + self.q(track=False)).content.decode()
         self.assertNotIn("track=", html.split('data-next="')[1].split('"')[0])
 
     def test_materials_default_to_ui_language(self):
-        self.client.cookies["qb_lang"] = "ru"
-        html = self.client.get("/subject-materials.html" + self.q()).content.decode()
+        html = self.client.get("/ru/subject-materials.html" + self.q()).content.decode()
         self.assertIn("https://youtu.be/ruru", html)
         self.assertIn("Step-ru-1", html)
         self.assertIn("Level X", html)                       # цель программы
         self.assertIn("Математика", html)
 
     def test_materials_language_cookie_wins(self):
-        self.client.cookies["qb_lang"] = "ru"
         self.client.cookies["qb_matlang"] = "uz"
-        html = self.client.get("/subject-materials.html" + self.q()).content.decode()
+        html = self.client.get("/ru/subject-materials.html" + self.q()).content.decode()
         self.assertIn("https://youtu.be/uzuz", html)
         self.assertIn("Step-uz-2", html)
 
     def test_material_language_fallback(self):
         self.client.cookies["qb_matlang"] = "en"            # английского материала нет
-        self.client.cookies["qb_lang"] = "ru"
-        self.assertIn("https://youtu.be/ruru", self.client.get("/subject-materials.html" + self.q()).content.decode())
+        self.assertIn("https://youtu.be/ruru", self.client.get("/ru/subject-materials.html" + self.q()).content.decode())
 
     def test_bad_matlang_cookie_ignored(self):
         self.client.cookies["qb_matlang"] = "xx<script>"
-        self.assertEqual(self.client.get("/subject-materials.html" + self.q()).status_code, 200)
+        self.assertEqual(self.client.get("/uz/subject-materials.html" + self.q()).status_code, 200)
 
     def test_escaping_and_links(self):
-        html = self.client.get("/subject-materials.html" + self.q()).content.decode()
+        html = self.client.get("/uz/subject-materials.html" + self.q()).content.decode()
         self.assertIn("pdf &lt;i&gt;d&lt;/i&gt;", html)
         self.assertIn('href="https://books.example/b.pdf"', html)
         self.assertIn('data-i18n-args=\'{"n": 42}\'', html)
@@ -70,7 +67,7 @@ class SubjectPagesTests(TestCase):
     def test_unsafe_links_dropped(self):
         TopicMaterial.objects.filter(subject=self.s, language="uz").update(youtube_url="javascript:alert(1)", book_url="data:text/html,x")
         self.client.cookies["qb_matlang"] = "uz"
-        html = self.client.get("/subject-materials.html" + self.q()).content.decode()
+        html = self.client.get("/uz/subject-materials.html" + self.q()).content.decode()
         self.assertNotIn("javascript:", html)
         self.assertNotIn("data:text/html", html)
         self.assertNotIn('id="matVideoLink"', html)
@@ -81,12 +78,12 @@ class SubjectPagesTests(TestCase):
         m.book_pdf.save("b.pdf", SimpleUploadedFile("b.pdf", b"%PDF-1.4 " + b"x" * 2048), save=True)
         self.addCleanup(m.book_pdf.delete, save=False)
         self.client.cookies["qb_matlang"] = "uz"
-        html = self.client.get("/subject-materials.html" + self.q()).content.decode()
+        html = self.client.get("/uz/subject-materials.html" + self.q()).content.decode()
         self.assertIn("/media/materials/books/b", html)
         self.assertIn("MB", html)
 
     def test_subject_without_materials(self):
-        r = self.client.get("/subject-materials.html" + self.q(self.empty))
+        r = self.client.get("/uz/subject-materials.html" + self.q(self.empty))
         self.assertEqual(r.status_code, 200)
         html = r.content.decode()
         self.assertIn('data-i18n="p5_empty"', html)
@@ -97,9 +94,9 @@ class SubjectPagesTests(TestCase):
         for page in ("subject-language", "subject-materials"):
             for q in ("", "?subjectId=abc", "?subjectId=0", "?subjectId=99999", f"?subjectId={self.s.pk}&track=abc",
                       f"?subjectId={self.s.pk}&track=99999", "?subjectId=1%27"):
-                self.assertEqual(self.client.get(f"/{page}.html{q}").status_code, 404, page + q)
+                self.assertEqual(self.client.get(f"/uz/{page}.html{q}").status_code, 404, page + q)
 
     def test_track_link_in_chain(self):
-        html = self.client.get("/subject-materials.html" + self.q()).content.decode()
-        self.assertIn(f"/track-detail.html?id={self.t.pk}", html)
-        self.assertIn(f"/subject-language.html?subjectId={self.s.pk}&amp;track={self.t.pk}", html)
+        html = self.client.get("/uz/subject-materials.html" + self.q()).content.decode()
+        self.assertIn(f"/uz/track-detail.html?id={self.t.pk}", html)
+        self.assertIn(f"/uz/subject-language.html?subjectId={self.s.pk}&amp;track={self.t.pk}", html)

@@ -9,8 +9,9 @@
      догружается один раз и кэшируется.
 
    Язык
-     Один источник правды — cookie qb_lang. Её читает Django
-     (LocaleMiddleware → <html lang="…">), а пишет I18n.setLang().
+     Язык страницы задаёт префикс адреса (/uz/…, /ru/…, /en/…); Django отдаёт его в <html lang="…">.
+     Cookie qb_lang только запоминает выбор для редиректа с корня «/» (её пишет I18n.setLang()
+     и первая отрисовка страницы). Смена языка ведёт на тот же путь в другом языке.
      Динамические данные из БД переводит Django (django-modeltranslation).
 
    Разметка
@@ -36,6 +37,7 @@
   var LANGS = ['uz', 'ru', 'en'];
   var DEFAULT_LANG = 'uz';
   var COOKIE = 'qb_lang';
+  var PREFIX = /^\/(uz|ru|en)(?=\/|$)/;
   var root = document.documentElement;
   var script = document.currentScript;
   var baseUrl = (script && script.getAttribute('data-i18n-url')) || '/static/i18n/';
@@ -72,6 +74,23 @@
   // Язык страницы выбрал сервер (<html lang>); cookie — запасной вариант
   var lang = normalize(root.getAttribute('lang')) || normalize(readCookie(COOKIE)) || DEFAULT_LANG;
   root.setAttribute('lang', lang);
+
+  // Тот же путь с запросом и якорем на другом языке; только на своём сайте (меняем лишь первый сегмент)
+  function urlFor(target) {
+    if (!PREFIX.test(location.pathname)) return '';
+    return location.pathname.replace(PREFIX, '/' + target) + location.search + location.hash;
+  }
+
+  // canonical и og:url после живой смены языка указывают на адрес нового языка
+  function retargetMeta() {
+    var swap = function (value) {
+      return String(value || '').replace(/^(https?:\/\/[^\/]+)\/(uz|ru|en)(?=\/|$)/, '$1/' + lang);
+    };
+    var link = document.querySelector('link[rel="canonical"]');
+    if (link) link.setAttribute('href', swap(link.getAttribute('href')));
+    var og = document.querySelector('meta[property="og:url"]');
+    if (og) og.setAttribute('content', swap(og.getAttribute('content')));
+  }
 
   var inline = document.getElementById('qb-i18n');
   if (inline) {
@@ -203,8 +222,12 @@
     writeCookie(COOKIE, next);
     if (next === lang) { paintSwitchers(); return Promise.resolve(lang); }
 
+    var target = urlFor(next);
+    function go() { if (target) location.assign(target); else location.reload(); }
+
+    // Страница с данными из БД: Django отдаёт её на новом языке по адресу нового языка
     if (document.body && document.body.getAttribute('data-i18n-mode') === 'reload') {
-      location.reload();
+      go();
       return Promise.resolve(next);
     }
 
@@ -212,12 +235,14 @@
     return load(next).then(function () {
       lang = next;
       root.setAttribute('lang', lang);
+      if (target) { try { history.replaceState(history.state, '', target); } catch (e) { /* адрес не обновился: не страшно */ } }
+      retargetMeta();
       apply(document);
       emit();
       return lang;
     }).catch(function () {
       // Нет сети / файла — пусть сервер отрисует страницу на новом языке
-      location.reload();
+      go();
       return next;
     }).finally(function () {
       root.classList.remove('i18n-switching');
@@ -252,6 +277,8 @@
   var revealTimer = setTimeout(function () { root.classList.remove('i18n-pending'); }, 2500);
 
   function boot() {
+    // Выбор запоминаем по адресу страницы: корень «/» поведёт на этот язык (cookie нужна только для этого)
+    if (readCookie(COOKIE) !== lang) writeCookie(COOKIE, lang);
     apply(document);
     clearTimeout(revealTimer);
     root.classList.remove('i18n-pending');

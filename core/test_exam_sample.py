@@ -74,7 +74,7 @@ class SampleExamFromDbTests(TestCase):
         self.assertEqual(d["config"]["total_questions"], real)
         self.assertEqual(len(d["questions"]), real)
         self.assertEqual(len({q["id"] for q in d["questions"]}), real)
-        html = self.client.get("/exam-instructions.html").content.decode()
+        html = self.client.get("/uz/exam-instructions.html").content.decode()
         self.assertIn(f'id="eiCount">{real}<', html)
 
     def test_image_is_served_from_media_and_copied(self):
@@ -118,7 +118,7 @@ class SampleExamFromDbTests(TestCase):
         self.assertEqual(r["X-Content-Type-Options"], "nosniff")
 
     def test_pages_use_db_endpoint(self):
-        for url in ("/exam-format.html", "/result.html"):
+        for url in ("/uz/exam-format.html", "/uz/result.html"):
             html = self.client.get(url).content.decode()
             self.assertIn(f'data-url="/api/exam/{self.exam.pk}/sample/"', html)
             self.assertNotIn("sample-exam.json", html)
@@ -126,15 +126,15 @@ class SampleExamFromDbTests(TestCase):
     def test_track_is_passed_to_result_link(self):
         t = make_site_data()["track"]
         self.exam.university_tracks.add(t)
-        html = self.client.get(f"/exam-format.html?track={t.pk}").content.decode()
-        self.assertIn(f"/result.html?track={t.pk}", html)
-        self.assertEqual(self.client.get("/exam-format.html?track=zzz").status_code, 404)
+        html = self.client.get(f"/uz/exam-format.html?track={t.pk}").content.decode()
+        self.assertIn(f"/uz/result.html?track={t.pk}", html)
+        self.assertEqual(self.client.get("/uz/exam-format.html?track=zzz").status_code, 404)
 
 
 class NoExamTests(TestCase):
     def test_pages_404_without_exam(self):
-        self.assertEqual(self.client.get("/exam-format.html").status_code, 404)
-        self.assertEqual(self.client.get("/result.html").status_code, 404)
+        self.assertEqual(self.client.get("/uz/exam-format.html").status_code, 404)
+        self.assertEqual(self.client.get("/uz/result.html").status_code, 404)
 
 
 class SampleExamAdminEditsTests(TestCase):
@@ -190,6 +190,6 @@ class SampleExamAdminEditsTests(TestCase):
 
     def test_exam_for_track_is_taken_from_db(self):
         track = self.exam.university_tracks.first()
-        r = self.client.get(f"/exam-format.html?track={track.pk}")
+        r = self.client.get(f"/uz/exam-format.html?track={track.pk}")
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, f"/api/exam/{self.exam.pk}/sample/")
