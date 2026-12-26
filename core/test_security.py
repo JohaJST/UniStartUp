@@ -234,6 +234,27 @@ class EnvConfigTests(SimpleTestCase):
     def test_postgres_required(self):
         self.assertIn("PostgreSQL", self.run_settings(**{**self.GOOD, "DJANGO_DB_NAME": ""}).stderr)
 
+    def _db_engine(self, **env):
+        code = ("import os; os.environ['DJANGO_SETTINGS_MODULE']='src.settings'; from django.conf import settings; "
+                "print(settings.DEBUG, settings.DATABASES['default']['ENGINE'])")
+        base = {k: v for k, v in os.environ.items() if not k.startswith("DJANGO_")}
+        base.update(env, DJANGO_ENV_FILE=os.devnull)
+        return subprocess.run([sys.executable, "-c", code], cwd=BASE, env=base, capture_output=True, text=True)
+
+    def test_sqlite_in_prod_only_with_explicit_opt_in(self):
+        no_db = {**self.GOOD, "DJANGO_DB_NAME": ""}
+        # без явного флага SQLite в проде по-прежнему запрещён
+        self.assertEqual(self.run_settings(**no_db).returncode, 1)
+        # флаг включает SQLite, но DEBUG остаётся выключенным
+        out = self._db_engine(**{**no_db, "DJANGO_ALLOW_SQLITE": "1"})
+        self.assertEqual(out.stdout.strip(), "False django.db.backends.sqlite3", out.stderr)
+        # остальные защиты на месте: без ключа сервер всё равно не стартует
+        self.assertIn("DJANGO_SECRET_KEY", self.run_settings(**{**no_db, "DJANGO_ALLOW_SQLITE": "1", "DJANGO_SECRET_KEY": ""}).stderr)
+
+    def test_postgres_wins_over_sqlite_flag(self):
+        out = self._db_engine(**{**self.GOOD, "DJANGO_ALLOW_SQLITE": "1"})
+        self.assertEqual(out.stdout.strip(), "False django.db.backends.postgresql", out.stderr)
+
     def test_debug_defaults_off(self):
         code = "import os; os.environ['DJANGO_SETTINGS_MODULE']='src.settings'; from django.conf import settings; print(settings.DEBUG)"
         env = {k: v for k, v in os.environ.items() if not k.startswith("DJANGO_")}
