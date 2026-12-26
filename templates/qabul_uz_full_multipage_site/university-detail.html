@@ -36,7 +36,33 @@
   }
   .uni-exam svg { flex-shrink:0; }
   html[data-theme="dark"] .uni-exam { color:var(--k1-9cc0ff); }
-  .uni-prog-years { font-size:15px; font-weight:800; color:var(--primary); margin-top:8px; }
+  /* ===== Карточка программы: заголовок + стрелка, теги, описание, экзамен ===== */
+  .uni-prog.horiz-card { display:block; padding:20px 22px; cursor:pointer; }
+  .uni-prog-main { display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .uni-prog-top { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .uni-prog-title { font-size:20px; line-height:1.3; margin:0; min-width:0; overflow-wrap:anywhere; }
+  .uni-prog-go { width:44px; height:44px; padding:0; border-radius:12px; flex-shrink:0; }
+  .uni-prog-tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .uni-tag {
+    display:inline-flex; align-items:center; gap:6px; max-width:100%;
+    padding:5px 12px; border-radius:var(--radius-pill);
+    background:var(--badge-bg); color:var(--primary);
+    font-size:13px; font-weight:600; line-height:1.35;
+  }
+  .uni-tag svg { flex-shrink:0; }
+  .uni-tag-dir { background:var(--accent-light); color:var(--k4-0f766e); }
+  html[data-theme="dark"] .uni-tag-dir { color:var(--k4-5eead4); }
+  .uni-tag-years { font-weight:800; }
+  .uni-prog-desc {
+    margin:0; font-size:14px; color:var(--muted); line-height:1.55;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .uni-prog .uni-exam { align-self:flex-start; max-width:100%; }
+  @media (max-width: 640px) {
+    .uni-prog.horiz-card { padding:16px; }
+    .uni-prog-title { font-size:18px; }
+    .uni-prog-go { width:40px; height:40px; }
+  }
 </style>
 {% endblock %}
 
@@ -106,22 +132,21 @@
       <h2 data-i18n="p3b_tracks_title" style="margin-bottom:24px;">Universitet yo'nalishlari va dasturlari</h2>
       <div id="uniTracksContainer" style="display:flex; flex-direction:column; gap:18px;">
         {% for p in programs %}
-        <div class="horiz-card" data-href="{% url 'track_detail' %}?id={{ p.id }}" style="cursor:pointer;">
-          <div style="border-right:1px solid var(--border); padding-right:16px;">
-            <span class="badge badge-teal">{{ p.direction_name }}</span>
-            <div class="uni-prog-years">{% if p.foundation %}<span data-i18n="common_years_fb" data-i18n-args='{"f": {{ p.foundation }}, "b": {{ p.bachelor }}, "n": {{ p.bachelor }}}'>{{ p.foundation }}+{{ p.bachelor }}</span>{% else %}<span data-i18n="common_years" data-i18n-args='{"n": {{ p.bachelor }}}'>{{ p.bachelor }}</span>{% endif %}</div>
-          </div>
-          <div>
-            <h3 style="font-size:20px; margin-bottom:6px;">{{ p.name }}</h3>
-            {% if p.desc %}<p style="font-size:14px; color:var(--muted);">{{ p.desc }}</p>{% endif %}
-          </div>
-          <div>
+        <div class="horiz-card uni-prog" data-href="{% url 'track_detail' %}?id={{ p.id }}">
+          <div class="uni-prog-main">
+            <div class="uni-prog-top">
+              <h3 class="uni-prog-title">{{ p.name }}</h3>
+              <a href="{% url 'track_detail' %}?id={{ p.id }}" class="btn btn-accent uni-prog-go" data-i18n-attr="aria-label:common_open_program"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+            <div class="uni-prog-tags">
+              <span class="uni-tag uni-tag-dir">{{ p.direction_name }}</span>
+              {% if p.faculty_name %}<span class="uni-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>{{ p.faculty_name }}</span>{% endif %}
+              <span class="uni-tag uni-tag-years"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{% if p.foundation %}<span data-i18n="common_years_fb" data-i18n-args='{"f": {{ p.foundation }}, "b": {{ p.bachelor }}, "n": {{ p.bachelor }}}'>{{ p.foundation }}+{{ p.bachelor }}</span>{% else %}<span data-i18n="common_years" data-i18n-args='{"n": {{ p.bachelor }}}'>{{ p.bachelor }}</span>{% endif %}</span>
+            </div>
+            {% if p.desc %}<p class="uni-prog-desc">{{ p.desc }}</p>{% endif %}
             {% if p.exam %}
             <span class="uni-exam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg><span><span data-i18n="common_exam">Imtihon</span>: {{ p.exam }}</span></span>
             {% endif %}
-          </div>
-          <div>
-            <a href="{% url 'track_detail' %}?id={{ p.id }}" class="btn btn-accent" data-i18n-attr="aria-label:common_open_program" style="width:44px; height:44px; padding:0; border-radius:12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </div>
         {% empty %}

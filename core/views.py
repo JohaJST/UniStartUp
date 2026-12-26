@@ -293,6 +293,7 @@ def university_detail(request):
     rows = _track_rows(tracks)
     for r, t in zip(rows, tracks):
         r["direction_name"] = t.direction.name
+        r["faculty_name"] = t.faculty.name if t.faculty_id else ""
     return render(request, f"{PAGES_DIR}/university-detail.html", {
         "u": u,
         "mark": ui.uni_mark(u),

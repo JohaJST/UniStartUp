@@ -23,7 +23,7 @@
   "names": "Названия программ/факультетов в Notion только на английском (имена собственные): uz/ru/en одинаковые; для NewUU есть uz-названия факультетов.",
   "required_but_missing": {
    "University": [
-    "logo и bg необязательны (null=True); location заполнен, см. _confidence"
+    "logo и bg необязательны (null=True); bg временно общий, location заполнен, см. _confidence"
    ],
    "UniversityTrack": [
     "bg_img"
@@ -35,7 +35,8 @@
   "bg_img_temporary": "Всем программам временно один файл: загрузчик копирует static/images/turin_bg.jpg в media/tracks/backgrounds/default-track-bg.jpg. Потом заменить фонами программ/вузов.",
   "not_included": "TrackSubject, Instruction, ExamSubjectRule — пока не трогаем (Subject добавлены временно: math, english, fizika, logika). TopicMaterial: временные одинаковые материалы (YouTube + книга) для 4 предметов на 3 языках, общие для subject.",
   "sample_exam_source": "static/data/sample-exam.json: 6 уникальных вопросов; config.total_questions=40 — фронт повторяет пул до 40.",
-  "temporary_subjects_instructions": "TrackSubject (4 предмета на каждую программу) и Instruction (4 шага на каждый материал) — временные одинаковые данные, генерируются core/seed/add_subjects_instructions.py. Потом заменить реальными."
+  "temporary_subjects_instructions": "TrackSubject (4 предмета на каждую программу) и Instruction (4 шага на каждый материал) — временные одинаковые данные, генерируются core/seed/add_subjects_instructions.py. Потом заменить реальными.",
+  "university_bg": "Всем вузам временно один фон hero (ночной кампус): загрузчик копирует static/images/universities/bg/campus-night.webp в media/universities/bg/. Уже загруженный bg (из админки) повторный запуск не затирает."
  },
  "Direction": [
   {
@@ -515,7 +516,7 @@
     "desc_ru": "Вестминстерский международный университет в Ташкенте (WIUT) работает в партнёрстве с University of Westminster (Великобритания). Здесь учатся более 5000 студентов. В университете 7 программ: управление бизнесом, экономика, финансы, право, бизнес-информационные системы и компьютерные науки.",
     "desc_en": "Westminster International University in Tashkent (WIUT) works in partnership with the University of Westminster (UK) and has more than 5,000 students. It offers 7 programmes: business management, economics, finance, law, business information systems and computer science.",
     "logo": "universities/logos/wiut.png",
-    "bg": null,
+    "bg": "universities/bg/campus-night.webp",
     "location_uz": "Toshkent, Istiqbol ko'chasi, 12",
     "location_ru": "Ташкент, ул. Истиклол, 12",
     "location_en": "12 Istiqbol Street, Tashkent",
@@ -547,7 +548,7 @@
     "desc_ru": "Университет Инха в Ташкенте — филиал южнокорейского Inha University. Помимо корейских программ (компьютерная и информационная инженерия, бизнес и логистика) здесь есть британские (IT, менеджмент) и итальянская (Computer Engineering) программы. Всего 10 программ.",
     "desc_en": "Inha University in Tashkent is a branch of Korea's Inha University. Besides the Korean programmes (computer and information engineering, business and logistics) it offers UK programmes (IT, business management) and an Italy programme (Computer Engineering). 10 programmes in total.",
     "logo": "universities/logos/inha.jpg",
-    "bg": null,
+    "bg": "universities/bg/campus-night.webp",
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Ziyolilar ko'chasi, 9",
     "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Зиёлилар, 9",
     "location_en": "9 Ziyolilar Street, Mirzo Ulugbek district, Tashkent",
@@ -579,7 +580,7 @@
     "desc_ru": "Webster University в Ташкенте называет себя первым американским университетом Центральной Азии; открыт в 2019 году. Программы сгруппированы по четырём степеням бакалавра: Science, Arts, Education и Laws. Всего 11 программ: бизнес, химия, информатика, сестринское дело, экономика, международные отношения, психология и другие.",
     "desc_en": "Webster University Tashkent describes itself as Central Asia's first American university and opened in 2019. Its programmes are grouped under four bachelor's degrees: Science, Arts, Education and Laws. 11 programmes in total, from business, chemistry and computer science to nursing, economics, international relations and psychology.",
     "logo": "universities/logos/webster.svg",
-    "bg": null,
+    "bg": "universities/bg/campus-night.webp",
     "location_uz": "Toshkent, Navoiy shoh ko'chasi, 13",
     "location_ru": "Ташкент, пр. Навои, 13",
     "location_en": "13 Navoi Avenue, Tashkent",
@@ -610,7 +611,7 @@
     "desc_ru": "Сингапурский институт развития менеджмента в Ташкенте (MDIST) реализует программы вместе с двумя британскими университетами-партнёрами: Sunderland и Teesside. 13 программ: бизнес и финансы, маркетинг, управление персоналом, туризм и авиация, индустрия моды.",
     "desc_en": "The Management Development Institute of Singapore in Tashkent (MDIST) delivers programmes together with two UK partner universities, Sunderland and Teesside. 13 programmes: business and finance, marketing, human resources, tourism and aviation, and the fashion industry.",
     "logo": "universities/logos/mdis.webp",
-    "bg": null,
+    "bg": "universities/bg/campus-night.webp",
     "location_uz": "Toshkent, Chilonzor tumani, Bunyodkor shoh ko'chasi, 28",
     "location_ru": "Ташкент, Чиланзарский район, пр. Бунёдкор, 28",
     "location_en": "28 Bunyodkor Avenue, Chilanzar district, Tashkent",
@@ -642,7 +643,7 @@
     "desc_ru": "Amity University Tashkent — ташкентский университет индийской образовательной группы Amity, здесь учатся более 1000 студентов. 6 программ ориентированы на современные профессии: информационные технологии, кибербезопасность и блокчейн, искусственный интеллект и наука о данных, экономика, туризм и управление бизнесом.",
     "desc_en": "Amity University Tashkent belongs to India's Amity education group and has more than 1,000 students. Its 6 programmes focus on modern careers: information technology, cybersecurity and blockchain, AI and data science, economics, tourism and business administration.",
     "logo": "universities/logos/amity.webp",
-    "bg": null,
+    "bg": "universities/bg/campus-night.webp",
     "location_uz": "Toshkent, Shayxontohur tumani, Labzak ko'chasi, 70",
     "location_ru": "Ташкент, Шайхантахурский район, ул. Лабзак, 70",
     "location_en": "70 Labzak Street, Shaykhontohur district, Tashkent",
@@ -674,7 +675,7 @@
     "desc_ru": "British Management University (BMU) в Ташкенте проводит бакалаврские программы совместно с Queen Margaret University (QMU, Шотландия); первые студенты приняты в сентябре 2020 года, новый кампус открыт в 2023-м. 8 программ: бухгалтерский учёт и финансы (льготы ACCA), банковское дело, управление бизнесом, логистика, экономика, PR и другие.",
     "desc_en": "British Management University (BMU) in Tashkent runs bachelor's programmes together with Queen Margaret University (QMU, Scotland); it admitted its first students in September 2020 and opened a new campus in 2023. 8 programmes: accounting and finance (ACCA exemptions), banking, business administration, logistics, economics, PR and more.",
     "logo": "universities/logos/bmu.svg",
-    "bg": null,
+    "bg": "universities/bg/campus-night.webp",
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Mirzo Bobur ko'chasi, 35",
     "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Мирзо Бабур, 35",
     "location_en": "35 Mirzo Babur Street, Mirzo Ulugbek district, Tashkent",
@@ -707,7 +708,7 @@
     "desc_ru": "Новый Узбекистанский университет состоит из пяти школ: менеджмента, компьютерных наук, инженерии, гуманитарных, естественных и социальных наук и медицины. 11 программ — от программной инженерии и ИИ до аэрокосмической инженерии; программа по машиностроению построена на основе программы Мюнхенского технического университета (TUM).",
     "desc_en": "New Uzbekistan University has five schools: Management, Computing, Engineering, Humanities, Natural and Social Sciences, and Medicine. Its 11 programmes range from software engineering and AI to aerospace engineering; the mechanical engineering programme is based on that of the Technical University of Munich (TUM).",
     "logo": "universities/logos/newuu.svg",
-    "bg": null,
+    "bg": "universities/bg/campus-night.webp",
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Movarounnahr ko'chasi, 1",
     "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Мовароуннахр, 1",
     "location_en": "1 Movarounnahr Street, Mirzo Ulugbek district, Tashkent",
@@ -739,7 +740,7 @@
     "desc_ru": "Central Asian University (прежде Akfa University, переименован в июне 2023 года) — университет с более чем 2200 студентов. Шесть школ: инженерная, медицинская, бизнеса, стоматологии, архитектуры и дизайна, гостеприимства и туризма. Всего 12 программ.",
     "desc_en": "Central Asian University (formerly Akfa University, renamed in June 2023) has more than 2,200 students. It has six schools: Engineering, Medical, Business, Dental, Architecture and Design, and Hospitality Management and Tourism. 12 programmes in total.",
     "logo": "universities/logos/cau.webp",
-    "bg": null,
+    "bg": "universities/bg/campus-night.webp",
     "location_uz": "Toshkent, Mirzo Ulug'bek tumani, Milliy Bog' ko'chasi, 264",
     "location_ru": "Ташкент, Мирзо-Улугбекский район, ул. Миллий Бог, 264",
     "location_en": "264 Milliy Bog Street, Mirzo Ulugbek district, Tashkent",
@@ -772,7 +773,7 @@
     "desc_ru": "Ташкентский международный университет Kimyo (KIUT) выделяется широтой выбора: 47 программ на восьми факультетах — инженерия, экономика, педагогика, архитектура и искусство, филология, цифровые технологии, медицина, стоматология и косметология.",
     "desc_en": "Kimyo International University in Tashkent (KIUT) stands out for the breadth of its choice: 47 programmes across eight faculties, covering engineering, economics, education, architecture and arts, philology, digital technologies, medicine, dentistry and cosmetology.",
     "logo": "universities/logos/kiut.webp",
-    "bg": null,
+    "bg": "universities/bg/campus-night.webp",
     "location_uz": "Toshkent, Yakkasaroy tumani, Shota Rustaveli ko'chasi, 156",
     "location_ru": "Ташкент, Яккасарайский район, ул. Шота Руставели, 156",
     "location_en": "156 Shota Rustaveli Street, Yakkasaray district, Tashkent",
@@ -804,7 +805,7 @@
     "desc_ru": "Туринский политехнический университет в Ташкенте (TTPU) — ташкентский кампус итальянского Politecnico di Torino. Два трека: Italian track (строительная, машиностроительная и компьютерная инженерия) и Uzbek track (архитектура, ИИ, авиация, бизнес, кибербезопасность и другие). Всего 12 программ.",
     "desc_en": "Turin Polytechnic University in Tashkent (TTPU) is the Tashkent campus of Italy's Politecnico di Torino. It has two tracks: the Italian track (civil, mechanical and computer engineering) and the Uzbek track (architecture, AI, aviation, business, cybersecurity and more). 12 programmes in total.",
     "logo": "universities/logos/ttpu.webp",
-    "bg": null,
+    "bg": "universities/bg/campus-night.webp",
     "location_uz": "Toshkent, Kichik halqa yo'li ko'chasi, 17",
     "location_ru": "Ташкент, ул. Кичик халка йули, 17",
     "location_en": "17 Kichik Khalqa Yo'li Street, Tashkent",
