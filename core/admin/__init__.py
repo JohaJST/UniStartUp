@@ -7,6 +7,7 @@ from .subjectMaterial import (
     TrackSubjectAdmin,
 )
 from .lead import LeadAdmin
+from .log import ActionLogAdmin
 from .exam import EntranceExamAdmin, ExamSubjectRuleAdmin
 from .testing import AnalizStepsAdmin, QuestionTopicAdmin, SampleAnswerAdmin, SampleQuestionAdmin, SampleTestAdmin
 from .university import DirectionAdmin, DirectionJobAdmin, FacultyAdmin, UniversityAdmin, UniversityTrackAdmin
@@ -33,4 +34,5 @@ __all__ = [
     "AnalizStepsAdmin",
     "QuestionTopicAdmin",
     "LeadAdmin",
+    "ActionLogAdmin",
 ]
