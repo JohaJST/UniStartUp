@@ -1,0 +1,473 @@
+{
+  "_readme": "Вопросы пробного экзамена. Формулы TeX между $...$ (KaTeX). text/steps/why на uz/ru/en. options: строка (одинакова на всех языках) или {uz,ru,en}. correct: индекс верного варианта (0 = A). image: путь в static или null. why: почему вариант неверный (null у верного).",
+  "config": {
+    "total_questions": 40,
+    "duration_minutes": 90,
+    "points_correct": 1,
+    "points_wrong": 0.25
+  },
+  "topics": {
+    "algebra": {
+      "icon": "π",
+      "name": {
+        "uz": "Algebra",
+        "ru": "Алгебра",
+        "en": "Algebra"
+      }
+    },
+    "logarithms": {
+      "icon": "log",
+      "name": {
+        "uz": "Logarifmlar",
+        "ru": "Логарифмы",
+        "en": "Logarithms"
+      }
+    },
+    "trigonometry": {
+      "icon": "△",
+      "name": {
+        "uz": "Trigonometriya",
+        "ru": "Тригонометрия",
+        "en": "Trigonometry"
+      }
+    },
+    "geometry": {
+      "icon": "⬡",
+      "name": {
+        "uz": "Geometriya",
+        "ru": "Геометрия",
+        "en": "Geometry"
+      }
+    },
+    "functions": {
+      "icon": "<i style=\"font-size:20px\">f(x)</i>",
+      "name": {
+        "uz": "Funksiyalar",
+        "ru": "Функции",
+        "en": "Functions"
+      }
+    },
+    "others": {
+      "icon": "+",
+      "name": {
+        "uz": "Boshqalar",
+        "ru": "Другое",
+        "en": "Others"
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "topic": "algebra",
+      "image": null,
+      "text": {
+        "uz": "Quyidagi ko'phadlardan qaysi biri $P(x)=2x^4-5x^2+2x+1$ ko'phadning bo'luvchisi?",
+        "ru": "Какой из следующих многочленов является делителем многочлена $P(x)=2x^4-5x^2+2x+1$?",
+        "en": "Which of the following polynomials is a divisor of the polynomial $P(x)=2x^4-5x^2+2x+1$?"
+      },
+      "options": [
+        "$x-1$",
+        "$x^3+1$",
+        "$x^2-1$",
+        "$x^4$",
+        "$x+1$"
+      ],
+      "correct": 0,
+      "steps": [
+        {
+          "text": {
+            "uz": "Ko'phad $x-a$ ga faqat $P(a)=0$ bo'lganda bo'linadi.",
+            "ru": "Многочлен делится на $x-a$ тогда и только тогда, когда $P(a)=0$.",
+            "en": "A polynomial is divisible by $x-a$ exactly when $P(a)=0$."
+          }
+        },
+        {
+          "text": {
+            "uz": "$x=1$ ni qo'yamiz:",
+            "ru": "Подставим $x=1$:",
+            "en": "Substitute $x=1$:"
+          },
+          "math": "P(1)=2-5+2+1=0"
+        },
+        {
+          "text": {
+            "uz": "Demak, $x-1$ ko'phad $P(x)$ ning bo'luvchisi.",
+            "ru": "Значит, $x-1$ — делитель $P(x)$.",
+            "en": "So $x-1$ is a divisor of $P(x)$."
+          }
+        }
+      ],
+      "why": [
+        null,
+        {
+          "uz": "Uning ildizi $x=-1$, lekin $P(-1)=-4$.",
+          "ru": "Его корень $x=-1$, но $P(-1)=-4$.",
+          "en": "Its root is $x=-1$, but $P(-1)=-4$."
+        },
+        {
+          "uz": "U $x+1$ ko'paytuvchini o'z ichiga oladi, lekin $P(-1)\\ne0$.",
+          "ru": "Он содержит множитель $x+1$, а $P(-1)\\ne0$.",
+          "en": "It contains $x+1$, and $P(-1)\\ne0$."
+        },
+        {
+          "uz": "$P(0)=1$, shuning uchun $x$ ko'paytuvchi emas.",
+          "ru": "$P(0)=1$, поэтому $x$ не является множителем.",
+          "en": "$P(0)=1$, so $x$ is not a factor."
+        },
+        {
+          "uz": "$P(-1)=-4\\ne0$.",
+          "ru": "$P(-1)=-4\\ne0$.",
+          "en": "$P(-1)=-4\\ne0$."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "topic": "functions",
+      "image": "images/exam/questions/functions-graph.png",
+      "text": {
+        "uz": "Rasmda $y=f(x)$ funksiyaning grafigi tasvirlangan (uzluksiz chiziq).<br>Punktir chiziq qaysi funksiyaning grafigi:",
+        "ru": "На рисунке изображён график функции $y=f(x)$ (сплошная линия).<br>Пунктирная линия — это график функции:",
+        "en": "In the figure the graph of the function $y=f(x)$ is shown (continuous curve).<br>The dashed curve is the graph of the function:"
+      },
+      "options": [
+        "$y=-f(x)$",
+        "$y=f(x+4)$",
+        "$y=-4-f(x)$",
+        "$y=4f(x)$",
+        "$y=f(x)-4$"
+      ],
+      "correct": 2,
+      "steps": [
+        {
+          "text": {
+            "uz": "Punktir chiziq $f$ ga nisbatan teskari, demak, $x$ o'qiga nisbatan aks ettiramiz:",
+            "ru": "Пунктирная линия перевёрнута относительно $f$, значит, отражаем относительно оси $x$:",
+            "en": "The dashed curve is upside down compared with $f$, so reflect in the $x$-axis:"
+          },
+          "math": "y=-f(x)"
+        },
+        {
+          "text": {
+            "uz": "$x=0$ da $f(0)=0$, punktir chiziq esa $-4$ da.",
+            "ru": "При $x=0$ имеем $f(0)=0$, а пунктирная линия проходит через $-4$.",
+            "en": "At $x=0$ we have $f(0)=0$, while the dashed curve is at $-4$."
+          }
+        },
+        {
+          "text": {
+            "uz": "4 birlik pastga suramiz:",
+            "ru": "Сдвигаем вниз на 4:",
+            "en": "Shift down by 4:"
+          },
+          "math": "y=-4-f(x)"
+        }
+      ],
+      "why": [
+        {
+          "uz": "Aks ettirish to'g'ri, lekin 4 ga surish yo'q.",
+          "ru": "Отражение верное, но нет сдвига на 4.",
+          "en": "The reflection is right, but the shift by 4 is missing."
+        },
+        {
+          "uz": "Bu gorizontal surish, aks ettirish yo'q.",
+          "ru": "Это сдвиг по горизонтали, без отражения.",
+          "en": "This is a horizontal shift, with no reflection."
+        },
+        null,
+        {
+          "uz": "Bu vertikal cho'zish, aks ettirish yo'q.",
+          "ru": "Это растяжение по вертикали, без отражения.",
+          "en": "This is a vertical stretch, with no reflection."
+        },
+        {
+          "uz": "Bu pastga surish, aks ettirish yo'q.",
+          "ru": "Это сдвиг вниз, без отражения.",
+          "en": "This is a shift down, with no reflection."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "topic": "algebra",
+      "image": null,
+      "text": {
+        "uz": "Quyidagilardan qaysi biri $\\dfrac{1}{x^2-1}$ ga teng?",
+        "ru": "Какое из следующих выражений равно $\\dfrac{1}{x^2-1}$ ?",
+        "en": "Which of the following is equivalent to $\\dfrac{1}{x^2-1}$ ?"
+      },
+      "options": [
+        "$\\dfrac{1}{(x-1)(x+1)}$",
+        "$\\dfrac{x+1}{x^2-1}$",
+        "$\\dfrac{x-1}{x^2-1}$",
+        "$\\dfrac{1}{x^2+1}$"
+      ],
+      "correct": 0,
+      "steps": [
+        {
+          "text": {
+            "uz": "Maxrajni ko'paytuvchilarga ajratamiz:",
+            "ru": "Разложим знаменатель на множители:",
+            "en": "Factor the denominator:"
+          },
+          "math": "x^2-1=(x-1)(x+1)."
+        },
+        {
+          "text": {
+            "uz": "Kasrni qayta yozamiz:",
+            "ru": "Перепишем дробь:",
+            "en": "Rewrite the fraction:"
+          },
+          "math": "\\dfrac{1}{x^2-1}=\\dfrac{1}{(x-1)(x+1)}."
+        }
+      ],
+      "why": [
+        null,
+        {
+          "uz": "Bu $\\frac{1}{x^2-1}$ ga teng emas: suratda ortiqcha $x+1$ ko'paytuvchi bor.",
+          "ru": "Не равно $\\frac{1}{x^2-1}$: в числителе лишний множитель $x+1$.",
+          "en": "This is not equal to $\\frac{1}{x^2-1}$; it has an extra factor $x+1$ in the numerator."
+        },
+        {
+          "uz": "Bu ham teng emas: suratda $x-1$ bor.",
+          "ru": "Тоже не равно: в числителе $x-1$.",
+          "en": "This is not equal either; it has $x-1$ in the numerator."
+        },
+        {
+          "uz": "Maxraj boshqa: $x^2+1\\ne x^2-1$.",
+          "ru": "Другой знаменатель: $x^2+1\\ne x^2-1$.",
+          "en": "Different denominator: $x^2+1\\ne x^2-1$."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "topic": "logarithms",
+      "image": null,
+      "text": {
+        "uz": "Tenglamani yeching: $\\log_2 x+\\log_2(x-2)=3$.",
+        "ru": "Решите уравнение: $\\log_2 x+\\log_2(x-2)=3$.",
+        "en": "Solve: $\\log_2 x+\\log_2(x-2)=3$."
+      },
+      "options": [
+        "$4$",
+        "$-2$",
+        {
+          "uz": "$4$ va $-2$",
+          "ru": "$4$ и $-2$",
+          "en": "$4$ and $-2$"
+        },
+        "$8$"
+      ],
+      "correct": 0,
+      "steps": [
+        {
+          "text": {
+            "uz": "Aniqlanish sohasi: $x>0$.",
+            "ru": "Область определения: $x>0$.",
+            "en": "Domain: $x>0$."
+          }
+        },
+        {
+          "text": {
+            "uz": "Shuningdek, $x-2>0$, demak, $x>2$.",
+            "ru": "Также $x-2>0$, значит, $x>2$.",
+            "en": "Also $x-2>0$, so $x>2$."
+          }
+        },
+        {
+          "text": {
+            "uz": "$\\log a+\\log b=\\log ab$ formulasini qo'llaymiz:",
+            "ru": "Применим $\\log a+\\log b=\\log ab$:",
+            "en": "Use $\\log a+\\log b=\\log ab$:"
+          },
+          "math": "\\log_2\\big(x(x-2)\\big)=3"
+        },
+        {
+          "text": {
+            "uz": "Logarifm ta'rifiga ko'ra:",
+            "ru": "По определению логарифма:",
+            "en": "By the definition of a logarithm:"
+          },
+          "math": "x(x-2)=2^3"
+        },
+        {
+          "text": {
+            "uz": "Qavslarni ochamiz:",
+            "ru": "Раскроем скобки:",
+            "en": "Expand:"
+          },
+          "math": "x^2-2x=8"
+        },
+        {
+          "text": {
+            "uz": "Hammasini bir tomonga o'tkazamiz:",
+            "ru": "Перенесём всё в одну сторону:",
+            "en": "Rearrange:"
+          },
+          "math": "x^2-2x-8=0"
+        },
+        {
+          "text": {
+            "uz": "Ko'paytuvchilarga ajratamiz:",
+            "ru": "Разложим на множители:",
+            "en": "Factor:"
+          },
+          "math": "(x-4)(x+2)=0"
+        },
+        {
+          "text": {
+            "uz": "Nomzodlar: $x=4$ va $x=-2$.",
+            "ru": "Кандидаты: $x=4$ и $x=-2$.",
+            "en": "The candidates are $x=4$ and $x=-2$."
+          }
+        },
+        {
+          "text": {
+            "uz": "$x>2$ bo'lgani uchun $x=-2$ ni chiqarib tashlaymiz.",
+            "ru": "Отбрасываем $x=-2$, так как $x>2$.",
+            "en": "Reject $x=-2$ because $x>2$."
+          }
+        },
+        {
+          "text": {
+            "uz": "$x=4$ ni tekshiramiz:",
+            "ru": "Проверим $x=4$:",
+            "en": "Check $x=4$:"
+          },
+          "math": "\\log_2 4+\\log_2 2=3"
+        }
+      ],
+      "why": [
+        null,
+        {
+          "uz": "$-2$ aniqlanish sohasiga kirmaydi.",
+          "ru": "$-2$ не входит в область определения.",
+          "en": "$-2$ is outside the domain."
+        },
+        {
+          "uz": "Aniqlanish sohasiga faqat $4$ kiradi.",
+          "ru": "В область определения входит только $4$.",
+          "en": "Only $4$ is in the domain."
+        },
+        {
+          "uz": "$\\log_2 8+\\log_2 6>3$.",
+          "ru": "$\\log_2 8+\\log_2 6>3$.",
+          "en": "$\\log_2 8+\\log_2 6>3$."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "topic": "trigonometry",
+      "image": null,
+      "text": {
+        "uz": "Agar $\\sin x=0.6$ va $0<x<\\pi/2$ bo'lsa, $\\cos x$ ni toping.",
+        "ru": "Если $\\sin x=0.6$ и $0<x<\\pi/2$, найдите $\\cos x$.",
+        "en": "If $\\sin x=0.6$ and $0<x<\\pi/2$, find $\\cos x$."
+      },
+      "options": [
+        "$0.4$",
+        "$0.8$",
+        "$0.36$",
+        "$0.64$"
+      ],
+      "correct": 1,
+      "steps": [
+        {
+          "text": {
+            "uz": "Ayniyatdan foydalanamiz:",
+            "ru": "Используем тождество:",
+            "en": "Use the identity:"
+          },
+          "math": "\\sin^2x+\\cos^2x=1"
+        },
+        {
+          "text": {
+            "uz": "U holda $\\cos^2x=1-0.36=0.64$.",
+            "ru": "Тогда $\\cos^2x=1-0.36=0.64$.",
+            "en": "Then $\\cos^2x=1-0.36=0.64$."
+          }
+        },
+        {
+          "text": {
+            "uz": "I chorakda kosinus musbat, shuning uchun $\\cos x=0.8$.",
+            "ru": "В I четверти косинус положителен, поэтому $\\cos x=0.8$.",
+            "en": "In Quadrant I cosine is positive, so $\\cos x=0.8$."
+          }
+        }
+      ],
+      "why": [
+        {
+          "uz": "Bu $1-0.6$, ayniyat emas.",
+          "ru": "Это $1-0.6$, а не тождество.",
+          "en": "This is $1-0.6$, not the identity."
+        },
+        null,
+        {
+          "uz": "Bu $\\sin^2x$.",
+          "ru": "Это $\\sin^2x$.",
+          "en": "This is $\\sin^2x$."
+        },
+        {
+          "uz": "Bu $\\cos^2x$, kvadrat ildiz olish kerak.",
+          "ru": "Это $\\cos^2x$, нужно извлечь корень.",
+          "en": "This is $\\cos^2x$, take the square root."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "topic": "geometry",
+      "image": null,
+      "text": {
+        "uz": "To'g'ri burchakli uchburchakning katetlari $6$ va $8$. Gipotenuzani toping.",
+        "ru": "Катеты прямоугольного треугольника равны $6$ и $8$. Найдите гипотенузу.",
+        "en": "A right triangle has legs $6$ and $8$. Find the hypotenuse."
+      },
+      "options": [
+        "$10$",
+        "$12$",
+        "$14$",
+        "$100$"
+      ],
+      "correct": 0,
+      "steps": [
+        {
+          "text": {
+            "uz": "Pifagor teoremasi:",
+            "ru": "Теорема Пифагора:",
+            "en": "Pythagorean theorem:"
+          },
+          "math": "c^2=6^2+8^2=100"
+        },
+        {
+          "text": {
+            "uz": "Demak, $c=10$.",
+            "ru": "Значит, $c=10$.",
+            "en": "So $c=10$."
+          }
+        }
+      ],
+      "why": [
+        null,
+        {
+          "uz": "$c^2=100$ shartini qanoatlantirmaydi.",
+          "ru": "Не удовлетворяет $c^2=100$.",
+          "en": "It does not satisfy $c^2=100$."
+        },
+        {
+          "uz": "Bu $6+8$.",
+          "ru": "Это $6+8$.",
+          "en": "This is $6+8$."
+        },
+        {
+          "uz": "Bu $c^2$.",
+          "ru": "Это $c^2$.",
+          "en": "This is $c^2$."
+        }
+      ]
+    }
+  ]
+}

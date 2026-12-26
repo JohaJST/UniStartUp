@@ -1,0 +1,601 @@
+{% extends "base.html" %}
+{% load static exam_extras %}
+
+{% block title_key %}lp_title{% endblock %}
+{% block body_class %}lp-body{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/unigo-screens.css' %}?v={{ STATIC_VERSION }}">
+<link rel="stylesheet" href="{% static 'css/prep-landing.css' %}?v={{ STATIC_VERSION }}">
+{% if demo_url %}<link rel="stylesheet" href="{% static 'vendor/katex/katex.min.css' %}">{% endif %}{% endblock %}
+{% block footer_cta %}{% endblock %}
+
+{% block content %}
+{% include "qabul_uz_full_multipage_site/_lp_icons.html" %}
+<main class="lp" id="lpTop">
+
+  {# ============================== 1. HERO ============================== #}
+  <section class="lp-hero">
+    <div class="lp-hero__glow lp-hero__glow--a" aria-hidden="true"></div>
+    <div class="lp-hero__glow lp-hero__glow--b" aria-hidden="true"></div>
+
+    <div class="lp-wrap lp-hero__grid">
+      <div class="lp-hero__copy">
+        <span class="lp-pill lp-pill--glass" data-reveal>
+          <span class="lp-dot"></span> {{ APP_NAME }} Prep · Westminster · INHA · Turin
+        </span>
+
+        <h1 class="lp-hero__title" data-reveal>
+          <ug-t data-i18n="lp_008">Всё для поступления в&nbsp;иностранные университеты</ug-t>
+          <span class="lp-grad" data-i18n="lp_009">с&nbsp;реальными экзаменационными материалами</span>
+        </h1>
+
+        <p class="lp-hero__lead" data-reveal data-i18n="lp_010">
+          Личный кабинет, где собраны настоящие вопросы вступительных экзаменов, разборы каждого ответа,
+          пробные экзамены с таймером и план подготовки. Занимайся онлайн, в своём темпе.
+        </p>
+
+        <div class="lp-hero__actions" data-reveal>
+          <a href="{% url 'exam_instructions' %}" class="lp-btn lp-btn--amber lp-btn--lg" data-track-cta="hero_sample">
+            <svg class="lp-i" aria-hidden="true"><use href="#i-file-check-2"/></svg>
+            <ug-t data-i18n="lp2_cta_sample">Пройти бесплатный sample test</ug-t>
+            <svg class="lp-i" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a href="#lpInside" class="lp-btn lp-btn--ghost lp-btn--lg" data-i18n="lp_012">Что внутри кабинета</a>
+        </div>
+
+        <ul class="lp-hero__facts" data-reveal>
+          <li><span class="lp-check"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span> <ug-t data-i18n="lp_013">Реальные вопросы вступительных</ug-t></li>
+          <li><span class="lp-check"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span> <ug-t data-i18n="lp_014">Разбор каждого ответа</ug-t></li>
+          <li><span class="lp-check"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span> <ug-t data-i18n="lp_015">Разовая оплата, доступ навсегда</ug-t></li>
+        </ul>
+      </div>
+
+      <div class="lp-hero__visual" data-reveal>
+        <figure class="lp-photo lp-photo--hero">
+          <img src="https://images.unsplash.com/photo-1758270705290-62b6294dd044?auto=format&fit=crop&w=1100&q=75"
+               alt="Студенты вместе готовятся к экзамену за ноутбуком" width="1100" height="1320" loading="eager" data-i18n-attr="alt:lp_001">
+          <figcaption class="lp-credit">
+            <ug-t data-i18n="lp_016">Фото:</ug-t> <a href="https://unsplash.com/@silverkblack?utm_source=unigo&utm_medium=referral" target="_blank" rel="noopener noreferrer">Vitaly Gariev</a> /
+            <a href="https://unsplash.com/?utm_source=unigo&utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a>
+          </figcaption>
+        </figure>
+
+        {# Плавающая карточка: таймер пробного экзамена #}
+        <div class="lp-float lp-float--timer" aria-hidden="true">
+          <div class="lp-float__ico lp-bg-coral"><svg class="lp-i" aria-hidden="true"><use href="#i-timer"/></svg></div>
+          <div>
+            <div class="lp-float__label" data-i18n="lp_017">Пробный экзамен</div>
+            <div class="lp-float__value" data-countdown="5400">01:30:00</div>
+          </div>
+        </div>
+
+        {# Плавающая карточка: разбор ответа #}
+        <div class="lp-float lp-float--answer" aria-hidden="true">
+          <div class="lp-float__ico lp-bg-teal"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></div>
+          <div>
+            <div class="lp-float__label" data-i18n="lp_018">Верно · вариант C</div>
+            <div class="lp-float__text" data-i18n="lp_019">Объяснение решения по шагам</div>
+          </div>
+        </div>
+
+        {# Плавающая карточка: прогресс #}
+        <div class="lp-float lp-float--ring" aria-hidden="true">
+          <svg class="lp-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="lp-ring__val" cx="22" cy="22" r="18" style="--p:68"/></svg>
+          <div>
+            <div class="lp-float__label" data-i18n="lp_020">Прогресс по треку</div>
+            <div class="lp-float__text" data-i18n="lp_021">видно каждый день</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# Для кого #}
+    <div class="lp-wrap">
+      <div class="lp-audience" data-reveal>
+        <span class="lp-audience__title" data-i18n="lp_022">Для кого:</span>
+        <span class="lp-chip"><svg class="lp-i" aria-hidden="true"><use href="#i-graduation-cap"/></svg><span data-i18n="lp_023">Выпускники 11-го класса</span></span>
+        <span class="lp-chip"><svg class="lp-i" aria-hidden="true"><use href="#i-book-open"/></svg><span data-i18n="lp_024">Выпускники лицеев и колледжей</span></span>
+        <span class="lp-chip"><svg class="lp-i" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="lp_025">Поступающие в иностранные вузы</span></span>
+        <span class="lp-chip"><svg class="lp-i" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="lp_026">Родители</span></span>
+      </div>
+    </div>
+  </section>
+
+  {# ============================== 2. ПОДГОТОВИТЕЛЬНЫЕ КУРСЫ ПО УНИВЕРСИТЕТАМ ============================== #}
+  <section class="lp-section lp-unis" id="lpTracks">
+    <div class="lp-wrap">
+      <div class="lp-head lp-head--center" data-reveal>
+        <span class="lp-kicker" data-i18n="lp2_u_kicker">Доступные prep course</span>
+        <h2 class="lp-h2" data-i18n="lp2_u_h2">Три университета — три отдельных трека подготовки</h2>
+        <p class="lp-sub" data-i18n="lp2_u_sub">Каждый трек покупается отдельно и содержит материалы именно под вступительный экзамен выбранного университета. Можно взять один трек или несколько.</p>
+      </div>
+
+      <div class="lp-unis__grid">
+        {% for c in unis %}
+        <article class="lp-uni lp-uni--{{ c.color }}" data-reveal>
+          <header class="lp-uni__top">
+            <span class="lp-uni__logo"><img src="{% static c.logo %}" alt="{{ c.track }}" loading="lazy" width="120" height="60"></span>
+            <div>
+              <h3>{{ c.track }}</h3>
+              <p class="lp-uni__full">{{ c.full_name }}</p>
+            </div>
+          </header>
+          <p class="lp-uni__about" data-i18n="{{ c.about_key }}">{% if c.code == "WIUT" %}Партнёр University of Westminster (Великобритания). Подходит тем, кто поступает на бизнес, экономику, финансы, право, бизнес-информационные системы или компьютерные науки.{% elif c.code == "INHA" %}Филиал южнокорейского Inha University. Есть корейские, британские и итальянская программы: от компьютерной инженерии до бизнеса и логистики.{% else %}Ташкентский кампус Politecnico di Torino. Два направления: Italian track (строительная, механическая и компьютерная инженерия) и Uzbek track (архитектура, AI, авиация, бизнес, кибербезопасность).{% endif %}</p>
+
+          {% if c.exam %}
+          <div class="lp-uni__exam">
+            <span class="lp-uni__label"><svg class="lp-i" aria-hidden="true"><use href="#i-clipboard-list"/></svg><ug-t data-i18n="lp3_u_exam">Вступительный экзамен</ug-t></span>
+            <b class="lp-uni__examname">{{ c.exam.name }}</b>
+            <div class="lp-uni__examrow">
+              <span><svg class="lp-i" aria-hidden="true"><use href="#i-clock"/></svg><ug-t data-i18n="common_minutes" data-i18n-args='{"n":{{ c.exam.minutes }}}'>{{ c.exam.minutes }} мин</ug-t></span>
+              {% if c.exam.questions_total %}<span><svg class="lp-i" aria-hidden="true"><use href="#i-list-checks"/></svg><ug-t data-i18n="common_questions" data-i18n-args='{"n":{{ c.exam.questions_total }}}'>{{ c.exam.questions_total }}</ug-t></span>{% endif %}
+              <span class="is-ok">+{{ c.exam.correct_points|pts }}</span>
+              {% if c.exam.penalty_points %}<span class="is-bad">−{{ c.exam.penalty_points|pts }}</span>{% endif %}
+            </div>
+            <small data-i18n="lp3_u_exam_d">Баллы: за верный ответ / штраф за неверный. В кабинете пробные экзамены считаются по этим же правилам.</small>
+          </div>
+          {% else %}
+          <div class="lp-uni__exam lp-uni__exam--soon">
+            <span class="lp-uni__label"><svg class="lp-i" aria-hidden="true"><use href="#i-clipboard-list"/></svg><ug-t data-i18n="lp3_u_exam">Вступительный экзамен</ug-t></span>
+            <small data-i18n="lp3_u_exam_soon" data-i18n-args='{"uni":"{{ c.track }}"}'>Время, число вопросов и баллы экзамена {{ c.track }} скоро добавим на сайт. В кабинете ты тренируешься на реальных вопросах прошлых вступительных {{ c.track }}.</small>
+          </div>
+          {% endif %}
+
+          {% if c.programs %}
+          <div class="lp-uni__progs">
+            <span class="lp-uni__label"><ug-t data-i18n="lp3_u_progs">Программы вуза</ug-t> <em class="lp-uni__count">{{ c.programs|length }}</em></span>
+            <div class="lp-uni__chips">{% for p in c.programs %}<span>{{ p }}</span>{% endfor %}</div>
+          </div>
+          {% endif %}
+
+          <div class="lp-uni__foot">
+            <div class="lp-uni__price"><b>100 000</b> <span data-i18n="lp_127">сум</span><small data-i18n="lp2_u_once">разово · доступ навсегда</small></div>
+            <button type="button" class="lp-btn lp-btn--amber" data-open-apply data-pick-track="{{ c.track }}" data-track-cta="uni_{{ c.track|lower }}"><span data-i18n="lp2_u_pick">Выбрать этот трек</span></button>
+          </div>
+          {% if c.uni %}<a class="lp-uni__link" href="{% url 'university_detail' %}?id={{ c.uni.pk }}"><ug-t data-i18n="lp3_u_page">Подробнее о вузе и программах</ug-t><svg class="lp-i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+
+      {# Что входит в каждый трек: один раз для всех трёх, без повторов в карточках #}
+      <div class="lp-incl3" data-reveal>
+        <h3 class="lp-incl3__t" data-i18n="lp3_inc_t">В каждый трек входит</h3>
+        <ul class="lp-incl3__list">
+          <li><span class="lp-bg-blue"><svg class="lp-i" aria-hidden="true"><use href="#i-file-check-2"/></svg></span><ug-t data-i18n="lp_129">Реальные вопросы вступительных выбранного трека</ug-t></li>
+          <li><span class="lp-bg-teal"><svg class="lp-i" aria-hidden="true"><use href="#i-lightbulb"/></svg></span><ug-t data-i18n="lp2_uf2">Решение и объяснение к каждому варианту ответа</ug-t></li>
+          <li><span class="lp-bg-coral"><svg class="lp-i" aria-hidden="true"><use href="#i-timer"/></svg></span><ug-t data-i18n="lp2_uf3">Пробные экзамены с таймером и штрафом за ошибки</ug-t></li>
+          <li><span class="lp-bg-violet"><svg class="lp-i" aria-hidden="true"><use href="#i-target"/></svg></span><ug-t data-i18n="lp2_uf4">Прогресс и статистика ошибок по темам</ug-t></li>
+          <li><span class="lp-bg-amber"><svg class="lp-i" aria-hidden="true"><use href="#i-calendar-check"/></svg></span><ug-t data-i18n="lp2_uf5">План подготовки и конспекты по предметам</ug-t></li>
+          <li><span class="lp-bg-sky"><svg class="lp-i" aria-hidden="true"><use href="#i-trophy"/></svg></span><ug-t data-i18n="lp2_uf6">Избранное и рейтинг среди абитуриентов трека</ug-t></li>
+        </ul>
+      </div>
+
+      <p class="lp-unis__note" data-reveal><svg class="lp-i" aria-hidden="true"><use href="#i-shield-check"/></svg><span data-i18n="lp2_u_note">Оплата через Click или банковской картой. Доступ открывается после подтверждения оплаты администратором.</span></p>
+    </div>
+  </section>
+
+  {# ============================== 3. ЧТО ВНУТРИ КАБИНЕТА ============================== #}
+  <section class="lp-section lp-inside" id="lpInside">
+    <div class="lp-wrap">
+      <div class="lp-head" data-reveal>
+        <span class="lp-kicker" data-i18n="lp_012">Что внутри кабинета</span>
+        <h2 class="lp-h2" data-i18n="lp_031">9 инструментов, которые ведут тебя к экзамену</h2>
+        <p class="lp-sub" data-i18n="lp_032">Нажми на пункт слева, чтобы увидеть, как это выглядит.</p>
+      </div>
+
+      <div class="lp-tour" data-reveal>
+        <div class="lp-tour__tabs" role="tablist" aria-label="Функции кабинета" data-i18n-attr="aria-label:lp_002">
+          <button class="lp-tab is-active" role="tab" aria-selected="true" data-tab="0"><span class="lp-tab__ico lp-bg-blue"><svg class="lp-i" aria-hidden="true"><use href="#i-file-check-2"/></svg></span><span><b data-i18n="lp_033">Реальные вопросы</b><small data-i18n="lp_034">из прошлых вступительных</small></span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-tab="1"><span class="lp-tab__ico lp-bg-teal"><svg class="lp-i" aria-hidden="true"><use href="#i-lightbulb"/></svg></span><span><b data-i18n="lp_035">Решения и объяснения</b><small data-i18n="lp_036">к каждому варианту ответа</small></span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-tab="2"><span class="lp-tab__ico lp-bg-coral"><svg class="lp-i" aria-hidden="true"><use href="#i-timer"/></svg></span><span><b data-i18n="lp_037">Пробные экзамены</b><small data-i18n="lp_038">с таймером, как на настоящем</small></span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-tab="3"><span class="lp-tab__ico lp-bg-violet"><svg class="lp-i" aria-hidden="true"><use href="#i-trending-up"/></svg></span><span><b data-i18n="lp_039">Прогресс</b><small data-i18n="lp_040">результаты по каждой попытке</small></span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-tab="4"><span class="lp-tab__ico lp-bg-pink"><svg class="lp-i" aria-hidden="true"><use href="#i-target"/></svg></span><span><b data-i18n="lp_041">Статистика ошибок</b><small data-i18n="lp_042">видно слабые темы</small></span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-tab="5"><span class="lp-tab__ico lp-bg-amber"><svg class="lp-i" aria-hidden="true"><use href="#i-calendar-check"/></svg></span><span><b data-i18n="lp_043">План подготовки</b><small data-i18n="lp_044">что делать и когда</small></span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-tab="6"><span class="lp-tab__ico lp-bg-green"><svg class="lp-i" aria-hidden="true"><use href="#i-notebook-text"/></svg></span><span><b data-i18n="lp_045">Конспекты</b><small data-i18n="lp_046">теория по предметам</small></span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-tab="7"><span class="lp-tab__ico lp-bg-yellow"><svg class="lp-i" aria-hidden="true"><use href="#i-star"/></svg></span><span><b data-i18n="lp_047">Избранное</b><small data-i18n="lp_048">сохраняй сложные вопросы</small></span></button>
+          <button class="lp-tab" role="tab" aria-selected="false" data-tab="8"><span class="lp-tab__ico lp-bg-sky"><svg class="lp-i" aria-hidden="true"><use href="#i-trophy"/></svg></span><span><b data-i18n="lp_049">Рейтинг</b><small data-i18n="lp_050">сравни свой результат</small></span></button>
+        </div>
+
+        <div class="lp-screen" aria-live="polite">
+          <div class="lp-screen__bar">
+            <span class="lp-screen__dots"><i></i><i></i><i></i></span>
+            <span class="lp-screen__url">{{ APP_NAME|lower }} · <ug-t data-i18n="lp_051">кабинет</ug-t></span>
+            <span class="lp-screen__demo" data-i18n="lp_052">пример интерфейса</span>
+          </div>
+          <div class="lp-screen__timer" aria-hidden="true"><span id="lpTourBar"></span></div>
+
+          {# 0 — Макет экрана sample test (разметка и классы как в exam-format.html, см. unigo-screens.css) #}
+          <div class="lp-pane lp-pane--mock is-active" data-pane="0">
+            <div class="lp-mock screen-wrap" id="lpMock" aria-live="off"{% if demo_url %} data-demo="1"{% endif %}>
+              <span class="lp-mock__hint" id="lpDemoHint"><svg class="lp-i" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><ug-t data-i18n="lp3_mx_hint">Это живой макет: выбери ответ, листай вопросы, отметь вопрос флажком</ug-t></span>
+              <div class="screen exam-screen lp-mock__screen" role="group" aria-label="Sample test" data-i18n-attr="aria-label:lp3_mx_aria">
+                <div class="xhead">
+                  <img class="logo-img" src="{% static 'images/exam/exam-logo.jpg' %}" alt="">
+                  <div class="xtitle"><span><span data-i18n="ex_title_1">University</span><br><span data-i18n="ex_title_2">Admission Mock Exam</span></span></div>
+                  <img class="deco" style="left:600px" src="{% static 'images/exam/exam-deco.jpg' %}" alt="">
+                  <div class="xclock"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6h4"/></svg><div><small data-i18n="ex_time_left">Time Left</small>{% if demo_minutes %}<b data-countdown="{% widthratio demo_minutes 1 60 %}" id="lpDemoClock">--:--:--</b>{% else %}<b data-countdown="4977">01:22:57</b>{% endif %}</div></div>
+                  <div class="xright"><small id="lpDemoOf" data-i18n="ex_q_of" data-i18n-args='{"n":{% if demo_count %}1,"total":{{ demo_count }}{% else %}7,"total":40{% endif %}}'>Question</small><span class="track"><i id="lpDemoProg" style="width:21%"></i></span></div>
+                </div>
+                <aside class="box navbox">
+                  <h3 data-i18n="ex_nav_t">Question Navigator</h3>
+                  <div class="grid15" id="lpDemoGrid"><button type="button" tabindex="-1" class="done" data-n="1">1</button><button type="button" tabindex="-1" class="done" data-n="2">2</button><button type="button" tabindex="-1" class="done" data-n="3">3</button><button type="button" tabindex="-1" class="flag" data-n="4">4</button><button type="button" tabindex="-1" class="done" data-n="5">5</button><button type="button" tabindex="-1" class="done" data-n="6">6</button><button type="button" tabindex="-1" class="cur" data-n="7">7</button><button type="button" tabindex="-1" class="" data-n="8">8</button><button type="button" tabindex="-1" class="" data-n="9">9</button><button type="button" tabindex="-1" class="" data-n="10">10</button><button type="button" tabindex="-1" class="" data-n="11">11</button><button type="button" tabindex="-1" class="" data-n="12">12</button><button type="button" tabindex="-1" class="" data-n="13">13</button><button type="button" tabindex="-1" class="" data-n="14">14</button><button type="button" tabindex="-1" class="" data-n="15">15</button></div>
+                  <div class="dots"></div>
+                  <ul class="legend">
+                    <li><i style="background:var(--ug-navy)"></i><span data-i18n="ex_lg_cur">Current</span></li><li><i style="border:2px solid var(--ug-radio-line)"></i><span data-i18n="ex_lg_none">Not answered</span></li>
+                    <li><i style="background:#5cab47"></i><span data-i18n="ex_lg_done">Answered</span></li><li><i style="color:#e8404a;font-size:25px;line-height:20px">⚑</i><span data-i18n="ex_lg_flag">Flagged</span></li>
+                  </ul>
+                  <button type="button" class="xbtn lp-mock__flagbtn" id="lpDemoFlag" aria-pressed="false">⚑ <span id="lpDemoFlagText" data-i18n="ex_flag">Flag question</span></button>
+                  <img class="side-img" src="{% static 'images/exam/exam-side.jpg' %}" alt="">
+                </aside>
+                <div class="box qbox">
+                  <span class="pill" id="lpDemoTitle" data-i18n="ex_question" data-i18n-args='{"n":{% if demo_count %}1{% else %}7{% endif %}}'>Question</span>
+                  <button type="button" class="iconbtn" id="lpDemoFlag2" aria-pressed="false" aria-label="Flag question" data-i18n-attr="aria-label:ex_flag"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V4c5-3 9 3 14 0v11c-5 3-9-3-14 0"/></svg></button>
+                  <div class="lp-mock__body" id="lpDemoBody">
+                    <div class="qtext"><span data-i18n="lp2_mx_q1">In the figure the graph of the function y = f(x) is shown (continuous curve).</span><br><span data-i18n="lp2_mx_q2">The dashed curve is the graph of the function:</span></div>
+                    <div class="withfig"><img class="qimg" src="{% static 'images/exam/questions/functions-graph.png' %}" alt=""><div class="opts"><button type="button" class="xopt" data-i="0" aria-pressed="false"><span class="radio"></span><span>(a)</span><span>y = −f(x)</span></button><button type="button" class="xopt" data-i="1" aria-pressed="false"><span class="radio"></span><span>(b)</span><span>y = f(x + 4)</span></button><button type="button" class="xopt on" data-i="2" aria-pressed="true"><span class="radio"></span><span>(c)</span><span>y = −4 − f(x)</span></button><button type="button" class="xopt" data-i="3" aria-pressed="false"><span class="radio"></span><span>(d)</span><span>y = 4f(x)</span></button><button type="button" class="xopt" data-i="4" aria-pressed="false"><span class="radio"></span><span>(e)</span><span>y = f(x) − 4</span></button></div></div>
+                  </div>
+                  <div class="rule"></div>
+                  <button type="button" class="xbtn lp-mock__prev" id="lpDemoPrev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="ex_prev">Previous</span></button>
+                  <button type="button" class="xbtn dark lp-mock__next" id="lpDemoNext"><span data-i18n="ex_next">Next</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+                  <button type="button" class="xbtn dark lp-mock__finish" id="lpDemoFinish"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg><span data-i18n="ex_submit">Submit Exam</span></button>
+                </div>
+              </div>
+              <div class="lp-mock__done" id="lpDemoDone" hidden>
+                <div class="lp-mock__donebox">
+                  <span class="lp-mock__doneico"><svg class="lp-i" aria-hidden="true"><use href="#i-badge-check"/></svg></span>
+                  <b data-i18n="lp3_mx_done_t">Вот так проходит экзамен</b>
+                  <p id="lpDemoDoneText" data-i18n="lp3_mx_done_d" data-i18n-args='{"n":0,"total":{{ demo_count|default:0 }}}'>Отвечено: 0 из {{ demo_count|default:0 }}.</p>
+                  <div class="lp-mock__donebtns">
+                    <a class="lp-btn lp-btn--amber" href="{% url 'exam_instructions' %}" data-track-cta="mock_done"><span data-i18n="lp2_mx_open">Открыть настоящий sample test</span><svg class="lp-i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                    <button type="button" class="lp-btn lp-btn--outline" id="lpDemoBack" data-i18n="lp3_mx_back">Вернуться к макету</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lp-mock__foot">
+              <p><svg class="lp-i" aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="lp2_mx_note">Здесь те же вопросы, что в бесплатном sample test, на том же экране. В кабинете на нём — реальные вопросы вступительного экзамена выбранного университета.</span></p>
+              <a class="lp-btn lp-btn--outline lp-btn--sm" href="{% url 'exam_instructions' %}" data-track-cta="mock_sample"><span data-i18n="lp2_mx_open">Открыть настоящий sample test</span><svg class="lp-i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </div>
+
+          {# 1 — Решения #}
+          <div class="lp-pane" data-pane="1">
+            <div class="lp-pane__top">
+              <span class="lp-tag lp-tag--teal" data-i18n="lp_058">Разбор ответа</span>
+              <span class="lp-tag" id="lpSolveQ" data-i18n="lp_059">Вопрос 7</span>
+            </div>
+            <div id="lpSolve"><div class="lp-result lp-result--ok"><b><svg class="lp-i" aria-hidden="true"><use href="#i-circle-check"/></svg><span data-i18n="lp_060">Верно: C) 12</span></b></div>
+            <ol class="lp-steps">
+              <li data-i18n="lp_061">Переносим x в левую часть: 3x − 2x = 5 + 7</li>
+              <li data-i18n="lp_062">Упрощаем: x = 12</li>
+              <li data-i18n="lp_063">Проверка: 3·12 − 7 = 29 и 2·12 + 5 = 29 ✓</li>
+            </ol>
+            <div class="lp-result lp-result--bad"><b data-i18n="lp_064">Почему не B) −12?</b> <ug-t data-i18n="lp_065">Частая ошибка: при переносе забывают сменить знак у 7.</ug-t></div></div>
+          </div>
+
+          {# 2 — Пробный экзамен #}
+          <div class="lp-pane" data-pane="2">
+            <div class="lp-pane__top">
+              <span class="lp-tag lp-tag--coral" data-i18n="lp_066">Пробный экзамен · Turin</span>
+              <span class="lp-clock" data-countdown="3599">59:59</span>
+            </div>
+            <div class="lp-qgrid" aria-hidden="true">
+              <i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="skip"></i><i class="ok"></i><i class="ok"></i><i class="bad"></i><i class="ok"></i><i class="cur"></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="lp-legend"><span><i class="ok"></i><ug-t data-i18n="lp_067">отвечено</ug-t></span><span><i class="bad"></i><ug-t data-i18n="lp_068">помечено</ug-t></span><span><i class="skip"></i><ug-t data-i18n="lp_069">пропущено</ug-t></span><span><i class="cur"></i><ug-t data-i18n="lp_070">текущий</ug-t></span></div>
+            <p class="lp-note" data-i18n="lp_071">Время и количество вопросов как на настоящем экзамене. Баллы считаются по правилам экзамена, включая штраф за неверный ответ.</p>
+          </div>
+
+          {# 3 — Прогресс #}
+          <div class="lp-pane" data-pane="3">
+            <div class="lp-pane__top">
+              <span class="lp-tag lp-tag--violet" data-i18n="lp_072">Мои результаты</span>
+              <span class="lp-tag" data-i18n="lp_073">последние попытки</span>
+            </div>
+            <div class="lp-chart" aria-hidden="true">
+              <span style="--h:38%"></span><span style="--h:46%"></span><span style="--h:44%"></span><span style="--h:57%"></span><span style="--h:63%"></span><span style="--h:71%"></span><span style="--h:78%" class="is-last"></span>
+            </div>
+            <div class="lp-chart__x"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+            <p class="lp-note" data-i18n="lp_074">Каждая попытка сохраняется, и видно, как растёт результат от экзамена к экзамену.</p>
+          </div>
+
+          {# 4 — Статистика ошибок #}
+          <div class="lp-pane" data-pane="4">
+            <div class="lp-pane__top">
+              <span class="lp-tag lp-tag--pink" data-i18n="lp_075">Где я ошибаюсь</span>
+              <span class="lp-tag" data-i18n="lp_076">по темам</span>
+            </div>
+            <div class="lp-bars">
+              <div class="lp-barrow"><span data-i18n="lp_077">Логарифмы</span><div><i style="--w:72%" class="lp-bg-coral"></i></div><b>72%</b></div>
+              <div class="lp-barrow"><span data-i18n="lp_078">Тригонометрия</span><div><i style="--w:54%" class="lp-bg-amber"></i></div><b>54%</b></div>
+              <div class="lp-barrow"><span>Reading</span><div><i style="--w:31%" class="lp-bg-violet"></i></div><b>31%</b></div>
+              <div class="lp-barrow"><span data-i18n="lp_079">Уравнения</span><div><i style="--w:12%" class="lp-bg-teal"></i></div><b>12%</b></div>
+            </div>
+            <p class="lp-note" data-i18n="lp_080">Доля ошибок по темам. Сразу понятно, что повторить в первую очередь.</p>
+          </div>
+
+          {# 5 — План #}
+          <div class="lp-pane" data-pane="5">
+            <div class="lp-pane__top">
+              <span class="lp-tag lp-tag--amber" data-i18n="lp_043">План подготовки</span>
+              <span class="lp-tag" data-i18n="lp_081">эта неделя</span>
+            </div>
+            <ul class="lp-plan">
+              <li class="done"><span data-i18n="lp_082">Пн</span><ug-t data-i18n="lp_083">Конспект: квадратные уравнения</ug-t></li>
+              <li class="done"><span data-i18n="lp_084">Вт</span><ug-t data-i18n="lp_085">20 вопросов по алгебре</ug-t></li>
+              <li class="now"><span data-i18n="lp_086">Ср</span><ug-t data-i18n="lp_087">Пробный экзамен №3 с таймером</ug-t></li>
+              <li><span data-i18n="lp_088">Чт</span><ug-t data-i18n="lp_089">Работа над ошибками</ug-t></li>
+              <li><span data-i18n="lp_090">Пт</span>English: Reading practice</li>
+            </ul>
+          </div>
+
+          {# 6 — Конспекты #}
+          <div class="lp-pane" data-pane="6">
+            <div class="lp-pane__top">
+              <span class="lp-tag lp-tag--green" data-i18n="lp_045">Конспекты</span>
+              <span class="lp-tag" data-i18n="lp_091">по предметам трека</span>
+            </div>
+            <div class="lp-notes">
+              <div class="lp-notecard lp-bg-soft-blue"><b>Mathematics</b><small data-i18n="lp_092">Алгебра, функции, геометрия</small></div>
+              <div class="lp-notecard lp-bg-soft-violet"><b>English</b><small>Grammar, Reading, Vocabulary</small></div>
+              <div class="lp-notecard lp-bg-soft-teal"><b>Physics</b><small data-i18n="lp_093">Механика, электричество</small></div>
+              <div class="lp-notecard lp-bg-soft-amber"><b data-i18n="lp_094">Шпаргалки</b><small data-i18n="lp_095">Формулы на одной странице</small></div>
+            </div>
+          </div>
+
+          {# 7 — Избранное #}
+          <div class="lp-pane" data-pane="7">
+            <div class="lp-pane__top">
+              <span class="lp-tag lp-tag--yellow"><svg class="lp-i" aria-hidden="true"><use href="#i-star"/></svg><span data-i18n="lp_096">Избранное</span></span>
+              <span class="lp-tag" data-i18n="lp_097">сохранённые вопросы</span>
+            </div>
+            <ul class="lp-favs">
+              <li><svg class="lp-i lp-star" aria-hidden="true"><use href="#i-star"/></svg><ug-t data-i18n="lp_098">Логарифмическое неравенство</ug-t> <small>Mathematics</small></li>
+              <li><svg class="lp-i lp-star" aria-hidden="true"><use href="#i-star"/></svg><ug-t data-i18n="lp_099">Задача на движение</ug-t> <small>Mathematics</small></li>
+              <li><svg class="lp-i lp-star" aria-hidden="true"><use href="#i-star"/></svg>Main idea of the passage <small>English</small></li>
+              <li><svg class="lp-i lp-star" aria-hidden="true"><use href="#i-star"/></svg><ug-t data-i18n="lp_100">Второй закон Ньютона</ug-t> <small>Physics</small></li>
+            </ul>
+          </div>
+
+          {# 8 — Рейтинг #}
+          <div class="lp-pane" data-pane="8">
+            <div class="lp-pane__top">
+              <span class="lp-tag lp-tag--sky" data-i18n="lp_101">Рейтинг трека</span>
+              <span class="lp-tag" data-i18n="lp_102">по пробным экзаменам</span>
+            </div>
+            <ol class="lp-rank">
+              <li><span class="lp-rank__n">1</span><span class="lp-ava lp-bg-violet">A</span><ug-t data-i18n="lp_103">Участник A</ug-t><b>86</b></li>
+              <li><span class="lp-rank__n">2</span><span class="lp-ava lp-bg-teal">B</span><ug-t data-i18n="lp_104">Участник B</ug-t><b>81</b></li>
+              <li class="me"><span class="lp-rank__n">3</span><span class="lp-ava lp-bg-amber" data-i18n="lp_105">Я</span><ug-t data-i18n="lp_106">Ты</ug-t><b>78</b></li>
+              <li><span class="lp-rank__n">4</span><span class="lp-ava lp-bg-coral">C</span><ug-t data-i18n="lp_107">Участник C</ug-t><b>74</b></li>
+            </ol>
+            <p class="lp-note" data-i18n="lp_108">Сравнивай свои результаты с другими абитуриентами того же трека.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ============================== 4. БЕСПЛАТНО VS ПЛАТНО ============================== #}
+  <section class="lp-section lp-compare">
+    <div class="lp-wrap lp-compare__grid">
+      <div class="lp-head" data-reveal>
+        <span class="lp-kicker" data-i18n="lp_109">Бесплатно или Prep</span>
+        <h2 class="lp-h2" data-i18n="lp_110">Бесплатный тест показывает формат. Prep готовит к экзамену.</h2>
+        <p class="lp-sub" data-i18n="lp_111">Бесплатно на сайте есть один sample test: он одинаковый для всех. Всё остальное открывается в кабинете.</p>
+
+        <figure class="lp-photo lp-photo--side">
+          <img src="https://images.unsplash.com/photo-1760111085279-6c4b6d831acc?auto=format&fit=crop&w=900&q=75"
+               alt="Студенты идут по территории университета" width="900" height="600" loading="lazy" data-i18n-attr="alt:lp_003">
+          <figcaption class="lp-credit">
+            <ug-t data-i18n="lp_016">Фото:</ug-t> <a href="https://unsplash.com/@brelynkk?utm_source=unigo&utm_medium=referral" target="_blank" rel="noopener noreferrer">Brelyn Bashrum</a> /
+            <a href="https://unsplash.com/?utm_source=unigo&utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="lp-table" data-reveal>
+        <div class="lp-table__row lp-table__head">
+          <span></span><span data-i18n="lp_112">Бесплатно</span><span class="lp-table__pro">{{ APP_NAME }} Prep</span>
+        </div>
+        <div class="lp-table__row"><span>Sample test</span><span class="y"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span><span class="y"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+        <div class="lp-table__row"><span data-i18n="lp_113">Список предметов и target level</span><span class="y"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span><span class="y"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+        <div class="lp-table__row"><span data-i18n="lp_114">Реальные вопросы вступительных экзаменов</span><span class="n"><svg class="lp-i" aria-hidden="true"><use href="#i-x"/></svg></span><span class="y"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+        <div class="lp-table__row"><span data-i18n="lp_115">Решения и объяснения к ответам</span><span class="n"><svg class="lp-i" aria-hidden="true"><use href="#i-x"/></svg></span><span class="y"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+        <div class="lp-table__row"><span data-i18n="lp_116">Пробные экзамены с таймером</span><span class="n"><svg class="lp-i" aria-hidden="true"><use href="#i-x"/></svg></span><span class="y"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+        <div class="lp-table__row"><span data-i18n="lp_117">Прогресс и статистика ошибок</span><span class="n"><svg class="lp-i" aria-hidden="true"><use href="#i-x"/></svg></span><span class="y"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+        <div class="lp-table__row"><span data-i18n="lp_118">План подготовки и конспекты</span><span class="n"><svg class="lp-i" aria-hidden="true"><use href="#i-x"/></svg></span><span class="y"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+        <div class="lp-table__row"><span data-i18n="lp_119">Избранное и рейтинг</span><span class="n"><svg class="lp-i" aria-hidden="true"><use href="#i-x"/></svg></span><span class="y"><svg class="lp-i" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+        <div class="lp-table__row lp-table__foot">
+          <span></span><span data-i18n="lp_120">0 сум</span><span class="lp-table__pro" data-i18n="lp_121">100 000 сум / трек</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ============================== 5. КАК НАЧАТЬ + ЦЕНА ============================== #}
+  <section class="lp-section lp-price" id="lpPrice">
+    <div class="lp-wrap">
+      <div class="lp-head lp-head--center" data-reveal>
+        <span class="lp-kicker lp-kicker--light" data-i18n="lp_122">Цена</span>
+        <h2 class="lp-h2 lp-h2--light" data-i18n="lp_123">Один платёж за трек. Доступ навсегда.</h2>
+        <p class="lp-sub lp-sub--light" data-i18n="lp2_p_sub">Сначала бесплатный sample test: посмотри формат и интерфейс. Платишь, только когда готов начать подготовку.</p>
+      </div>
+
+      <div class="lp-price__grid">
+        <div class="lp-card-price" data-reveal>
+          <div class="lp-card-price__ribbon" data-i18n="lp2_p_ribbon">Один платёж · навсегда</div>
+          <div class="lp-card-price__name" data-i18n="lp_126">{{ APP_NAME }} Prep · 1 трек</div>
+
+          <div class="lp-tracks" role="radiogroup" aria-label="Выбери трек" data-i18n-attr="aria-label:lp_004">
+            <button type="button" class="lp-track is-active" data-track="Westminster" role="radio" aria-checked="true">Westminster</button>
+            <button type="button" class="lp-track" data-track="INHA" role="radio" aria-checked="false">INHA</button>
+            <button type="button" class="lp-track" data-track="Turin" role="radio" aria-checked="false">Turin</button>
+          </div>
+
+          <div class="lp-amount"><b>100 000</b><span data-i18n="lp_127">сум</span></div>
+          <div class="lp-amount__note" data-i18n="lp_128">разово · без подписки · доступ навсегда</div>
+
+          <ul class="lp-incl">
+            <li data-i18n="lp_129">Реальные вопросы вступительных выбранного трека</li>
+            <li data-i18n="lp_130">Решения и объяснения к каждому вопросу</li>
+            <li data-i18n="lp_116">Пробные экзамены с таймером</li>
+            <li data-i18n="lp_131">Прогресс, статистика ошибок и рейтинг</li>
+            <li data-i18n="lp_132">План подготовки, конспекты, избранное</li>
+          </ul>
+
+          <button type="button" class="lp-btn lp-btn--amber lp-btn--lg lp-btn--block" data-open-apply data-track-cta="price" data-i18n="lp2_p_btn">
+            Получить доступ к треку
+          </button>
+          <div class="lp-pay">
+            <span data-i18n="lp_134">Оплата:</span>
+            <span class="lp-paychip">Click</span>
+            <span class="lp-paychip" data-i18n="lp_135">Банковская карта</span>
+          </div>
+        </div>
+
+        <div class="lp-how" data-reveal>
+          <h3 data-i18n="lp_136">Как получить доступ</h3>
+          <ol class="lp-how__list">
+            <li><span class="lp-how__n lp-bg-teal"><svg class="lp-i" aria-hidden="true"><use href="#i-file-check-2"/></svg></span><div><b data-i18n="lp2_h1">Пройди бесплатный sample test</b><small data-i18n="lp2_h1d">Тот же экран, что и в кабинете. Без оплаты, чтобы понять формат экзамена.</small></div></li>
+            <li><span class="lp-how__n lp-bg-blue"><svg class="lp-i" aria-hidden="true"><use href="#i-send"/></svg></span><div><b data-i18n="lp_137">Оставляешь заявку</b><small data-i18n="lp2_h2d">Выбираешь трек и пишешь нам в Telegram или оставляешь номер телефона.</small></div></li>
+            <li><span class="lp-how__n lp-bg-violet"><svg class="lp-i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b data-i18n="lp_139">Звонок администратора</b><small data-i18n="lp_140">Уточняем трек и открываем доступ.</small></div></li>
+            <li><span class="lp-how__n lp-bg-amber"><svg class="lp-i" aria-hidden="true"><use href="#i-credit-card"/></svg></span><div><b data-i18n="lp_142">Оплата через Click или картой</b><small data-i18n="lp_143">После подтверждения администратором доступ остаётся навсегда.</small></div></li>
+          </ol>
+
+          <figure class="lp-photo lp-photo--how">
+            <img src="https://images.unsplash.com/photo-1775623606645-470e04a881cb?auto=format&fit=crop&w=900&q=75"
+                 alt="Выпускники подбрасывают шапки" width="900" height="500" loading="lazy" data-i18n-attr="alt:lp_005">
+            <figcaption class="lp-credit">
+              <ug-t data-i18n="lp_016">Фото:</ug-t> <a href="https://unsplash.com/@sabbirbdbu?utm_source=unigo&utm_medium=referral" target="_blank" rel="noopener noreferrer">Md.Sabbir Sikder</a> /
+              <a href="https://unsplash.com/?utm_source=unigo&utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="lp-try" data-reveal>
+        <span class="lp-try__ico"><svg class="lp-i" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg></span>
+        <div class="lp-try__txt">
+          <b data-i18n="lp2_try_t">Не уверен? Сначала попробуй формат бесплатно</b>
+          <span data-i18n="lp2_try_d">Бесплатный sample test повторяет экран экзамена из кабинета: таймер, навигатор по вопросам, отметка вопроса и итоговый разбор.</span>
+        </div>
+        <a class="lp-btn lp-btn--amber" href="{% url 'exam_instructions' %}" data-track-cta="try_sample"><span data-i18n="lp2_cta_sample_short">Открыть sample test</span><svg class="lp-i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  {# ============================== 6. FAQ ============================== #}
+  <section class="lp-section lp-faq">
+    <div class="lp-wrap lp-faq__wrap">
+      <div class="lp-head lp-head--center" data-reveal>
+        <span class="lp-kicker" data-i18n="lp_144">Вопросы</span>
+        <h2 class="lp-h2" data-i18n="lp_145">Частые вопросы</h2>
+      </div>
+
+      <div class="lp-faq__list" data-reveal>
+        <details class="lp-qa" open>
+          <summary data-i18n="lp_146">Что я получу бесплатно?</summary>
+          <p data-i18n="lp_147">На сайте бесплатно доступен один sample test, одинаковый для всех, а также список предметов и target level для поступления. Реальные вопросы вступительных и все функции кабинета открываются в {{ APP_NAME }} Prep.</p>
+        </details>
+        <details class="lp-qa">
+          <summary data-i18n="lp2_f_t">Можно ли попробовать до оплаты?</summary>
+          <p data-i18n="lp2_f_d">Да: бесплатный sample test показывает тот же экран и формат, что в кабинете. Отдельного пробного периода у кабинета нет, доступ к реальным вопросам открывается после оплаты трека.</p>
+        </details>
+        <details class="lp-qa">
+          <summary data-i18n="lp_150">Сколько стоит и что значит «доступ навсегда»?</summary>
+          <p data-i18n="lp_151">100 000 сум за один трек, один раз. Подписки и ежемесячных платежей нет: оплаченный трек остаётся в твоём кабинете без ограничения по сроку.</p>
+        </details>
+        <details class="lp-qa">
+          <summary data-i18n="lp_152">Как оплатить?</summary>
+          <p data-i18n="lp_153">Через Click или банковской картой. После оплаты администратор подтверждает её по звонку, и доступ остаётся открытым.</p>
+        </details>
+        <details class="lp-qa">
+          <summary data-i18n="lp_154">Какие университеты есть?</summary>
+          <p data-i18n="lp_155">Сейчас есть треки Westminster, INHA и Turin (филиалы в Ташкенте). Можно купить один трек или несколько, каждый оплачивается отдельно.</p>
+        </details>
+        <details class="lp-qa">
+          <summary data-i18n="lp_156">Есть ли видео-уроки или AI-помощник?</summary>
+          <p data-i18n="lp_157">Нет. В кабинете реальные вопросы с решениями, пробные экзамены, конспекты и инструменты для отслеживания прогресса.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  {# ============================== 7. ФИНАЛЬНЫЙ CTA ============================== #}
+  <section class="lp-final">
+    <div class="lp-wrap">
+      <div class="lp-final__inner" data-reveal>
+        <div>
+          <h2 data-i18n="lp2_fin_t">Начни с бесплатного sample test</h2>
+          <p data-i18n="lp2_fin_d">Посмотри, как проходит экзамен, а потом выбери трек своего университета.</p>
+        </div>
+        <div class="lp-final__btns">
+          <a class="lp-btn lp-btn--amber lp-btn--lg" href="{% url 'exam_instructions' %}" data-track-cta="final_sample"><svg class="lp-i" aria-hidden="true"><use href="#i-file-check-2"/></svg><span data-i18n="lp2_cta_sample_short">Открыть sample test</span></a>
+          <button type="button" class="lp-btn lp-btn--ghost lp-btn--lg" data-open-apply data-track-cta="final" data-i18n="lp_160">Оставить заявку</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ============================== STICKY CTA ============================== #}
+  <div class="lp-sticky" id="lpSticky" aria-hidden="true">
+    <div class="lp-sticky__inner">
+      <div class="lp-sticky__text">
+        <b>{{ APP_NAME }} Prep</b>
+        <span data-i18n="lp2_st_d">100 000 сум за трек: один раз и навсегда</span>
+      </div>
+      <button type="button" class="lp-btn lp-btn--amber" data-open-apply data-track-cta="sticky" tabindex="-1" data-i18n="lp2_st_btn">Получить доступ</button>
+    </div>
+  </div>
+
+  {# ============================== МОДАЛКА ЗАЯВКИ ============================== #}
+  <div class="lp-modal" id="lpApply" role="dialog" aria-modal="true" aria-labelledby="lpApplyTitle" hidden>
+    <div class="lp-modal__box">
+      <button type="button" class="lp-modal__close" data-close-apply aria-label="Закрыть" data-i18n-attr="aria-label:lp_006">×</button>
+      <h3 id="lpApplyTitle" data-i18n="lp2_m_t">Заявка на доступ к Prep</h3>
+      <p data-i18n="lp_164">Выбери трек и напиши нам. Администратор перезвонит и откроет доступ.</p>
+
+      <div class="lp-tracks lp-tracks--modal" role="radiogroup" aria-label="Трек" data-i18n-attr="aria-label:lp_007">
+        <button type="button" class="lp-track is-active" data-track="Westminster" role="radio" aria-checked="true">Westminster</button>
+        <button type="button" class="lp-track" data-track="INHA" role="radio" aria-checked="false">INHA</button>
+        <button type="button" class="lp-track" data-track="Turin" role="radio" aria-checked="false">Turin</button>
+      </div>
+
+      <form class="lp-form" id="lpLeadForm" data-url="{% url 'lead_create' %}" novalidate>
+        {% csrf_token %}
+        <input type="hidden" id="lpLeadToken" value="{{ lead_token }}">
+        <div class="lp-form__hp" aria-hidden="true">
+          <label>Website <input type="text" id="lpLeadWebsite" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <label class="lp-form__field">
+          <span data-i18n="lp_168">Ваше имя</span>
+          <input class="lp-form__input" id="lpLeadName" name="name" type="text" required maxlength="255" autocomplete="name" data-i18n-attr="placeholder:lp_169" placeholder="Жавохир">
+        </label>
+        <label class="lp-form__field">
+          <span data-i18n="lp_170">Телефон</span>
+          <input class="lp-form__input" id="lpLeadPhone" name="phone" type="tel" required value="+998 " maxlength="17" minlength="17" autocomplete="tel" inputmode="numeric" pattern="\+998 [0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}" data-phone-mask>
+        </label>
+        <button type="submit" class="lp-btn lp-btn--amber lp-btn--block" id="lpLeadSubmit" data-i18n="lp_171">Отправить заявку</button>
+        <p class="lp-form__status" id="lpLeadStatus" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <small class="lp-modal__hint lp-modal__or" data-i18n="lp_172">или свяжитесь с нами напрямую</small>
+
+      <a class="lp-btn lp-btn--tg lp-btn--block" id="lpTgLink" href="https://t.me/Joha_JST" target="_blank" rel="noopener noreferrer">
+        <svg class="lp-i" aria-hidden="true"><use href="#i-send"/></svg>
+        <ug-t data-i18n="lp_165">Написать в Telegram</ug-t>
+      </a>
+      <a class="lp-btn lp-btn--outline lp-btn--block" href="tel:+998508864668" data-i18n="lp_166">
+        Позвонить: +998 50 886 46 68
+      </a>
+      <small class="lp-modal__hint" data-i18n="lp_167">Каждый день 09:00 – 21:00</small>
+    </div>
+  </div>
+
+</main>
+{% endblock %}
+
+{% block extra_js %}{% if demo_url %}<script src="{% static 'vendor/katex/katex.min.js' %}" defer></script>
+<script src="{% static 'js/sample-exam.js' %}?v={{ STATIC_VERSION }}" data-url="{{ demo_url }}" data-static="{% static '' %}" defer></script>{% endif %}
+<script src="{% static 'js/prep-landing.js' %}?v={{ STATIC_VERSION }}" defer></script>{% endblock %}

@@ -17,17 +17,25 @@ Including another URLconf
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.conf.urls.i18n import i18n_patterns
 from django.urls import path, include
 
 from core import urls as core_urls
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path(settings.ADMIN_URL, admin.site.urls),
 ]
 
-urlpatterns += [
-    path("", include(core_urls.urlpatterns)),
-]
+# Адреса без языка: API, sitemap.xml, robots.txt.
+urlpatterns += core_urls.urlpatterns
 
+# Страницы сайта живут под префиксом языка: /uz/…, /ru/…, /en/… (корень «/» и старые адреса без
+# префикса переводит на язык посетителя SiteLocaleMiddleware, см. src/middleware.py).
+urlpatterns += i18n_patterns(
+    path("", include(core_urls.i18n_urlpatterns)),
+    prefix_default_language=True,
+)
+
+# static() работает только при DEBUG=True; на сервере статику и /media/ отдаёт nginx (docs/DEPLOY.md).
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

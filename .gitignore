@@ -180,4 +180,19 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-migrations/
+# UniGo: данные и секреты сервера
+.env.*
+!.env.example
+media/
+staticfiles/
+*.sqlite3
+
+# Миграции не хранятся в git: схема создаётся командой makemigrations (core/migrations/__init__.py остаётся в git,
+# иначе `makemigrations` без указания приложения не увидит core)
+core/migrations/*
+!core/migrations/__init__.py
+
+# Telegram-бот: локальные копии БД и миграции приложения tgbot (как у core)
+backups/
+tgbot/migrations/*
+!tgbot/migrations/__init__.py
