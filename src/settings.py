@@ -148,16 +148,27 @@ if env_str("DJANGO_DB_NAME"):
             'OPTIONS': {'sslmode': env_str("DJANGO_DB_SSLMODE", "prefer")},
         }
     }
-elif DEBUG:
-    # SQLite — только для локальной разработки.
+elif DEBUG or env_bool("DJANGO_ALLOW_SQLITE", False):
+    # SQLite: локальная разработка (DEBUG=1) или бета на хостинге без PostgreSQL (DJANGO_ALLOW_SQLITE=1,
+    # например бесплатный PythonAnywhere, docs/DEPLOY-PYTHONANYWHERE.md). Явный opt-in: забытая
+    # переменная не уведёт боевой сайт на SQLite. Остальные защиты (DEBUG=0, HTTPS и т. д.) не меняются.
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': env_str("DJANGO_SQLITE_PATH") or BASE_DIR / 'db.sqlite3',
+            'OPTIONS': {
+                # Ждём до 20 с, если файл занят другой записью, вместо мгновенного «database is locked»;
+                # IMMEDIATE берёт блокировку записи сразу, а не посреди транзакции.
+                'timeout': 20,
+                'transaction_mode': 'IMMEDIATE',
+            },
         }
     }
 else:
-    raise ImproperlyConfigured("В проде нужна PostgreSQL: задайте DJANGO_DB_NAME, DJANGO_DB_USER, DJANGO_DB_PASSWORD.")
+    raise ImproperlyConfigured(
+        "В проде нужна PostgreSQL: задайте DJANGO_DB_NAME, DJANGO_DB_USER, DJANGO_DB_PASSWORD. "
+        "Для беты без PostgreSQL можно явно включить SQLite: DJANGO_ALLOW_SQLITE=1."
+    )
 
 # Кэш нужен для ограничения частоты запросов (общий для всех процессов gunicorn).
 # Таблицу создаёт `python manage.py createcachetable`.

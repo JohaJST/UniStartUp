@@ -2,6 +2,8 @@
 
 Схема: **nginx** (HTTPS, статика, `/media/`) → **gunicorn** (Django) → **PostgreSQL**.
 
+Бета-версия на бесплатном PythonAnywhere (SQLite) и перенос данных в PostgreSQL: [DEPLOY-PYTHONANYWHERE.md](DEPLOY-PYTHONANYWHERE.md).
+
 ## 1. Переменные окружения
 
 Полный список с примерами — в `.env.example`. На сервере их задают в окружении сервиса (systemd `EnvironmentFile=`, права `600`), файл `.env` в git не попадает.
@@ -12,7 +14,8 @@
 | `DJANGO_ALLOWED_HOSTS` | да | домены через запятую |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | да | `https://домен` через запятую |
 | `DJANGO_ADMIN_URL` | да | свой адрес админки, например `panel-k3x9f2q8w1/` (стандартный `admin/` в проде запрещён) |
-| `DJANGO_DB_NAME/USER/PASSWORD/HOST/PORT` | да | PostgreSQL (SQLite только при `DJANGO_DEBUG=1`) |
+| `DJANGO_DB_NAME/USER/PASSWORD/HOST/PORT` | да | PostgreSQL (SQLite только при `DJANGO_DEBUG=1` или явном `DJANGO_ALLOW_SQLITE=1` для беты, см. `docs/DEPLOY-PYTHONANYWHERE.md`) |
+| `DJANGO_ALLOW_SQLITE`, `DJANGO_SQLITE_PATH` | нет | бета на хостинге без PostgreSQL: разрешает SQLite в проде (DEBUG остаётся выключенным); путь к файлу БД. Если задан `DJANGO_DB_NAME`, берётся PostgreSQL |
 | `DJANGO_BEHIND_PROXY` | за nginx: `1` | доверять `X-Forwarded-Proto` и брать IP клиента из `X-Forwarded-For` |
 | `DJANGO_HSTS_SECONDS` | нет | по умолчанию 3600; после проверки HTTPS поднять до `31536000` |
 | `DJANGO_SITE_URL` | рекомендуется | публичный адрес `https://unigo.uz` для sitemap, canonical и Open Graph (см. `docs/SEO.md`) |
@@ -23,7 +26,7 @@
 | `DJANGO_UMAMI_SCRIPT_URL` | нет | по умолчанию `https://cloud.umami.is/script.js`; для своего сервера Umami — его адрес (https) |
 | `DJANGO_DEBUG` | нет | **по умолчанию выключен**; `1` только локально |
 
-Приложение само отказывается стартовать при DEBUG-режиме без ключа, с коротким/`django-insecure` ключом, без хостов, с админкой на `/admin/` или без PostgreSQL.
+Приложение само отказывается стартовать при DEBUG-режиме без ключа, с коротким/`django-insecure` ключом, без хостов, с админкой на `/admin/` или без PostgreSQL (кроме явного `DJANGO_ALLOW_SQLITE=1`).
 
 ## 2. Каждый релиз
 
