@@ -38,11 +38,13 @@ class SeoTests(TestCase):
         self.assertTrue(resp["Content-Type"].startswith("application/xml"))
         locs = [e.text for e in ET.fromstring(resp.content).findall("s:url/s:loc", NS)]
         base = "http://testserver"
-        for path in ("/", "/directions.html", "/universities.html", "/prep-course.html",
-                     f"/direction-detail.html?id={self.d.pk}", f"/university-detail.html?id={self.u.pk}",
-                     f"/track-detail.html?id={self.t.pk}", f"/subject-materials.html?subjectId={self.s.pk}"):
-            self.assertIn(base + path, locs)
-        self.assertNotIn(f"{base}/subject-materials.html?subjectId={self.s2.pk}", locs)  # без материалов
+        for lang in ("uz", "ru", "en"):  # каждая страница есть на каждом языке
+            for path in (f"/{lang}/", f"/{lang}/directions.html", f"/{lang}/universities.html", f"/{lang}/prep-course.html",
+                         f"/{lang}/direction-detail.html?id={self.d.pk}", f"/{lang}/university-detail.html?id={self.u.pk}",
+                         f"/{lang}/track-detail.html?id={self.t.pk}", f"/{lang}/subject-materials.html?subjectId={self.s.pk}"):
+                self.assertIn(base + path, locs)
+        self.assertEqual(len(locs), len(set(locs)))
+        self.assertFalse([u for u in locs if "subjectId=%d" % self.s2.pk in u])  # без материалов
         self.assertFalse([u for u in locs if "exam" in u or "result" in u or "api" in u or "language" in u])
         self.assertIn("<lastmod>", resp.content.decode())
 
@@ -52,40 +54,39 @@ class SeoTests(TestCase):
         self.assertTrue(all(u.startswith("https://unigo.example/") for u in locs))
         robots = self.client.get("/robots.txt").content.decode()
         self.assertIn("Sitemap: https://unigo.example/sitemap.xml", robots)
-        html = self.client.get("/directions.html").content.decode()
-        self.assertEqual(meta(html, "property", "og:url"), "https://unigo.example/directions.html")
+        html = self.client.get("/uz/directions.html").content.decode()
+        self.assertEqual(meta(html, "property", "og:url"), "https://unigo.example/uz/directions.html")
         self.assertTrue(meta(html, "property", "og:image").startswith("https://unigo.example/static/images/og-default"))
 
     def test_robots(self):
         resp = self.client.get("/robots.txt")
         self.assertTrue(resp["Content-Type"].startswith("text/plain"))
         text = resp.content.decode()
-        for p in ("/api/", "/exam-format.html", "/result.html", "/exam-instructions.html", "/subject-language.html"):
+        for p in ("/api/", "/uz/exam-format.html", "/uz/result.html", "/uz/exam-instructions.html", "/uz/subject-language.html"):
             self.assertIn(f"Disallow: {p}", text)
         self.assertIn("Sitemap: http://testserver/sitemap.xml", text)
         self.assertNotIn("admin", text.lower())  # секретный адрес админки не светим
 
     def test_static_page_meta_by_language(self):
-        html = self.client.get("/directions.html").content.decode()
+        html = self.client.get("/uz/directions.html").content.decode()
         self.assertIn("<title", html)
         self.assertEqual(meta(html, "property", "og:title"), "UniGo — Yo'nalishlar")
-        self.client.cookies["qb_lang"] = "ru"
-        html = self.client.get("/directions.html").content.decode()
+        html = self.client.get("/ru/directions.html").content.decode()
         self.assertIn(">UniGo — Направления</title>", html)
         self.assertIn("Направления обучения", meta(html, "name", "description"))
         self.assertEqual(meta(html, "property", "og:locale"), "ru_RU")
         self.assertEqual(meta(html, "name", "twitter:card"), "summary_large_image")
-        self.assertIn('<link rel="canonical" href="http://testserver/directions.html">', html)
+        self.assertIn('<link rel="canonical" href="http://testserver/ru/directions.html">', html)
         self.assertIn('content="index, follow', html)
 
     def test_home_canonical(self):
-        for path in ("/", "/index"):
-            html = self.client.get(path).content.decode()
-            self.assertIn('<link rel="canonical" href="http://testserver/">', html)
+        html = self.client.get("/uz/").content.decode()
+        self.assertIn('<link rel="canonical" href="http://testserver/uz/">', html)
+        html = self.client.get("/en/").content.decode()
+        self.assertIn('<link rel="canonical" href="http://testserver/en/">', html)
 
     def test_detail_page_meta_from_db(self):
-        self.client.cookies["qb_lang"] = "en"
-        html = self.client.get(f"/direction-detail.html?id={self.d.pk}").content.decode()
+        html = self.client.get(f"/en/direction-detail.html?id={self.d.pk}").content.decode()
         self.assertIn(">UniGo — Cyber</title>", html)
         desc = meta(html, "name", "description")
         self.assertLessEqual(len(desc), seo.DESCRIPTION_MAX)
@@ -93,39 +94,38 @@ class SeoTests(TestCase):
         self.assertNotIn("<b>", desc)
         self.assertNotIn("\n", desc)
         self.assertEqual(meta(html, "property", "og:description"), desc)
-        self.assertIn(f'href="http://testserver/direction-detail.html?id={self.d.pk}"', html)
+        self.assertIn(f'href="http://testserver/en/direction-detail.html?id={self.d.pk}"', html)
 
     def test_description_fallback_to_template(self):
-        self.client.cookies["qb_lang"] = "en"
-        html = self.client.get(f"/direction-detail.html?id={self.d2.pk}").content.decode()
+        html = self.client.get(f"/en/direction-detail.html?id={self.d2.pk}").content.decode()
         self.assertIn("Empty: study programs", meta(html, "name", "description"))
 
     def test_track_and_university(self):
-        html = self.client.get(f"/track-detail.html?id={self.t.pk}").content.decode()
+        html = self.client.get(f"/uz/track-detail.html?id={self.t.pk}").content.decode()
         self.assertIn(">UniGo — Alpha U · CS</title>", html)
         self.assertEqual(meta(html, "property", "og:image"), "http://testserver/media/tracks/backgrounds/a.jpg")
-        html = self.client.get(f"/university-detail.html?id={self.u.pk}").content.decode()
+        html = self.client.get(f"/uz/university-detail.html?id={self.u.pk}").content.decode()
         self.assertEqual(meta(html, "name", "description"), "About Alpha")
         self.assertTrue(meta(html, "property", "og:image").endswith("/static/images/og-default.png"))  # нет фото
 
     def test_noindex_pages(self):
-        for url in ("/exam-instructions.html", "/exam-format.html", "/result.html",
-                    f"/subject-language.html?subjectId={self.s.pk}", f"/subject-materials.html?subjectId={self.s2.pk}"):
+        for url in ("/uz/exam-instructions.html", "/uz/exam-format.html", "/uz/result.html",
+                    f"/uz/subject-language.html?subjectId={self.s.pk}", f"/uz/subject-materials.html?subjectId={self.s2.pk}"):
             html = self.client.get(url).content.decode()
             self.assertIn('<meta name="robots" content="noindex, nofollow">', html, url)
-        html = self.client.get(f"/subject-materials.html?subjectId={self.s.pk}").content.decode()
+        html = self.client.get(f"/uz/subject-materials.html?subjectId={self.s.pk}").content.decode()
         self.assertIn('content="index, follow', html)
 
     def test_markup_is_escaped(self):
         u = University.objects.create(name='X "<i>"', location="L", desc='say "hi" <script>1</script>')
-        html = self.client.get(f"/university-detail.html?id={u.pk}").content.decode()
+        html = self.client.get(f"/uz/university-detail.html?id={u.pk}").content.decode()
         self.assertNotIn("<script>1", html)
         self.assertIn('content="say &quot;hi&quot; 1"', html)
 
     def test_x_robots_tag(self):
         self.assertEqual(self.client.get("/api/exam/999/sample/")["X-Robots-Tag"], "noindex, nofollow")  # 404
-        self.assertEqual(self.client.get("/direction-detail.html?id=0")["X-Robots-Tag"], "noindex, nofollow")
-        self.assertNotIn("X-Robots-Tag", self.client.get("/directions.html"))
+        self.assertEqual(self.client.get("/uz/direction-detail.html?id=0")["X-Robots-Tag"], "noindex, nofollow")
+        self.assertNotIn("X-Robots-Tag", self.client.get("/uz/directions.html"))
 
     def test_clean_text(self):
         self.assertEqual(seo.clean_text("  a \n <p>b</p> "), "a b")

@@ -57,14 +57,14 @@ class UmamiTests(TestCase):
         self.assertEqual(umami_origins("not a url"), ("", ""))
 
     def test_script_absent_when_disabled(self):
-        html = self.client.get("/").content.decode()
+        html = self.client.get("/uz/").content.decode()
         self.assertNotIn("umami", html.lower().replace("static/js/analytics.js", ""))
         self.assertIn("js/analytics.js", html)
 
     @override_settings(UMAMI_ENABLED=True, UMAMI_WEBSITE_ID="11111111-2222-3333-4444-555555555555",
                        UMAMI_SCRIPT_URL="https://cloud.umami.is/script.js")
     def test_script_present_when_enabled(self):
-        html = self.client.get("/").content.decode()
+        html = self.client.get("/uz/").content.decode()
         self.assertIn('src="https://cloud.umami.is/script.js"', html)
         self.assertIn('data-website-id="11111111-2222-3333-4444-555555555555"', html)
         self.assertIn('data-do-not-track="true"', html)

@@ -35,7 +35,7 @@ class ListPagesTests(TestCase):
         make_track(cls.u2, cls.d2, "D")
 
     def test_directions_counts_come_from_db(self):
-        r = self.client.get("/directions.html")
+        r = self.client.get("/uz/directions.html")
         self.assertEqual(r.status_code, 200)
         html = r.content.decode()
         self.assertEqual(html.count('class="dir-row"'), 3)
@@ -47,21 +47,19 @@ class ListPagesTests(TestCase):
         self.assertIn('data-i18n-args=\'{"n": 3}\'', html)  # «Всего»
 
     def test_directions_search_text_has_all_languages(self):
-        html = self.client.get("/directions.html").content.decode()
+        html = self.client.get("/uz/directions.html").content.decode()
         m = re.search(r'data-cat="aniq" data-search="([^"]*)"', html)
         for word in ("kiberxavfsizlik", "кибербезопасность", "cybersecurity"):
             self.assertIn(word, m.group(1))
 
     def test_directions_use_current_language(self):
-        self.client.cookies["qb_lang"] = "ru"
-        html = self.client.get("/directions.html").content.decode()
+        html = self.client.get("/ru/directions.html").content.decode()
         self.assertIn(">Кибербезопасность</a>", html)
-        self.client.cookies["qb_lang"] = "uz"
-        self.assertIn(">Kiberxavfsizlik</a>", self.client.get("/directions.html").content.decode())
+        self.assertIn(">Kiberxavfsizlik</a>", self.client.get("/uz/directions.html").content.decode())
 
     def test_directions_escape_html(self):
         Direction.objects.create(name='<script>alert(1)</script>', short_desc='"><img src=x onerror=alert(1)>')
-        html = self.client.get("/directions.html").content.decode()
+        html = self.client.get("/uz/directions.html").content.decode()
         self.assertNotIn("<script>alert(1)</script>", html)
         self.assertNotIn("<img src=x", html)
         self.assertIn("&lt;script&gt;", html)
@@ -69,11 +67,11 @@ class ListPagesTests(TestCase):
     def test_directions_empty_db(self):
         UniversityTrack.objects.all().delete()
         Direction.objects.all().delete()
-        r = self.client.get("/directions.html")
+        r = self.client.get("/uz/directions.html")
         self.assertEqual(r.status_code, 200)
 
     def test_universities_counts_and_links(self):
-        html = self.client.get("/universities.html").content.decode()
+        html = self.client.get("/uz/universities.html").content.decode()
         alpha = re.search(r'<article[^>]*data-search="alpha[^"]*".*?</article>', html, re.S).group(0)
         self.assertIn('data-i18n="p2b_faculties_count" data-i18n-args=\'{"n": 1}\'', alpha)
         self.assertIn('data-i18n="p2b_directions_count" data-i18n-args=\'{"n": 1}\'', alpha)
@@ -84,7 +82,7 @@ class ListPagesTests(TestCase):
         self.assertIn('data-i18n-args=\'{"n": 2}\'', beta)
 
     def test_universities_search_includes_country_translations(self):
-        html = self.client.get("/universities.html").content.decode()
+        html = self.client.get("/uz/universities.html").content.decode()
         s = re.search(r'data-search="(alpha[^"]*)"', html).group(1)
         for word in ("italiya", "италия", "italy"):
             self.assertIn(word, s)
@@ -92,19 +90,19 @@ class ListPagesTests(TestCase):
     def test_university_logo_or_monogram(self):
         self.u1.logo.save("alpha.png", SimpleUploadedFile("alpha.png", b"x"), save=True)
         self.addCleanup(self.u1.logo.delete, save=False)
-        html = self.client.get("/universities.html").content.decode()
+        html = self.client.get("/uz/universities.html").content.decode()
         self.assertIn('class="ug-mark has-logo"', html)
         self.assertRegex(html, r'<img src="/media/universities/logos/alpha[^"]*\.png"')
         self.assertIn(">BETA</span>", html)   # без логотипа — монограмма
 
     def test_home_counts_from_db(self):
-        html = self.client.get("/").content.decode()
+        html = self.client.get("/uz/").content.decode()
         self.assertIn('data-i18n="home_dir_meta" data-i18n-args=\'{"n": 3}\'', html)
         self.assertIn('data-i18n="home_uni_meta" data-i18n-args=\'{"n": 2}\'', html)
         self.assertNotIn("id=muhandislik", html)
 
     def test_pages_do_not_use_mock_db(self):
-        for url in ("/", "/directions.html", "/universities.html"):
+        for url in ("/uz/", "/uz/directions.html", "/uz/universities.html"):
             self.assertNotIn("SQL_DB", self.client.get(url).content.decode(), url)
 
 
@@ -132,7 +130,7 @@ class DirectionJobsListTests(TestCase):
         cls.none = Direction.objects.create(name="NoJobs", category="texnik", icon="engineering")
 
     def html(self):
-        return self.client.get("/directions.html").content.decode()
+        return self.client.get("/uz/directions.html").content.decode()
 
     def test_limit_and_more_chip(self):
         row = self.html().split(f"?id={self.many.pk}", 1)[1].split("</tr>", 1)[0]
@@ -153,7 +151,7 @@ class DirectionJobsListTests(TestCase):
 
     def test_no_n_plus_one_queries(self):
         with self.assertNumQueries(2):
-            self.client.get("/directions.html")
+            self.client.get("/uz/directions.html")
 
     def test_footer_has_no_dead_materials_link(self):
-        self.assertNotIn('href="/subject-materials.html"', self.html())
+        self.assertNotIn('href="/uz/subject-materials.html"', self.html())

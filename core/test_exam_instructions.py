@@ -21,7 +21,7 @@ class ExamInstructionsTests(TestCase):
                                              duration_minutes=30, total_questions=10)
 
     def get(self, q=""):
-        return self.client.get("/exam-instructions.html" + q)
+        return self.client.get("/uz/exam-instructions.html" + q)
 
     def test_values_come_from_exam_of_track(self):
         html = self.get(f"?track={self.t_exam.pk}").content.decode()
@@ -31,13 +31,13 @@ class ExamInstructionsTests(TestCase):
         self.assertIn("−0.25<", html)
         self.assertIn('{"n": "0.25"}', html)
         self.assertIn("With exam", html)                       # хлебная крошка программы
-        self.assertIn(f"/exam-format.html?track={self.t_exam.pk}", html)
-        self.assertIn(f"/track-detail.html?id={self.t_exam.pk}", html)
+        self.assertIn(f"/uz/exam-format.html?track={self.t_exam.pk}", html)
+        self.assertIn(f"/uz/track-detail.html?id={self.t_exam.pk}", html)
 
     def test_without_track_uses_default_exam(self):
         html = self.get().content.decode()
         self.assertIn('id="eiCount">40<', html)   # первый экзамен по порядку
-        self.assertIn(f"/directions.html", html)
+        self.assertIn(f"/uz/directions.html", html)
         self.assertNotIn("?track=", html.split('id="eiStart"')[1][:200])
 
     def test_track_without_exam_falls_back(self):

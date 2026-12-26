@@ -149,7 +149,7 @@ def home(request):
     return render(request, f"{PAGES_DIR}/index.html", {
         "directions_total": Direction.objects.count(),
         "universities_total": University.objects.count(),
-        "seo": seo.page(request, title_key="title_home", desc_key="seo_home_desc", path="/"),
+        "seo": seo.page(request, title_key="title_home", desc_key="seo_home_desc"),
     })
 
 

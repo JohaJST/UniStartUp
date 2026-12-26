@@ -35,7 +35,7 @@ class ThemeTests(TestCase):
         self.assertNotIn("var(--on1", text)
 
     def test_base_has_theme_block_with_nonce(self):
-        html = self.client.get("/").content.decode()
+        html = self.client.get("/uz/").content.decode()
         self.assertIn("window.UG_THEME", html)
         self.assertRegex(html, r'<script nonce="[^"]+">\s*window\.UG_THEME')
         self.assertIn("css/palette.css", html)

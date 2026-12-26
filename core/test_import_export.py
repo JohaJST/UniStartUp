@@ -310,5 +310,5 @@ class HelpersTests(TestCase):
 
     def test_search_still_works(self):
         make_site_data()
-        r = self.client.get("/")  # публичная часть не затронута
+        r = self.client.get("/uz/")  # публичная часть не затронута
         self.assertEqual(r.status_code, 200)

@@ -1,5 +1,36 @@
 from django.conf import settings
+from django.http import HttpResponsePermanentRedirect, HttpResponseRedirect
+from django.middleware.locale import LocaleMiddleware
 from django.utils import translation
+from django.utils.cache import patch_cache_control
+
+
+class SiteLocaleMiddleware(LocaleMiddleware):
+    """
+    LocaleMiddleware для адресов с префиксом языка (/uz/, /ru/, /en/).
+
+    Язык запроса: префикс в адресе -> cookie qb_lang -> Accept-Language -> LANGUAGE_CODE.
+    Если адрес без префикса не найден, но с префиксом существует, отправляем на него:
+      * корень «/» -> 302: язык выбирается по посетителю, поэтому редирект не постоянный;
+      * старые адреса (/directions.html, /index и т. п.) -> 301: поисковики переносят вес на языковые адреса.
+    Такие редиректы зависят от Cookie и Accept-Language (Django ставит Vary); дополнительно запрещаем
+    кэшировать их в браузере, иначе первый выбранный язык «залипнет» у посетителя.
+    Страницы с префиксом от cookie не зависят: у них нет ни Vary, ни Set-Cookie.
+    """
+
+    response_redirect_class = HttpResponsePermanentRedirect
+
+    def process_response(self, request, response):
+        was_missing = response.status_code == 404
+        response = super().process_response(request, response)
+        if was_missing and isinstance(response, HttpResponsePermanentRedirect):
+            if request.path_info == "/":
+                temporary = HttpResponseRedirect(response["Location"])
+                for header, value in response.headers.items():
+                    temporary.headers.setdefault(header, value)
+                response = temporary
+            patch_cache_control(response, private=True, no_cache=True, max_age=0)
+        return response
 
 
 class AdminLanguageMiddleware:

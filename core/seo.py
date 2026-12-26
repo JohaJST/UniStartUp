@@ -1,9 +1,10 @@
 """
 SEO: мета-теги страниц, Open Graph / Twitter, canonical, sitemap.xml и robots.txt.
 
-Язык сайта хранится в cookie qb_lang, адреса у языков общие, поэтому у страницы один адрес
-(canonical) и один sitemap; тексты title/description отдаются на языке запроса.
-Адреса вида /ru/… и hreflang пока не делаем.
+У каждого языка свой адрес с префиксом (/uz/…, /ru/…, /en/…, см. src/urls.py): canonical указывает на
+адрес текущего языка, rel="alternate" hreflang — на все языки плюс x-default (язык по умолчанию),
+sitemap.xml перечисляет страницы во всех языках с xhtml:link-альтернативами.
+Cookie qb_lang запоминает выбор для редиректа с корня «/» и не влияет на языковые адреса.
 
 Тексты: данные из БД (modeltranslation) и ключи seo_* / title_* из static/i18n/*.json.
 """
@@ -23,6 +24,22 @@ from src import i18n
 DESCRIPTION_MAX = 160
 DEFAULT_IMAGE = "images/og-default.png"
 OG_LOCALES = {"uz": "uz_UZ", "ru": "ru_RU", "en": "en_US"}
+
+_LANG_PREFIX = re.compile(r"^/(?:%s)(?=/|$)" % "|".join(re.escape(code) for code, _ in settings.LANGUAGES))
+
+
+def localize_path(path, lang):
+    """Тот же адрес на другом языке: /ru/directions.html -> /en/directions.html (путь без префикса получает его)."""
+    if _LANG_PREFIX.match(path):
+        return _LANG_PREFIX.sub(f"/{lang}", path, count=1)
+    return f"/{lang}{path}"
+
+
+def alternates(base, path, query=""):
+    """[(hreflang, абсолютный адрес)] для всех языков и x-default (язык по умолчанию)."""
+    items = [(code, f"{base}{localize_path(path, code)}{query}") for code, _ in settings.LANGUAGES]
+    items.append(("x-default", f"{base}{localize_path(path, settings.LANGUAGE_CODE)}{query}"))
+    return items
 
 
 def site_base(request):
@@ -64,21 +81,24 @@ def tr(key, **args):
 
 
 def page(request, *, title=None, title_key=None, description=None, desc_key="seo_default_desc",
-         desc_args=None, image=None, noindex=False, params=None, path=None, og_type="website"):
+         desc_args=None, image=None, noindex=False, params=None, og_type="website"):
     """
     Словарь `seo` для base.html.
 
     title / title_key — готовый заголовок или ключ из JSON; description — текст из БД (если пуст, берётся
     ключ desc_key с аргументами desc_args); image — адрес картинки (/media/…), иначе общая картинка сайта;
-    params — параметры, которые входят в canonical (например {"id": 3}); noindex — закрыть страницу от поиска.
+    params — параметры, которые входят в canonical и hreflang-адреса (например {"id": 3}); noindex — закрыть
+    страницу от поиска (у неё нет hreflang-альтернатив).
     """
     brand = settings.APP_NAME
     if title is None:
         title = tr(title_key) if title_key else brand
     description = clean_text(description) or clean_text(tr(desc_key, **(desc_args or {})))
-    canonical = site_base(request) + (path if path is not None else request.path)
-    if params:
-        canonical += "?" + urlencode(params)
+    base = site_base(request)
+    query = "?" + urlencode(params) if params else ""
+    canonical = base + request.path + query
+    lang = _lang()
+    alts = [] if noindex else alternates(base, request.path, query)
     return {
         "title": title,
         "description": description,
@@ -86,7 +106,9 @@ def page(request, *, title=None, title_key=None, description=None, desc_key="seo
         "image": absolute(request, image or static(DEFAULT_IMAGE)),
         "noindex": noindex,
         "og_type": og_type,
-        "og_locale": OG_LOCALES.get(_lang(), "uz_UZ"),
+        "og_locale": OG_LOCALES.get(lang, "uz_UZ"),
+        "og_locale_alternates": [] if noindex else [OG_LOCALES[c] for c, _ in settings.LANGUAGES if c != lang],
+        "alternates": [{"hreflang": h, "url": u} for h, u in alts],
         "site_name": brand,
     }
 
@@ -102,40 +124,49 @@ def image_url(*fields):
 # --- sitemap.xml и robots.txt -------------------------------------------------------------
 
 def sitemap_entries(request):
-    """[(адрес, дата изменения или None)]: публичные страницы, направления, вузы, программы, предметы."""
+    """[(путь с языковым префиксом по умолчанию + ?query, дата изменения или None)] публичных страниц."""
     from core.models import Direction, Subject, TopicMaterial, University, UniversityTrack
 
-    base = site_base(request)
-    entries = [(base + reverse(n), None) for n in ("home", "directions", "universities", "prep_course")]
+    with translation.override(settings.LANGUAGE_CODE):
+        entries = [(reverse(n), None) for n in ("home", "directions", "universities", "prep_course")]
 
-    def add(url_name, key, qs):
-        for pk, changed in qs.order_by("pk").values_list("pk", "updated_at"):
-            entries.append((f"{base}{reverse(url_name)}?{key}={pk}", changed))
+        def add(url_name, key, qs):
+            for pk, changed in qs.order_by("pk").values_list("pk", "updated_at"):
+                entries.append((f"{reverse(url_name)}?{key}={pk}", changed))
 
-    add("direction_detail", "id", Direction.objects.all())
-    add("university_detail", "id", University.objects.all())
-    add("track_detail", "id", UniversityTrack.objects.all())
-    add("subject_materials", "subjectId", Subject.objects.filter(pk__in=TopicMaterial.objects.values("subject_id")))
+        add("direction_detail", "id", Direction.objects.all())
+        add("university_detail", "id", University.objects.all())
+        add("track_detail", "id", UniversityTrack.objects.all())
+        add("subject_materials", "subjectId", Subject.objects.filter(pk__in=TopicMaterial.objects.values("subject_id")))
     return entries
 
 
 def sitemap_xml(request):
+    """Каждая страница на каждом языке: отдельный <url>, в нём xhtml:link на все языки и x-default."""
+    base = site_base(request)
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for url, changed in sitemap_entries(request):
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for path_query, changed in sitemap_entries(request):
+        path, _, query = path_query.partition("?")
+        query = "?" + query if query else ""
+        links = "".join(
+            f'<xhtml:link rel="alternate" hreflang="{hreflang}" href="{escape(url, {chr(34): "&quot;"})}"/>'
+            for hreflang, url in alternates(base, path, query)
+        )
         lastmod = f"<lastmod>{changed.date().isoformat()}</lastmod>" if changed else ""
-        lines.append(f"<url><loc>{escape(url)}</loc>{lastmod}</url>")
+        for code, _name in settings.LANGUAGES:
+            loc = escape(f"{base}{localize_path(path, code)}{query}")
+            lines.append(f"<url><loc>{loc}</loc>{lastmod}{links}</url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
 
 # Страницы, которые не нужны в поиске: шаги пробного экзамена и выбор языка материалов.
+_CLOSED_PAGES = ("exam-instructions.html", "exam-format.html", "result.html", "subject-language.html")
 ROBOTS_DISALLOW = (
     "/api/",
-    "/exam-instructions.html",
-    "/exam-format.html",
-    "/result.html",
-    "/subject-language.html",
+    *(f"/{code}/{page}" for page in _CLOSED_PAGES for code, _ in settings.LANGUAGES),
+    *(f"/{page}" for page in _CLOSED_PAGES),  # старые адреса без языка (301 на языковые)
 )
 
 
