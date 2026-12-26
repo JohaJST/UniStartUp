@@ -125,9 +125,49 @@ def lead_create(request):
     return _lead_response(True, 201)
 
 
+# Карточки лендинга prep-курса: (University.short_name, трек в заявке, полное название, цвет, ключ описания, логотип)
+PREP_UNIS = (
+    ("WIUT", "Westminster", "Westminster International University in Tashkent (WIUT)", "blue", "lp2_u_about_w",
+     "images/universities/logos/wiut.png"),
+    ("INHA", "INHA", "Inha University in Tashkent", "violet", "lp2_u_about_i", "images/universities/logos/inha.jpg"),
+    ("TTPU", "Turin", "Turin Polytechnic University in Tashkent (TTPU)", "teal", "lp2_u_about_t",
+     "images/universities/logos/ttpu.webp"),
+)
+
+
+def _prep_unis():
+    """Три вуза prep-курса с реальными программами и вступительным экзаменом из БД (если они там есть)."""
+    found = {
+        (u.short_name or "").upper(): u
+        for u in University.objects.filter(short_name__in=[c for c, *_ in PREP_UNIS])
+        .prefetch_related("tracks")
+    }
+    cards = []
+    for code, track, full_name, color, about_key, logo in PREP_UNIS:
+        u = found.get(code)
+        programs = [t.track_name for t in sorted(u.tracks.all(), key=lambda t: t.pk)] if u else []
+        exam = (
+            EntranceExam.objects.filter(university_tracks__university=u).distinct().order_by("pk").first()
+            if u else None
+        )
+        cards.append({
+            "code": code, "track": track, "full_name": full_name, "color": color, "about_key": about_key, "logo": logo,
+            "uni": u, "programs": programs,
+            "exam": exam,
+        })
+    return cards
+
+
 def prep_course(request):
+    exam = _pick_exam(None)
+    test = exam_data.sample_test_for(exam) if exam else None
     return render(request, f"{PAGES_DIR}/prep-landing.html", {
         "lead_token": leads.make_token(),
+        "unis": _prep_unis(),
+        # Макет в блоке «Что внутри кабинета» берёт те же вопросы, что и настоящий sample test
+        "demo_url": reverse("exam_sample", args=[exam.pk]) if test else "",
+        "demo_count": exam_data.questions_count(test) if test else None,
+        "demo_minutes": exam.minutes if test else None,
         "seo": seo.page(request, title_key="lp_title", desc_key="seo_prep_desc"),
     })
 
